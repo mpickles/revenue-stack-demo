@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Max Pickard</title>
-  <meta name="description" content="Analytics developer in Chicago. I built the operations platform a paid media team works in, and I am building a full revenue stack in public.">
+  <meta name="description" content="Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.">
   <meta property="og:title" content="Max Pickard">
-  <meta property="og:description" content="Analytics developer in Chicago. I built the operations platform a paid media team works in, and I am building a full revenue stack in public.">
+  <meta property="og:description" content="Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/">
   <meta property="og:image" content="https://maxpickard-revenue-stack.vercel.app/img/og.png">
@@ -125,7 +125,7 @@
     .status.is-active,.rows .status.is-active{color:var(--accent)}
 
     /* The scene: one system, drawn as you scroll */
-    .pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 40px}
+    .pin{padding:24px 0 40px}
     .writeup .scene{margin-top:24px}
     .writeup .scene h2{font-size:clamp(1.5rem,1.3rem + .9vw,2rem)}
     .scene svg{display:block;width:100%;height:auto;overflow:visible;margin:40px 0 0}
@@ -152,6 +152,13 @@
     .xp b{display:block;font-weight:500;font-size:clamp(1.25rem,1.1rem + .8vw,1.75rem);letter-spacing:-.03em;line-height:1.1}
     .xp .where{display:block;margin-top:6px;color:var(--muted)}
     .xp p{margin:16px 0 0;max-width:40rem}
+    .xp .did{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px clamp(24px,3vw,40px)}
+    @media (min-width:640px){.xp .did{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .xp .did li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 14px;align-items:start}
+    .xp .did svg{width:36px;height:36px;padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--panel);fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .xp .did strong{display:block;font-weight:500;line-height:1.3}
+    .xp .did span{display:block;margin-top:3px;color:var(--muted);font-size:.9375rem;line-height:1.5}
+    .xp .did + .tags{margin-top:22px}
     .tags{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
     .tags li{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--muted)}
 
@@ -242,6 +249,8 @@
     .cover-card .body{display:block;padding:20px 22px 22px}
     .cover-card b{display:block;font-weight:500;font-size:1.125rem;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
     .cover-card .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:16px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+    .cover-card b i{font-style:normal;font-weight:400;color:var(--muted);margin-right:10px}
+    .cover-card .line{display:block;margin-top:6px;color:var(--muted);font-size:.9375rem;line-height:1.4}
     .cover-card.off .art{opacity:.55}
     .cover-card.off b{color:var(--muted)}
     .sys-cover{margin:56px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -325,7 +334,8 @@
     .plat dd{margin:4px 0 0;color:var(--muted);font-size:.9375rem;line-height:1.45}
     .ctl{margin-top:32px}
     .ctl button{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 16px 10px;font-size:.9375rem}
-    .map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);margin:32px 0 0}
+    .map{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr) 20px) minmax(0,1fr);margin:32px 0 0}
+    .map .stop-cap{padding:10px 10px 12px}.map .stop-cap b{font-size:.875rem}
     .stop{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0;text-align:left;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
     .stop:hover{transform:translateY(-2px)}
     .stop:active{transform:scale(.98)}
@@ -362,6 +372,7 @@
     .why .c b{font-weight:500;line-height:1.35;display:block}
     .why .d b{font-weight:500;font-size:1.125rem;letter-spacing:-.02em;line-height:1.3;display:block}
     .why .d p{margin:10px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+    @supports (grid-template-rows:subgrid){@media (min-width:861px){.why{grid-template-rows:auto auto;row-gap:0}.why article{display:grid;grid-row:span 2;grid-template-rows:subgrid}}}
     .cs-slot{margin:32px 0 0}
     .shows{margin:32px 0 0;border-top:2px solid var(--accent)}
     .shows div{display:grid;gap:6px 40px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -434,6 +445,7 @@
     .who{margin:0 0 18px;font-size:1.0625rem;font-weight:500;letter-spacing:-.01em}
     .who span{margin-left:12px;font-weight:400;color:var(--muted)}
     .hero.v2 h1.role{font-size:clamp(2.75rem,1rem + 6.4vw,6rem);line-height:.95;max-width:none}
+    .pitch2{margin:14px 0 0;max-width:34rem;color:var(--muted);font-size:1.0625rem;line-height:1.5}
     .pitch{margin:22px 0 0;max-width:34rem;font-size:clamp(1.1875rem,1rem + .8vw,1.5rem);line-height:1.3;letter-spacing:-.015em}
     .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:28px 0 0;font-size:1rem}
     .hero-acts .see{background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 18px 11px;text-decoration:none}
@@ -449,11 +461,13 @@
     :root[data-theme="dark"] .proj-cover.shot .l{display:none}:root[data-theme="dark"] .proj-cover.shot .d{display:block}
     @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .proj-cover.shot .l{display:none}:root:not([data-theme="light"]) .proj-cover.shot .d{display:block}}
     .proj-cover.shot small{display:block;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.8125rem}
-    .case-row{display:grid;gap:6px 32px;align-items:baseline;margin-top:32px;padding:26px 0;border-top:2px solid var(--accent);border-bottom:1px solid var(--line);background:none;text-decoration:none}
-    @media (min-width:760px){.case-row{grid-template-columns:9rem 1fr auto}}
-    .case-row small{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-    .case-row b{font-weight:500;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);letter-spacing:-.025em;line-height:1.2}
-    .case-row span{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+    .case-cards{display:grid;gap:24px;margin-top:36px}
+    @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+    .case-card{display:flex;flex-direction:column}
+    .case-card .body{flex:1;display:flex;flex-direction:column}
+    .case-card .meta{margin-top:auto;padding-top:16px}
+    .case-card .cs-hero.thumb{display:block;margin:0;max-width:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px}
     .parts-h a{margin-left:10px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none}
     /* Every part, as plain links under the map. Works with no script. */
     .part-links{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
@@ -488,9 +502,9 @@
     @media (max-width:520px){.hw-row{grid-template-columns:1fr auto}.hw-row small{grid-column:1 / -1}}
     .hero.v2 h1.role{font-size:clamp(2.75rem,1rem + 5.2vw,5.25rem)}
     .hero.v2 h1.name{font-size:clamp(3.25rem,1rem + 7.6vw,7.25rem);line-height:.88;letter-spacing:-.055em;max-width:none;white-space:nowrap}
-    .role-line{margin:26px 0 0;font-size:clamp(1.375rem,1rem + 1.2vw,1.875rem);font-weight:500;letter-spacing:-.025em;line-height:1.15}
-    .role-line span{margin-left:14px;font-weight:400;color:var(--muted);font-size:.7em;letter-spacing:-.01em}
-    .hero.v2 .role-line + .pitch{margin-top:10px;color:var(--muted)}
+    .role-line{margin:26px 0 0;font-size:1rem;font-weight:500;color:var(--muted);line-height:1.3}
+    .role-line span{margin-left:12px;font-weight:400}
+    .hero.v2 .role-line + .pitch{margin-top:10px;color:var(--ink);font-size:clamp(1.5rem,1.1rem + 1.5vw,2.125rem);font-weight:500;letter-spacing:-.025em;line-height:1.18;max-width:32rem;text-wrap:balance}
     /* Colour is the lead: a card on the first screen is grey until the pointer (or the keyboard) reaches it. */
     @media (hover:hover) and (pointer:fine){
       .hw .hw-pic > *{filter:grayscale(1) contrast(.94);opacity:.82;transition:filter var(--t-med) var(--ease),opacity var(--t-med) var(--ease)}
@@ -532,12 +546,16 @@
     .band + .sec{padding-top:clamp(72px,8vw,112px)}
 
     /* Skills as four plain lines. */
-    .skills{margin:40px 0 0;border-top:2px solid var(--accent)}
-    .skills div{display:grid;gap:6px 40px;padding:20px 0;border-bottom:1px solid var(--line)}
-    @media (min-width:760px){.skills div{grid-template-columns:14rem 1fr}}
-    .skills dt{font-weight:500;font-size:1.0625rem;letter-spacing:-.015em}
-    .skills dd{margin:0;line-height:1.45}
-    .skills small{display:block;margin-top:6px;color:var(--muted);font-size:.875rem}
+    .skills{margin:40px 0 0;display:grid;gap:0 clamp(20px,2.4vw,32px)}
+    @media (min-width:640px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.skills{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .skills>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:0;padding:22px 0 26px;border-top:2px solid var(--accent)}
+    .skills dt{display:flex;align-items:center;gap:12px;font-weight:500;font-size:1.125rem;letter-spacing:-.015em}
+    .skills dt svg{flex:none;width:36px;height:36px;padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--panel);fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .skills dd{margin:16px 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .skills .tags{margin:0}
+    .skills small{display:block;color:var(--muted);font-size:.875rem}
+    .skills small:empty{display:none}
 
     /* About: the line people remember, large, with the rest beside it. */
     .about.two{max-width:none;display:grid;gap:32px 72px;align-items:start}
@@ -559,6 +577,117 @@
       h2,h3{break-after:avoid}
       a{text-decoration:none;color:inherit}
     }
+    /* A part of the page switched off in builds.json stays off, whatever its own display rule says. */
+    .hw[hidden],.sys[hidden],.parts-h[hidden]{display:none!important}
+    .hw[hidden] + .hw.note{grid-column:1 / -1}
+
+    /* Smooth scrolling (Lenis). These four rules are the library's own stylesheet. */
+    html.lenis,html.lenis body{height:auto}
+    .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+    .lenis [data-lenis-prevent]{overscroll-behavior:contain}
+    .lenis.lenis-smooth iframe{pointer-events:none}
+
+    /* Headings arrive a letter at a time, each word behind its own mask. */
+    h2 .w-mask{padding-bottom:.14em;margin-bottom:-.14em}
+
+    /* A dark band always shows the dark screenshot, whatever the page's own theme. */
+    .band .rshot-frame .l,.band .proj-cover.shot .l,.band .shot-frame .l{display:none}
+    .band .rshot-frame .d,.band .proj-cover.shot .d,.band .shot-frame .d{display:block}
+
+    /* The client work note on the first screen lists each story as its own link. */
+    div.hw.note{gap:0}
+    div.hw.note a{display:block;padding:9px 0;border-top:1px solid var(--line);background:none;font-weight:500;font-size:1rem;letter-spacing:-.015em;line-height:1.25}
+    div.hw.note small+a{margin-top:10px}
+    div.hw.note a:hover{color:var(--accent)}
+    .hw[hidden] + div.hw.note{grid-column:1 / -1}
+
+    /* The picture at the top of a client work page. Always drawn: a client page carries no screenshots. */
+    .cs-hero{margin:28px 0 36px;max-width:58rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(10px,2vw,20px) clamp(10px,2vw,20px) 12px}
+    .cs-hero svg{display:block;width:100%;height:auto;max-height:min(46svh,19rem)}
+    .cs-hero .h-b{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+    .cs-hero .h-f{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+    .cs-hero .h-s{fill:color-mix(in srgb,var(--ink) 22%,transparent)}
+    .cs-hero .h-s2{fill:color-mix(in srgb,var(--ink) 11%,transparent)}
+    .cs-hero .h-k{fill:var(--ink)}
+    .cs-hero .h-on{fill:var(--accent)}
+    .cs-hero .h-onbar{fill:var(--on-accent)}
+    .cs-hero .h-hot{fill:color-mix(in srgb,var(--accent) 9%,var(--bg));stroke:var(--accent);stroke-width:1.5}
+    .cs-hero .h-mg,.cs-hero .h-ar{fill:none;stroke:var(--muted);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .cs-hero .h-tag{fill:var(--on-accent);font:600 11px var(--sans)}
+    .cs-hero .h-tag.big{font-size:15px}
+    .cs-hero .h-ax{stroke:var(--line);stroke-width:1.5;fill:none}
+    .cs-hero .h-area{fill:color-mix(in srgb,var(--accent) 12%,transparent)}
+    .cs-hero .h-ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .cs-hero .h-d0{fill:var(--bg);stroke:var(--muted);stroke-width:2}
+    .cs-hero .h-d1{fill:var(--accent)}
+    .cs-hero .h-n0{fill:var(--muted);font:500 18px var(--sans)}
+    .cs-hero .h-n1{fill:var(--ink);font:500 30px var(--sans);letter-spacing:-.02em}
+    .cs-hero .h-n1.sm{font-size:22px}
+    .cs-hero .h-ghost{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 5;opacity:.75}
+    .cs-hero .h-ghostbar{fill:var(--accent);opacity:.45}
+    .cs-hero .h-cut{stroke:var(--coral);stroke-width:3;stroke-linecap:round}
+    .cs-hero .h-drop,.cs-hero .h-drop5{transform-box:fill-box;transform-origin:bottom}
+    .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
+    .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
+    .cs-hero.armed .h-btn{transform:translateY(-88px)}
+    .cs-hero.armed .h-drop{transform:scaleY(2.5)}
+    .cs-hero.armed .h-drop5{transform:scaleY(.2)}
+    .cs-hero.seen .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease) .2s}
+    .cs-hero.seen .h-area{opacity:1;transition:opacity .6s var(--ease) 1s}
+    .cs-hero.seen .h-d1,.cs-hero.seen .h-n1{opacity:1;transition:opacity .4s var(--ease) 1.2s}
+    .cs-hero.seen .h-more{opacity:1;transition:opacity .4s var(--ease) .5s}
+    .cs-hero.seen .h-btn{transform:none;transition:transform .7s var(--ease) .5s}
+    .cs-hero.seen .h-cut{opacity:1;transition:opacity .3s var(--ease) 1.1s}
+    .cs-hero.seen .h-drop{transform:none;transition:transform .8s var(--ease) 1.2s}
+    .cs-hero.seen .h-drop5{transform:none;transition:transform 1s var(--ease) .4s}
+    /* Projects: one at a time, side by side. Named tabs and arrows move between them; a swipe works too. */
+    .pcar{margin-top:8px}
+    .pcar-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:20px}
+    .pcar-nav[hidden]{display:none}
+    .pcar-tabs{display:flex;flex-wrap:wrap;gap:8px}
+    .pcar-tabs button{font:inherit;font-size:.9375rem;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px 9px;cursor:pointer;transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+    .pcar-tabs button[hidden]{display:none}
+    .pcar-tabs button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+    .pcar-arrows{display:flex;gap:8px}
+    .pcar-arrows button{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);background:none;border:1px solid var(--line);border-radius:50%;cursor:pointer;transition:border-color var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease)}
+    .pcar-arrows button:hover{border-color:var(--muted)}
+    .pcar-arrows button:disabled{opacity:.35;cursor:default}
+    .pcar-arrows svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .pcar-track{display:flex;gap:64px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+    .pcar-track::-webkit-scrollbar{display:none}
+    .pcar-track>.sys{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+    .pcar .sys,.band .pcar .sys.second{margin-top:0;padding:20px 0 0;border-top:0}
+    @media (min-width:900px){.band .pcar .sys.second{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.band .pcar .sys.second .proj-cover{order:0}}
+    .pcar .sys .parts-h{margin:20px 0 0}
+    /* A short, wide window: the name gives up height so the pitch and the buttons stay on the first screen. */
+    @media (min-width:900px) and (max-height:760px){.hero.v2{padding-top:104px}.hero.v2 h1.name{font-size:clamp(3rem,13svh,5.5rem)}.role-line{margin-top:16px}.hero.v2 .role-line + .pitch{font-size:clamp(1.375rem,4.4svh,1.875rem)}.pitch2{margin-top:10px;font-size:1rem}}
+    /* Part tiles: on a short window the picture gives up height so both rows of tiles fit one screen. */
+    @media (min-width:1080px) and (max-height:820px){.ptiles{gap:16px}.ptiles .cover-card .art{aspect-ratio:auto;width:100%;height:clamp(96px,19svh,200px)}.ptiles .cover-card .body{padding:14px 18px 16px}.ptiles .cover-card .meta{margin-top:10px}}
+    @media (min-width:1080px){.covers.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.covers.n4 .cover-card .body{padding:16px 16px 18px}.covers.n4 .cover-card b{font-size:1rem}.covers.n4 .cover-card .line{font-size:.875rem}}
+    /* First screen: the name and pitch on the left, the self-portrait on the right. The work cards sit in a row under it.
+       On a phone the same drawing sits small beside the name. */
+    .hero-split{position:relative}
+    .hero-me{position:absolute;top:-10px;right:0;margin:0;pointer-events:none}
+    .hero-me .me{display:block;height:clamp(6.5rem,31vw,12rem);width:auto;aspect-ratio:883/1000}
+    .hero-work{margin-top:clamp(36px,5vw,56px)}
+    @media (min-width:1000px){
+      .hero-me{position:static;display:flex;justify-content:center;align-items:flex-start}
+      .hero-me .me{height:min(74svh,35rem);max-width:100%;margin-top:-10px}
+      .hero-work{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .hw.big{grid-column:auto}.hw.big .hw-pic{aspect-ratio:16/10}.hw.big b{font-size:1rem;padding-top:13px}
+    }
+    :root[data-theme="dark"] .hero-me .me{filter:invert(1)}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-me .me{filter:invert(1)}}
+    /* The sketch draws itself once when the page opens: the bold lines one at a time, then the detail.
+       Its lines then shift a hair, four frames a second, the way a hand-drawn loop does. */
+    .pen{stroke-dasharray:1;stroke-dashoffset:0}
+    @media (prefers-reduced-motion:no-preference){
+      .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
+      .pen-done{animation:pen-done .5s linear 8s both}
+      .boil{filter:url(#boil)}
+    }
+    @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes pen-done{from{opacity:0}to{opacity:1}}
   </style>
 </head>
 <body>
@@ -574,31 +703,36 @@
         <div class="hero-grid">
           <h1 class="name" data-rise aria-label="Max Pickard">Max<br>Pickard<i aria-hidden="true">.</i></h1>
         </div>
-        <p class="role-line">Marketing operations<span>Chicago</span></p>
-          <p class="pitch">I connect ads, tracking and CRM, and build the tools on top.</p>
+        <p class="role-line">Marketing Operations Specialist<span>Chicago</span></p>
+          <p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>
+          <p class="pitch2">Three years across SEO, paid search, conversion tracking, dashboards and reporting. Now I automate that work: I designed and built the operations platform Upgrow's paid media team runs on.</p>
         <p class="hero-acts"><a class="see" href="platform.html">See the platform</a><a href="#work">All work</a><button type="button" class="copy" data-copy="maxapickard@gmail.com">Copy email</button><a href="https://www.linkedin.com/in/maxwellapickard/">LinkedIn</a></p>
         </div>
-        <div class="hero-work" aria-label="Work">
+        <figure class="hero-me"><svg class="me" viewBox="0 0 883 1000" role="img" aria-label="A sketch of Max, drawn by Max"><filter id="boil" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="1" seed="1"><animate attributeName="seed" values="1;5;9;13" dur="1s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><mask id="pen" maskUnits="userSpaceOnUse" x="0" y="0" width="883" height="1000"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path class="pen" style="--t:0.00s;--d:0.03s" stroke-width="11" pathLength="1" d="M479 14L428 44L426 43L422 47L416 48L411 54L390 52L347 61L337 59L270 73L257 92L239 104"/><path class="pen" style="--t:0.04s;--d:0.03s" stroke-width="10" pathLength="1" d="M254 75L235 93L229 94L208 105L192 127L192 125L186 127L182 124L184 122L179 130L121 161L116 167L90 184L64 205L34 224L30 225L31 222"/><path class="pen" style="--t:0.08s;--d:0.03s" stroke-width="14" pathLength="1" d="M117 241L115 246L116 253L110 263L110 270L103 278L98 310L94 311L89 319L76 355L71 358L73 363L63 389L58 412L58 417L63 417L65 420L64 426"/><path class="pen" style="--t:0.12s;--d:0.03s" stroke-width="11" pathLength="1" d="M96 454L102 449L103 452L101 446L104 443L107 444L106 442L108 444L104 443L106 438L122 428L138 408"/><path class="pen" style="--t:0.14s;--d:0.03s" stroke-width="11" pathLength="1" d="M147 388L149 365L160 334L160 328L165 322L173 324L168 329L168 324L169 328L174 325L187 304L207 284L210 279L209 277L211 278L210 274L216 271L230 248L231 245L229 247L228 242L226 245L231 244L228 241L248 196"/><path class="pen" style="--t:0.18s;--d:0.03s" stroke-width="10" pathLength="1" d="M218 197L215 210L194 251L188 253L168 272L117 329L111 330L109 328L110 330L105 328L106 324L98 323L91 317"/><path class="pen" style="--t:0.19s;--d:0.03s" stroke-width="10" pathLength="1" d="M103 322L102 313L98 310L94 311L85 300L30 196L9 154L1 132"/><path class="pen" style="--t:0.23s;--d:0.03s" stroke-width="14" pathLength="1" d="M117 253L121 250L139 216L138 211L136 211L138 207L166 170"/><path class="pen" style="--t:0.27s;--d:0.03s" stroke-width="13" pathLength="1" d="M201 138L219 120L230 116L236 107L234 110L245 109L259 102L262 95L266 92L339 65L342 61"/><path class="pen" style="--t:0.28s;--d:0.03s" stroke-width="10" pathLength="1" d="M364 73L352 84L352 88L352 86L323 109L326 108L325 111L289 153L274 174L274 177L265 185L264 190L241 226L234 244L231 244L236 246"/><path class="pen" style="--t:0.30s;--d:0.03s" stroke-width="10" pathLength="1" d="M239 234L246 230L279 193L284 192L286 187L308 162L315 159L350 124L348 126L348 123L350 123L349 126L349 122L346 126L349 120L365 104L369 106L367 108L371 104L369 106L374 105L372 103L376 104L386 98"/><path class="pen" style="--t:0.32s;--d:0.03s" stroke-width="10" pathLength="1" d="M367 109L351 124L348 133L327 169L324 181L317 195"/><path class="pen" style="--t:0.33s;--d:0.03s" stroke-width="13" pathLength="1" d="M322 193L315 195L310 206L308 203L306 204L271 237L267 238L246 266L239 270"/><path class="pen" style="--t:0.34s;--d:0.03s" stroke-width="11" pathLength="1" d="M237 263L222 274L215 272L211 273L209 277L210 275L204 274L205 272L184 291L178 293L173 302L168 306"/><path class="pen" style="--t:0.36s;--d:0.03s" stroke-width="12" pathLength="1" d="M182 293L179 292L179 287L192 258L191 253"/><path class="pen" style="--t:0.40s;--d:0.03s" stroke-width="10" pathLength="1" d="M196 215L198 213L201 216L206 207L218 197L231 177L231 179L234 178L262 153L262 149L285 125L330 86L334 79L370 71L376 73L392 65L402 58L403 55"/><path class="pen" style="--t:0.41s;--d:0.03s" stroke-width="11" pathLength="1" d="M430 67L431 119L432 125L439 130L442 177L438 180L442 180L444 219L447 220L448 234"/><path class="pen" style="--t:0.43s;--d:0.03s" stroke-width="12" pathLength="1" d="M447 239L447 246L452 247L455 251L456 263L461 276L457 287L461 289L463 295"/><path class="pen" style="--t:0.44s;--d:0.03s" stroke-width="13" pathLength="1" d="M469 287L459 289L452 278L447 248L453 244"/><path class="pen" style="--t:0.46s;--d:0.03s" stroke-width="11" pathLength="1" d="M447 252L418 281L417 283L421 284L417 283L414 286L392 314"/><path class="pen" style="--t:0.49s;--d:0.03s" stroke-width="10" pathLength="1" d="M359 302L361 291L378 266L398 219L409 176L412 147"/><path class="pen" style="--t:0.51s;--d:0.03s" stroke-width="10" pathLength="1" d="M392 143L360 233L352 249L351 258L333 311L324 347L329 358"/><path class="pen" style="--t:0.52s;--d:0.03s" stroke-width="15" pathLength="1" d="M358 359L359 361L353 365L351 361L353 364L350 362L342 367L337 376L338 388L335 403L335 420L332 424L332 438L322 489L321 506"/><path class="pen" style="--t:0.54s;--d:0.03s" stroke-width="16" pathLength="1" d="M323 508L330 513"/><path class="pen" style="--t:0.58s;--d:0.03s" stroke-width="15" pathLength="1" d="M282 513L278 514L275 511L275 504L268 505"/><path class="pen" style="--t:0.59s;--d:0.03s" stroke-width="11" pathLength="1" d="M281 505L291 504L296 508L294 509L313 507L309 507L309 511L310 505L322 507L323 509L329 506L339 509L341 505L395 501"/><path class="pen" style="--t:0.63s;--d:0.03s" stroke-width="13" pathLength="1" d="M493 523L499 523L499 520L504 522L516 534L522 537L523 541L540 562L555 570"/><path class="pen" style="--t:0.64s;--d:0.03s" stroke-width="14" pathLength="1" d="M556 569L593 575L603 574L628 583"/><path class="pen" style="--t:0.66s;--d:0.03s" stroke-width="12" pathLength="1" d="M603 574L610 567L619 564L620 558L622 562L636 549L635 551L643 549L647 545L656 542"/><path class="pen" style="--t:0.67s;--d:0.03s" stroke-width="14" pathLength="1" d="M647 545L621 537L588 539L538 538L526 536L528 531L521 536"/><path class="pen" style="--t:0.68s;--d:0.03s" stroke-width="15" pathLength="1" d="M499 521L495 508L495 464L494 457L490 452L488 427"/><path class="pen" style="--t:0.70s;--d:0.03s" stroke-width="10" pathLength="1" d="M488 425L338 424L334 418L326 417"/><path class="pen" style="--t:0.71s;--d:0.03s" stroke-width="14" pathLength="1" d="M321 414L311 414L287 420L262 419L258 422L212 420L208 423"/><path class="pen" style="--t:0.73s;--d:0.03s" stroke-width="13" pathLength="1" d="M236 415L241 418L243 429L252 440L251 447L265 482L270 504L267 513L279 570L285 584"/><path class="pen" style="--t:0.76s;--d:0.03s" stroke-width="12" pathLength="1" d="M259 563L256 557L258 517"/><path class="pen" style="--t:0.78s;--d:0.03s" stroke-width="12" pathLength="1" d="M234 513L219 522L220 528L217 524L195 538L193 542L194 547"/><path class="pen" style="--t:0.79s;--d:0.03s" stroke-width="14" pathLength="1" d="M201 554L201 561L217 601L216 608L223 618L223 620L219 619L225 623L221 622L221 625L225 624L227 626L226 636L230 645L239 654L241 669L249 689L253 697L258 701L261 711L268 718L269 724L273 727L279 739L292 768L292 774L308 799L315 821L334 860"/><path class="pen" style="--t:0.84s;--d:0.03s" stroke-width="12" pathLength="1" d="M356 819L362 823L366 820L376 826L387 828L387 830L382 828L388 835"/><path class="pen" style="--t:0.85s;--d:0.03s" stroke-width="12" pathLength="1" d="M388 835L411 846L413 850L418 847L421 854L426 851L428 858L452 870"/><path class="pen" style="--t:0.87s;--d:0.03s" stroke-width="11" pathLength="1" d="M477 870L484 872L487 879L529 899L539 906L546 908L556 906L559 910L573 912L580 918L590 919L585 916L593 924L634 945L651 952L658 952"/><path class="pen" style="--t:0.91s;--d:0.03s" stroke-width="10" pathLength="1" d="M584 910L643 910L645 913L670 914L671 917L700 915L774 916L834 920L865 925"/><path class="pen" style="--t:0.95s;--d:0.03s" stroke-width="13" pathLength="1" d="M721 832L722 819L728 803L727 792L735 775L739 758L739 751L736 749L741 737L744 719L767 653L778 633"/><path class="pen" style="--t:0.96s;--d:0.03s" stroke-width="12" pathLength="1" d="M778 633L782 636L786 665L796 686"/><path class="pen" style="--t:1.00s;--d:0.03s" stroke-width="18" pathLength="1" d="M778 634L777 613"/><path class="pen" style="--t:1.01s;--d:0.03s" stroke-width="15" pathLength="1" d="M788 620L779 618L769 602"/><path class="pen" style="--t:1.03s;--d:0.03s" stroke-width="14" pathLength="1" d="M771 597L764 573L764 562L768 557L772 540L779 524L779 517L781 516L781 518L782 498L793 476"/><path class="pen" style="--t:1.04s;--d:0.03s" stroke-width="13" pathLength="1" d="M793 475L798 476L799 482L794 488L788 505L782 509"/><path class="pen" style="--t:1.06s;--d:0.03s" stroke-width="12" pathLength="1" d="M778 524L785 528L794 526L794 521L799 525L797 521L801 520L802 525L803 520L826 521L836 518L839 521L842 519L859 521"/><path class="pen" style="--t:1.07s;--d:0.03s" stroke-width="12" pathLength="1" d="M863 526L856 540L850 546L843 565L837 570L832 587L827 593"/><path class="pen" style="--t:1.08s;--d:0.03s" stroke-width="14" pathLength="1" d="M809 598L803 595L804 593L802 595L771 597L768 600L745 599L737 601L731 598L720 602L720 607"/><path class="pen" style="--t:1.10s;--d:0.03s" stroke-width="14" pathLength="1" d="M739 608L762 615L774 615L780 610L803 611L814 617"/><path class="pen" style="--t:1.11s;--d:0.03s" stroke-width="13" pathLength="1" d="M797 595L796 610L793 616L785 624L778 626"/><path class="pen" style="--t:1.15s;--d:0.03s" stroke-width="14" pathLength="1" d="M746 632L738 618L729 610L728 598L724 591L725 584L719 567L712 559L708 545L704 542L703 537L699 535L689 518L687 509L689 475"/><path class="pen" style="--t:1.16s;--d:0.03s" stroke-width="15" pathLength="1" d="M672 469L689 475L709 477L724 483"/><path class="pen" style="--t:1.18s;--d:0.03s" stroke-width="11" pathLength="1" d="M732 475L750 463L758 463L771 468L784 465L787 468"/><path class="pen" style="--t:1.19s;--d:0.03s" stroke-width="13" pathLength="1" d="M785 470L797 476L799 484L804 490L811 492L827 510L834 512"/><path class="pen" style="--t:1.21s;--d:0.03s" stroke-width="14" pathLength="1" d="M829 490L815 478L806 474L801 472L797 476"/><path class="pen" style="--t:1.22s;--d:0.03s" stroke-width="11" pathLength="1" d="M800 472L804 468L804 463L806 463L806 453L813 452L815 440L812 435L813 426L808 426L813 425L812 414L815 401L812 393L814 384L812 382L812 362"/><path class="pen" style="--t:1.23s;--d:0.03s" stroke-width="11" pathLength="1" d="M823 368L829 367L832 371L836 367L836 356L840 340L839 332L842 327L845 286L847 284"/><path class="pen" style="--t:1.25s;--d:0.03s" stroke-width="10" pathLength="1" d="M820 273L816 269L801 226L786 192L764 155L766 147L760 139"/><path class="pen" style="--t:1.26s;--d:0.03s" stroke-width="14" pathLength="1" d="M783 129L794 150L805 181"/><path class="pen" style="--t:1.28s;--d:0.03s" stroke-width="13" pathLength="1" d="M802 175L813 202L813 212L820 245L820 273L823 299L828 302L830 313L838 330"/><path class="pen" style="--t:1.29s;--d:0.03s" stroke-width="11" pathLength="1" d="M831 314L828 308L823 308L816 304L791 254L783 245"/><path class="pen" style="--t:1.30s;--d:0.03s" stroke-width="11" pathLength="1" d="M779 255L761 218L742 188L742 179"/><path class="pen" style="--t:1.32s;--d:0.03s" stroke-width="11" pathLength="1" d="M726 159L760 201L782 239L781 262L806 317L812 357L817 371L820 373"/><path class="pen" style="--t:1.33s;--d:0.03s" stroke-width="11" pathLength="1" d="M836 356L823 362L824 368L820 373L819 385L827 402L826 418L823 420L819 436L815 439L811 436"/><path class="pen" style="--t:1.35s;--d:0.03s" stroke-width="11" pathLength="1" d="M808 426L798 448L791 455L791 460L784 467L785 470L779 472L775 478L774 512L784 521L797 521"/><path class="pen" style="--t:1.36s;--d:0.03s" stroke-width="12" pathLength="1" d="M773 539L777 542L782 542L787 537L840 532L848 534L851 531L860 531"/><path class="pen" style="--t:1.40s;--d:0.03s" stroke-width="15" pathLength="1" d="M838 569L836 563L840 521L836 518L829 493L830 486L827 468"/><path class="pen" style="--t:1.41s;--d:0.03s" stroke-width="17" pathLength="1" d="M806 453L795 452L791 455L745 453"/><path class="pen" style="--t:1.43s;--d:0.03s" stroke-width="12" pathLength="1" d="M744 458L733 460L727 467L722 468L721 471L723 469L721 468L724 469L722 471L718 468L708 477"/><path class="pen" style="--t:1.44s;--d:0.03s" stroke-width="13" pathLength="1" d="M708 500L708 533L703 537L707 535L710 538L708 547L714 562"/><path class="pen" style="--t:1.46s;--d:0.03s" stroke-width="10" pathLength="1" d="M716 549L719 550L714 546L717 547L717 556L716 553L719 550L730 564L749 599"/><path class="pen" style="--t:1.49s;--d:0.03s" stroke-width="12" pathLength="1" d="M725 666L695 682L691 682"/><path class="pen" style="--t:1.51s;--d:0.03s" stroke-width="12" pathLength="1" d="M706 699L712 714L711 724L719 752L723 758"/><path class="pen" style="--t:1.52s;--d:0.03s" stroke-width="13" pathLength="1" d="M715 753L712 754L716 752L714 750L707 752L710 750L700 752L700 754L703 754L700 751L700 755L696 755L663 748L644 747L616 741L574 736L564 729L554 731L550 728L544 729"/><path class="pen" style="--t:1.54s;--d:0.03s" stroke-width="14" pathLength="1" d="M558 737L570 733L574 728L586 725L629 715L645 713L647 715L663 714L676 708L680 712L677 714L682 716L689 715L692 717L702 714L711 720"/><path class="pen" style="--t:1.57s;--d:0.03s" stroke-width="12" pathLength="1" d="M700 756L706 776L706 811L712 815"/><path class="pen" style="--t:1.59s;--d:0.03s" stroke-width="13" pathLength="1" d="M719 800L715 798L707 799L705 798L706 794L688 798L670 794L637 792L609 786"/><path class="pen" style="--t:1.60s;--d:0.03s" stroke-width="12" pathLength="1" d="M618 786L603 775L596 776L594 774L595 768L567 743L563 736"/><path class="pen" style="--t:1.64s;--d:0.03s" stroke-width="11" pathLength="1" d="M593 661L596 649L601 645L600 640L609 603"/><path class="pen" style="--t:1.65s;--d:0.03s" stroke-width="11" pathLength="1" d="M601 591L608 585L610 578L618 570L620 566L619 556L636 524L641 519L643 512"/><path class="pen" style="--t:1.67s;--d:0.03s" stroke-width="11" pathLength="1" d="M660 515L656 511L652 478L640 431"/><path class="pen" style="--t:1.68s;--d:0.03s" stroke-width="12" pathLength="1" d="M655 434L656 441L660 443L656 441L653 445L657 473"/><path class="pen" style="--t:1.70s;--d:0.03s" stroke-width="11" pathLength="1" d="M653 495L646 509L636 515L635 521L637 521L635 523L638 520L631 523L608 549"/><path class="pen" style="--t:1.73s;--d:0.03s" stroke-width="13" pathLength="1" d="M651 559L658 538L660 516L663 513L668 473L672 469L671 462L661 444"/><path class="pen" style="--t:1.75s;--d:0.03s" stroke-width="15" pathLength="1" d="M655 435L641 412L631 408L631 413L629 413"/><path class="pen" style="--t:1.76s;--d:0.03s" stroke-width="12" pathLength="1" d="M624 415L605 414L591 410L587 411L588 409L591 410L582 413L575 411L573 408L546 402L544 399"/><path class="pen" style="--t:1.78s;--d:0.03s" stroke-width="14" pathLength="1" d="M549 387L557 388L571 374L576 374"/><path class="pen" style="--t:1.81s;--d:0.03s" stroke-width="14" pathLength="1" d="M541 385L530 395L526 395L522 402L519 399L513 402"/><path class="pen" style="--t:1.83s;--d:0.03s" stroke-width="14" pathLength="1" d="M519 407L497 405L379 407L355 406L352 403L313 403L310 401"/><path class="pen" style="--t:1.84s;--d:0.03s" stroke-width="13" pathLength="1" d="M303 405L310 401L313 395L330 379L336 377L345 378L353 367L352 363L356 364L358 362L358 357L365 350L365 353L368 345L389 325L391 322L390 317L398 318L423 291L442 274L450 270"/><path class="pen" style="--t:1.86s;--d:0.03s" stroke-width="12" pathLength="1" d="M450 264L456 263L457 259L462 257L472 243L470 247L472 243L488 233L493 224L491 222L492 215L513 175L519 171"/><path class="pen" style="--t:1.89s;--d:0.03s" stroke-width="13" pathLength="1" d="M541 196L544 192L563 188L583 188L584 191L585 188L596 185L631 180L633 182L632 191L643 198L646 205"/><path class="pen" style="--t:1.91s;--d:0.03s" stroke-width="13" pathLength="1" d="M645 206L642 208L636 207L634 206L637 202L633 201L630 205L621 205L584 201L581 199L567 200L558 198L546 200L543 204L519 213L517 216L512 215L507 220"/><path class="pen" style="--t:1.92s;--d:0.03s" stroke-width="11" pathLength="1" d="M509 228L508 219L512 216L513 208L519 199L516 199L519 187L520 151L523 148L521 141L526 123L528 120L530 123L531 113L540 98L559 81L566 79"/><path class="pen" style="--t:1.94s;--d:0.03s" stroke-width="11" pathLength="1" d="M545 96L597 150L618 167L622 172L623 180"/><path class="pen" style="--t:1.95s;--d:0.03s" stroke-width="10" pathLength="1" d="M633 191L641 183L688 162L732 146L759 140L763 136L778 133L790 123L795 123"/><path class="pen" style="--t:1.96s;--d:0.03s" stroke-width="11" pathLength="1" d="M792 115L732 123L705 131L703 134"/><path class="pen" style="--t:2.00s;--d:0.03s" stroke-width="11" pathLength="1" d="M663 144L669 144L697 135L708 136L728 132L733 134L772 126L784 127L788 125L792 128L796 122L809 122L835 117L855 117"/><path class="pen" style="--t:2.04s;--d:0.03s" stroke-width="11" pathLength="1" d="M813 204L821 208L834 244L834 249L832 250L833 264L830 297L822 302L822 312L825 318L824 347L826 360L829 360L829 367L834 376L829 400L825 401"/><path class="pen" style="--t:2.08s;--d:0.03s" stroke-width="16" pathLength="1" d="M783 432L786 441L784 455"/><path class="pen" style="--t:2.09s;--d:0.03s" stroke-width="17" pathLength="1" d="M784 454L790 455L791 460L797 463"/><path class="pen" style="--t:2.11s;--d:0.03s" stroke-width="15" pathLength="1" d="M778 472L776 456"/><path class="pen" style="--t:2.12s;--d:0.03s" stroke-width="20" pathLength="1" d="M776 444L775 433L778 431L778 425L773 406L773 394L771 393L761 346"/><path class="pen" style="--t:2.13s;--d:0.03s" stroke-width="15" pathLength="1" d="M762 345L755 334L751 311L744 305L740 294L740 290L744 287L744 280L742 278"/><path class="pen" style="--t:2.15s;--d:0.03s" stroke-width="15" pathLength="1" d="M741 277L734 276L712 252L709 252L695 241L689 241"/><path class="pen" style="--t:2.16s;--d:0.03s" stroke-width="16" pathLength="1" d="M689 241L691 252L736 320L745 330L755 332"/><path class="pen" style="--t:2.18s;--d:0.03s" stroke-width="12" pathLength="1" d="M749 310L746 307L749 308L748 305L754 304L761 307L783 334L804 349"/><path class="pen" style="--t:2.21s;--d:0.03s" stroke-width="11" pathLength="1" d="M860 335L857 306L851 289L847 284L837 250L834 248"/><path class="pen" style="--t:2.25s;--d:0.03s" stroke-width="13" pathLength="1" d="M744 286L742 288L750 297L752 303L748 307L750 310L747 306L748 309"/><path class="pen" style="--t:2.29s;--d:0.03s" stroke-width="10" pathLength="1" d="M714 247L700 220L678 189L645 158L636 143L606 110L602 102L599 103L594 98L568 65L530 33"/><path class="pen" style="--t:2.31s;--d:0.03s" stroke-width="11" pathLength="1" d="M538 41L505 42L492 45L474 43L464 46"/><path class="pen" style="--t:2.32s;--d:0.03s" stroke-width="12" pathLength="1" d="M475 43L487 28L506 17L513 8L521 4"/><path class="pen" style="--t:2.34s;--d:0.03s" stroke-width="10" pathLength="1" d="M521 5L518 1L512 0L492 8L483 15L480 15L482 17L474 24L474 27L467 35L460 39L461 43L459 45L443 47"/><path class="pen" style="--t:2.35s;--d:0.03s" stroke-width="11" pathLength="1" d="M443 70L440 85L439 123L433 130L432 158L434 182"/><path class="pen" style="--t:2.36s;--d:0.03s" stroke-width="11" pathLength="1" d="M433 193L429 196L425 205L423 207L420 205L417 210L417 217L400 251L366 335L365 342L367 344"/><path class="pen" style="--t:2.40s;--d:0.03s" stroke-width="11" pathLength="1" d="M311 423L332 424L338 417L493 418L495 413L497 422L558 424L568 427"/><path class="pen" style="--t:2.42s;--d:0.03s" stroke-width="13" pathLength="1" d="M588 411L591 409L589 406L560 394L552 393L550 386L541 385L530 377"/><path class="pen" style="--t:2.43s;--d:0.03s" stroke-width="16" pathLength="1" d="M530 377L533 374L549 373L559 378L564 378L573 384L601 388L625 396L650 395L653 393"/><path class="pen" style="--t:2.47s;--d:0.03s" stroke-width="13" pathLength="1" d="M534 381L530 377L517 375L465 375"/><path class="pen" style="--t:2.51s;--d:0.03s" stroke-width="11" pathLength="1" d="M504 406L503 413L506 415L506 458L505 504L503 512"/><path class="pen" style="--t:2.55s;--d:0.03s" stroke-width="11" pathLength="1" d="M589 610L603 604L615 602L620 599L618 595L620 599L623 599L643 593L651 588L661 587"/><path class="pen" style="--t:2.58s;--d:0.03s" stroke-width="13" pathLength="1" d="M682 639L680 641L660 643L633 650L630 654L616 654"/><path class="pen" style="--t:2.62s;--d:0.03s" stroke-width="15" pathLength="1" d="M667 707L666 712L667 710L672 712"/><path class="pen" style="--t:2.66s;--d:0.03s" stroke-width="11" pathLength="1" d="M697 765L702 760L700 762L701 765L711 755L708 751L710 749L707 752L711 755L720 748L718 752L720 748L737 744L737 750"/><path class="pen" style="--t:2.70s;--d:0.03s" stroke-width="11" pathLength="1" d="M725 796L718 801L711 814L712 820L709 820L707 825L710 821L703 825L702 829L705 830L707 828L703 829L704 831L705 828L703 830L705 832L701 830L690 844L691 846"/><path class="pen" style="--t:2.71s;--d:0.03s" stroke-width="10" pathLength="1" d="M683 847L680 863L671 882L653 903L651 901L645 906L643 910L645 913L642 916L584 918L578 915"/><path class="pen" style="--t:2.72s;--d:0.03s" stroke-width="11" pathLength="1" d="M569 921L564 958L564 996L562 998"/><path class="pen" style="--t:2.74s;--d:0.03s" stroke-width="11" pathLength="1" d="M563 986L554 997L550 996L559 916L563 911"/><path class="pen" style="--t:2.75s;--d:0.03s" stroke-width="10" pathLength="1" d="M547 902L546 909L548 908L549 911L549 920L546 924L548 923L532 977L528 998"/><path class="pen" style="--t:2.79s;--d:0.03s" stroke-width="11" pathLength="1" d="M537 905L532 906L509 897L477 882L458 870L452 870L458 870L451 863L440 863L439 853L437 855L440 852L434 850L432 853L424 855L424 851"/><path class="pen" style="--t:2.83s;--d:0.03s" stroke-width="10" pathLength="1" d="M379 827L379 825L382 828L392 830L389 828L391 828L398 831L461 862L458 862L462 865L482 872"/><path class="pen" style="--t:2.86s;--d:0.03s" stroke-width="11" pathLength="1" d="M363 822L367 821L360 823L363 822L357 818L360 815L355 811L331 800L306 785"/><path class="pen" style="--t:2.90s;--d:0.03s" stroke-width="12" pathLength="1" d="M179 780L185 774L187 759L188 695L184 627"/><path class="pen" style="--t:2.94s;--d:0.03s" stroke-width="13" pathLength="1" d="M158 598L161 595L164 596L211 629L234 632L234 637L238 641"/><path class="pen" style="--t:2.98s;--d:0.03s" stroke-width="11" pathLength="1" d="M281 637L262 589L252 572L249 561L256 556"/><path class="pen" style="--t:3.01s;--d:0.03s" stroke-width="13" pathLength="1" d="M227 456L221 447L220 439L204 418L191 407L182 403L180 399L176 399L172 394"/><path class="pen" style="--t:3.05s;--d:0.03s" stroke-width="11" pathLength="1" d="M179 441L160 455L163 459L160 456L156 458L152 464L154 464L150 464L135 480"/><path class="pen" style="--t:3.09s;--d:0.03s" stroke-width="13" pathLength="1" d="M110 436L113 439L107 445L107 462L103 465L104 478L118 519L125 568L131 589"/><path class="pen" style="--t:3.13s;--d:0.03s" stroke-width="12" pathLength="1" d="M120 429L110 420L109 416L105 367L101 357L102 343"/><path class="pen" style="--t:3.14s;--d:0.03s" stroke-width="11" pathLength="1" d="M107 337L110 328L114 324L115 317L141 274L192 220L199 218L196 216L199 218L201 216L202 211L198 213L200 211"/><path class="pen" style="--t:3.18s;--d:0.03s" stroke-width="11" pathLength="1" d="M146 267L156 247L201 182L237 140L280 99"/><path class="pen" style="--t:3.22s;--d:0.03s" stroke-width="11" pathLength="1" d="M204 125L198 134L199 142L192 151L187 164L132 254L127 259"/><path class="pen" style="--t:3.25s;--d:0.03s" stroke-width="11" pathLength="1" d="M212 325L212 317L209 315L210 305L213 299L222 293L238 272L240 268L238 268L237 263L248 252L247 249L256 235L256 233L253 233L255 230L256 233L252 232L257 231L266 220L277 211L279 212L285 205L288 205L293 199L291 197L295 200L305 192L304 190"/><path class="pen" style="--t:3.29s;--d:0.03s" stroke-width="10" pathLength="1" d="M353 152L339 193L320 233L296 272L287 280L279 309L276 331L278 334L276 336L276 332L272 334L266 342"/><path class="pen" style="--t:3.33s;--d:0.03s" stroke-width="11" pathLength="1" d="M244 411L292 410L299 417L305 417L308 423"/><path class="pen" style="--t:3.37s;--d:0.03s" stroke-width="11" pathLength="1" d="M472 301L467 274L468 260L473 254L471 243L468 240L470 219"/><path class="pen" style="--t:3.38s;--d:0.03s" stroke-width="10" pathLength="1" d="M469 224L474 187L482 153L508 91"/><path class="pen" style="--t:3.42s;--d:0.03s" stroke-width="10" pathLength="1" d="M480 56L468 95L459 144L455 153L450 214L446 221"/><path class="pen" style="--t:3.46s;--d:0.03s" stroke-width="12" pathLength="1" d="M493 197L500 199L498 203L503 199L500 199L508 199L511 195L516 195L519 199L522 197L542 196"/><path class="pen" style="--t:3.49s;--d:0.03s" stroke-width="12" pathLength="1" d="M576 189L571 193L569 193L568 189L569 193L561 205L549 209L531 220L519 223L519 228L517 228L519 229L509 229"/><path class="pen" style="--t:3.51s;--d:0.03s" stroke-width="11" pathLength="1" d="M518 228L519 222L520 230L523 285L523 339"/><path class="pen" style="--t:3.55s;--d:0.03s" stroke-width="16" pathLength="1" d="M631 200L632 206L630 205L633 201L639 202L670 218L675 227L689 241"/><path class="pen" style="--t:3.58s;--d:0.03s" stroke-width="11" pathLength="1" d="M669 159L667 160L664 154L658 151L614 53L597 24L582 5"/><path class="pen" style="--t:3.62s;--d:0.03s" stroke-width="10" pathLength="1" d="M506 42L509 38L525 33L550 34L567 42L583 61L582 63L587 68L599 92L602 103"/><path class="pen" style="--t:3.66s;--d:0.03s" stroke-width="12" pathLength="1" d="M163 822L165 821L161 827L162 834L159 843L152 850L135 879"/><path class="pen" style="--t:3.67s;--d:0.03s" stroke-width="14" pathLength="1" d="M138 874L134 881L124 888L118 906"/><path class="pen" style="--t:3.69s;--d:0.03s" stroke-width="14" pathLength="1" d="M124 889L129 874L132 872L135 863L153 833L158 827L162 829"/><path class="pen" style="--t:4.00s;--d:1.90s" stroke-width="11" pathLength="1" d="M161 836L161 836L162 829L157 825L157 821L168 798L173 798L178 791L177 787L175 794L169 796L169 800L172 798L172 813L171 809L172 812L170 814L171 804L168 799L173 799L174 793L175 795L173 787L177 787L177 777L181 766L191 757L194 750L196 742L194 737L187 737L194 737L198 734L209 732L223 750L242 760L274 770L285 777L286 777L284 781L290 798L324 884L354 952L379 999L411 948L360 910L414 846L414 850L416 847L422 849L420 852L418 851L425 855L428 853L434 854L434 850L432 854L440 857L442 861L439 863L447 861L449 857L480 874L487 874L485 877L458 861L472 870L469 868L475 869L484 877L489 874L548 903L569 921L581 910L586 910L591 911L591 917L654 901L652 913L657 913L656 932L657 914L669 913L672 917L664 912L665 904L696 849L692 847L696 841L699 843L702 829L704 834L697 848L692 847L685 858L681 857L680 862L663 915L668 913L671 915L668 914L671 911L681 910L699 912L736 909L779 909L698 796L695 796L700 791L701 759L702 760L705 760L701 760L703 765L701 762L700 754L700 749L700 754L701 750L706 752L710 749L711 755L719 752L719 748L719 751L715 752L713 750L708 752L701 714L706 708L721 702L728 679L732 663L730 661L729 620L740 622L738 618L740 608L737 601L732 597L731 590L725 586L715 590L711 581L710 567L718 557L717 548L717 550L710 551L709 546L714 546L710 546L720 531L723 505L732 482L723 470L721 478L715 482L708 497L701 504L700 509L688 486L683 483L683 473L662 474L656 487L654 488L651 485L647 487L638 506L636 523L659 526L651 529L637 544L636 549L603 554L563 552L552 548L547 551L543 549L548 566L543 568L523 568L530 567L529 563L502 536L492 521L494 524L500 521L495 508L489 509L485 505L504 500L531 535L555 569L556 576L563 590L609 604L617 601L619 595L618 594L619 599L619 595L619 597L614 594L613 596L615 601L613 624L601 672L600 641L600 647L602 646L601 639L591 636L627 647L634 658L643 660L668 684L679 671L689 655L691 646L694 645L681 681L707 663L724 655L736 653L736 648L740 645L737 648L736 658L731 666L736 653L736 648L739 644L736 648L736 641L733 638L743 641L740 631L741 627L757 599L755 588L728 535L720 529L756 537L760 558L770 566L797 596L804 593L805 585L826 554L837 547L831 551L830 562L817 591L815 593L808 599L813 604L811 606L807 605L803 611L814 618L819 616L825 603L827 592L828 592L814 593L807 591L802 595L819 616L814 617L810 627L820 617L843 619L860 616L856 547L850 543L848 537L853 528L853 521L846 519L848 509L845 494L837 481L828 474L827 469L817 462L813 465L806 462L810 463L792 461L793 452L788 444L784 444L777 445L773 452L776 456L776 455L768 446L748 435L746 453L742 449L734 448L733 446L709 444L745 453L744 457L783 432L791 425L807 397L812 392L834 379L839 383L843 394L847 396L826 417L829 420L841 479L845 483L849 483L818 463L815 465L818 461L814 466L810 463L807 491L806 495L811 511L773 394L779 388L782 339L784 336L761 345L768 345L770 347L774 354L772 359L765 359L776 360L781 365L788 365L791 369L824 346L819 342L812 326L807 322L825 326L839 332L766 311L765 301L749 269L698 192L688 201L698 191L699 187L703 185L701 187L702 181L720 162L720 162L726 159L738 146L731 134L729 137L664 151L651 158L649 164L647 160L645 164L664 151L659 58L692 69L671 64L660 57L637 33L589 6L557 5L546 6L516 16L507 16L540 33L540 37L526 57L513 84L490 104L459 142L441 179L436 181L427 190L420 204L423 207L422 211L419 213L437 228L435 221L436 201L433 187L391 185L388 190L386 189L386 196L375 217L366 229L360 233L351 250L301 299L297 308L292 310L278 323L290 276L290 267L311 205L287 205L291 197L292 200L288 202L288 200L294 190L314 163L310 160L312 165L313 156L315 158L329 177L358 143L357 138L362 124L325 110L321 109L295 128L289 136L285 135L271 147L267 148L287 137L266 165L252 192L205 234L197 220L147 285L116 280L108 294L101 297L104 276L101 273L101 264L105 251L115 246L123 227L132 213L136 211L136 211L139 208L144 213L143 216L140 216L138 212L139 215L138 206L139 216L137 221L138 206L130 206L101 237L112 319L112 321L105 325L101 337L102 337L107 337L101 336L103 337L96 339L79 365L71 370L98 366L91 364L95 357L102 355L102 352L101 354L102 350L115 356L134 395L134 399L130 400L134 399L139 402L144 400L140 402L142 405L139 408L146 420L143 400L159 398L170 400L174 398L171 400L167 398L172 394L172 394L175 391L188 344L208 290L207 284L210 270L209 275L214 281L213 299L222 293L223 298L218 308L204 318L201 350L201 349L181 398L168 442L169 447L153 464L154 470L148 497L143 501L149 512L150 509L149 518L146 520L149 519L145 520L149 519L155 525L167 544L183 556L187 566L193 573L208 575L182 605L176 609L36 772L159 820L163 823L172 813L168 816L176 808L177 805L174 805L178 804L190 783L179 744L187 738L259 722L260 726L264 726L266 729L266 727L265 733L265 728L267 737L264 739L266 744L269 740L266 744L269 751L268 747L272 753L273 751L274 762L275 757L274 765L280 769L280 772L278 766L277 761L272 755L270 743L265 742L259 722L255 716L256 711L251 701L253 700L251 703L254 712L257 709L263 714L262 712L268 718L271 712L271 717L268 719L267 736L264 738L261 725L266 726L261 728L266 729L267 734L264 738L268 736L265 738L269 733L266 729L261 729L267 726L270 713L271 713L249 663L246 659L242 661L235 650L238 648L239 642L234 637L238 640L238 638L233 636L234 628L220 593L227 588L221 580L218 571L195 549L176 549L171 537L150 513L151 510L149 512L151 508L145 504L145 500L136 481L136 505L138 506L139 523L142 527L139 564L136 567L130 578L143 580L158 594L160 597L158 597L158 600L164 606L143 581L143 576L137 568L125 559L142 527L146 521L144 516L150 510L150 513L148 514L149 510L170 483L173 486L169 484L174 486L202 486L225 483L206 473L170 476L215 516L219 521L222 520L220 524L233 545L237 567L234 571L228 556L217 542L220 527L245 515L258 516L260 513L272 513L275 510L276 505L274 505L277 500L299 479L323 486L315 493L314 506L328 513L325 509L334 501L372 493L298 509L289 518L278 521L270 527L274 511L278 514L292 513L281 513L278 515L275 506L275 510L275 505L280 505L281 505L281 512L278 515L279 520L283 523L291 592L297 612L259 616L255 582L218 611L221 622L225 623L222 626L222 631L227 631L225 633L222 631L225 633L227 631L232 632L237 637L234 639L238 643L260 722L267 721L270 725L289 776L285 777L287 774L293 775L302 788L307 784L308 786L307 798L316 799L360 823L416 840L415 846L412 847L415 846L419 852L422 849L428 853L427 856L423 854L431 853L433 855L431 859L439 858L442 860L437 856L438 853L443 853L453 859L451 864L446 861L446 865L447 863L454 866L590 793L617 793L621 789L618 786L620 818L604 794L578 765L550 728L546 733L550 732L550 728L554 725L578 718L608 713L616 713L617 718L645 713L650 707L667 706L671 703L689 700L680 713L675 714L668 711L666 706L571 732L567 732L564 736L565 741L494 456L497 449L498 423L497 422L494 418L493 417L495 422L493 424L490 424L458 448L460 398L475 382L477 377L483 374L484 369L509 338L485 325L490 311L507 235L508 220L502 220L493 224L488 233L491 236L502 233L511 236L519 228L520 223L519 222L519 207L517 205L517 204L517 199L497 203L477 215L474 222L467 222L451 232L446 238L437 242L391 279L419 324L388 360L384 362L355 400L355 406L351 410L345 411L344 417L344 410L326 410L320 415L302 416L303 404L304 404L245 402L204 398L195 395L189 396L195 413L201 413L204 417L208 414L209 410L207 410L191 416L139 424L131 427L124 426L120 417L117 415L113 396L113 377L109 352L111 345L112 345L102 343L102 344L108 342L111 346L120 342L136 333L145 324L171 311L162 326L143 342L113 377L100 359L97 367L95 404L93 408L94 427L100 430L98 429L100 434L114 432L115 424L129 407L131 401L94 449L100 464L103 466L54 446L51 436L55 420L58 417L203 417L209 415L209 410L216 410L216 415L232 416L234 414L255 417L261 418L257 423L254 421L260 417L261 420L267 418L261 419L259 417L261 419L257 423L255 420L257 423L256 427L246 437L240 449L211 486L175 543L250 462L256 460L257 464L281 432L286 420L274 403L321 351L328 350L324 350L326 343L350 336L347 334L343 339L339 362L341 368L365 353L366 347L372 341L428 347L431 342L436 341L439 335L435 332L439 333L443 328L445 329L462 313L465 297L463 295L459 296L455 301L443 328L429 345L410 380L402 400L402 406L398 408L397 417L425 379L425 370L433 346L433 334L454 293L467 293L463 301L463 295L458 296L458 299L465 306L465 311L462 313L463 323L454 365L448 378L488 385L514 392L521 398L520 406L525 404L523 399L520 401L524 398L521 402L526 407L529 407L535 400L535 400L543 400L552 393L547 385L559 378L576 374L595 376L605 383L598 378L602 382L607 383L611 391L626 396L634 407L630 409L635 408L642 411L641 396L640 395L644 402L656 404L669 413L650 428L646 431L640 431L636 428L624 427L621 421L621 423L617 422L610 414L621 422L616 421L621 421L623 415L625 415L625 419L629 418L632 408L634 408L630 409L630 414L627 397L624 394L628 387L621 377L575 411L568 414L537 412L531 395L534 390L531 386L533 380L513 401L505 420L505 415L505 420L512 422L656 440L660 443L755 333L754 326L752 326L754 327L744 286L742 288L737 287L736 283L685 220L681 216L674 216L671 219L736 179L724 169L721 161L581 197L583 193L579 194L580 199L577 194L578 189L575 189L578 192L578 190L575 188L578 190L581 199L577 194L580 198L554 207L546 200L549 200L521 157L525 154L523 147L527 142L529 132L529 124L527 126L529 130L527 124L530 120L525 150L530 147L547 116L593 49L594 63L566 63L562 61L559 63L526 62L522 64L449 63L450 62L442 70L431 76L441 97L445 93L453 69L454 65L450 61L454 56L454 52L454 56L454 53L456 55L463 50L463 42L459 40L462 41L448 46L428 45L413 50L406 49L403 45L407 44L407 44L408 49L414 50L413 52L415 53L447 51L421 27L415 24L402 23L376 29L308 55L285 66L282 70L263 87L261 86L264 89L263 94L253 94L260 101L261 98L260 102L264 102L262 97L264 89L262 87L265 102L276 98L280 99L290 92L335 80L396 63L403 55L400 58L398 51L422 108L419 115L421 116L417 118L415 125L413 145L408 146L391 188L389 189L390 185L387 186L387 193L385 195L388 192L386 190L389 189L386 189L242 242L241 244L232 245L236 246L234 249L231 248L231 245L229 245L231 248L226 246L230 247L226 251L227 246L232 245L231 248L226 245L229 242L231 244L228 241L230 246L234 244L236 246L190 155L175 161L166 170L161 167L175 161L178 151L184 146L190 135L190 130L192 125L189 129L192 135L190 133L195 138L198 137L200 139L200 139L190 135L190 132L192 133L189 129L193 125L193 128L184 122L195 114L206 116L213 112L218 112L227 107L230 101L200 138L188 138L192 134L189 130L192 131L193 125L181 124L186 126L186 131L181 128L124 888L119 889L116 892L116 896"/><path class="pen" style="--t:6.20s;--d:1.40s" stroke-width="10" pathLength="1" d="M121 897L121 897L114 896L106 910L117 906L121 908L127 902L138 873L134 871L136 875L134 874L133 870L161 836L162 831L158 826L158 820L162 821L162 812L164 812L163 811L168 816L171 814L171 810L172 812L175 806L177 805L167 802L173 798L172 804L172 803L167 802L170 801L171 805L172 803L175 806L175 806L168 801L172 798L170 797L169 796L172 804L168 802L168 802L169 797L175 794L177 784L179 780L176 781L162 817L165 820L161 820L161 816L160 819L268 748L274 756L274 761L275 759L275 757L268 747L267 743L269 741L266 744L264 739L268 736L265 732L266 727L265 729L265 726L260 726L258 721L260 722L259 720L263 715L256 715L268 709L271 712L268 713L270 712L270 717L271 715L267 702L254 711L255 716L255 714L251 703L253 707L254 712L256 711L219 617L217 605L193 630L167 612L215 568L234 545L253 526L256 526L250 508L252 506L268 505L275 504L277 501L277 485L280 478L293 491L308 466L311 463L312 465L322 455L318 452L311 462L312 466L309 467L324 442L336 441L352 424L374 406L381 395L417 359L428 347L433 341L431 340L434 342L431 343L432 342L431 340L434 342L431 342L430 346L431 347L429 345L432 348L433 343L431 341L425 319L451 290L457 288L455 291L453 290L463 297L462 302L458 299L461 301L461 305L461 309L468 316L472 300L477 305L483 305L462 275L467 271L471 272L491 252L504 243L478 218L470 218L469 223L469 224L470 219L476 216L468 229L453 241L449 239L431 270L416 292L416 298L421 284L423 282L421 279L425 276L383 289L340 330L338 330L338 325L334 336L334 340L333 333L340 319L336 330L338 330L339 324L337 322L339 320L340 323L339 316L343 310L343 305L346 303L345 299L351 289L350 285L352 285L352 276L354 274L360 255L361 257L363 256L363 248L369 242L335 216L314 265L312 272L308 278L282 293L276 297L267 309L259 324L277 334L282 334L288 330L291 332L290 330L294 322L296 309L295 320L290 334L290 351L324 350L329 350L325 350L328 350L326 350L327 348L333 348L330 350L331 349L327 350L332 347L332 345L330 355L328 356L328 363L347 366L350 369L353 366L351 363L352 362L353 365L351 363L355 364L359 362L358 360L351 361L356 359L362 366L365 366L323 415L326 416L326 414L326 416L319 414L320 414L322 415L261 419L258 416L244 416L241 419L235 413L234 410L224 410L222 415L223 414L223 410L223 414L228 415L229 410L217 409L216 415L209 415L216 411L217 414L226 422L213 429L240 445L250 463L256 465L256 465L256 461L251 461L255 461L251 446L246 441L174 397L159 387L161 385L155 388L149 399L143 400L139 407L141 404L137 402L131 400L130 400L112 385L108 385L106 393L95 404L93 415L88 419L78 437L79 439L107 432L111 435L115 432L108 429L89 433L80 436L78 440L51 447L53 446L53 439L57 437L64 424L63 418L74 411L101 392L101 377L105 373L143 379L143 400L139 408L141 404L144 407L146 418L148 423L158 452L164 455L164 466L160 477L161 482L164 466L170 476L170 484L174 486L191 533L195 538L134 522L133 514L136 504L93 467L99 461L102 453L102 452L100 446L106 452L102 450L100 446L158 448L171 401L167 398L172 400L174 398L171 401L168 397L170 394L155 382L156 362L163 334L163 335L160 333L159 328L163 327L164 323L172 328L173 324L177 321L175 321L176 322L171 329L171 327L164 324L159 328L160 333L160 329L159 334L170 328L168 325L168 329L170 326L174 327L177 321L174 324L173 326L170 327L169 326L171 327L167 328L167 323L164 322L164 324L168 323L165 322L167 319L170 311L176 311L183 307L170 310L162 306L160 309L162 306L145 269L147 262L151 265L148 261L122 245L119 242L120 246L117 245L116 242L117 245L115 245L118 242L121 246L138 221L140 216L137 210L138 207L132 214L140 222L195 223L192 220L197 220L195 218L196 215L198 213L201 216L197 216L199 218L227 243L228 241L230 247L230 245L225 247L226 252L219 265L225 266L244 249L248 252L254 251L256 239L267 232L278 213L278 212L276 212L276 217L269 218L268 217L283 193L278 212L275 218L273 216L268 217L265 223L264 223L276 212L273 223L276 224L288 214L259 228L254 232L255 230L257 232L258 228L256 233L254 231L252 233L247 236L242 242L246 237L252 235L258 228L254 189L264 184L280 169L304 159L313 155L346 114L362 99L378 89L394 91L382 112L381 118L377 121L378 124L371 133L366 149L360 159L357 164L343 199L337 208L340 209L326 237L326 234L329 233L324 238L325 244L323 244L385 195L383 195L386 195L387 191L434 177L437 173L435 174L435 177L438 179L442 169L455 155L426 104L430 101L408 91L395 92L396 84L398 85L396 87L399 83L401 76L404 70L409 67L409 61L414 59L413 67L441 65L443 70L456 63L454 57L455 46L453 44L448 50L443 52L443 47L443 51L423 42L405 44L397 52L388 53L386 59L372 71L376 70L381 70L379 68L377 70L381 70L353 87L346 76L344 76L347 71L359 59L386 68L388 70L405 69L395 63L404 54L403 51L409 48L409 49L408 44L409 48L408 45L405 48L404 46L466 70L484 52L488 45L485 28L473 29L480 63L477 65L473 63L468 64L525 19L521 4L530 119L529 125L526 126L528 129L542 195L552 205L549 209L523 204L516 199L509 198L580 199L578 195L584 190L584 192L618 189L633 191L654 184L649 166L688 203L691 208L689 217L675 224L680 219L686 205L691 204L693 199L697 192L699 188L707 186L718 179L723 169L721 161L741 177L736 179L738 182L737 180L741 183L740 181L742 181L741 180L740 177L738 179L741 182L779 200L781 217L781 230L779 233L783 266L782 325L780 328L782 348L785 351L788 364L790 370L794 395L795 371L787 365L782 365L780 362L839 346L841 339L847 339L844 342L846 340L850 338L840 345L845 272L849 256L804 180L802 175L804 178L774 126L774 120L769 116L762 104L710 135L704 135L707 131L734 277L737 278L735 277L738 276L736 275L742 278L739 276L741 277L734 277L739 289L738 289L743 287L751 288L765 434L752 445L752 449L749 435L736 442L733 446L725 446L717 454L719 453L732 461L748 466L749 470L746 475L736 488L729 493L727 498L729 500L729 531L720 520L709 512L708 526L703 523L694 504L688 501L686 496L686 498L687 501L669 501L674 488L640 511L642 511L642 516L643 512L638 511L637 520L635 520L637 515L636 518L637 520L637 520L635 521L638 519L638 510L622 581L619 588L615 591L645 592L647 594L662 592L711 556L717 553L718 558L718 558L716 541L715 545L717 548L716 546L716 549L710 552L775 535L789 542L791 536L789 541L785 538L789 541L786 557L791 527L797 525L798 521L801 520L803 525L799 525L794 520L792 521L794 520L798 494L802 488L816 477L813 465L811 462L815 454L813 452L813 453L808 452L808 444L812 435L813 424L812 420L809 424L818 454L825 454L828 458L809 521L803 525L803 520L801 525L798 524L792 527L792 527L793 525L837 565L839 569L836 568L771 597L765 605L766 609L763 623L749 620L742 623L747 634L749 636L746 633L745 635L743 641L735 653L729 654L731 666L720 668L720 666L722 668L724 665L720 665L744 643L744 643L690 716L687 721L694 738L699 755L704 754L711 747L722 757L727 756L743 761L738 759L732 760L731 757L732 759L732 762L732 760L737 759L723 757L727 774L705 788L700 791L696 797L699 795L695 796L698 796L697 795L696 797L700 793L705 794L707 799L706 800L706 790L704 788L708 826L704 834L705 830L703 829L698 834L702 838L698 844L695 840L693 846L692 846L698 845L695 840L693 844L694 847L691 846L693 846L694 842L696 841L697 844L694 847L696 849L692 847L681 861L681 855L685 858L681 856L680 861L704 829L703 827L708 826L670 915L667 913L671 915L669 913L669 916L663 913L585 934L569 968L564 972L560 922L559 920L558 923L558 920L550 920L548 923L549 920L538 920L533 921L546 909L547 920L546 925L550 920L569 921L549 923L550 920L547 920L545 924L536 925L484 926L475 921L494 921L508 921L530 921L469 921L456 921L464 874L468 870L474 869L480 874L482 872L487 874L474 869L469 869L469 868L474 870L472 868L464 864L468 869L465 865L457 870L455 867L452 870L453 870L458 861L462 865L452 859L451 862L445 856L443 859L446 861L444 862L448 863L442 865L442 862L439 859L438 862L438 861L440 859L440 862L442 860L443 862L437 862L443 854L449 857L450 863L448 864L447 860L442 860L443 864L447 863L447 866L447 863L451 864L447 862L442 864L438 862L442 860L439 858L439 853L435 851L431 858L433 854L439 852L437 856L433 855L434 850L434 854L437 856L432 853L435 851L433 849L438 855L422 849L417 847L412 849L388 835L392 831L389 828L387 830L387 828L382 828L380 827L382 826L386 830L366 820L365 815L365 815L359 816L358 819L361 823L365 816L344 806L345 807L357 811L538 735L540 739L548 739L554 736L554 731L544 733L544 729L540 733L595 769L594 773L596 770L600 775L677 708L680 711L678 713L687 721L687 721L677 708L677 704L672 702L669 696L617 654L608 647L548 566L548 560L540 546L540 541L517 515L510 460L506 456L505 477L501 482L494 482L481 496L480 499L487 506L484 502L485 499L484 502L488 502L482 509L481 515L484 521L480 518L479 521L481 527L483 523L494 523L495 528L499 527L499 523L499 529L494 529L490 548L494 556L489 553L482 578L368 518L330 513L330 506L336 509L339 507L339 508L340 506L333 508L329 506L320 514L320 551L315 550L320 555L318 601L303 582L307 539L311 520L311 515L308 518L308 509L307 509L308 513L309 506L314 506L312 507L313 507L311 506L307 509L309 507L309 507L309 512L307 511L320 521L317 523L310 560L299 557L288 533L283 527L216 352L206 354L201 349L202 338L206 336L209 326L212 324L212 324L220 332L231 331L212 279L204 273L209 274L206 273L210 275L209 270L231 176L254 127L242 108L239 105L238 109L240 109L241 92L238 91L231 94L233 95L234 93L244 85L262 77L271 80L263 87L266 92L261 94L264 99L261 102L270 102L270 102L269 107L288 133L285 135L287 135L292 132L291 132L288 136L287 135L291 134L290 133L288 136L292 133L265 147L267 148L264 151L266 150L262 151L214 125L218 121L218 112L214 122L211 121L204 125L193 125L181 128L182 126L186 127L181 118L188 105L188 99L195 98L200 97L200 99L203 96L204 98L207 97L208 100L171 141L161 162L161 167L165 171L168 151L178 151L120 162L115 163L118 165L112 168L119 162L80 182L74 187L79 187L77 188L84 186L86 187L81 187L87 187L113 308L112 314L114 316L112 321L338 165L335 163L340 163L339 159L373 110L371 106L374 105L373 103L369 106L375 104L370 104L371 106L313 86L306 84L306 88L308 88L309 84L302 84L309 84L306 85L307 88L309 83L312 86L309 83L309 77L301 79L300 85L296 88L298 82L300 85L297 81L303 84L301 80L307 87L302 83L298 82L301 80L510 397L513 402L511 407L519 407L525 407L522 403L522 400L524 405L520 400L520 406L521 398L520 400L525 399L525 406L551 392L549 387L553 387L548 386L572 383L575 377L571 373L572 370L589 359L598 379L598 387L601 387L598 388L597 388L600 388L603 382L605 383L632 408L631 413L629 413L630 410L633 408L634 407L630 409L632 409L629 417L623 422L615 422L625 419L625 415L631 413L629 418L640 423L645 421"/></g><rect class="pen-done" width="883" height="1000" fill="#fff"/></mask><g class="boil"><image href="img/self-portrait.webp" width="883" height="1000" mask="url(#pen)"/></g></svg></figure>
+      </div>
+      <div class="hero-work" aria-label="Work">
           <a class="hw big" href="platform.html"><span class="hw-pic shot-frame" data-vt-name="cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span><b data-vt-name="title-platform">Operations platform</b><span class="hw-s"><span class="status is-live">Live at work</span></span></a>
-          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></span><b data-vt-name="title-project">Revenue stack, built in public</b><span class="hw-s"><span class="status is-active">In progress</span></span></a>
-          <a class="hw note" href="case-form-swap.html"><small>Client work</small><b>A form swap cut paid leads in half. Finding the cause.</b><i aria-hidden="true">Read it</i></a>
-        </div>
+          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-active">In progress</span></span></a>
+          <div class="hw note"><small>Client work</small><a href="case-eventmobi.html">EventMobi: paid search revenue up 80%</a><a href="case-huddle.html">Huddle Men's Health: 20x organic traffic</a><a href="case-revver.html">Revver: more qualified leads for less</a><a href="case-form-swap.html">A form swap cut paid leads in half</a></div>
       </div>
       <dl class="spec">
         <div><dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd></div>
-        <div><dt>Trained in</dt><dd>Applied mathematics</dd></div>
-        <div><dt>Works in</dt><dd>Tag Manager, GA4, Salesforce, HubSpot, Claude Code</dd></div>
+        <div><dt>Trained in</dt><dd>Applied math: data science, optimization, machine learning</dd></div>
+        <div><dt>Works in</dt><dd>BigQuery, Tag Manager, GA4, HubSpot, Claude Code</dd></div>
         <div><dt>Learning now</dt><dd>SQL, dbt, Salesforce Flow</dd></div>
       </dl>
     </div></header>
 
     <section class="sec band" id="work"><div class="wrap">
       <h2>Projects</h2>
+      <div class="pcar" id="pcar">
+        <div class="pcar-nav" hidden><div class="pcar-tabs" role="group" aria-label="Which project"><button type="button" aria-pressed="true">Operations platform</button><button type="button" aria-pressed="false">GTM system</button></div><span class="pcar-arrows"><button type="button" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></span></div>
+        <div class="pcar-track">
       <article class="sys lead-in">
         <a class="proj-cover shot" href="platform.html" aria-label="See the platform"><span class="shot-frame" style="view-transition-name:cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span><small>Real screen. Made-up clients and numbers.</small></a>
         <div>
           <h3>Upgrow marketing operations platform</h3>
-          <p>The internal platform I built for the paid media team at work. One warehouse pulls the ad, tag, task, meeting and CRM data. Workflows on top handle monthly reports, budget pacing, tracking audits and more. It never changes an account on its own.</p>
+          <p>The internal web app I designed and built for the paid media team at work. One warehouse pulls the ad, tag, task, meeting and CRM data. Workflows on top handle monthly reports, search term reviews, budget pacing and meeting notes. Every client gets alerts and one timeline, and a portfolio view rates client health each week. It never changes an account on its own.</p>
           <p class="acts"><a class="main" href="platform.html">See the platform</a></p>
           <dl class="facts">
             <div><dt>Status</dt><dd><span class="status is-live">Live at work</span>, 15 clients run on it</dd></div>
@@ -607,26 +741,31 @@
           </dl>
         </div>
       </article>
-      <p class="parts-h">6 parts, all live. <a href="platform.html#hub">See the six on the map</a></p>
       <article class="sys second lead-in">
         <a class="proj-cover" href="project.html" aria-label="See the whole system"><svg class="art" style="view-transition-name:cover-project" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></a>
         <div>
-          <h3>A full revenue stack for a made‑up B2B software company</h3>
-          <p>One lead followed the whole way: ad click, consent, form, CRM, routing, conversions sent back to the ad platform, and the report at the end. Built in six parts on a made-up company, Roadwren, so all of it can be public.</p>
+          <h3>GTM system: from a target account to a revenue report</h3>
+          <p>One go-to-market system, outbound and inbound: find and score the accounts, reach out on a signal, then follow the lead through the form, the CRM, routing, scoring and the report. Eight parts, on a made-up company, Roadwren.</p>
           <p class="acts"><a class="main" href="project.html">See the whole system</a><a href="https://roadwren-demo.vercel.app">Live demo</a><a href="https://github.com/mpickles/revenue-stack-demo">Code</a></p>
           <dl class="facts">
           <div><dt>Status</dt><dd><span class="status is-active">In progress</span></dd></div>
-          <div><dt>Built with</dt><dd>Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, Python, SQL, dbt</dd></div>
+          <div><dt>Built with</dt><dd>Clay, n8n, Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, Claude, Python, SQL, dbt</dd></div>
           </dl>
+          <p class="parts-h">8 parts. 2 are under way. <a href="project.html#map">See them on the map</a></p>
         </div>
       </article>
-      <p class="parts-h">6 parts. 2 are under way. <a href="project.html#map">See the six on the map</a></p>
+        </div>
+      </div>
     </div></section>
 
     <section class="sec" id="client-work"><div class="wrap">
       <h2>Client work</h2>
-      <p class="sub">Real problems on real accounts. No client is named and every figure is a percentage.</p>
-      <a class="case-row lead-in" href="case-form-swap.html"><small>Diagnosis</small><b>A form swap cut paid leads in half. Finding the cause.</b><span>Read it</span></a>
+      <div class="case-cards" data-stagger>
+        <a class="cover-card case-card" href="case-eventmobi.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="16" y="16" width="300" height="218" rx="12"/><rect class="h-f" x="36" y="34" width="260" height="30" rx="15"/><circle class="h-mg" cx="54" cy="48" r="6"/><path class="h-mg" d="M58.5 52.5l5 5"/><rect class="h-s" x="72" y="45" width="110" height="8" rx="4"/><rect class="h-hot" x="36" y="78" width="260" height="62" rx="8"/><rect class="h-on" x="48" y="90" width="30" height="16" rx="4"/><text class="h-tag" x="63" y="102" text-anchor="middle">Ad</text><rect class="h-k" x="86" y="94" width="150" height="8" rx="4"/><rect class="h-s" x="48" y="116" width="220" height="6" rx="3"/><rect class="h-s" x="48" y="128" width="170" height="6" rx="3"/><rect class="h-s" x="36" y="158" width="140" height="8" rx="4"/><rect class="h-s2" x="36" y="174" width="230" height="6" rx="3"/><rect class="h-s2" x="36" y="186" width="190" height="6" rx="3"/><rect class="h-s" x="36" y="206" width="120" height="8" rx="4"/><rect class="h-s2" x="36" y="220" width="210" height="6" rx="3"/><path class="h-ar" d="M330 125H372M364 117l8 8l-8 8"/><path class="h-area" d="M400 140L450 136L500 128L550 117L600 104L650 92L700 81V214H400Z"/><path class="h-ax" d="M396 214H704"/><path class="h-ln draw" pathLength="1" d="M400 140L450 136L500 128L550 117L600 104L650 92L700 81"/><circle class="h-d0" cx="400" cy="140" r="4"/><circle class="h-d1" cx="700" cy="81" r="5.5"/><text class="h-n0" x="400" y="124">100</text><text class="h-n1" x="704" y="62" text-anchor="end">180</text></svg></span><span class="body"><b>EventMobi: paid search revenue up 80% in a year.</b><span class="meta"><span>Paid search</span><span>Published</span></span></span></a>
+        <a class="cover-card case-card" href="case-huddle.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="16" y="28" width="170" height="194" rx="10"/><rect class="h-k" x="32" y="46" width="120" height="10" rx="5"/><rect class="h-k" x="32" y="62" width="84" height="10" rx="5"/><rect class="h-s" x="32" y="84" width="138" height="50" rx="6"/><rect class="h-s2" x="32" y="146" width="138" height="6" rx="3"/><rect class="h-s2" x="32" y="158" width="130" height="6" rx="3"/><rect class="h-s2" x="32" y="170" width="138" height="6" rx="3"/><rect class="h-s2" x="32" y="182" width="96" height="6" rx="3"/><rect class="h-on" x="32" y="198" width="64" height="14" rx="7"/><path class="h-ar" d="M196 125H226M218 117l8 8l-8 8"/><rect class="h-b" x="236" y="28" width="200" height="194" rx="10"/><rect class="h-f" x="252" y="44" width="168" height="26" rx="13"/><circle class="h-mg" cx="268" cy="56" r="6"/><path class="h-mg" d="M272.5 60.5l5 5"/><rect class="h-s" x="284" y="53" width="80" height="8" rx="4"/><rect class="h-hot" x="252" y="82" width="168" height="52" rx="8"/><circle class="h-on" cx="274" cy="108" r="12"/><text class="h-tag big" x="274" y="113" text-anchor="middle">1</text><rect class="h-k" x="294" y="98" width="110" height="8" rx="4"/><rect class="h-s" x="294" y="114" width="90" height="6" rx="3"/><rect class="h-s" x="252" y="150" width="120" height="8" rx="4"/><rect class="h-s2" x="252" y="164" width="160" height="6" rx="3"/><rect class="h-s" x="252" y="186" width="100" height="8" rx="4"/><rect class="h-s2" x="252" y="200" width="150" height="6" rx="3"/><path class="h-ar" d="M446 125H476M468 117l8 8l-8 8"/><path class="h-area" d="M492 205C590 203 660 170 700 34V214H492Z"/><path class="h-ax" d="M488 214H704"/><path class="h-ln draw" pathLength="1" d="M492 205C590 203 660 170 700 34"/><circle class="h-d0" cx="492" cy="205" r="4"/><circle class="h-d1" cx="700" cy="34" r="5.5"/><text class="h-n0" x="492" y="190">1x</text><text class="h-n1" x="684" y="46" text-anchor="end">20x</text></svg></span><span class="body"><b>Huddle Men's Health: 20x the organic traffic in a year.</b><span class="meta"><span>SEO</span><span>Published</span></span></span></a>
+        <a class="cover-card case-card" href="case-revver.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="16" y="22" width="330" height="206" rx="12"/><rect class="h-s" x="34" y="38" width="60" height="8" rx="4"/><rect class="h-s2" x="250" y="39" width="30" height="6" rx="3"/><rect class="h-s2" x="290" y="39" width="38" height="6" rx="3"/><rect class="h-k" x="34" y="70" width="150" height="12" rx="6"/><rect class="h-k" x="34" y="90" width="110" height="12" rx="6"/><rect class="h-s2" x="34" y="118" width="150" height="6" rx="3"/><rect class="h-s2" x="34" y="130" width="130" height="6" rx="3"/><rect class="h-s2" x="34" y="142" width="142" height="6" rx="3"/><rect class="h-s" x="34" y="176" width="36" height="20" rx="10"/><rect class="h-s" x="78" y="176" width="36" height="20" rx="10"/><rect class="h-s" x="122" y="176" width="36" height="20" rx="10"/><rect class="h-hot" x="206" y="64" width="124" height="148" rx="8"/><rect class="h-f" x="218" y="78" width="100" height="22" rx="5"/><rect class="h-f" x="218" y="108" width="100" height="22" rx="5"/><rect class="h-f" x="218" y="138" width="100" height="22" rx="5"/><rect class="h-on" x="218" y="172" width="100" height="26" rx="6"/><rect class="h-onbar" x="246" y="182" width="44" height="6" rx="3"/><path class="h-ar" d="M362 125H404M396 117l8 8l-8 8"/><path class="h-ax" d="M430 214H704"/><rect class="h-s" x="470" y="182" width="70" height="32" rx="3"/><rect class="h-on h-drop5" x="594" y="54" width="70" height="160" rx="3"/><text class="h-n0" x="505" y="170" text-anchor="middle">1x</text><text class="h-n1" x="629" y="42" text-anchor="middle">5x</text></svg></span><span class="body"><b>Revver: more qualified leads at a lower cost each.</b><span class="meta"><span>Paid search</span><span>Coming soon</span></span></span></a>
+        <a class="cover-card case-card" href="case-form-swap.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="40" y="30" width="230" height="150" rx="10"/><rect class="h-s" x="58" y="46" width="70" height="6" rx="3"/><rect class="h-f" x="58" y="60" width="194" height="26" rx="6"/><rect class="h-on" x="58" y="102" width="194" height="34" rx="8"/><rect class="h-onbar" x="125" y="116" width="60" height="6" rx="3"/><path class="h-ar" d="M286 105H330M322 97l8 8l-8 8"/><rect class="h-b" x="346" y="30" width="230" height="150" rx="10"/><rect class="h-f" x="364" y="44" width="194" height="26" rx="6"/><rect class="h-k" x="374" y="54" width="96" height="6" rx="3"/><g class="h-more"><rect class="h-f" x="364" y="78" width="194" height="26" rx="6"/><rect class="h-f" x="364" y="112" width="194" height="26" rx="6"/><rect class="h-f" x="364" y="146" width="194" height="26" rx="6"/></g><g class="h-btn"><rect class="h-ghost" x="364" y="190" width="194" height="34" rx="8"/><rect class="h-ghostbar" x="431" y="204" width="60" height="6" rx="3"/></g><path class="h-cut" d="M346 180H576"/><path class="h-ax" d="M596 214H712"/><rect class="h-s" x="610" y="64" width="36" height="150" rx="3"/><rect class="h-on h-drop" x="662" y="154" width="36" height="60" rx="3"/><text class="h-n0" x="628" y="54" text-anchor="middle">100</text><text class="h-n1 sm" x="680" y="144" text-anchor="middle">40</text></svg></span><span class="body"><b>A form swap cut paid leads in half. Finding the cause.</b><span class="meta"><span>Diagnosis</span><span>Not named</span></span></span></a>
+      </div>
     </div></section>
 
     <section class="sec" id="experience"><div class="wrap">
@@ -635,36 +774,47 @@
         <li>
           <span class="when">Jul 2026 to now</span>
           <div><b>Marketing Operations Specialist</b><span class="where">Upgrow, a marketing agency for B2B software companies</span>
-            <p>Conversion tracking, CRM connections and AI automation across client accounts. I also built the team's internal operations platform.</p>
-            <ul class="tags"><li>Google Tag Manager</li><li>GA4</li><li>Salesforce</li><li>HubSpot</li><li>Offline conversions</li><li>Claude Code</li></ul></div>
+            <p>Conversion tracking and the team's AI work. I still handle paid search and SEO for a few clients.</p>
+            <ul class="did"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M8 9v10.5"/></svg><div><strong>Operations platform</strong><span>Designed and built <a href="platform.html">the internal web app</a> the paid media team runs on.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg><div><strong>AI for the team</strong><span>Build the Claude skills the team uses and run the AI training. Try out new MCP servers and connectors, and work out new AI workflows.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><div><strong>Conversion tracking</strong><span>Set it up, test it and fix it when it breaks, including offline conversions from the CRM.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l4-6h2M11 12l4 6h2"/></svg><div><strong>Automation</strong><span>Zapier automations between the CRM and the ad platforms.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><div><strong>Dashboards and reports</strong><span>Looker Studio dashboards for Google Ads, Microsoft Ads and GA4. HubSpot dashboards and reports inside client accounts.</span></div></li></ul>
+            <ul class="tags"><li>BigQuery</li><li>Claude Code</li><li>Google Tag Manager</li><li>GA4</li><li>HubSpot</li><li>Offline conversions</li><li>Zapier</li><li>Looker Studio</li><li>MCP</li></ul></div>
         </li>
         <li>
-          <span class="when">May 2024 to Jul 2026</span>
-          <div><b>SEO and PPC Specialist</b><span class="where">Upgrow</span>
-            <p>Hands-on paid search and SEO for B2B software clients: building campaigns, keyword research, tracking and reporting.</p>
+          <span class="when">Nov 2024 to Jun 2026</span>
+          <div><b>PPC and SEO Specialist</b><span class="where">Upgrow</span>
+            <p>Hands-on paid search, paid social and SEO for B2B software clients.</p>
+            <ul class="did"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><div><strong>Paid search</strong><span>Keyword research, ad copy, day-to-day budget pacing, data pulls and experiments. On <a href="case-eventmobi.html">EventMobi</a>, paid search revenue rose 80% in a year.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/><path d="M14 6.5l3.5 3.5"/></svg><div><strong>SEO and content</strong><span>Keyword research, briefs, writing, editing and publishing, and managing writers. On <a href="case-huddle.html">Huddle Men's Health</a>, organic traffic grew 20x in a year.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h4"/><rect x="8.5" y="15" width="6" height="3" rx="1.5"/></svg><div><strong>Landing pages</strong><span>Built landing pages, wrote the copy and ran conversion tests, as on <a href="case-revver.html">Revver</a>.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><div><strong>Tracking</strong><span>Tag Manager and conversion tracking across the agency's clients. Traced a drop in paid leads to <a href="case-form-swap.html">one broken form</a>.</span></div></li></ul>
             <ul class="tags"><li>Google Ads</li><li>Microsoft Ads</li><li>LinkedIn Ads</li><li>SEO</li><li>Looker Studio</li></ul></div>
         </li>
         <li>
-          <span class="when">Before May 2024</span>
+          <span class="when">May 2024 to Oct 2024</span>
           <div><b>SEO Intern</b><span class="where">Upgrow</span>
-            <p>Started with no marketing experience. Learned SEO writing and conversion tracking on the job, then asked to learn paid search.</p>
+            <p>Started with no marketing experience.</p>
+            <ul class="did"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/><path d="M14 6.5l3.5 3.5"/></svg><div><strong>SEO</strong><span>Learned SEO writing and optimization on the job.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><div><strong>Conversion tracking</strong><span>Learned conversion tracking on the job.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><div><strong>Paid search</strong><span>Asked to learn it, and did.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><div><strong>Dashboards</strong><span>Built dashboards and analysed the data.</span></div></li></ul>
             <ul class="tags"><li>SEO</li><li>Conversion tracking</li><li>Dashboards</li></ul></div>
         </li>
         <li>
+          <span class="when">Jun 2023 to May 2024</span>
+          <div><b>Webmaster</b><span class="where">North Counties Family Services, part-time contract</span>
+            <ul class="did"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></svg><div><strong>Website</strong><span>Kept the website running. Darrington, Washington.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><div><strong>SEO</strong><span>Handled the site's SEO.</span></div></li></ul>
+            <ul class="tags"><li>Web</li><li>SEO</li></ul></div>
+        </li>
+        <li>
           <span class="when">Degree</span>
-          <div><b>B.S. Applied Mathematics, minor in Economics</b><span class="where">UC San Diego</span></div>
+          <div><b>B.S. Applied Mathematics, minor in Economics</b><span class="where">UC San Diego</span>
+            <ul class="did"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500L12 5l9.500 4.500L12 14z"/><path d="M6.500 11.500V16c1.500 1.500 3.500 2 5.500 2s4-.5 5.500-2v-4.500"/></svg><div><strong>Coursework</strong><span>Econometrics, statistics, machine learning, optimization, data science and marketing.</span></div></li></ul></div>
         </li>
       </ol>
     </div></section>
 
     <section class="sec" id="skills"><div class="wrap">
       <h2>Skills</h2>
-      <p class="sub">What I use at work, and what I am learning in the projects.</p>
       <dl class="skills" data-stagger>
-        <div><dt>Data and CRM</dt><dd>HubSpot and Salesforce connections, offline conversion imports, Zapier<small>Learning: Salesforce Flow, SQL, dbt</small></dd></div>
-        <div><dt>Tracking and analytics</dt><dd>Google Tag Manager, GA4, consent mode, conversion tracking, Looker Studio<small>Learning: browser tests for consent</small></dd></div>
-        <div><dt>AI and automation</dt><dd>Claude Code, internal tools where code checks the output<small>Learning: Python, agents graded against answer keys, n8n, Clay</small></dd></div>
-        <div><dt>Paid media and SEO</dt><dd>Google Ads, Microsoft Ads, LinkedIn Ads, SEO</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg>Tracking and analytics</dt><dd><ul class="tags"><li>Google Tag Manager</li><li>GA4</li><li>Conversion tracking</li><li>Enhanced conversions</li><li>Consent mode</li><li>Looker Studio</li></ul><small>Learning: browser tests for consent</small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="3"/><path d="M4.500 6v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3v-6"/></svg>CRM and data</dt><dd><ul class="tags"><li>HubSpot dashboards and reports</li><li>Salesforce connections</li><li>Offline conversion imports</li><li>BigQuery</li></ul><small>Learning: Salesforce Flow, SQL, dbt</small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 16v4M17 18h4"/></svg>AI and automation</dt><dd><ul class="tags"><li>Claude Code</li><li>Claude skills</li><li>MCP servers and connectors</li><li>Zapier</li><li>AirOps</li><li>Tools where code checks the output</li></ul><small>Learning: Python, agents graded against answer keys, n8n, Clay</small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.500 5.500"/></svg>Paid media</dt><dd><ul class="tags"><li>Google Ads</li><li>Microsoft Ads</li><li>LinkedIn Ads</li><li>Keyword research</li><li>Ad copy</li><li>Budget pacing</li><li>Experiments</li></ul><small></small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg>SEO and content</dt><dd><ul class="tags"><li>Keyword research</li><li>Briefs</li><li>Writing and editing</li><li>Publishing</li><li>Managing writers</li></ul><small></small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 8h7M8.500 12h4"/><rect x="8.500" y="15" width="6" height="3" rx="1.500"/></svg>Landing pages</dt><dd><ul class="tags"><li>Page builds</li><li>Page copy</li><li>Conversion testing</li><li>Form troubleshooting</li></ul><small></small></dd></div>
       </dl>
     </div></section>
 
@@ -673,9 +823,8 @@
       <div class="about two">
         <p class="big">Before any of this I worked on an alpaca ranch and cooked for a sorority house.</p>
         <div>
-          <p>I learn whatever the job needs next. At Upgrow that has been SEO, then paid search, then tracking and CRMs, then SQL, and now building tools with AI.</p>
-          <p>I studied applied mathematics at UC San Diego, which is why I grade my own builds against answer keys.</p>
-          <p><a href="colophon.html">How this site was made</a></p>
+          <p>I studied applied mathematics at UC San Diego, focused on data science, optimization and machine learning. I have spent the three-plus years since in marketing and data: web and SEO first, then paid search, paid social and SEO, then operations and conversion tracking.</p>
+          <p>Because I have done the campaign work, I know which parts are worth automating and when a number looks wrong. I build with Claude Code: I write the specs, decide how the system should work and test what comes out.</p>
         </div>
       </div>
     </div></section>
@@ -691,6 +840,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
   <script>
     // Behaviour and motion for every page. Pages read fine with this script off, and
     // with "reduce motion" on nothing is hidden or animated.
@@ -731,6 +881,52 @@
       function say(i) { if (says && i !== shown) { shown = i; says.textContent = steps[i].dataset.step; } }
       if (steps.length) say(steps.length - 1);
 
+      // A long list shows its first rows and opens on request. Without this script every row shows.
+      $$("[data-fold]").forEach(function (list) {
+        var keep = Number(list.dataset.fold), more = list.children.length - keep;
+        if (more < 1) return;
+        list.classList.add("fold");
+        var p = document.createElement("p"), b = document.createElement("button");
+        p.className = "fold-more"; b.type = "button"; b.textContent = "Show " + more + " more"; b.setAttribute("aria-expanded", "false");
+        b.addEventListener("click", function () { list.classList.add("open"); p.remove(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+        p.appendChild(b); list.parentNode.insertBefore(p, list.nextSibling);
+      });
+      var lenis = null;  // set further down, when smooth scrolling starts
+      // Screenshots: press one to see it large, press again for full size. Works with or without motion.
+      (function () {
+        var shots = $$(".rshot-frame img");
+        if (!shots.length || !window.HTMLDialogElement) return;
+        var box = document.createElement("dialog"); box.className = "zoom"; box.setAttribute("data-lenis-prevent", ""); box.setAttribute("aria-label", "Screenshot, enlarged");
+        box.innerHTML = '<div class="zoom-bar"><button type="button" data-size>Full size</button><button type="button" data-close>Close</button></div><div class="zoom-box"></div>';
+        document.body.appendChild(box);
+        var big = document.createElement("img"), size = box.querySelector("[data-size]");
+        box.querySelector(".zoom-box").appendChild(big);
+        function fit(full) { box.classList.toggle("full", full); size.textContent = full ? "Fit to screen" : "Full size"; if (!full) box.scrollTo(0, 0); }
+        function open(img) {
+          big.src = img.currentSrc || img.src; big.alt = img.alt; fit(false);
+          big.style.filter = getComputedStyle(img).filter === "none" ? "" : getComputedStyle(img).filter;  // the diagram is flipped on a dark page
+          box.showModal(); if (lenis) lenis.stop();
+        }
+        box.addEventListener("close", function () { if (lenis) lenis.start(); });
+        box.querySelector("[data-close]").addEventListener("click", function () { box.close(); });
+        size.addEventListener("click", function () { fit(!box.classList.contains("full")); });
+        big.addEventListener("click", function () { fit(!box.classList.contains("full")); });
+        box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("zoom-box")) box.close(); });
+        shots.forEach(function (img) {
+          img.classList.add("zoomable");
+          img.addEventListener("click", function () { open(img); });
+        });
+        // One "Expand" button per frame, for touch and keyboard. It opens whichever screenshot is showing.
+        $$(".rshot-frame").forEach(function (frame) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "zoom-open"; b.textContent = "Expand";
+          b.addEventListener("click", function () {
+            var showing = $$("img", frame).filter(function (img) { return getComputedStyle(img).display !== "none" && img.getClientRects().length > 0; })[0];
+            if (showing) open(showing);
+          });
+          frame.appendChild(b);
+        });
+      })();
+
       var motion = window.gsap && window.ScrollTrigger && !still;
       if (motion) gsap.registerPlugin.apply(gsap, [ScrollTrigger].concat(window.SplitText ? [SplitText] : [], window.Flip ? [Flip] : []));
 
@@ -741,7 +937,7 @@
           chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
           var state = motion && window.Flip ? Flip.getState(rows) : null;
           rows.forEach(function (row) { row.hidden = !(chip.dataset.f === "all" || row.classList.contains(chip.dataset.f)); });
-          if (state) Flip.from(state, { duration: 0.5, ease: "power2.inOut", absolute: true,
+          if (state) Flip.from(state, { duration: 0.5, ease: "power3.out", absolute: true,
             onEnter: function (els) { return gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.3 }); },
             onLeave: function (els) { return gsap.to(els, { opacity: 0, duration: 0.2 }); } });
           if (motion) ScrollTrigger.refresh();
@@ -802,6 +998,14 @@
       var morphedIn = false;
       try { morphedIn = "onpagereveal" in window && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
 
+      // Smooth scrolling. One clock drives the scroll and every animation tied to it.
+      if (window.Lenis) {
+        lenis = new Lenis({ anchors: true, allowNestedScroll: true });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+
       function start() {
         // The page title rises line by line, once.
         var title = document.querySelector("[data-rise]");
@@ -854,6 +1058,11 @@
         // Section headings rise out of a mask as they arrive.
         $$("main h2").forEach(function (h) {
           if (h.closest(".prose")) return;
+          if (window.SplitText) {
+            var cut = SplitText.create(h, { type: "words,chars", mask: "words", wordsClass: "w", charsClass: "c", aria: "auto" });
+            gsap.from(cut.chars, { yPercent: 112, duration: SLOW, stagger: 0.014, ease: EASE, scrollTrigger: { trigger: h, start: "top 96%" } });
+            return;
+          }
           var text = h.textContent; h.setAttribute("aria-label", text); h.textContent = "";
           var mask = document.createElement("span"); mask.className = "mask"; mask.setAttribute("aria-hidden", "true");
           var inner = document.createElement("span"); inner.textContent = text; mask.appendChild(inner); h.appendChild(mask);
@@ -861,11 +1070,24 @@
         });
 
         // Lists and cards arrive one after another.
-        [".sys", ".proof li", "[data-stagger] > *"].forEach(function (group) {
+        [".sys", ".proof li", "[data-stagger] > *", ".tldr > div", ".nums > div", ".flow > li", ".chose > div", ".shows > div", ".more-rows > div"].forEach(function (group) {
           if (!document.querySelector(group)) return;
           ScrollTrigger.batch(group, { start: "top 98%", once: true, onEnter: function (batch) {
             gsap.from(batch, { opacity: 0, y: 10, duration: FAST, stagger: 0.02, ease: EASE, clearProps: "opacity,transform" });
           } });
+        });
+
+        // A plain number counts up to its value as it arrives. Ranges, ratios and money are left alone.
+        $$(".nums b").forEach(function (b) {
+          var text = b.textContent.trim();
+          if (!/^[0-9][0-9,]*%?$/.test(text) || b.children.length) return;
+          var end = parseInt(text.replace(/[^0-9]/g, ""), 10), unit = text.slice(-1) === "%" ? "%" : "", box = { n: 0 };
+          if (end < 10) return;
+          b.setAttribute("aria-label", text);
+          b.style.fontVariantNumeric = "tabular-nums";
+          gsap.to(box, { n: end, duration: SLOW * 2, ease: EASE, scrollTrigger: { trigger: b, start: "top 92%", once: true },
+            onUpdate: function () { b.textContent = Math.round(box.n).toLocaleString("en-US") + unit; },
+            onComplete: function () { b.textContent = text; } });
         });
 
         // Table rows wipe in from the left.
@@ -873,14 +1095,14 @@
           gsap.from(table.querySelectorAll("tr"), { clipPath: "inset(0 100% 0 0)", duration: FAST, stagger: 0.02, ease: EASE, scrollTrigger: { trigger: table, start: "top 98%" } });
         });
 
-        // The routing scene: the page holds while the diagram draws itself.
+        // The routing scene: the diagram draws itself once, when it comes on screen. The page keeps scrolling.
         if (steps.length) {
-          var draw = gsap.timeline({ scrollTrigger: { trigger: ".scene .pin", start: "top top", end: "+=2000", pin: true, scrub: 0.4,
-            onUpdate: function (self) { say(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))); } } });
+          var draw = gsap.timeline({ scrollTrigger: { trigger: ".scene .pin", start: "top 65%", once: true },
+            onUpdate: function () { say(Math.min(steps.length - 1, Math.floor(draw.progress() * steps.length))); } });
           steps.forEach(function (step) {
             var wire = step.querySelector(".wire");
-            if (wire) { var len = wire.getTotalLength(); gsap.set(wire, { strokeDasharray: len, strokeDashoffset: len }); draw.to(wire, { strokeDashoffset: 0, duration: 0.5, ease: "none" }); }
-            draw.from(step.querySelectorAll("rect, text"), { opacity: 0, duration: 0.5, ease: "none" }, wire ? ">-0.1" : 0);
+            if (wire) { var len = wire.getTotalLength(); gsap.set(wire, { strokeDasharray: len, strokeDashoffset: len }); draw.to(wire, { strokeDashoffset: 0, duration: 0.7, ease: "none" }); }
+            draw.from(step.querySelectorAll("rect, text"), { opacity: 0, duration: 0.7, ease: "none" }, wire ? ">-0.1" : 0);
           });
           say(0);
         }
@@ -896,7 +1118,7 @@
         });
 
         // The big email draws in at the end.
-        if (document.querySelector(".mail")) gsap.from(".mail", { yPercent: 60, opacity: 0, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: ".mail", start: "top 94%" } });
+        if (document.querySelector(".mail")) gsap.from(".mail", { yPercent: 60, opacity: 0, duration: SLOW, ease: EASE, scrollTrigger: { trigger: ".mail", start: "top 94%" } });
 
         // Cursor: a coral dot trails the normal pointer and grows over anything clickable.
         if (window.matchMedia("(pointer: fine)").matches) {
@@ -912,6 +1134,11 @@
           window.addEventListener("pointerdown", function () { gsap.to(dot, { scale: 0.7, duration: 0.12 }); });
           window.addEventListener("pointerup", function (e) { gsap.to(dot, { scale: e.target.closest && e.target.closest("a, button") ? 3.4 : 1, duration: 0.25 }); });
         }
+        // A picture that loads late can move everything under it. Measure again when one does.
+        var again = null;
+        $$("img[loading=lazy]").forEach(function (img) {
+          if (!img.complete) img.addEventListener("load", function () { clearTimeout(again); again = setTimeout(function () { ScrollTrigger.refresh(); }, 120); });
+        });
         ScrollTrigger.refresh();
       }
       // Cover drawings play once when they first come into view, so phones see the motion too.
@@ -985,6 +1212,256 @@
       })();
 
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    })();
+
+    // Animated diagrams: data riding the lanes that are live for the step or the request picked.
+    // One drawing routine for both figures. With "reduce motion" on, the dots sit still on their lanes.
+    (function () {
+      var figs = Array.prototype.slice.call(document.querySelectorAll(".flowfig"));
+      if (!figs.length) return;
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, drawn = [];
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+      function rect(cls, x, y, w, h, inner) { return '<g class="n ' + cls + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/>' + inner + "</g>"; }
+      function txt(cls, x, y, s, anchor) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central">' + esc(s) + "</text>"; }
+      function finish(state, svg, W, H, lanes, nodes) {
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        svg.innerHTML = "<g>" + lanes.join("") + "</g><g>" + nodes.join("") + '</g><g class="tok"></g>';
+        state.live = Array.prototype.slice.call(svg.querySelectorAll("path.live")).map(function (p) { return { p: p, len: p.getTotalLength() }; });
+        state.tok = svg.querySelector(".tok");
+        state.tok.innerHTML = state.live.map(function () { return '<circle r="4.5"/><circle r="4.5"/><circle r="4.5"/>'; }).join("");
+        place(state, performance.now());
+      }
+      function place(state, t) {
+        if (!state.tok) return;
+        state.live.forEach(function (o, i) {
+          for (var k = 0; k < 3; k++) {
+            var c = state.tok.children[i * 3 + k]; if (!c) return;
+            var f = still ? (k + 1) / 4 : ((t / 2400) + k / 3) % 1, pt = o.p.getPointAtLength(f * o.len);
+            c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+          }
+        });
+      }
+
+      // Figure one: a night of data, from the sources to the people who read it.
+      var SRC = [["Ad platforms", "Ads"], ["CRM leads", "CRM"], ["Tasks and calls", "Tasks"], ["Tag containers", "Tags"]];
+      var CON = [["Web app", "App"], ["The team's Claude", "Claude"], ["Report decks", "Decks"], ["Alerts", "Alerts"]];
+      var BLK = { raw: ["Raw", ["As delivered", "Never edited"], "As delivered"], stg: ["Staging", ["Cleaned", "One shape", "5 am build"], "Cleaned, one shape"], mart: ["Marts", ["Daily facts", "Rollups", "Tested"], "Tested tables"] };
+      var STEPS = [
+        { t: "Every source lands overnight", on: ["src", "raw"], flow: ["s"], b: "Google Ads arrives through the platform's own free transfer and a daily script. Microsoft Ads posts from a script inside each account. Tasks, call summaries and tag containers load every night. Nothing is changed on the way in." },
+        { t: "Raw is the untouched copy", on: ["raw"], flow: [], b: "Each source keeps its own dataset, exactly as delivered. When a number looks wrong later, it can be traced all the way back to here." },
+        { t: "5 am: dbt cleans and joins", on: ["raw", "stg"], flow: ["rs"], b: "A scheduled job runs dbt. Staging models fix names and types, remove duplicates and map every ad account to its client, so each platform ends up in one shape." },
+        { t: "Marts are what people read", on: ["stg", "mart"], flow: ["sm"], b: "Daily facts, monthly and quarterly rollups, and leads matched to campaigns. 808 tests guard 215 models. A failed test stops the build, so a bad number is never published." },
+        { t: "Changes are tested before they ship", on: ["ci", "stg", "mart"], flow: ["ci"], b: "Every push builds the changed models, and the ones that depend on them, in a throwaway dataset and runs their tests. It deploys only if they pass." },
+        { t: "Everything reads the same tables", on: ["mart", "con"], flow: ["c"], b: "The web app, the team's Claude, the report decks and the alerts all read the same tested tables. The app and a deck cannot disagree." },
+        { t: "Built to cost nothing to host", on: ["src", "raw", "stg", "mart", "ci", "con"], flow: ["s", "rs", "sm", "c"], b: "Cost comes from how often tables are re-read, not from their size. The build re-processes recent days only, and the app keeps each answer until the next load." }
+      ];
+      function route(fig) {
+        var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, cur = 0, playing = false, timer = null, seen = false;
+        var q = function (s) { return fig.querySelector(s); };
+        var dots = q(".flow-dots"); dots.innerHTML = STEPS.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ": " + esc(s.t) + '">' + (i + 1) + "</button>"; }).join("");
+        function draw() {
+          var W = box.clientWidth, v = W < 560, H = v ? Math.max(360, Math.min(640, window.innerHeight - 400)) : Math.max(280, Math.min(420, window.innerHeight - 200)); box.style.height = H + "px";
+          var st = STEPS[cur], on = st.on, fl = st.flow, lanes = [], nodes = [], m = 14;
+          var cls = function (k) { return on.indexOf(k) >= 0 ? "on" : "off"; };
+          var lane = function (k, d, dash) { lanes.push('<path class="lane' + (fl.indexOf(k) >= 0 ? " live" : "") + (dash ? " dash" : "") + '" d="' + d + '"/>'); };
+          var i;
+          if (!v) {
+            var top = 70, colW = (W - 2 * m) / 5, bw = Math.min(160, colW - 26), short = bw < 134;
+            var cx = function (n) { return m + colW * (n + 0.5); }, gap = 14, avail = H - top - 14, hn = Math.min(56, (avail - 3 * gap) / 4);
+            var total = 4 * hn + 3 * gap, y0 = top + (avail - total) / 2, yc = function (n) { return y0 + n * (hn + gap) + hn / 2; };
+            var L = function (n) { return cx(n) - bw / 2; }, R = function (n) { return cx(n) + bw / 2; };
+            for (i = 0; i < 4; i++) {
+              lane("s", "M" + R(0) + " " + yc(i) + "H" + L(1)); lane("rs", "M" + R(1) + " " + yc(i) + "H" + L(2));
+              lane("sm", "M" + R(2) + " " + yc(i) + "H" + L(3)); lane("c", "M" + R(3) + " " + yc(i) + "H" + L(4));
+              nodes.push(rect(cls("src"), L(0), yc(i) - hn / 2, bw, hn, txt("l", cx(0), yc(i), short ? SRC[i][1] : SRC[i][0])));
+              nodes.push(rect(cls("con"), L(4), yc(i) - hn / 2, bw, hn, txt("l", cx(4), yc(i), short ? CON[i][1] : CON[i][0])));
+            }
+            ["raw", "stg", "mart"].forEach(function (k, j) {
+              var b = BLK[k], x = cx(j + 1);
+              nodes.push(rect(cls(k), L(j + 1), y0, bw, total, txt("h", x, y0 + 26, b[0]) + b[1].map(function (s, n) { return txt("sub", x, y0 + 54 + n * 20, s); }).join("")));
+            });
+            var cw = Math.min(230, bw * 1.7), cxm = (cx(2) + cx(3)) / 2, ct = 12, ch = 42;
+            lane("ci", "M" + (cxm - cw * 0.25) + " " + (ct + ch) + "C" + (cxm - cw * 0.25) + " " + (ct + ch + 16) + " " + cx(2) + " " + (y0 - 16) + " " + cx(2) + " " + y0, true);
+            lane("ci", "M" + (cxm + cw * 0.25) + " " + (ct + ch) + "C" + (cxm + cw * 0.25) + " " + (ct + ch + 16) + " " + cx(3) + " " + (y0 - 16) + " " + cx(3) + " " + y0, true);
+            nodes.push(rect(cls("ci"), cxm - cw / 2, ct, cw, ch, txt("l", cxm, ct + ch / 2, cw < 170 ? "Checks" : "A check on every push")));
+          } else {
+            var ciw = Math.min(92, W * 0.24), laneR = W - m - ciw - 12, laneW = laneR - m, cW = laneW / 4, bw2 = cW - 8, bx = function (n) { return m + cW * (n + 0.5); };
+            var hs = 46, hb = 60, g2 = (H - 2 * m - 2 * hs - 3 * hb) / 4, y = [m];
+            y[1] = y[0] + hs + g2; y[2] = y[1] + hb + g2; y[3] = y[2] + hb + g2; y[4] = y[3] + hb + g2;
+            for (i = 0; i < 4; i++) {
+              var x2 = bx(i);
+              lane("s", "M" + x2 + " " + (y[0] + hs) + "V" + y[1]); lane("rs", "M" + x2 + " " + (y[1] + hb) + "V" + y[2]);
+              lane("sm", "M" + x2 + " " + (y[2] + hb) + "V" + y[3]); lane("c", "M" + x2 + " " + (y[3] + hb) + "V" + y[4]);
+              nodes.push(rect(cls("src"), x2 - bw2 / 2, y[0], bw2, hs, txt("l", x2, y[0] + hs / 2, SRC[i][1])));
+              nodes.push(rect(cls("con"), x2 - bw2 / 2, y[4], bw2, hs, txt("l", x2, y[4] + hs / 2, CON[i][1])));
+            }
+            ["raw", "stg", "mart"].forEach(function (k, j) {
+              var b = BLK[k], yy = y[j + 1];
+              nodes.push(rect(cls(k), m, yy, laneW, hb, txt("h", m + 14, yy + 21, b[0], "start") + txt("sub", m + 14, yy + 42, b[2], "start")));
+            });
+            var cxl = W - m - ciw, cy = (y[2] + y[3] + hb) / 2, t1 = y[2] + hb / 2, t2 = y[3] + hb / 2;
+            lane("ci", "M" + cxl + " " + (cy - 12) + "C" + (cxl - 14) + " " + (cy - 12) + " " + (laneR + 14) + " " + t1 + " " + laneR + " " + t1, true);
+            lane("ci", "M" + cxl + " " + (cy + 12) + "C" + (cxl - 14) + " " + (cy + 12) + " " + (laneR + 14) + " " + t2 + " " + laneR + " " + t2, true);
+            nodes.push(rect(cls("ci"), cxl, cy - 28, ciw, 56, txt("l", cxl + ciw / 2, cy, "Checks")));
+          }
+          finish(state, svg, W, H, lanes, nodes);
+        }
+        function plan() {
+          clearTimeout(timer);
+          if (playing) timer = setTimeout(function () { go(cur + 1); }, 7000);
+          q(".flow-play").textContent = playing ? "Pause" : "Play"; q(".flow-play").setAttribute("aria-pressed", String(playing));
+        }
+        function go(i) {
+          cur = (i + STEPS.length) % STEPS.length;
+          q(".flow-n").textContent = "Step " + (cur + 1) + " of " + STEPS.length; q(".flow-t").textContent = STEPS[cur].t; q(".flow-b").textContent = STEPS[cur].b;
+          Array.prototype.forEach.call(dots.children, function (b, n) { if (n === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+          draw(); plan();
+        }
+        q(".flow-prev").addEventListener("click", function () { playing = false; go(cur - 1); });
+        q(".flow-next").addEventListener("click", function () { playing = false; go(cur + 1); });
+        q(".flow-play").addEventListener("click", function () { playing = !playing; plan(); });
+        dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { playing = false; go(Number(b.dataset.i)); } });
+        if (window.ResizeObserver) new ResizeObserver(draw).observe(box); else window.addEventListener("resize", draw);
+        // It plays by itself only while it is on screen, and only once you have reached it.
+        if (window.IntersectionObserver && !still) new IntersectionObserver(function (es) {
+          var inView = es[0].isIntersecting;
+          if (inView && !seen) { seen = true; playing = true; }
+          if (!inView) clearTimeout(timer); else plan();
+        }, { threshold: 0.4 }).observe(fig);
+        go(0); drawn.push(state);
+      }
+
+      // Figure two: the path one request takes.
+      var PATHS = {
+        claude: { t: "Someone asks the team's Claude a question.", e: ["pd", "bd", "dc"], n: ["pg", "bq", "dl", "claude"], b: "Claude calls a tool on the app's own connector. The token is looked up on that call, the person is loaded from Postgres, and the tool runs through the same data layer as the app: their clients only, from the cache when it can. Claude writes the sentences. It never does the sums." },
+        app: { t: "An account lead opens a client page.", e: ["pd", "bd", "da"], n: ["pg", "bq", "dl", "app"], b: "The server knows who they are from sign-in and looks up their clients in Postgres. Only then does it ask the data layer for numbers. On a cache miss it runs one named query against the tested tables, with a cost cap." },
+        deck: { t: "A monthly report builds.", e: ["bk"], n: ["bq", "deck"], b: "Code works out every number the report may quote from the tested tables. The model only writes around them, and a checker flags any slide that looks off. The result is a draft. A person approves it before anything reaches a client." }
+      };
+      function paths(fig) {
+        var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, pick = "claude", tabs = fig.querySelector(".flow-tabs");
+        function draw() {
+          var W = box.clientWidth, H = Math.max(250, Math.min(W < 560 ? 300 : 330, window.innerHeight - 220)), m = 14; box.style.height = H + "px";
+          var colW = (W - 2 * m) / 3, bw = Math.min(200, colW - 30), short = bw < 132;
+          var cx = function (i) { return m + colW * (i + 0.5); }, L = function (i) { return cx(i) - bw / 2; }, R = function (i) { return cx(i) + bw / 2; };
+          var gap = 18, hn = Math.min(60, (H - 2 * m - 3 * gap) / 4), y = function (i) { return m + i * (hn + gap) + hn / 2; };
+          var r = PATHS[pick], lanes = [], nodes = [];
+          var c = function (k) { return r.n.indexOf(k) >= 0 ? "on" : "off"; };
+          var lane = function (k, d) { lanes.push('<path class="lane' + (r.e.indexOf(k) >= 0 ? " live" : "") + '" d="' + d + '"/>'); };
+          var boxAt = function (k, i, row, label, sub) { nodes.push(rect(c(k), L(i), y(row) - hn / 2, bw, hn, sub ? txt("l", cx(i), y(row) - 9, label) + txt("sub", cx(i), y(row) + 11, sub) : txt("l", cx(i), y(row), label))); };
+          var dlTop = y(1) - hn / 2, dlH = y(2) - y(1) + hn, mid = (R(1) + L(2)) / 2, midL = (R(0) + L(1)) / 2;
+          lane("pd", "M" + R(0) + " " + y(0) + "C" + midL + " " + y(0) + " " + midL + " " + (dlTop + 18) + " " + L(1) + " " + (dlTop + 18));
+          lane("bd", "M" + R(0) + " " + y(3) + "C" + midL + " " + y(3) + " " + midL + " " + (dlTop + dlH - 18) + " " + L(1) + " " + (dlTop + dlH - 18));
+          lane("dc", "M" + R(1) + " " + (dlTop + 18) + "C" + mid + " " + (dlTop + 18) + " " + mid + " " + y(0) + " " + L(2) + " " + y(0));
+          lane("da", "M" + R(1) + " " + (dlTop + dlH / 2) + "C" + mid + " " + (dlTop + dlH / 2) + " " + mid + " " + y(1.5) + " " + L(2) + " " + y(1.5));
+          lane("bk", "M" + R(0) + " " + (y(3) + 12) + "H" + L(2));
+          boxAt("pg", 0, 0, "Postgres", short ? "Who you are" : "People and their clients");
+          boxAt("bq", 0, 3, short ? "Warehouse" : "Tested tables", short ? "Numbers" : "Every number");
+          boxAt("claude", 2, 0, short ? "Claude" : "The team's Claude", short ? "" : "Through the connector");
+          boxAt("app", 2, 1.5, short ? "App" : "Web app", short ? "" : "Client pages");
+          boxAt("deck", 2, 3, short ? "Decks" : "Report decks", short ? "" : "A draft for review");
+          var subs = short ? ["Your clients", "Cache"] : ["Who is asking?", "Your clients only", "Cache, cost cap"];
+          nodes.push(rect(c("dl"), L(1), dlTop, bw, dlH, txt("h", cx(1), dlTop + 24, "Data layer") + subs.map(function (s, n) { return txt("sub", cx(1), dlTop + 50 + n * 19, s); }).join("")));
+          finish(state, svg, W, H, lanes, nodes);
+          fig.querySelector(".flow-t").textContent = r.t; fig.querySelector(".flow-b").textContent = r.b;
+          Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.r === pick)); });
+        }
+        tabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { pick = b.dataset.r; draw(); } });
+        if (window.ResizeObserver) new ResizeObserver(draw).observe(box); else window.addEventListener("resize", draw);
+        draw(); drawn.push(state);
+      }
+
+      // Figure three: a short line of steps, or a loop, with the data running along it.
+      function chain(fig) {
+        var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, steps = fig.dataset.steps.split("|"), loop = fig.dataset.loop;
+        function draw() {
+          var W = box.clientWidth, n = steps.length, m = 14, lanes = [], nodes = [], i, H;
+          if (W >= 720) {
+            H = loop ? 190 : 116; var gap = 22, bw = (W - 2 * m - (n - 1) * gap) / n, hn = 56, y = loop ? 34 : (H - hn) / 2;
+            for (i = 0; i < n; i++) {
+              var x = m + i * (bw + gap);
+              if (i < n - 1) lanes.push('<path class="lane live" d="M' + (x + bw) + " " + (y + hn / 2) + "H" + (x + bw + gap) + '"/>');
+              nodes.push(rect("on", x, y, bw, hn, txt("l", x + bw / 2, y + hn / 2, steps[i])));
+            }
+            if (loop) {
+              var x0 = m + bw / 2, x1 = m + (n - 1) * (bw + gap) + bw / 2, yb = y + hn;
+              lanes.push('<path class="lane live dash" d="M' + x1 + " " + yb + "C" + x1 + " " + (yb + 76) + " " + x0 + " " + (yb + 76) + " " + x0 + " " + yb + '"/>');
+              nodes.push(txt("sub", (x0 + x1) / 2, yb + 38, loop));
+            }
+          } else {
+            var hn2 = 44, g2 = 16, side = loop ? 44 : 0, bw2 = Math.min(W - 2 * m - side, 340); H = 2 * m + n * hn2 + (n - 1) * g2;
+            for (i = 0; i < n; i++) {
+              var yy = m + i * (hn2 + g2);
+              if (i < n - 1) lanes.push('<path class="lane live" d="M' + (m + bw2 / 2) + " " + (yy + hn2) + "V" + (yy + hn2 + g2) + '"/>');
+              nodes.push(rect("on", m, yy, bw2, hn2, txt("l", m + bw2 / 2, yy + hn2 / 2, steps[i])));
+            }
+            if (loop) { var xr = m + bw2, ya = m + (n - 1) * (hn2 + g2) + hn2 / 2, yt = m + hn2 / 2; lanes.push('<path class="lane live dash" d="M' + xr + " " + ya + "C" + (xr + 38) + " " + ya + " " + (xr + 38) + " " + yt + " " + xr + " " + yt + '"/>'); }
+          }
+          box.style.height = H + "px";
+          finish(state, svg, W, H, lanes, nodes);
+        }
+        if (window.ResizeObserver) new ResizeObserver(draw).observe(box); else window.addEventListener("resize", draw);
+        draw(); drawn.push(state);
+      }
+
+      figs.forEach(function (fig) { (fig.dataset.flow === "paths" ? paths : fig.dataset.flow === "chain" ? chain : route)(fig); });
+      function loop(t) { drawn.forEach(function (s) { place(s, t); }); requestAnimationFrame(loop); }
+      if (!still) requestAnimationFrame(loop);
+    })();
+
+
+    // Charts draw themselves once, when they come on screen. With scripts off or "reduce motion" on they are simply there.
+    (function () {
+      var figs = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+      if (!figs.length || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      figs.forEach(function (fig) { fig.classList.add("armed"); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("seen"); io.unobserve(en.target); } });
+      }, { threshold: 0.35 });
+      figs.forEach(function (fig) { io.observe(fig); });
+      // A client work card plays its picture again when the pointer comes back to it.
+      Array.prototype.slice.call(document.querySelectorAll(".case-card")).forEach(function (card) {
+        var pic = card.querySelector("[data-reveal]");
+        if (!pic) return;
+        card.addEventListener("pointerenter", function () {
+          if (!pic.classList.contains("seen")) return;
+          pic.classList.remove("seen"); void pic.offsetWidth; pic.classList.add("seen");
+        });
+      });
+    })();
+
+    // Projects carousel. With one project showing, or scripts off, it is simply the project.
+    (function () {
+      var car = document.getElementById("pcar");
+      if (!car) return;
+      var track = car.querySelector(".pcar-track"), nav = car.querySelector(".pcar-nav");
+      var slides = Array.prototype.filter.call(track.children, function (el) { return !el.hidden; });
+      var tabs = Array.prototype.filter.call(car.querySelectorAll(".pcar-tabs button"), function (el) { return !el.hidden; });
+      var arrows = car.querySelectorAll(".pcar-arrows button"), at = 0;
+      if (slides.length < 2) return;
+      nav.hidden = false;
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function mark(i) {
+        at = i;
+        tabs.forEach(function (tab, n) { tab.setAttribute("aria-pressed", n === i ? "true" : "false"); });
+        arrows[0].disabled = i === 0; arrows[1].disabled = i === slides.length - 1;
+      }
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm ? "auto" : "smooth" });
+        mark(i);
+      }
+      tabs.forEach(function (tab, n) { tab.addEventListener("click", function () { go(n); }); });
+      Array.prototype.forEach.call(arrows, function (b) { b.addEventListener("click", function () { go(at + Number(b.getAttribute("data-dir"))); }); });
+      var tick = null;
+      track.addEventListener("scroll", function () {
+        clearTimeout(tick);
+        tick = setTimeout(function () {
+          var best = 0, gap = Infinity;
+          slides.forEach(function (el, n) { var d = Math.abs(el.offsetLeft - slides[0].offsetLeft - track.scrollLeft); if (d < gap) { gap = d; best = n; } });
+          mark(best);
+        }, 90);
+      }, { passive: true });
+      mark(0);
     })();
   </script>
 </body>
