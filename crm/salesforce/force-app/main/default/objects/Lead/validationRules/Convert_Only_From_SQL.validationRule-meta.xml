@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Convert_Only_From_SQL</fullName>
+    <active>true</active>
+    <description>A lead converts only from SQL, so the Working and SQL dates are filled and the funnel report has no holes. The off switch skips it.</description>
+    <errorConditionFormula>AND(
+  IsConverted,
+  NOT(ISPICKVAL(Lifecycle_Stage__c, &quot;SQL&quot;)),
+  NOT($Permission.Bypass_Lead_Automation)
+)</errorConditionFormula>
+    <errorMessage>Move the lead to SQL before converting it.</errorMessage>
+</ValidationRule>
