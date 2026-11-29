@@ -11,8 +11,11 @@ works out what the brief says should happen, and writes the expected columns.
 Standard library only. The same input always gives the same output.
 
 Two things this script does not know and does not guess:
-- What Salesforce does with a repeat lead. Those rows are marked "not confirmed,
-  see Part M" and every other expected column is left blank.
+- What Salesforce does with a repeat lead whose fleet size changed. Part M ran
+  repeats with the same fleet size only (Nov 29, 2026): the import updated the
+  lead it matched on email and the stage did not move. So a repeat with the same
+  fleet size is expected "updated", with the results of the first row. A repeat
+  with a different fleet size is marked "not confirmed" and left blank.
 - Which campaigns exist in your Salesforce account. It assumes every
   utm_campaign value in the keys has a campaign of the same name.
 """
@@ -69,7 +72,8 @@ AI_ASSISTANT_DOMAINS = [
 ]
 SEARCH_ENGINE_NAMES = {"google", "bing", "duckduckgo", "yahoo", "ecosia", "brave"}
 
-REPEAT_RESULT = "not confirmed, see Part M"
+REPEAT_RESULT = "updated"
+UNCONFIRMED_RESULT = "not confirmed, see Part M"
 
 
 def is_free_email(email):
@@ -147,7 +151,7 @@ def judge(row):
     return out
 
 
-def build(name, seen_emails):
+def build(name, seen):
     """Returns (rows, file text) for one answer key."""
     with open(HERE / name, newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -155,12 +159,16 @@ def build(name, seen_emails):
     for row in rows:
         inputs = {column: row[column] for column in INPUT_COLUMNS}
         email = inputs["email"].strip().lower()
-        if email in seen_emails:
-            expected = dict.fromkeys(EXPECTED_COLUMNS, "")
-            expected["expected_result"] = REPEAT_RESULT
+        if email in seen:
+            first_fleet, first_expected = seen[email]
+            if inputs["fleet_size"].strip() == first_fleet:
+                expected = dict(first_expected, expected_result=REPEAT_RESULT)
+            else:
+                expected = dict.fromkeys(EXPECTED_COLUMNS, "")
+                expected["expected_result"] = UNCONFIRMED_RESULT
         else:
             expected = judge(inputs)
-        seen_emails.add(email)
+            seen[email] = (inputs["fleet_size"].strip(), expected)
         done.append({**inputs, **expected})
 
     text = io.StringIO()
@@ -183,11 +191,11 @@ def print_counts(name, rows):
 def main(argv):
     check = "--check" in argv
     counts = "--counts" in argv
-    seen_emails = set()
+    seen = {}
     stale = []
     everything = []
     for name in FILES:
-        rows, text = build(name, seen_emails)
+        rows, text = build(name, seen)
         everything.extend(rows)
         path = HERE / name
         if path.read_text(encoding="utf-8") != text:

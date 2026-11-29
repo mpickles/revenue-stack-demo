@@ -54,18 +54,18 @@ python crm/salesforce/make_answer_keys.py --check
 
 The first command rewrites both files. The second changes nothing and fails if a file no longer matches the rules.
 
-| File | Rows | Expected "created" | Not confirmed | Load order |
+| File | Rows | Expected "created" | Expected "updated" | Load order |
 |---|---|---|---|---|
 | `test_leads.csv` | 25 | 25 | 0 | First |
-| `test_leads_edge_cases.csv` | 12 | 10 | 2 | Second, after the first file is in |
+| `test_leads_edge_cases.csv` | 12 | 10 | 2 | Second, after the first file is in. D01 and D02 load last, on their own, matched on Email |
 
 The second file has to load after the first because two of its rows repeat leads from the first file.
 
-Across the 35 rows with an expected outcome:
+Across all 37 rows:
 
 | Expected stage | Rows | | Expected owner queue | Rows |
 |---|---|---|---|---|
-| MQL | 24 | | Mid-market Queue | 16 |
+| MQL | 26 | | Mid-market Queue | 18 |
 | New | 9 | | Needs Review Queue | 9 |
 | Nurture | 2 | | Small Business Queue | 5 |
 | | | | Enterprise Queue | 3 |
@@ -111,12 +111,9 @@ The form meets it in the site, not in Salesforce. Before it creates a lead, the 
 
 The Standard Lead Duplicate Rule has to be set to Allow, with Report ticked and Alert unticked, before the form is connected. As pulled on Nov 25 it still had Alert ticked, and through the API an alert refuses the lead. It matches on more than the email, so set to Block or Alert it could refuse a real second person who comes in through the API. With Allow and Report the lead is saved and the pair is listed under Duplicate Record Sets.
 
-Not confirmed, and needing a real run:
+Run in Part M on Nov 29, 2026: D01 and D02 loaded as an upsert matched on Email, the same operation the Data Import Wizard's "Add new and update existing records" runs. Neither made a new lead. Each updated the lead it matched, and the stage, owner and value stayed where they were, because the fleet size did not change and Flow 1's JudgeStage only judges again when it does. So both rows now expect "updated" with the results of the row they repeat. A repeat with a different fleet size is not tested and stays "not confirmed".
 
-- D01 and D02 through the Data Import Wizard, using "Add new and update existing records" matched on Email.
-- What the wizard does with D02, which has the same email as T02 and a different name.
-
-Until then D01 and D02 say "not confirmed, see Part M" and their other expected columns are blank. Record the outcome under Results, then fill in the two rows of the answer key.
+Found: the import overwrites the person's details. D02 carries T02's email and a different name, and the lead's name became Joan Pruitt. An import matched on email trusts the file over the record. Form Fill Count does not move on an import either. Only the site counts a repeat.
 
 Limit: a repeat is matched on the exact email. The same person using a second address becomes a second lead.
 
@@ -235,7 +232,42 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 ## Results
 
-The answer key run for Part L has not been done yet. Added once it is: how many leads matched the key and what broke.
+### Part M: repeat leads and an existing customer (Nov 29, 2026)
+
+The duplicate rule was already Allow with Report, as pulled into this repo. Run 1, the form sent twice, is Part G test 3.
+
+Run 2, the import. D01 and D02 loaded as an upsert matched on Email. 2 processed, 0 failed, the lead count stayed at 35, both leads kept MQL and the Mid-market Queue, and both took the new click ID. D02 overwrote the lead's name. See Duplicates above.
+
+Existing customer. A made-up customer account, Harlow Freight Test, and a 50-199 lead from that company. It came in as MQL in the Mid-market Queue. Setting Lifecycle Stage to New and Stage Reason to Existing customer moved it to the Needs Review Queue through Flow 2, with no owner change by hand. Response Overdue false. Still to confirm a day later: the overdue alert never marks it, since it only watches MQL leads.
+
+```powershell
+sf data upsert bulk --sobject Lead --file repeat_load.csv --external-id Email --line-ending CRLF --wait 10 --target-org roadwren-dev
+sf data update record --sobject Lead --where "Email='cora@harlowfreight.example.com'" --values "Lifecycle_Stage__c='New' Stage_Reason__c='Existing customer'" --target-org roadwren-dev
+```
+
+### Part L: the edge case key (Nov 29, 2026)
+
+10 edge case leads, 10 matched the key.
+
+Loaded on top of the 25 Part H leads, through the Salesforce CLI instead of the Data Import Wizard: the same bulk load the wizard runs, with the input columns renamed to field names and the answer columns left out. D01 and D02 left out for Part M. Every case in the brief held: no fleet size, a free email under 20 vehicles and above it, `CPC` and `Paid_Social` in other capitals, the `paidsocial` typo landing on Lead Source Other, an AI assistant referrer, and an email in capitals.
+
+```powershell
+sf data import bulk --sobject Lead --file edge_load.csv --line-ending CRLF --wait 10 --target-org roadwren-dev
+python crm\salesforce\grade_leads.py crm\salesforce\test_leads_edge_cases.csv
+```
+
+### Part K: four checks on a lead edited by hand (Nov 29, 2026)
+
+4 of 4 passed. Run through the Salesforce CLI, creating and updating leads and reading them back after each step.
+
+| Check | Done | Result |
+|---|---|---|
+| 1 | New lead, no fleet size | New, no segment, no value, Needs Review Queue |
+| 2 | Same lead set to 50-199, then 1-19 | MQL, Mid-Market, $11,400, First MQL Date and MQL Count 1, Mid-market Queue. Then Nurture, Below fleet threshold, Nurture Queue, First MQL Date kept |
+| 3 | A gmail lead, no fleet size, then 50-199 | New, Free email needs review, Needs Review Queue. Not MQL |
+| 4 | That lead released to MQL by hand, then 200-499 | Still MQL, $45,600, Mid-market Queue |
+
+Checks 5 and 6, the missing queue and the missing campaign, were run on Nov 25: both alert emails arrived.
 
 ### Part H: the answer key, 25 test leads (Nov 29, 2026)
 
