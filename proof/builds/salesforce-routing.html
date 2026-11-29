@@ -699,6 +699,12 @@
     .wrap:has(.tiles) .writeup-head h1{font-size:clamp(2rem,1.3rem + 2.6vw,3.25rem);max-width:22ch}
     .wrap:has(.tiles) .page-cover .art{aspect-ratio:16/2.2}
     .wrap:has(.tiles) .scene{margin-top:8px}
+    .scene [data-step]{cursor:pointer;outline:none}
+    .scene [data-step]:hover .box,.scene [data-step]:focus-visible .box{stroke:var(--accent)}
+    .scene [data-step].on .box{stroke:var(--accent);stroke-width:3}
+    .scene .says{min-height:3.6em}
+    .wrap:has(.tiles) .frame{max-width:none}
+    .frame a{display:block;background:none}
   </style>
 </head>
 <body>
@@ -725,15 +731,15 @@
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">
         <h2>How it works</h2>
-        <p class="sub">One lead, from the form to Google Ads.</p>
+        <p class="sub">One lead, from the form to the deal. Click a box to see what happens there.</p>
         <svg viewBox="0 0 1200 330" role="img" aria-label="A form submit is always saved as a Salesforce lead, is judged on fleet size and routed by two Flows, converts with its click ID kept, and is checked in five reports against the raw data. Google's Salesforce connector reads the deal.">
           <g data-step="A visitor submits the form, with a click ID from the ad."><rect class="box" x="20" y="30" width="230" height="78" rx="4"/><text x="135" y="64">Form submit</text><text class="s" x="135" y="88">click ID, UTMs, consent</text></g>
           <g data-step="Nothing is blocked. Every lead is saved, even one that does not fit."><path class="wire" d="M250 69 H320"/><rect class="box" x="320" y="30" width="230" height="78" rx="4"/><text x="435" y="64">Nothing is blocked</text><text class="s" x="435" y="88">every lead is saved</text></g>
           <g data-step="The lead lands in Salesforce with its click ID attached."><path class="wire" d="M550 69 H620"/><rect class="box" x="620" y="30" width="230" height="78" rx="4"/><text x="735" y="64">Salesforce lead</text><text class="s" x="735" y="88">fleet size, click IDs, UTMs</text></g>
           <g data-step="Two Flows set the stage from fleet size, add the campaign and assign the owner."><path class="wire" d="M850 69 H920"/><rect class="box" x="920" y="30" width="260" height="78" rx="4"/><text x="1050" y="64">Flows route the lead</text><text class="s" x="1050" y="88">stage, campaign, owner</text></g>
-          <g data-step="When the lead converts, the click ID carries over to the opportunity."><path class="wire" d="M1050 108 V222"/><rect class="box" x="920" y="222" width="260" height="78" rx="4"/><text x="1050" y="256">Lead converts</text><text class="s" x="1050" y="280">click ID kept on the opportunity</text></g>
-          <g data-step="Five reports and a dashboard show the funnel, each one checked against the raw data."><path class="wire" d="M920 261 H850"/><rect class="box" x="620" y="222" width="230" height="78" rx="4"/><text x="735" y="256">Reports, checked</text><text class="s" x="735" y="280">every cell matches the data</text></g>
-          <g data-step="Google's Salesforce connector reads the deal and its click ID. Roadwren has no ad account, so this step is not connected."><path class="wire" d="M620 261 H550"/><rect class="box end" x="320" y="222" width="230" height="78" rx="4"/><text x="435" y="256">Google Ads</text><text class="s" x="435" y="280">via the connector, not connected</text></g>
+          <g data-step="When the lead converts, the click ID carries over to the opportunity."><path class="wire" d="M1050 108 V222"/><rect class="box" x="920" y="222" width="260" height="78" rx="4"/><text x="1050" y="256">Lead converts</text><text class="s" x="1050" y="280">click ID kept on the deal</text></g>
+          <g data-step="Five reports and a dashboard show the funnel, each one checked against the raw data."><path class="wire" d="M920 261 H850"/><rect class="box" x="620" y="222" width="230" height="78" rx="4"/><text x="735" y="256">Reports, checked</text><text class="s" x="735" y="280">matched to the raw data</text></g>
+          <g data-step="Google's Salesforce connector can read the deal and its click ID. No ad account is connected in this demo."><path class="wire" d="M620 261 H550"/><rect class="box end" x="320" y="222" width="230" height="78" rx="4"/><text x="435" y="256">Google Ads</text><text class="s" x="435" y="280">can read the deal</text></g>
         </svg>
         <p class="says" aria-hidden="true"></p>
       </div>
@@ -759,7 +765,7 @@
 
     </div>
     <figure class="frame">
-      <img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage.">
+      <a href="../img/salesforce-flow-stage.webp" aria-label="Open the picture at full size"><img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage."></a>
       <figcaption>The Flow that judges each lead. 1: no fleet size, so the lead waits for a person. 2: under 20 vehicles goes to nurture. 3: a free email address is held for review. 4: everything else qualifies. 5: a person can release a held lead by hand. 6: each time the stage changes, the date is stamped, which is how response time gets measured.</figcaption>
     </figure>
     <div class="prose">
@@ -778,18 +784,14 @@
       <h2>A dashboard where every number was checked</h2>
     </div>
     <figure class="frame">
-      <img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, pipeline by campaign, won revenue by campaign, and qualified leads waiting by queue.">
+      <a href="../img/salesforce-routing.webp" aria-label="Open the picture at full size"><img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, pipeline by campaign, won revenue by campaign, and qualified leads waiting by queue."></a>
       <figcaption>Five reports on one page. Top left: where leads sit and which channel sent them. Bottom left: won revenue by campaign, which only works because the campaign follows the lead through conversion. All leads are made up.</figcaption>
     </figure>
     <div class="prose">
       <p>Each report was compared with a count taken straight from the data. All five match.</p>
 
       <h2 id="proof">It was tested</h2>
-      <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in the repo.</p>
-
-      <h2>What it is not</h2>
-      <p>It runs on a few dozen invented leads in a free account, with no ad account connected. It shows the logic works. It does not show volume or revenue.</p>
-      <p>The rules, the Flows as files and the full test notes are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the build's README</a>.</p>
+      <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the repo</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">
@@ -847,7 +849,15 @@
       // The routing scene: the sentence under the diagram.
       var steps = $$(".scene [data-step]"), says = document.querySelector(".says"), shown = -1;
       function say(i) { if (says && i !== shown) { shown = i; says.textContent = steps[i].dataset.step; } }
-      if (steps.length) say(steps.length - 1);
+      // Every box is on screen from the start. Click or focus a box and the sentence under the diagram explains it.
+      function pick(i) { say(i); steps.forEach(function (step, n) { step.classList.toggle("on", n === i); }); }
+      steps.forEach(function (step, i) {
+        step.setAttribute("tabindex", "0"); step.setAttribute("role", "button");
+        step.addEventListener("click", function () { pick(i); });
+        step.addEventListener("focus", function () { pick(i); });
+        step.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(i); } });
+      });
+      if (steps.length) pick(0);
 
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
@@ -1062,18 +1072,6 @@
         $$("table[data-wipe]").forEach(function (table) {
           gsap.from(table.querySelectorAll("tr"), { clipPath: "inset(0 100% 0 0)", duration: FAST, stagger: 0.02, ease: EASE, scrollTrigger: { trigger: table, start: "top 98%" } });
         });
-
-        // The routing scene: the diagram draws itself once, when it comes on screen. The page keeps scrolling.
-        if (steps.length) {
-          var draw = gsap.timeline({ scrollTrigger: { trigger: ".scene .pin", start: "top 65%", once: true },
-            onUpdate: function () { say(Math.min(steps.length - 1, Math.floor(draw.progress() * steps.length))); } });
-          steps.forEach(function (step) {
-            var wire = step.querySelector(".wire");
-            if (wire) { var len = wire.getTotalLength(); gsap.set(wire, { strokeDasharray: len, strokeDashoffset: len }); draw.to(wire, { strokeDashoffset: 0, duration: 0.7, ease: "none" }); }
-            draw.from(step.querySelectorAll("rect, text"), { opacity: 0, duration: 0.7, ease: "none" }, wire ? ">-0.1" : 0);
-          });
-          say(0);
-        }
 
         // Write-up diagrams draw their arrows once, when they come into view.
         $$("svg.dia").forEach(function (svg) {

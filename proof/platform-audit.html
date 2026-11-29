@@ -699,6 +699,12 @@
     .wrap:has(.tiles) .writeup-head h1{font-size:clamp(2rem,1.3rem + 2.6vw,3.25rem);max-width:22ch}
     .wrap:has(.tiles) .page-cover .art{aspect-ratio:16/2.2}
     .wrap:has(.tiles) .scene{margin-top:8px}
+    .scene [data-step]{cursor:pointer;outline:none}
+    .scene [data-step]:hover .box,.scene [data-step]:focus-visible .box{stroke:var(--accent)}
+    .scene [data-step].on .box{stroke:var(--accent);stroke-width:3}
+    .scene .says{min-height:3.6em}
+    .wrap:has(.tiles) .frame{max-width:none}
+    .frame a{display:block;background:none}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1608,7 +1614,15 @@ draw();
       // The routing scene: the sentence under the diagram.
       var steps = $$(".scene [data-step]"), says = document.querySelector(".says"), shown = -1;
       function say(i) { if (says && i !== shown) { shown = i; says.textContent = steps[i].dataset.step; } }
-      if (steps.length) say(steps.length - 1);
+      // Every box is on screen from the start. Click or focus a box and the sentence under the diagram explains it.
+      function pick(i) { say(i); steps.forEach(function (step, n) { step.classList.toggle("on", n === i); }); }
+      steps.forEach(function (step, i) {
+        step.setAttribute("tabindex", "0"); step.setAttribute("role", "button");
+        step.addEventListener("click", function () { pick(i); });
+        step.addEventListener("focus", function () { pick(i); });
+        step.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(i); } });
+      });
+      if (steps.length) pick(0);
 
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
@@ -1823,18 +1837,6 @@ draw();
         $$("table[data-wipe]").forEach(function (table) {
           gsap.from(table.querySelectorAll("tr"), { clipPath: "inset(0 100% 0 0)", duration: FAST, stagger: 0.02, ease: EASE, scrollTrigger: { trigger: table, start: "top 98%" } });
         });
-
-        // The routing scene: the diagram draws itself once, when it comes on screen. The page keeps scrolling.
-        if (steps.length) {
-          var draw = gsap.timeline({ scrollTrigger: { trigger: ".scene .pin", start: "top 65%", once: true },
-            onUpdate: function () { say(Math.min(steps.length - 1, Math.floor(draw.progress() * steps.length))); } });
-          steps.forEach(function (step) {
-            var wire = step.querySelector(".wire");
-            if (wire) { var len = wire.getTotalLength(); gsap.set(wire, { strokeDasharray: len, strokeDashoffset: len }); draw.to(wire, { strokeDashoffset: 0, duration: 0.7, ease: "none" }); }
-            draw.from(step.querySelectorAll("rect, text"), { opacity: 0, duration: 0.7, ease: "none" }, wire ? ">-0.1" : 0);
-          });
-          say(0);
-        }
 
         // Write-up diagrams draw their arrows once, when they come into view.
         $$("svg.dia").forEach(function (svg) {

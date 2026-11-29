@@ -28,7 +28,7 @@
 
     </div>
     <figure class="frame">
-      <img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage.">
+      <a href="../img/salesforce-flow-stage.webp" aria-label="Open the picture at full size"><img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage."></a>
       <figcaption>The Flow that judges each lead. 1: no fleet size, so the lead waits for a person. 2: under 20 vehicles goes to nurture. 3: a free email address is held for review. 4: everything else qualifies. 5: a person can release a held lead by hand. 6: each time the stage changes, the date is stamped, which is how response time gets measured.</figcaption>
     </figure>
     <div class="prose">
@@ -47,16 +47,12 @@
       <h2>A dashboard where every number was checked</h2>
     </div>
     <figure class="frame">
-      <img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, pipeline by campaign, won revenue by campaign, and qualified leads waiting by queue.">
+      <a href="../img/salesforce-routing.webp" aria-label="Open the picture at full size"><img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, pipeline by campaign, won revenue by campaign, and qualified leads waiting by queue."></a>
       <figcaption>Five reports on one page. Top left: where leads sit and which channel sent them. Bottom left: won revenue by campaign, which only works because the campaign follows the lead through conversion. All leads are made up.</figcaption>
     </figure>
     <div class="prose">
       <p>Each report was compared with a count taken straight from the data. All five match.</p>
 
       <h2 id="proof">It was tested</h2>
-      <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in the repo.</p>
-
-      <h2>What it is not</h2>
-      <p>It runs on a few dozen invented leads in a free account, with no ad account connected. It shows the logic works. It does not show volume or revenue.</p>
-      <p>The rules, the Flows as files and the full test notes are in <a href="{{readme_url}}">the build's README</a>.</p>
+      <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in <a href="{{readme_url}}">the repo</a>.</p>
     </div>

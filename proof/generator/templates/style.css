@@ -664,4 +664,9 @@ div.hw.note a:hover{color:var(--accent)}
 .wrap:has(.tiles) .writeup-head h1{font-size:clamp(2rem,1.3rem + 2.6vw,3.25rem);max-width:22ch}
 .wrap:has(.tiles) .page-cover .art{aspect-ratio:16/2.2}
 .wrap:has(.tiles) .scene{margin-top:8px}
-
+.scene [data-step]{cursor:pointer;outline:none}
+.scene [data-step]:hover .box,.scene [data-step]:focus-visible .box{stroke:var(--accent)}
+.scene [data-step].on .box{stroke:var(--accent);stroke-width:3}
+.scene .says{min-height:3.6em}
+.wrap:has(.tiles) .frame{max-width:none}
+.frame a{display:block;background:none}
