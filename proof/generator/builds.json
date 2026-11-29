@@ -170,8 +170,8 @@
       "tile": "Salesforce routing and conversions",
       "readme": "crm/salesforce/README.md",
       "sentence": "Leads from the form get a stage, a campaign and an owner in Salesforce. No lead is blocked. Conversions go back to Google Ads.",
-      "graded_on": "37 test leads with an answer key: the right stage, reason, segment, channel, campaign and owner for each. Not run yet.",
-      "headline": null,
+      "graded_on": "Test leads with an answer key: the right stage, reason, segment, channel, campaign and owner for each.",
+      "headline": "35 of 35 test leads matched the answer key. 36 of 36 checks on three converted deals. 5 of 5 reports matched the raw data.",
       "recording": null,
       "links": [
         {
@@ -192,6 +192,13 @@
         }
       ],
       "scene": "routing-scene.html",
+      "image": {
+        "src": "img/salesforce-routing.webp",
+        "width": 1915,
+        "height": 695,
+        "alt": "The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, opportunities by UTM campaign, won revenue by campaign, and MQL response by queue.",
+        "caption": "The Roadwren funnel dashboard. Every report on it was checked against a query of the raw data. All leads are made up."
+      },
       "card_title": "Every lead gets an owner, and the sale goes back to Google Ads",
       "tools": "Salesforce Flow, Python",
       "summary": {
@@ -204,7 +211,7 @@
         "built": [
           "Every lead is saved. One that does not fit gets a stage and a reason.",
           "Two Flows set the stage, the campaign and the owner queue from fleet size.",
-          "A script writes the Google Ads upload file and checks every row."
+          "Converted deals keep the click ID and consent, and five reports are checked against the raw data."
         ],
         "choices": [
           "Fleet size, not employee count. The price is per vehicle.",

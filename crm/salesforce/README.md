@@ -10,7 +10,8 @@ Status: in progress. The Salesforce account is a free Developer Edition. Every l
 4. Three validation rules guard what a person does by hand. `Stage_Reason_Required` stops a move to Nurture or Disqualified without a reason. `MQL_Needs_Fleet_Size` stops a lead being released to MQL with no fleet size or below the floor. `Convert_Only_From_SQL` stops a conversion from any stage but SQL. None of them can stop a form lead. A custom permission, Bypass Lead Automation, is the off switch for the rules and the Flows during a bulk load.
 5. When a lead converts, the click IDs, UTM values and consent fields carry over to the opportunity.
 6. A third Flow waits one day after a lead becomes MQL. If the lead is still MQL, it ticks Response Overdue and sends an alert.
-7. A script writes the Google Ads conversion upload file for qualified leads and checks every row. It leaves out anyone without Ad User Data Consent.
+7. The route back to Google Ads is Google's Data Manager connector for Salesforce, which reads the Lead and Opportunity directly. Roadwren has no Google Ads account, so this build proves the side the connector reads: the click ID, email, consent, MQL date and value survive onto the deal.
+8. Five reports and a dashboard, Roadwren funnel, show the funnel. Each report was checked cell by cell against a query of the raw data.
 
 The rules come from [`docs/roadwren-brief.md`](../../docs/roadwren-brief.md). The fields are listed in [`fields.md`](fields.md).
 
@@ -117,7 +118,7 @@ Found: the import overwrites the person's details. D02 carries T02's email and a
 
 Limit: a repeat is matched on the exact email. The same person using a second address becomes a second lead.
 
-A Nurture lead who sends the form again is judged again by the first Flow, which watches Form Fill Count. A repeat only replaces a click ID or UTM value when the new form fill carries one. The upload dates the click from Latest Form Fill Date when there is one, and leaves out a conversion that happened before that click.
+A Nurture lead who sends the form again is judged again by the first Flow, which watches Form Fill Count. A repeat only replaces a click ID or UTM value when the new form fill carries one. When conversions go back to Google, Latest Form Fill Date is the click date to use when there is one, so a conversion is never dated before its click.
 
 ## The setup, saved as files
 
@@ -244,6 +245,49 @@ The rows that did not match on the first run, and what was done about each, go i
 
 The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.md).
 
+## Results at a glance
+
+Every number below is from a run, not a plan. The details for each part are under Results.
+
+| Part | What was tested | Result |
+|---|---|---|
+| G | The live form, six cases: consent accepted and rejected, a repeat, the bot trap, a free email twice, a recycled lead | 6 of 6, after one fix |
+| R | The integration sign-in: what it can and cannot read | 3 of 3, after one fix |
+| U | The response alert, live, with the wait set to 2 minutes | Lead left in MQL: flagged and emailed. Lead taken: neither |
+| H | 25 test leads against the answer key, seven fields each | 25 of 25 |
+| L | 10 edge case leads | 10 of 10 |
+| K | A lead edited by hand, four checks | 4 of 4 |
+| M | The same person imported twice, and a lead from an existing customer | No new lead. The customer's lead moved to Needs Review |
+| N | Saved Flow tests for Flow 1 | 11 of 11 |
+| I | Three leads walked to deals, every mapped field checked | 36 of 36, and the convert guard held |
+| S | Five reports against a query of the raw data | 5 of 5, every cell |
+
+## What broke
+
+Each of these was found by a test, not by reading the setup.
+
+| Found in | What happened | Fix |
+|---|---|---|
+| O, the first pull | The Lead's consent checkbox had a different API name than the plan, and the stage value Nurture was spelled Nuture in the account | Both fixed before any Flow was built |
+| U | The first test failed at the email: the label meant to hold the alert address held made-up text, not an address. The fault path caught it | Real address in the label. Flow 2 reads the same label, so it fixed both |
+| R | The integration user could read a field its permission set does not list. Its profile had every new field ticked by default, and a profile adds to a permission set | Field access taken off the profile by hand. Rule since: set who sees a field when it is created |
+| G | A lead arrived with a click ID and no consent. A browser that said yes before the site stored the time sent a yes with no time, and the code only sent consent with a time | A saved yes is sent with or without its time. Test 3 confirmed it |
+| H | The import wizard mapped the answer column, Expected Annual Value, by its name. Left mapped, it would have handed Salesforce the answer | Unmapped by hand. Later loads drop the answer columns from the file |
+| M | An import matched on email overwrote the lead's name with the file's | Left as found and written down. An import trusts the file |
+| I | An MQL lead with the alert timer waiting cannot be converted at all | None needed. A rep moves the lead to Working first, which cancels the timer |
+| S | The report editor previews only 20 records, and a row-level formula cannot read the Converted checkbox | Reports are read after Run. The conversion rate is a summary formula over a Converted column grouping |
+| S | Pulling the reports wrote the Salesforce username into the dashboard and folder files, in a public repo | `strip_queue_members.py` now removes it after every pull |
+
+## Limits
+
+- A free Developer Edition account, a few dozen made-up leads and one person. Nothing here shows how it holds up at volume or with real data.
+- No Google Ads account. The conversion path is proven up to the deal record the connector reads, not into Google.
+- The response alert counts 24 hours by the clock, weekends included. The brief says one business day.
+- Leads go to queues only. No round robin, and no second user has tested who can see what. Part V does that.
+- A repeat is matched on the exact email. The same person on a second address is a second lead.
+- Flow 2 and the alert Flow have no saved tests. The answer keys cover Flow 2, and the alert was tested live.
+- Some setup lives only in the account and is not in these files: the profile's field access, the integration user, the External Client App, the alert settings. A second account needs them set by hand.
+
 ## Results
 
 ### Part S: five reports match the data (Nov 29, 2026)
@@ -252,7 +296,7 @@ Opportunity field history is on, with Stage tracked. History starts from that da
 
 Dashboard "Roadwren funnel" in the Roadwren folder shows all five as charts.
 
-![Roadwren funnel dashboard](images/part-s-roadwren-funnel.png)
+The screenshot is [`images/part-s-roadwren-funnel.png`](images/part-s-roadwren-funnel.png).
 
 Five reports in the Roadwren folder, each run and compared cell by cell with [`count_leads.py`](count_leads.py), which counts the same thing straight from the data. All five match.
 
@@ -342,7 +386,7 @@ Run by hand on the live demo site against the practice account. Every lead here 
 | 5. A free email, sent twice | A gmail address, 50-199 then 200-499 | One lead, still New, reason Free email needs review, Needs Review Queue, Form Fill Count 2 |
 | 6. A recycled lead comes back | A 200-499 lead set to Nurture by hand, then the form sent again with the same fleet size | Back to MQL, reason cleared, Mid-market Queue, MQL Count 2, First MQL Date unchanged, Latest MQL Date new, Form Fill Count 3 |
 
-What broke: test 1 arrived with a click ID and both consent boxes unticked. The browser had accepted cookies before the site stored the time of the choice, so it sent a yes and no time, and the CRM code only sent consent when a time was present. That lead would never have reached the upload file. Fixed in pull request 74: a saved yes is sent with or without its time. Test 3 confirmed the fix.
+What broke: test 1 arrived with a click ID and both consent boxes unticked. The browser had accepted cookies before the site stored the time of the choice, so it sent a yes and no time, and the CRM code only sent consent when a time was present. That lead could never have gone back to Google Ads. Fixed in pull request 74: a saved yes is sent with or without its time. Test 3 confirmed the fix.
 
 What test 1 settled: Flow 1 sets Segment on a save made by the Integration user, who has no Edit on Segment.
 

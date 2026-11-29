@@ -708,26 +708,30 @@
       <div><dt>Built with</dt><dd>Salesforce Flow, Python</dd></div>
     </dl>
     <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">37 test leads with an answer key: the right stage, reason, segment, channel, campaign and owner for each. Not run yet.</p>
+      <p class="headline-label">Result</p>
+      <p class="headline-value">35 of 35 test leads matched the answer key. 36 of 36 checks on three converted deals. 5 of 5 reports matched the raw data.</p>
     </div>
+    <figure class="frame">
+      <img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, opportunities by UTM campaign, won revenue by campaign, and MQL response by queue.">
+      <figcaption>The Roadwren funnel dashboard. Every report on it was checked against a query of the raw data. All leads are made up.</figcaption>
+    </figure>
     <div class="cs-cols" data-stagger>
       <section><h2>The problem</h2><ul><li>A lead with the wrong owner, or no owner, waits.</li><li>Ad platforms only learn which clicks became real leads if someone sends that back.</li><li>Routing built by clicking is hard to review and easy to break.</li></ul></section>
-      <section><h2>What I built</h2><ul><li>Every lead is saved. One that does not fit gets a stage and a reason.</li><li>Two Flows set the stage, the campaign and the owner queue from fleet size.</li><li>A script writes the Google Ads upload file and checks every row.</li></ul></section>
+      <section><h2>What I built</h2><ul><li>Every lead is saved. One that does not fit gets a stage and a reason.</li><li>Two Flows set the stage, the campaign and the owner queue from fleet size.</li><li>Converted deals keep the click ID and consent, and five reports are checked against the raw data.</li></ul></section>
       <section><h2>Three choices</h2><ul><li>Fleet size, not employee count. The price is per vehicle.</li><li>No lead is ever blocked. A blocked web lead is never created, so nobody can review it.</li><li>The setup is saved as files, so a change shows up as a diff.</li></ul></section>
     </div>
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">
         <h2>How it works</h2>
         <p class="sub">One lead, from the form to Google Ads.</p>
-        <svg viewBox="0 0 1200 330" role="img" aria-label="A form submit is always saved as a Salesforce lead, is judged on fleet size and routed by two Flows, converts with its click ID kept, is written to a checked upload file, and reaches Google Ads.">
+        <svg viewBox="0 0 1200 330" role="img" aria-label="A form submit is always saved as a Salesforce lead, is judged on fleet size and routed by two Flows, converts with its click ID kept, and is checked in five reports against the raw data. Google's Salesforce connector reads the deal.">
           <g data-step="A visitor submits the form, with a click ID from the ad."><rect class="box" x="20" y="30" width="230" height="78" rx="4"/><text x="135" y="64">Form submit</text><text class="s" x="135" y="88">click ID, UTMs, consent</text></g>
           <g data-step="Nothing is blocked. Every lead is saved, even one that does not fit."><path class="wire" d="M250 69 H320"/><rect class="box" x="320" y="30" width="230" height="78" rx="4"/><text x="435" y="64">Nothing is blocked</text><text class="s" x="435" y="88">every lead is saved</text></g>
           <g data-step="The lead lands in Salesforce with its click ID attached."><path class="wire" d="M550 69 H620"/><rect class="box" x="620" y="30" width="230" height="78" rx="4"/><text x="735" y="64">Salesforce lead</text><text class="s" x="735" y="88">fleet size, click IDs, UTMs</text></g>
           <g data-step="Two Flows set the stage from fleet size, add the campaign and assign the owner."><path class="wire" d="M850 69 H920"/><rect class="box" x="920" y="30" width="260" height="78" rx="4"/><text x="1050" y="64">Flows route the lead</text><text class="s" x="1050" y="88">stage, campaign, owner</text></g>
           <g data-step="When the lead converts, the click ID carries over to the opportunity."><path class="wire" d="M1050 108 V222"/><rect class="box" x="920" y="222" width="260" height="78" rx="4"/><text x="1050" y="256">Lead converts</text><text class="s" x="1050" y="280">click ID kept on the opportunity</text></g>
-          <g data-step="A script writes the conversion upload file and rejects every bad row."><path class="wire" d="M920 261 H850"/><rect class="box" x="620" y="222" width="230" height="78" rx="4"/><text x="735" y="256">Upload file, checked</text><text class="s" x="735" y="280">bad rows rejected</text></g>
-          <g data-step="Google Ads learns which clicks became pipeline."><path class="wire" d="M620 261 H550"/><rect class="box end" x="320" y="222" width="230" height="78" rx="4"/><text x="435" y="256">Google Ads</text><text class="s" x="435" y="280">bidding learns from pipeline</text></g>
+          <g data-step="Five reports and a dashboard show the funnel, each one checked against the raw data."><path class="wire" d="M920 261 H850"/><rect class="box" x="620" y="222" width="230" height="78" rx="4"/><text x="735" y="256">Reports, checked</text><text class="s" x="735" y="280">every cell matches the data</text></g>
+          <g data-step="Google's Salesforce connector reads the deal and its click ID. Roadwren has no ad account, so this step is not connected."><path class="wire" d="M620 261 H550"/><rect class="box end" x="320" y="222" width="230" height="78" rx="4"/><text x="435" y="256">Google Ads</text><text class="s" x="435" y="280">via the connector, not connected</text></g>
         </svg>
         <p class="says" aria-hidden="true"></p>
       </div>
@@ -744,7 +748,8 @@
       <li>Three validation rules guard what a person does by hand. <code>Stage_Reason_Required</code> stops a move to Nurture or Disqualified without a reason. <code>MQL_Needs_Fleet_Size</code> stops a lead being released to MQL with no fleet size or below the floor. <code>Convert_Only_From_SQL</code> stops a conversion from any stage but SQL. None of them can stop a form lead. A custom permission, Bypass Lead Automation, is the off switch for the rules and the Flows during a bulk load.</li>
       <li>When a lead converts, the click IDs, UTM values and consent fields carry over to the opportunity.</li>
       <li>A third Flow waits one day after a lead becomes MQL. If the lead is still MQL, it ticks Response Overdue and sends an alert.</li>
-      <li>A script writes the Google Ads conversion upload file for qualified leads and checks every row. It leaves out anyone without Ad User Data Consent.</li>
+      <li>The route back to Google Ads is Google's Data Manager connector for Salesforce, which reads the Lead and Opportunity directly. Roadwren has no Google Ads account, so this build proves the side the connector reads: the click ID, email, consent, MQL date and value survive onto the deal.</li>
+      <li>Five reports and a dashboard, Roadwren funnel, show the funnel. Each report was checked cell by cell against a query of the raw data.</li>
       </ol>
       <p>The rules come from <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/roadwren-brief.md"><code>docs/roadwren-brief.md</code></a>. The fields are listed in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/fields.md"><code>fields.md</code></a>.</p>
       <h2>The rules</h2>
@@ -1059,7 +1064,7 @@
       <p>Run in Part M on Nov 29, 2026: D01 and D02 loaded as an upsert matched on Email, the same operation the Data Import Wizard's &quot;Add new and update existing records&quot; runs. Neither made a new lead. Each updated the lead it matched, and the stage, owner and value stayed where they were, because the fleet size did not change and Flow 1's JudgeStage only judges again when it does. So both rows now expect &quot;updated&quot; with the results of the row they repeat. A repeat with a different fleet size is not tested and stays &quot;not confirmed&quot;.</p>
       <p>Found: the import overwrites the person's details. D02 carries T02's email and a different name, and the lead's name became Joan Pruitt. An import matched on email trusts the file over the record. Form Fill Count does not move on an import either. Only the site counts a repeat.</p>
       <p>Limit: a repeat is matched on the exact email. The same person using a second address becomes a second lead.</p>
-      <p>A Nurture lead who sends the form again is judged again by the first Flow, which watches Form Fill Count. A repeat only replaces a click ID or UTM value when the new form fill carries one. The upload dates the click from Latest Form Fill Date when there is one, and leaves out a conversion that happened before that click.</p>
+      <p>A Nurture lead who sends the form again is judged again by the first Flow, which watches Form Fill Count. A repeat only replaces a click ID or UTM value when the new form fill carries one. When conversions go back to Google, Latest Form Fill Date is the click date to use when there is one, so a conversion is never dated before its click.</p>
       <h2>The setup, saved as files</h2>
       <p>Fields, the validation rule, both Flows, their tests, the queues and the lead field mapping are pulled out of Salesforce as files with the Salesforce CLI, so the build can be read and compared without logging in.</p>
       <p>One-time setup on Windows:</p>
@@ -1225,7 +1230,188 @@
       <li>The Salesforce setup is saved as files with the Salesforce CLI, not as screenshots. A reviewer can read the Flow and the rules, and a change shows up as a diff.</li>
       </ul>
       <p>The full list, one line each, is in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md"><code>docs/decisions.md</code></a>.</p>
+      <h2>Results at a glance</h2>
+      <p>Every number below is from a run, not a plan. The details for each part are under Results.</p>
+      <div class="tw"><table>
+      <thead>
+      <tr>
+      <th>Part</th>
+      <th>What was tested</th>
+      <th>Result</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>G</td>
+      <td>The live form, six cases: consent accepted and rejected, a repeat, the bot trap, a free email twice, a recycled lead</td>
+      <td>6 of 6, after one fix</td>
+      </tr>
+      <tr>
+      <td>R</td>
+      <td>The integration sign-in: what it can and cannot read</td>
+      <td>3 of 3, after one fix</td>
+      </tr>
+      <tr>
+      <td>U</td>
+      <td>The response alert, live, with the wait set to 2 minutes</td>
+      <td>Lead left in MQL: flagged and emailed. Lead taken: neither</td>
+      </tr>
+      <tr>
+      <td>H</td>
+      <td>25 test leads against the answer key, seven fields each</td>
+      <td>25 of 25</td>
+      </tr>
+      <tr>
+      <td>L</td>
+      <td>10 edge case leads</td>
+      <td>10 of 10</td>
+      </tr>
+      <tr>
+      <td>K</td>
+      <td>A lead edited by hand, four checks</td>
+      <td>4 of 4</td>
+      </tr>
+      <tr>
+      <td>M</td>
+      <td>The same person imported twice, and a lead from an existing customer</td>
+      <td>No new lead. The customer's lead moved to Needs Review</td>
+      </tr>
+      <tr>
+      <td>N</td>
+      <td>Saved Flow tests for Flow 1</td>
+      <td>11 of 11</td>
+      </tr>
+      <tr>
+      <td>I</td>
+      <td>Three leads walked to deals, every mapped field checked</td>
+      <td>36 of 36, and the convert guard held</td>
+      </tr>
+      <tr>
+      <td>S</td>
+      <td>Five reports against a query of the raw data</td>
+      <td>5 of 5, every cell</td>
+      </tr>
+      </tbody>
+      </table></div>
+      <h2>What broke</h2>
+      <p>Each of these was found by a test, not by reading the setup.</p>
+      <div class="tw"><table>
+      <thead>
+      <tr>
+      <th>Found in</th>
+      <th>What happened</th>
+      <th>Fix</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>O, the first pull</td>
+      <td>The Lead's consent checkbox had a different API name than the plan, and the stage value Nurture was spelled Nuture in the account</td>
+      <td>Both fixed before any Flow was built</td>
+      </tr>
+      <tr>
+      <td>U</td>
+      <td>The first test failed at the email: the label meant to hold the alert address held made-up text, not an address. The fault path caught it</td>
+      <td>Real address in the label. Flow 2 reads the same label, so it fixed both</td>
+      </tr>
+      <tr>
+      <td>R</td>
+      <td>The integration user could read a field its permission set does not list. Its profile had every new field ticked by default, and a profile adds to a permission set</td>
+      <td>Field access taken off the profile by hand. Rule since: set who sees a field when it is created</td>
+      </tr>
+      <tr>
+      <td>G</td>
+      <td>A lead arrived with a click ID and no consent. A browser that said yes before the site stored the time sent a yes with no time, and the code only sent consent with a time</td>
+      <td>A saved yes is sent with or without its time. Test 3 confirmed it</td>
+      </tr>
+      <tr>
+      <td>H</td>
+      <td>The import wizard mapped the answer column, Expected Annual Value, by its name. Left mapped, it would have handed Salesforce the answer</td>
+      <td>Unmapped by hand. Later loads drop the answer columns from the file</td>
+      </tr>
+      <tr>
+      <td>M</td>
+      <td>An import matched on email overwrote the lead's name with the file's</td>
+      <td>Left as found and written down. An import trusts the file</td>
+      </tr>
+      <tr>
+      <td>I</td>
+      <td>An MQL lead with the alert timer waiting cannot be converted at all</td>
+      <td>None needed. A rep moves the lead to Working first, which cancels the timer</td>
+      </tr>
+      <tr>
+      <td>S</td>
+      <td>The report editor previews only 20 records, and a row-level formula cannot read the Converted checkbox</td>
+      <td>Reports are read after Run. The conversion rate is a summary formula over a Converted column grouping</td>
+      </tr>
+      <tr>
+      <td>S</td>
+      <td>Pulling the reports wrote the Salesforce username into the dashboard and folder files, in a public repo</td>
+      <td><code>strip_queue_members.py</code> now removes it after every pull</td>
+      </tr>
+      </tbody>
+      </table></div>
+      <h2>Limits</h2>
+      <ul>
+      <li>A free Developer Edition account, a few dozen made-up leads and one person. Nothing here shows how it holds up at volume or with real data.</li>
+      <li>No Google Ads account. The conversion path is proven up to the deal record the connector reads, not into Google.</li>
+      <li>The response alert counts 24 hours by the clock, weekends included. The brief says one business day.</li>
+      <li>Leads go to queues only. No round robin, and no second user has tested who can see what. Part V does that.</li>
+      <li>A repeat is matched on the exact email. The same person on a second address is a second lead.</li>
+      <li>Flow 2 and the alert Flow have no saved tests. The answer keys cover Flow 2, and the alert was tested live.</li>
+      <li>Some setup lives only in the account and is not in these files: the profile's field access, the integration user, the External Client App, the alert settings. A second account needs them set by hand.</li>
+      </ul>
       <h2>Results</h2>
+      <h3>Part S: five reports match the data (Nov 29, 2026)</h3>
+      <p>Opportunity field history is on, with Stage tracked. History starts from that day.</p>
+      <p>Dashboard &quot;Roadwren funnel&quot; in the Roadwren folder shows all five as charts.</p>
+      <p>The screenshot is <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/images/part-s-roadwren-funnel.png"><code>images/part-s-roadwren-funnel.png</code></a>.</p>
+      <p>Five reports in the Roadwren folder, each run and compared cell by cell with <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/count_leads.py"><code>count_leads.py</code></a>, which counts the same thing straight from the data. All five match.</p>
+      <div class="tw"><table>
+      <thead>
+      <tr>
+      <th>Report</th>
+      <th>Built as</th>
+      <th>Result</th>
+      <th>Check</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Leads by stage and source</td>
+      <td>Leads, rows Lifecycle Stage, columns Lead Source</td>
+      <td>36 leads. MQL 20, New 10, SQL 3, Nurture 2, Working 1. Paid Search 19 of 36</td>
+      <td><code>count_leads.py</code></td>
+      </tr>
+      <tr>
+      <td>Lead to opp conversion by segment</td>
+      <td>Leads, rows Segment, columns Converted, summary formula</td>
+      <td>3 of 36 converted (8.3%), all Mid-Market (3 of 18, 16.7%). 4 leads have no segment</td>
+      <td><code>--segment</code></td>
+      </tr>
+      <tr>
+      <td>Opportunities by UTM source and campaign</td>
+      <td>Opportunities, rows UTM Source then UTM Campaign, Amount summed</td>
+      <td>3 deals, $102,600, all utm_source google</td>
+      <td><code>--opps</code></td>
+      </tr>
+      <tr>
+      <td>Won revenue by campaign</td>
+      <td>Campaigns with Opportunities, Closed Won, rows Campaign Name</td>
+      <td>2 won deals, $57,000: brand_search $45,600, maintenance_alerts $11,400</td>
+      <td><code>--won</code></td>
+      </tr>
+      <tr>
+      <td>MQL response by queue</td>
+      <td>Leads at MQL, rows Lead Owner, columns Response Overdue, summary formula</td>
+      <td>20 MQL leads, 0 overdue on the day of loading: the Part U timers had not reached a day yet</td>
+      <td><code>--response</code></td>
+      </tr>
+      </tbody>
+      </table></div>
+      <p>The conversion rate is a summary formula, <code>RowCount / PARENTGROUPVAL(RowCount, Lead.Segment__c, COLUMN_GRAND_SUMMARY)</code>, shown under the converted column. A row-level formula cannot read the Converted checkbox (&quot;Source field Converted is invalid or not supported&quot;), so the column grouping does the counting.</p>
+      <p>Won revenue by campaign works because conversion filled Primary Campaign Source (Part I). The report type filters campaigns on Start Date, which defaults to the current quarter; it must be All Time.</p>
+      <p>The editor's preview stops at 20 records. The first look at the first report showed 20 and no New row. Run the report before reading any number off it.</p>
       <h3>Part I: three leads walked to deals (Nov 29, 2026)</h3>
       <p>36 of 36 checks passed on the three deals, and the guard held.</p>
       <p><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/walk_leads.py"><code>walk_leads.py</code></a> did what a rep does, through the API: took each lead from its queue (Working), qualified it (SQL), converted it, and gave the deal an Amount. Ava Lindqvist and Mei Tanaka closed won, Amara Bello stayed open. Flow 1 stamped First Response Date and SQL Date on each. Every field the lead field mapping should carry arrived on the deal: click ID, the UTM values, Lead Email, consent, Fleet Size, Segment, Expected Annual Value and First MQL Date. Primary Campaign Source was filled from the lead's campaign on all three.</p>
@@ -1327,7 +1513,7 @@
       </tr>
       </tbody>
       </table></div>
-      <p>What broke: test 1 arrived with a click ID and both consent boxes unticked. The browser had accepted cookies before the site stored the time of the choice, so it sent a yes and no time, and the CRM code only sent consent when a time was present. That lead would never have reached the upload file. Fixed in pull request 74: a saved yes is sent with or without its time. Test 3 confirmed the fix.</p>
+      <p>What broke: test 1 arrived with a click ID and both consent boxes unticked. The browser had accepted cookies before the site stored the time of the choice, so it sent a yes and no time, and the CRM code only sent consent when a time was present. That lead could never have gone back to Google Ads. Fixed in pull request 74: a saved yes is sent with or without its time. Test 3 confirmed the fix.</p>
       <p>What test 1 settled: Flow 1 sets Segment on a save made by the Integration user, who has no Edit on Segment.</p>
       <p>Test 6 needed one more case in Flow 1's JudgeStage formula: Form Fill Count changed and the stage is Nurture. Changed in Setup on Nov 28 and pulled into this repo the same day. A rate limit on sends per address was left out by choice: the trap field and the timer are enough for a demo site.</p>
       <p>Not tested: two open leads with one email.</p>
