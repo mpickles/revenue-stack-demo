@@ -1201,7 +1201,12 @@
       </ul>
       <p>The full list, one line each, is in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md"><code>docs/decisions.md</code></a>.</p>
       <h2>Results</h2>
-      <p>The answer key runs (Parts H and L) have not been done yet. Added once they are: how many leads matched each key and what broke.</p>
+      <p>The answer key run for Part L has not been done yet. Added once it is: how many leads matched the key and what broke.</p>
+      <h3>Part H: the answer key, 25 test leads (Nov 29, 2026)</h3>
+      <p>25 test leads loaded, 25 matched the key.</p>
+      <p>Loaded from <code>test_leads.csv</code> with the Data Import Wizard, Add new records, matched on Email, with &quot;Trigger workflow rules and processes&quot; ticked and the <code>test_id</code> and <code>expected_</code> columns left unmapped. 25 processed, 0 failed. Graded by <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/grade_leads.py"><code>grade_leads.py</code></a>, which reads each lead and its campaigns through the Salesforce CLI and compares Lifecycle Stage, Stage Reason, Segment, Expected Annual Value, Lead Source, owner queue and campaign with the key. All seven matched on every lead on the first run, the three fleet bands no live test had touched included: 1-19, 200-499 and 1,000+.</p>
+      <p>Caught before the load: the wizard mapped <code>expected_annual_value</code> to Expected Annual Value on its own, by matching the name. Left mapped, it would have handed Salesforce the answer before Flow 1 ran. It was unmapped by hand.</p>
+      <p>What this run does not cover: the site form. An import writes the lead directly, so it skips the form, the cookie banner and the bot checks. Part G covers those.</p>
       <h3>Part G: the form to Salesforce, six live tests (Nov 28, 2026)</h3>
       <p>Run by hand on the live demo site against the practice account. Every lead here is made up. 6 of 6 passed, after one fix.</p>
       <div class="tw"><table>

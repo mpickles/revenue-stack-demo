@@ -235,7 +235,17 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 ## Results
 
-The answer key runs (Parts H and L) have not been done yet. Added once they are: how many leads matched each key and what broke.
+The answer key run for Part L has not been done yet. Added once it is: how many leads matched the key and what broke.
+
+### Part H: the answer key, 25 test leads (Nov 29, 2026)
+
+25 test leads loaded, 25 matched the key.
+
+Loaded from `test_leads.csv` with the Data Import Wizard, Add new records, matched on Email, with "Trigger workflow rules and processes" ticked and the `test_id` and `expected_` columns left unmapped. 25 processed, 0 failed. Graded by [`grade_leads.py`](grade_leads.py), which reads each lead and its campaigns through the Salesforce CLI and compares Lifecycle Stage, Stage Reason, Segment, Expected Annual Value, Lead Source, owner queue and campaign with the key. All seven matched on every lead on the first run, the three fleet bands no live test had touched included: 1-19, 200-499 and 1,000+.
+
+Caught before the load: the wizard mapped `expected_annual_value` to Expected Annual Value on its own, by matching the name. Left mapped, it would have handed Salesforce the answer before Flow 1 ran. It was unmapped by hand.
+
+What this run does not cover: the site form. An import writes the lead directly, so it skips the form, the cookie banner and the bot checks. Part G covers those.
 
 ### Part G: the form to Salesforce, six live tests (Nov 28, 2026)
 
