@@ -246,6 +246,18 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 ## Results
 
+### Part I: three leads walked to deals (Nov 29, 2026)
+
+36 of 36 checks passed on the three deals, and the guard held.
+
+[`walk_leads.py`](walk_leads.py) did what a rep does, through the API: took each lead from its queue (Working), qualified it (SQL), converted it, and gave the deal an Amount. Ava Lindqvist and Mei Tanaka closed won, Amara Bello stayed open. Flow 1 stamped First Response Date and SQL Date on each. Every field the lead field mapping should carry arrived on the deal: click ID, the UTM values, Lead Email, consent, Fleet Size, Segment, Expected Annual Value and First MQL Date. Primary Campaign Source was filled from the lead's campaign on all three.
+
+The guard, `Convert_Only_From_SQL`, was built by hand. Converting Hana Kobayashi at Working was refused with "Move the lead to SQL before converting it." Require Validation for Converted Leads was already ticked in Lead Settings.
+
+Found: an MQL lead cannot be converted at all while the Part U overdue timer is pending on it. Salesforce says "Unable to convert lead that is in use by workflow" before any rule runs. Moving the lead to Working cancels the timer, which is what a rep does first anyway.
+
+The route for these conversions to Google is the Data Manager Salesforce connector, which reads the Lead and Opportunity objects on a schedule. Roadwren has no Google Ads account to connect, so this part proves the side the connector reads.
+
 ### Part M: repeat leads and an existing customer (Nov 29, 2026)
 
 The duplicate rule was already Allow with Report, as pulled into this repo. Run 1, the form sent twice, is Part G test 3.
