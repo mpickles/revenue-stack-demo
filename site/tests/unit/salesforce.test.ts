@@ -123,6 +123,15 @@ describe("toSalesforceFields", () => {
     expect(fields.Ad_Consent_Timestamp__c).toBe("2026-11-23T18:04:05.000Z");
   });
 
+  it("sends a saved yes with no saved time as true, and leaves the time out", () => {
+    const fields = toSalesforceFields(
+      lead({ ad_user_data_consent: true, ad_personalization_consent: true, ad_consent_timestamp: "" }),
+    );
+    expect(fields.Ad_User_Data_Consent__c).toBe(true);
+    expect(fields.Ad_Personalization_Consent__c).toBe(true);
+    expect(fields).not.toHaveProperty("Ad_Consent_Timestamp__c");
+  });
+
   it("leaves the consent fields out when the visitor made no choice", () => {
     const fields = toSalesforceFields(lead());
     expect(fields).not.toHaveProperty("Ad_User_Data_Consent__c");

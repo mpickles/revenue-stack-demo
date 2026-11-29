@@ -39,9 +39,17 @@ const OPTIONAL_FIELDS = {
 
 type FieldValue = string | number | boolean;
 
+// A visitor made a choice when its time is stored, or when a value is true: a
+// browser that accepted before the time was recorded sends true and no time
+// (docs/decisions.md). False with no time is a visitor who never chose.
+export function madeConsentChoice(lead: Lead): boolean {
+  return Boolean(lead.ad_consent_timestamp) || lead.ad_user_data_consent || lead.ad_personalization_consent;
+}
+
 // What the form sends, as Lead fields. An empty click ID or UTM value is left
 // out, so a repeat form fill never blanks one that is already stored. The
-// three consent values go together, and only when the visitor made a choice.
+// consent values go only when the visitor made a choice. The time goes with
+// them when there is one.
 export function toSalesforceFields(lead: Lead): Record<string, FieldValue> {
   const fields: Record<string, FieldValue> = {
     FirstName: lead.first_name,
@@ -54,10 +62,10 @@ export function toSalesforceFields(lead: Lead): Record<string, FieldValue> {
     const value = (lead as Record<string, unknown>)[name];
     if (typeof value === "string" && value) fields[field] = value;
   }
-  if (lead.ad_consent_timestamp) {
+  if (madeConsentChoice(lead)) {
     fields.Ad_User_Data_Consent__c = lead.ad_user_data_consent;
     fields.Ad_Personalization_Consent__c = lead.ad_personalization_consent;
-    fields.Ad_Consent_Timestamp__c = lead.ad_consent_timestamp;
+    if (lead.ad_consent_timestamp) fields.Ad_Consent_Timestamp__c = lead.ad_consent_timestamp;
   }
   return fields;
 }

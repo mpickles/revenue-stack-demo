@@ -1,5 +1,6 @@
 import { HIDDEN_FIELD_NAMES } from "./hiddenFields";
 import type { Lead } from "./leadSchema";
+import { madeConsentChoice } from "./salesforce";
 
 const UPSERT_URL = "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert";
 
@@ -21,10 +22,11 @@ export function toHubSpotProperties(lead: Lead): Record<string, string> {
   }
   // The three consent values are written together, and only when the visitor
   // made a choice. A lead with no choice leaves the stored consent alone.
-  if (lead.ad_consent_timestamp) {
+  // A choice saved before its time was recorded sends true and no time.
+  if (madeConsentChoice(lead)) {
     properties.ad_user_data_consent = String(lead.ad_user_data_consent);
     properties.ad_personalization_consent = String(lead.ad_personalization_consent);
-    properties.ad_consent_timestamp = lead.ad_consent_timestamp;
+    if (lead.ad_consent_timestamp) properties.ad_consent_timestamp = lead.ad_consent_timestamp;
   }
   return properties;
 }
