@@ -246,6 +246,14 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 ## Results
 
+### Part S: first report matches the data (Nov 29, 2026)
+
+Opportunity field history is on, with Stage tracked. History starts from that day.
+
+Report "Leads by stage and source" in the Roadwren folder: Leads, All time, rows Lifecycle Stage, columns Lead Source. Run, it shows 36 leads, and all 40 cells and both totals match [`count_leads.py`](count_leads.py), which counts the same grid straight from the data. MQL 20, New 10, SQL 3, Nurture 2, Working 1. Paid Search is 19 of the 36. Converted leads are counted, as a Leads report counts them.
+
+The editor's preview stops at 20 records. The first look showed 20 and no New row. Run the report before reading any number off it.
+
 ### Part I: three leads walked to deals (Nov 29, 2026)
 
 36 of 36 checks passed on the three deals, and the guard held.
