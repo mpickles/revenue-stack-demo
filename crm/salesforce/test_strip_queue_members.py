@@ -1,6 +1,6 @@
 import unittest
 
-from strip_queue_members import strip, strip_dashboard
+from strip_queue_members import strip, strip_dashboard, strip_folder
 
 WITH_MEMBERS = """<?xml version="1.0" encoding="UTF-8"?>
 <Queue xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -61,6 +61,21 @@ class StripDashboardUser(unittest.TestCase):
     def test_running_twice_changes_nothing_more(self):
         once = strip_dashboard(self.DASH)
         self.assertEqual(strip_dashboard(once), once)
+
+
+
+class StripFolderShares(unittest.TestCase):
+    FOLDER = ("<ReportFolder>\n    <folderShares>\n        <accessLevel>Manage</accessLevel>\n"
+              "        <sharedTo>someone@example.com</sharedTo>\n        <sharedToType>User</sharedToType>\n"
+              "    </folderShares>\n    <folderShares>\n        <accessLevel>View</accessLevel>\n"
+              "        <sharedTo>AllInternalUsers</sharedTo>\n        <sharedToType>Organization</sharedToType>\n"
+              "    </folderShares>\n    <name>Roadwren</name>\n</ReportFolder>\n")
+
+    def test_user_share_removed_other_shares_kept(self):
+        out = strip_folder(self.FOLDER)
+        self.assertNotIn("@", out)
+        self.assertIn("<sharedToType>Organization</sharedToType>", out)
+        self.assertIn("<name>Roadwren</name>", out)
 
 
 if __name__ == "__main__":
