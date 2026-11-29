@@ -34,6 +34,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_FILE = HERE / "test_leads.csv"
 DEFAULT_ORG = "roadwren-dev"
+# Leads from either key file are expected in the account. Part L loads its
+# file on top of Part H's, so neither counts as a stray when grading the other.
+KEY_FILES = [HERE / "test_leads.csv", HERE / "test_leads_edge_cases.csv"]
 
 # Key column -> (label to print, Salesforce field in the query reply).
 CHECKS = [
@@ -166,13 +169,17 @@ def main(argv):
             print(f"{row['test_id']} {email}: ok")
 
     key_emails = {r["email"].strip().lower() for r in rows}
+    for other in KEY_FILES:
+        if other.exists():
+            with open(other, newline="", encoding="utf-8") as handle:
+                key_emails |= {r["email"].strip().lower() for r in csv.DictReader(handle)}
     extra = [l for l in all_leads if (l.get("Email") or "").lower() not in key_emails]
     print()
     if skipped:
         print(f"Skipped {len(skipped)} row(s) not expected to be created: "
               + ", ".join(r["test_id"] for r in skipped))
     if extra:
-        print(f"{len(extra)} lead(s) in Salesforce are not in this key. Delete them before grading.")
+        print(f"{len(extra)} lead(s) in Salesforce are in neither key file. Delete them before grading.")
     print(f"{len(graded)} test leads loaded, {matched} matched the key.")
     return 0 if matched == len(graded) and not extra else 1
 
