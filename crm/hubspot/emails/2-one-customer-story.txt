@@ -1,0 +1,16 @@
+Internal name: Nurture 2 - one customer story
+Subject: How a 14-van plumber kept the same habits at 40
+Preview text: A short story from a made-up customer.
+Sends: about 30 days after email 1 (3 minutes in the test run)
+
+Hi {{ contact.firstname }},
+
+Northfield Plumbing ran 14 vans off a whiteboard and a group text. It worked until they hired their 20th tech. Then two vans showed up at the same job and one sat in a lot all morning.
+
+They moved the whiteboard into Roadwren in an afternoon. Now dispatch sees every van on one map, and maintenance alerts go to the shop before a light comes on.
+
+The point is not the software. It is that the whiteboard broke at about 20 vans, which is the size where most fleets start looking.
+
+(Northfield Plumbing is made up. Roadwren is a demo company.)
+
+The Roadwren team

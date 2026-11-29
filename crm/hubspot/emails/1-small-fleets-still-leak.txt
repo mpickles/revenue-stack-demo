@@ -1,0 +1,18 @@
+Internal name: Nurture 1 - small fleets still leak
+Subject: Where a 10-truck fleet loses money
+Preview text: Three leaks that do not need a big fleet to hurt.
+Sends: at once, when the contact enrolls
+
+Hi {{ contact.firstname }},
+
+Thanks for asking about Roadwren. Our sales team works with fleets of 20 vehicles and up, so nobody will call you. But small fleets still lose money in the same three places big ones do:
+
+1. Idle time. An engine running in a parking lot burns fuel and moves nothing.
+2. A missed oil change that turns into a tow.
+3. Not knowing which job a van is on when a customer calls.
+
+You can fix the first two with a shared calendar and a habit of checking odometers every Friday. No software needed.
+
+When the fleet grows, the habits stop scaling. That is where we come in.
+
+The Roadwren team

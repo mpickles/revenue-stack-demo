@@ -1,0 +1,14 @@
+Internal name: Nurture 3 - reply when you grow
+Subject: Is the fleet bigger yet?
+Preview text: One question, and you can answer with a number.
+Sends: about 60 days after email 2 (3 minutes in the test run)
+
+Hi {{ contact.firstname }},
+
+One question: how many vehicles do you run now?
+
+If it is 20 or more, reply with the number, or book a demo at https://roadwren-demo.vercel.app/demo and a person will get back to you within a day.
+
+If it is still under 20, no reply needed. This is the last email in this series.
+
+The Roadwren team
