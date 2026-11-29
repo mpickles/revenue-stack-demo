@@ -246,6 +246,30 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 ## Results
 
+### Part S: five reports match the data (Nov 29, 2026)
+
+Opportunity field history is on, with Stage tracked. History starts from that day.
+
+Dashboard "Roadwren funnel" in the Roadwren folder shows all five as charts.
+
+![Roadwren funnel dashboard](images/part-s-roadwren-funnel.png)
+
+Five reports in the Roadwren folder, each run and compared cell by cell with [`count_leads.py`](count_leads.py), which counts the same thing straight from the data. All five match.
+
+| Report | Built as | Result | Check |
+|---|---|---|---|
+| Leads by stage and source | Leads, rows Lifecycle Stage, columns Lead Source | 36 leads. MQL 20, New 10, SQL 3, Nurture 2, Working 1. Paid Search 19 of 36 | `count_leads.py` |
+| Lead to opp conversion by segment | Leads, rows Segment, columns Converted, summary formula | 3 of 36 converted (8.3%), all Mid-Market (3 of 18, 16.7%). 4 leads have no segment | `--segment` |
+| Opportunities by UTM source and campaign | Opportunities, rows UTM Source then UTM Campaign, Amount summed | 3 deals, $102,600, all utm_source google | `--opps` |
+| Won revenue by campaign | Campaigns with Opportunities, Closed Won, rows Campaign Name | 2 won deals, $57,000: brand_search $45,600, maintenance_alerts $11,400 | `--won` |
+| MQL response by queue | Leads at MQL, rows Lead Owner, columns Response Overdue, summary formula | 20 MQL leads, 0 overdue on the day of loading: the Part U timers had not reached a day yet | `--response` |
+
+The conversion rate is a summary formula, `RowCount / PARENTGROUPVAL(RowCount, Lead.Segment__c, COLUMN_GRAND_SUMMARY)`, shown under the converted column. A row-level formula cannot read the Converted checkbox ("Source field Converted is invalid or not supported"), so the column grouping does the counting.
+
+Won revenue by campaign works because conversion filled Primary Campaign Source (Part I). The report type filters campaigns on Start Date, which defaults to the current quarter; it must be All Time.
+
+The editor's preview stops at 20 records. The first look at the first report showed 20 and no New row. Run the report before reading any number off it.
+
 ### Part I: three leads walked to deals (Nov 29, 2026)
 
 36 of 36 checks passed on the three deals, and the guard held.
