@@ -1,6 +1,6 @@
 import unittest
 
-from count_leads import BLANK, conversion, grid, table
+from count_leads import BLANK, conversion, grid, opportunities, table
 
 
 class GridTest(unittest.TestCase):
@@ -33,6 +33,19 @@ class ConversionTest(unittest.TestCase):
         self.assertIn("10.0%", next(l for l in out if l.startswith("Mid-Market")))
         self.assertTrue(next(l for l in out if l.startswith(BLANK)).rstrip().endswith("0.0%"))
         self.assertTrue(out[-1].rstrip().endswith("8.3%"))
+
+
+class OpportunitiesTest(unittest.TestCase):
+    def test_amounts_and_blank_campaign(self):
+        rows = [
+            {"UTM_Source__c": "google", "UTM_Campaign__c": "brand", "expr0": 2, "expr1": 57000},
+            {"UTM_Source__c": None, "UTM_Campaign__c": None, "expr0": 1, "expr1": None},
+        ]
+        out = opportunities(rows).splitlines()
+        self.assertIn("$57,000", next(l for l in out if l.startswith("google")))
+        self.assertTrue(next(l for l in out if l.startswith(BLANK)).rstrip().endswith("$0"))
+        self.assertTrue(out[-1].rstrip().endswith("$57,000"))
+        self.assertIn(" 3 ", out[-1])
 
 
 if __name__ == "__main__":

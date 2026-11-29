@@ -12,6 +12,10 @@ Segment.
 
     python crm/salesforce/count_leads.py
     python crm/salesforce/count_leads.py --segment
+    python crm/salesforce/count_leads.py --opps
+
+With --opps it checks the third report, "Opportunities and amount by UTM source
+and campaign": deals and summed Amount per UTM Source and UTM Campaign.
     python crm/salesforce/count_leads.py --org roadwren-dev
 
 Reads only. Standard library only. Uses the Salesforce CLI sign-in from Part O.
@@ -66,8 +70,27 @@ def conversion(rows):
     return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(line, widths)) for line in lines)
 
 
+def opportunities(rows):
+    """Turn GROUP BY UTM source and campaign rows into lines of source, campaign, deals, amount."""
+    lines = [["UTM Source", "UTM Campaign", "Deals", "Amount"]]
+    deals = amount = 0
+    for row in sorted(rows, key=lambda r: ((r.get("UTM_Source__c") or BLANK), (r.get("UTM_Campaign__c") or BLANK))):
+        n, total = row["expr0"], row["expr1"] or 0
+        deals, amount = deals + n, amount + total
+        lines.append([row.get("UTM_Source__c") or BLANK, row.get("UTM_Campaign__c") or BLANK,
+                      str(n), f"${total:,.0f}"])
+    lines.append(["Total", "", str(deals), f"${amount:,.0f}"])
+    widths = [max(len(line[i]) for line in lines) for i in range(4)]
+    return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(line, widths)) for line in lines)
+
+
 def main(argv):
     org = argv[argv.index("--org") + 1] if "--org" in argv else DEFAULT_ORG
+    if "--opps" in argv:
+        rows = query("SELECT UTM_Source__c, UTM_Campaign__c, COUNT(Id), SUM(Amount) FROM Opportunity "
+                     "GROUP BY UTM_Source__c, UTM_Campaign__c", org)
+        print(opportunities(rows))
+        return
     if "--segment" in argv:
         rows = query("SELECT Segment__c, IsConverted, COUNT(Id) FROM Lead "
                      "GROUP BY Segment__c, IsConverted", org)
