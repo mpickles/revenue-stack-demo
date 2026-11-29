@@ -18,7 +18,7 @@ Last, it reads each new opportunity and checks the fields the lead field
 mapping should have carried over, and Primary Campaign Source.
 
 It changes records in Salesforce: three test leads become deals. Run it once.
-It stops if a lead is already converted.
+Safe to run again: a lead already at SQL or already converted picks up where it stopped.
 
     python crm/salesforce/walk_leads.py
     python crm/salesforce/walk_leads.py --org roadwren-dev
@@ -113,7 +113,7 @@ System.debug('WALK_RESULT|' + r.isSuccess() + '|' + (r.isSuccess() ? (String) r.
         Path(path).unlink(missing_ok=True)
     logs = (reply.get("result") or {}).get("logs", "")
     for line in logs.splitlines():
-        if "WALK_RESULT|" in line:
+        if "USER_DEBUG" in line and "WALK_RESULT|" in line:
             ok, _, detail = line.split("WALK_RESULT|", 1)[1].partition("|")
             return ok == "true", detail.strip()
     return False, "no result in the Apex log: " + str(reply.get("message", ""))
@@ -137,24 +137,29 @@ def main(argv):
         start = lead(email, org)
         print(f"\n{start['Name']} ({email})")
         if start["IsConverted"]:
-            sys.exit("  Already converted. This script runs once. Stopping.")
-        tally(check("starts as MQL", start["Lifecycle_Stage__c"] == "MQL", start["Lifecycle_Stage__c"]))
-
-        error = update("Lead", start["Id"], f"OwnerId='{me}' Lifecycle_Stage__c='Working'", org)
-        now = lead(email, org)
-        tally(check("taken: Working, owned by you", not error and now["Lifecycle_Stage__c"] == "Working"
-                    and now["Owner"]["Name"] != start["Owner"]["Name"], error or now["Owner"]["Name"]))
-        tally(check("First Response Date filled", bool(now["First_Response_Date__c"]), now["First_Response_Date__c"]))
-
-        error = update("Lead", start["Id"], "Lifecycle_Stage__c='SQL'", org)
-        now = lead(email, org)
-        tally(check("qualified: SQL", not error and now["Lifecycle_Stage__c"] == "SQL", error or ""))
-        tally(check("SQL Date filled", bool(now["SQL_Date__c"]), now["SQL_Date__c"]))
-
-        ok, detail = convert(start["Id"], org)
-        tally(check("converted to a deal", ok, detail))
-        if not ok:
-            continue
+            ok, detail = True, start["ConvertedOpportunityId"]
+            print("    already converted on an earlier run, checking its deal")
+            now = start
+        else:
+            if start["Lifecycle_Stage__c"] == "MQL":
+                error = update("Lead", start["Id"], f"OwnerId='{me}' Lifecycle_Stage__c='Working'", org)
+                now = lead(email, org)
+                tally(check("taken: Working, owned by you", not error and now["Lifecycle_Stage__c"] == "Working"
+                            and now["Owner"]["Name"] != start["Owner"]["Name"], error or now["Owner"]["Name"]))
+                tally(check("First Response Date filled", bool(now["First_Response_Date__c"]), now["First_Response_Date__c"]))
+            if lead(email, org)["Lifecycle_Stage__c"] == "Working":
+                error = update("Lead", start["Id"], "Lifecycle_Stage__c='SQL'", org)
+                now = lead(email, org)
+                tally(check("qualified: SQL", not error and now["Lifecycle_Stage__c"] == "SQL", error or ""))
+                tally(check("SQL Date filled", bool(now["SQL_Date__c"]), now["SQL_Date__c"]))
+            now = lead(email, org)
+            if now["Lifecycle_Stage__c"] != "SQL":
+                tally(check("at SQL before converting", False, now["Lifecycle_Stage__c"]))
+                continue
+            ok, detail = convert(start["Id"], org)
+            tally(check("converted to a deal", ok, detail))
+            if not ok:
+                continue
         stage = "Closed Won" if won else "Prospecting"
         error = update("Opportunity", detail,
                        f"Amount={amount} StageName='{stage}' CloseDate={date.today().isoformat()}", org)
@@ -171,6 +176,10 @@ def main(argv):
 
     print(f"\nGuard: convert {GUARD} while it is still MQL")
     guard = lead(GUARD, org)
+    if guard["IsConverted"]:
+        tally(check("refused", False, "already converted on an earlier run: the guard did not stop it"))
+        print(f"\n{passed} checks passed, {failed} failed.")
+        return 1
     ok, detail = convert(guard["Id"], org)
     tally(check("refused", not ok and "SQL" in detail, detail))
 
