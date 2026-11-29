@@ -18,8 +18,8 @@ Exit code 0 when every lead matched, 1 otherwise.
 
 What it checks, per row: the lead exists, Lifecycle Stage, Stage Reason,
 Segment, Expected Annual Value, Lead Source, the owner queue, and that the lead
-sits in exactly one campaign, the one the key names. Rows whose expected result
-is not "created" (the repeat rows of Part M) are skipped and counted apart.
+sits in exactly one campaign, the one the key names. Rows expected "created"
+or "updated" are graded; any other row is skipped and counted apart.
 
 Standard library only.
 """
@@ -37,6 +37,9 @@ DEFAULT_ORG = "roadwren-dev"
 # Leads from either key file are expected in the account. Part L loads its
 # file on top of Part H's, so neither counts as a stray when grading the other.
 KEY_FILES = [HERE / "test_leads.csv", HERE / "test_leads_edge_cases.csv"]
+
+# "updated" is a repeat row: the import matched an existing lead by email.
+GRADED_RESULTS = ("created", "updated")
 
 # Key column -> (label to print, Salesforce field in the query reply).
 CHECKS = [
@@ -128,7 +131,7 @@ def main(argv):
 
     with open(key_file, newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    graded = [r for r in rows if r.get("expected_result", "").strip() == "created"]
+    graded = [r for r in rows if r.get("expected_result", "").strip() in GRADED_RESULTS]
     skipped = [r for r in rows if r not in graded]
     emails = sorted({r["email"].strip().lower() for r in graded})
 
@@ -180,7 +183,7 @@ def main(argv):
               + ", ".join(r["test_id"] for r in skipped))
     if extra:
         print(f"{len(extra)} lead(s) in Salesforce are in neither key file. Delete them before grading.")
-    print(f"{len(graded)} test leads loaded, {matched} matched the key.")
+    print(f"{len(graded)} test leads graded, {matched} matched the key.")
     return 0 if matched == len(graded) and not extra else 1
 
 

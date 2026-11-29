@@ -9,5 +9,5 @@ C03,Lena,Petrov,lena.petrov@petrov.example.com,Petrov Cold Chain,50-199,linkedin
 B01,Rosa,Kline,rosa.kline@gmail.com,Kline Distribution,20-49,google,cpc,enterprise,TEST-G-B01,www.google.com,TRUE,created,New,Free email needs review,Small Business,4560,Paid Search,enterprise,Needs Review Queue
 B02,Omar,Vance,omar.vance@gmail.com,Vance Tree Care,1-19,google,cpc,fleet_tracking,TEST-G-B02,www.google.com,TRUE,created,Nurture,Below fleet threshold,Below Threshold,,Paid Search,fleet_tracking,Nurture Queue
 B03,Nell,Aziz,Nell.Aziz@GMAIL.COM,Aziz Freight Group,500-999,bing,cpc,brand_search,TEST-M-B03,www.bing.com,TRUE,created,New,Free email needs review,Enterprise,114000,Paid Search,brand_search,Needs Review Queue
-D01,Ava,Lindqvist,ava.lindqvist@northpost.example.com,Northpost Couriers,200-499,google,cpc,brand_search,TEST-G-D01,www.google.com,TRUE,"not confirmed, see Part M",,,,,,,
-D02,Joan,Pruitt,marcus.oyelaran@brightline.example.com,Brightline Plumbing,50-199,google,cpc,fleet_tracking,TEST-G-D02,www.google.com,TRUE,"not confirmed, see Part M",,,,,,,
+D01,Ava,Lindqvist,ava.lindqvist@northpost.example.com,Northpost Couriers,200-499,google,cpc,brand_search,TEST-G-D01,www.google.com,TRUE,updated,MQL,,Mid-Market,45600,Paid Search,brand_search,Mid-market Queue
+D02,Joan,Pruitt,marcus.oyelaran@brightline.example.com,Brightline Plumbing,50-199,google,cpc,fleet_tracking,TEST-G-D02,www.google.com,TRUE,updated,MQL,,Mid-Market,11400,Paid Search,fleet_tracking,Mid-market Queue
