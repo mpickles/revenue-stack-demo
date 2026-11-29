@@ -1,0 +1,143 @@
+{
+  "name": "Form monitor CRM check",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8938f8a4-5661-496b-83aa-1f47393cc2ef",
+      "name": "Every hour at :15"
+    },
+    {
+      "parameters": {
+        "url": "https://orgfarm-05da8af91c-dev-ed.develop.my.salesforce.com/services/data/v66.0/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "SELECT Id, Company, CreatedDate, Latest_Form_Fill_Date__c, Form_Fill_Count__c FROM Lead WHERE Email = 'monitor@roadwren-monitor.example' AND IsConverted = false ORDER BY CreatedDate ASC LIMIT 1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "578b088c-85e2-4890-aa53-6c5f94c4ce53",
+      "name": "Find the test lead",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "pb33otnWbBDVo6Za",
+          "name": "Salesforce Roadwren"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Broken form monitor, half B. The GitHub check fills the form every hour at\n// about :05. This reads the test lead in Salesforce and alerts when its last\n// fill is missing or older than the window. Design: automation/monitors/README.md\nconst WINDOW_MINUTES = 75;\nconst LEAD_URL = 'https://orgfarm-05da8af91c-dev-ed.develop.lightning.force.com/lightning/r/Lead/';\n\n// Salesforce writes times as 2026-11-29T23:05:12.000+0000.\nconst toDate = (value) => (value ? new Date(String(value).replace(/\\+0000$/, 'Z')) : null);\n\nconst records = $input.first().json.records || [];\nif (records.length === 0) {\n  return [{ json: { text: ':rotating_light: *Form monitor:* the test lead (Roadwren Monitor) is not in Salesforce. Either the hourly test fill is not reaching Salesforce, or the lead was deleted or converted. Check the latest \"form monitor\" run on GitHub first.' } }];\n}\n\nconst lead = records[0];\n// The first fill creates the lead with no Latest Form Fill Date; only a repeat\n// fill sets it. So a new lead counts from its Created Date.\nconst last = toDate(lead.Latest_Form_Fill_Date__c) || toDate(lead.CreatedDate);\nconst minutes = Math.round((Date.now() - last.getTime()) / 60000);\nif (minutes <= WINDOW_MINUTES) return [];\n\nreturn [{ json: { text: `:rotating_light: *Form monitor:* the last test fill reached Salesforce ${minutes} minutes ago (limit ${WINDOW_MINUTES}). Check the latest \"form monitor\" run on GitHub: failed means the site is broken, passed means Salesforce stopped taking leads. <${LEAD_URL}${lead.Id}/view|Open the test lead>` } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "23e163a5-f050-42c5-bb23-069439ab9900",
+      "name": "Fresh enough?"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "alerts-errors",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        672,
+        0
+      ],
+      "id": "7342429e-0dd7-4c31-abf3-e539aa6f590c",
+      "name": "Post to alerts-errors",
+      "webhookId": "54dc856f-d488-4213-b6df-d554166db561",
+      "credentials": {
+        "slackApi": {
+          "id": "M50LqzWUuVx9jmMU",
+          "name": "Slack Roadwren Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every hour at :15": {
+      "main": [
+        [
+          {
+            "node": "Find the test lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find the test lead": {
+      "main": [
+        [
+          {
+            "node": "Fresh enough?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fresh enough?": {
+      "main": [
+        [
+          {
+            "node": "Post to alerts-errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago",
+    "errorWorkflow": "iB28udpk8YJaWuyP",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": []
+}
