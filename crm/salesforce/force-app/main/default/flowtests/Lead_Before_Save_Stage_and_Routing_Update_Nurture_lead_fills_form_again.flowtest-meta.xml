@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowTest xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flowApiName>Lead_Before_Save_Stage_and_Routing</flowApiName>
+    <flowTestFlowVersions>
+        <flowVersionNumber>2</flowVersionNumber>
+    </flowTestFlowVersions>
+    <flowTestFlowVersions>
+        <flowVersionNumber>1</flowVersionNumber>
+    </flowTestFlowVersions>
+    <label>Update: Nurture lead fills the form again</label>
+    <testPoints>
+        <elementApiName>Start</elementApiName>
+        <isUseMockOutput>false</isUseMockOutput>
+        <parameters>
+            <leftValueReference>$Record</leftValueReference>
+            <type>InputTriggeringRecordInitial</type>
+            <value>
+                <sobjectValue>{&quot;Company&quot;:&quot;Test Co&quot;,&quot;Email&quot;:&quot;test.recycled@example.com&quot;,&quot;Fleet_Size__c&quot;:&quot;200-499&quot;,&quot;Form_Fill_Count__c&quot;:1,&quot;LastName&quot;:&quot;Test Lead&quot;,&quot;Lifecycle_Stage__c&quot;:&quot;Nurture&quot;,&quot;Stage_Reason__c&quot;:&quot;No budget or timing&quot;,&quot;Status&quot;:&quot;Open - Not Contacted&quot;}</sobjectValue>
+            </value>
+        </parameters>
+        <parameters>
+            <leftValueReference>$Record</leftValueReference>
+            <type>InputTriggeringRecordUpdated</type>
+            <value>
+                <sobjectValue>{&quot;Company&quot;:&quot;Test Co&quot;,&quot;Email&quot;:&quot;test.recycled@example.com&quot;,&quot;Fleet_Size__c&quot;:&quot;200-499&quot;,&quot;Form_Fill_Count__c&quot;:2,&quot;LastName&quot;:&quot;Test Lead&quot;,&quot;Lifecycle_Stage__c&quot;:&quot;Nurture&quot;,&quot;Stage_Reason__c&quot;:&quot;No budget or timing&quot;,&quot;Status&quot;:&quot;Open - Not Contacted&quot;}</sobjectValue>
+            </value>
+        </parameters>
+    </testPoints>
+    <testPoints>
+        <assertions>
+            <conditions>
+                <leftValueReference>$Record.Lifecycle_Stage__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MQL</stringValue>
+                </rightValue>
+            </conditions>
+        </assertions>
+        <assertions>
+            <conditions>
+                <leftValueReference>$Record.Stage_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+        </assertions>
+        <elementApiName>Finish</elementApiName>
+        <isUseMockOutput>false</isUseMockOutput>
+    </testPoints>
+    <testType>WithAssertion</testType>
+</FlowTest>

@@ -1122,7 +1122,7 @@
       <p>The profile change is not in these files. It is set by hand in each account. Not tested: an edit by the Integration user to a field it may only read. The script only reads.</p>
       <p>Limits: a permission set only adds access. It cannot take away what a user's profile already gives, so Lead Manager only means something on a user with a small profile, which Part V sets up. Lead Status is not in either file, because Salesforce does not let a permission set control a required standard field.</p>
       <h2>Flow tests</h2>
-      <p>The Flows get saved tests, one per path, so a change can be re-checked in one click. These are the planned tests. None has been run.</p>
+      <p>Flow 1 has 11 saved tests, in <a href="https://github.com/mpickles/revenue-stack-demo/tree/main/crm/salesforce/force-app/main/default/flowtests"><code>force-app/main/default/flowtests</code></a>. Each is a made-up lead and the result it should get. Salesforce runs them without saving a lead, so a change to the Flow is re-checked in seconds. All 11 passed on Nov 29, 2026.</p>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -1133,46 +1133,75 @@
       </thead>
       <tbody>
       <tr>
-      <td>MQL, enterprise</td>
-      <td>Fleet size 500-999, business email</td>
-      <td>Stage is MQL, segment is Enterprise, value is 114,000</td>
+      <td>MQL mid-market</td>
+      <td>New, 50-199, medium <code>cpc</code></td>
+      <td>MQL, Mid-Market, 11,400, Paid Search, First MQL Date filled. Saved by hand in Flow Builder</td>
       </tr>
       <tr>
-      <td>MQL, small business</td>
-      <td>Fleet size 20-49, business email</td>
-      <td>Stage is MQL, segment is Small Business</td>
+      <td>MQL enterprise</td>
+      <td>New, 500-999, <code>cpc</code></td>
+      <td>MQL, Enterprise, 114,000</td>
       </tr>
       <tr>
-      <td>Below threshold</td>
-      <td>Fleet size 1-19</td>
-      <td>Stage is Nurture, reason is &quot;Below fleet threshold&quot;</td>
-      </tr>
-      <tr>
-      <td>Free email</td>
-      <td>Fleet size 20-49, gmail address</td>
-      <td>Stage is New, reason is &quot;Free email needs review&quot;</td>
+      <td>Below the floor</td>
+      <td>New, 1-19</td>
+      <td>Nurture, Below fleet threshold, Below Threshold</td>
       </tr>
       <tr>
       <td>No fleet size</td>
-      <td>Fleet size blank</td>
-      <td>Stage is New, no reason</td>
+      <td>New, no fleet size</td>
+      <td>New, Segment blank</td>
       </tr>
       <tr>
-      <td>Mixed case</td>
-      <td>utm_medium <code>CPC</code></td>
-      <td>Lead Source is Paid Search</td>
+      <td>Free email</td>
+      <td>New, 20-49, gmail address</td>
+      <td>New, Free email needs review</td>
       </tr>
       <tr>
-      <td>No UTM</td>
-      <td>Referring domain <code>gemini.google.com</code></td>
-      <td>Lead Source is AI Search</td>
+      <td>Mixed case medium</td>
+      <td>New, medium <code>CPC</code></td>
+      <td>Paid Search</td>
+      </tr>
+      <tr>
+      <td>Unknown medium</td>
+      <td>New, medium <code>paidsocial</code></td>
+      <td>Other</td>
+      </tr>
+      <tr>
+      <td>Email copy</td>
+      <td>New lead</td>
+      <td>Lead Email Copy equals Email</td>
+      </tr>
+      <tr>
+      <td>Update: free email gets a fleet size</td>
+      <td>A gmail lead with no fleet size, then 50-199</td>
+      <td>Still New, Free email needs review</td>
+      </tr>
+      <tr>
+      <td>Update: released MQL changes fleet size</td>
+      <td>An MQL, then 50-199 to 200-499</td>
+      <td>Still MQL, 45,600</td>
+      </tr>
+      <tr>
+      <td>Update: Nurture lead fills the form again</td>
+      <td>Nurture, Form Fill Count 1 to 2</td>
+      <td>MQL, Stage Reason blank</td>
       </tr>
       </tbody>
       </table></div>
-      <p>Limits of Flow tests, from Salesforce: up to 200 tests per flow, only paths that run immediately, and a test can only check the lead itself. So a test cannot confirm the campaign member was created. The owner is set after the save, so a test of the first Flow cannot see it either. Both are checked by the answer keys.</p>
-      <p>Run them from the terminal:</p>
+      <p>Learned while writing them:</p>
+      <ul>
+      <li>A saved test can run an update. It takes the lead before and after, and the Flow's ISCHANGED checks see the difference.</li>
+      <li>A blank check is &quot;equals blank&quot;, not &quot;is null&quot;. Flow 1 clears a field by setting it to blank text. Salesforce stores that as empty when the lead is saved, but a test reads the lead before the save, where blank text is not null.</li>
+      <li>Flow 2 has no saved test. Two were written, for the named campaign and the catch-all, and in a test the Flow never reached the campaign lookup (&quot;hasn't been set&quot;). The answer keys check the campaign and the owner queue on all 37 test leads, so they cover Flow 2.</li>
+      <li>The response alert Flow has no saved test. A test only runs paths that run immediately, and its path waits a day. Part U tested it live.</li>
+      </ul>
+      <p>Limits, from Salesforce: up to 200 tests per flow, only paths that run immediately, and a test checks the lead itself. The owner and the campaign member are set after the save, so the answer keys check those.</p>
+      <p>The first test was made in Flow Builder (View Tests, then New Test, Run from Org Data) and pulled into this repo. The other ten were written to the same format and deployed. Run them all:</p>
       <pre><code>sf flow run test --target-org roadwren-dev --test-level RunLocalTests
+      sf flow get test -i &lt;the run id it prints&gt; -o roadwren-dev
       </code></pre>
+      <p><code>--synchronous</code> ran 0 tests in this account. Use the two steps above.</p>
       <h2>What the tests show, and what they do not</h2>
       <p>Roadwren, the test leads and the answer keys are all made up, and I made them. So a match between the build and the keys proves some things and not others.</p>
       <p>What it shows:</p>
