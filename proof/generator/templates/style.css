@@ -670,3 +670,6 @@ div.hw.note a:hover{color:var(--accent)}
 .scene .says{min-height:3.6em}
 .wrap:has(.tiles) .frame{max-width:none}
 .frame a{display:block;background:none}
+.frame a{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
+.lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}

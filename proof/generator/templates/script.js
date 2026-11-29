@@ -45,6 +45,20 @@
   });
   if (steps.length) pick(0);
 
+  // A screenshot opens large over the page on a click. A click anywhere, or Escape, closes it.
+  $$(".frame a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
+      shade.className = "lightbox"; shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", "Picture, enlarged. Click or press Escape to close.");
+      big.src = link.getAttribute("href"); big.alt = small ? small.alt : "";
+      shade.appendChild(big); document.body.appendChild(shade);
+      function close() { shade.remove(); document.removeEventListener("keydown", onKey); link.focus(); }
+      function onKey(e) { if (e.key === "Escape") close(); }
+      shade.addEventListener("click", close); document.addEventListener("keydown", onKey);
+    });
+  });
+
   // A long list shows its first rows and opens on request. Without this script every row shows.
   $$("[data-fold]").forEach(function (list) {
     var keep = Number(list.dataset.fold), more = list.children.length - keep;
