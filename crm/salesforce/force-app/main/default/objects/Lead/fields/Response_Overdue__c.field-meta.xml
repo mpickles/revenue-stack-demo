@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Response_Overdue__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked by the response alert Flow when the lead was still MQL one day after it qualified. Never unticked, so it stays as a record of the miss.</description>
+    <inlineHelpText>Did this lead wait more than a day for a first reply?</inlineHelpText>
+    <label>Response Overdue</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
