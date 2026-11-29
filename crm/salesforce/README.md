@@ -170,6 +170,18 @@ python check_signin.py
 
 It signs in as the Integration user and makes three reads. A Lead with allowed fields should work. A Lead field that is not on the list and an Opportunity should both be refused. The refusals are the result that matters. It only reads, and it never prints the secret or the token.
 
+Result, Nov 28, 2026. The first run gave 2 of 3: the Integration user could read Expected Annual Value, a field its permission set does not list. The cause was its profile, Minimum Access - API Only Integrations. Salesforce ticks every new custom field for every profile by default, so that profile had Read and Edit on all of them, and a profile's access adds to a permission set's. The fix was on the profile's Lead field-level security: Read and Edit removed from the nine fields only a Flow writes (Expected Annual Value, Stage Reason, the five stage dates and counts, Response Overdue, Lead Email Copy), and Edit removed from the three the alert only reads (Lifecycle Stage, Segment, Latest MQL Date). The second run gave 3 of 3:
+
+```
+Sign-in: PASS, signed in with the client credentials flow
+PASS  Read a Lead, allowed fields (should work): 1 record(s) came back
+PASS  Read a Lead field that is not on the list (Expected Annual Value) (should be refused): refused: INVALID_FIELD
+PASS  Read an Opportunity (should be refused): refused: INVALID_TYPE
+3 of 3 checks gave the expected result.
+```
+
+The profile change is not in these files. It is set by hand in each account. Not tested: an edit by the Integration user to a field it may only read. The script only reads.
+
 Limits: a permission set only adds access. It cannot take away what a user's profile already gives, so Lead Manager only means something on a user with a small profile, which Part V sets up. Lead Status is not in either file, because Salesforce does not let a permission set control a required standard field.
 
 ## Flow tests
