@@ -1,6 +1,6 @@
 # Tracked site: consent, click IDs and one conversion event
 
-Status: in progress. The site code is live at https://roadwren-demo.vercel.app. The Tag Manager setup, the HubSpot account and the test runs are not done yet.
+Status: in progress. The site code is live at https://roadwren-demo.vercel.app. Tag Manager and GA4 are live and the accept and reject runs passed on Nov 29, 2026. The HubSpot account, the nurture and the two monitors are not done yet.
 
 A B2B demo site that only stores a click ID after the visitor accepts, and carries it through the form into the CRM. It is for a marketing team that needs to prove its tracking respects consent and still closes the loop.
 
@@ -14,12 +14,29 @@ A B2B demo site that only stores a click ID after the visitor accepts, and carri
 
 The site code is in [`site/`](../site). The spec it was built from is [`docs/spec-site.md`](../docs/spec-site.md).
 
+## Tag Manager and GA4 (Nov 29, 2026)
+
+Container GTM-NPC2XP3W, exported to [`container.json`](container.json). GA4 property G-PLHC4RX21Q.
+
+| Item | What it does |
+|---|---|
+| Google tag - GA4 | Loads GA4 on Initialization - All Pages. Consent mode is advanced, so it sends cookieless pings while consent is denied |
+| CE - generate_lead | Fires on the site's `generate_lead` data layer push after a good submit |
+| GA4 Event - generate_lead | Sends `generate_lead` with `form_id`, `form_type` and `plan` |
+| Four variables | The measurement ID as a constant, and the three data layer values |
+
+`generate_lead` is a key event in GA4, with no default value. GA4's own form tracking (enhanced measurement, form interactions) is off, so the site's event is the only lead event.
+
+| Run | Result |
+|---|---|
+| Accept, `/demo?gclid=TEST-ACCEPT-1` | `generate_lead` in GA4 Realtime, counted as a key event. Salesforce lead has GCLID `TEST-ACCEPT-1` and consent true, became MQL, and the n8n alert posted it to Slack |
+| Reject, `/demo?gclid=TEST-REJECT-1` | Google requests carry `gcs=G100` and `npa=1`. Salesforce lead has no GCLID and consent false |
+| No choice made | Nothing in Realtime. Same as reject: cookieless pings only, which GA4 does not show in Realtime |
+
 ## What is left
 
-- Tag Manager: a Google tag, three data layer variables, the `generate_lead` trigger and a GA4 event tag. Then the container is exported into this folder as `container.json`.
-- GA4: `generate_lead` marked as a key event.
-- HubSpot: a free account, the contact properties in [`docs/hubspot-properties.md`](../docs/hubspot-properties.md) and a service key.
-- The test runs in the table below, written down with what did not match.
+- HubSpot: a free developer test account, the contact properties in [`docs/hubspot-properties.md`](../docs/hubspot-properties.md) and a service key.
+- The other test runs in the table below (withdraw, returning visitor, iPhone click, repeat submit).
 
 ## How it will be graded
 
