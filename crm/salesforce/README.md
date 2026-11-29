@@ -250,6 +250,10 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 Opportunity field history is on, with Stage tracked. History starts from that day.
 
+Dashboard "Roadwren funnel" in the Roadwren folder shows all five as charts.
+
+![Roadwren funnel dashboard](images/part-s-roadwren-funnel.png)
+
 Five reports in the Roadwren folder, each run and compared cell by cell with [`count_leads.py`](count_leads.py), which counts the same thing straight from the data. All five match.
 
 | Report | Built as | Result | Check |
