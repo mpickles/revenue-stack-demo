@@ -720,7 +720,7 @@
       <div><dt>35 of 35</dt><dd>test leads landed in the stage, campaign and queue the answer key says</dd></div>
       <div><dt>3 of 3</dt><dd>converted deals kept their click ID, UTM values and consent</dd></div>
       <div><dt>11</dt><dd>saved Flow tests that re-run after every change</dd></div>
-      <div><dt>9</dt><dd>problems the tests caught. Four are told below</dd></div>
+      <div><dt>5 of 5</dt><dd>dashboard reports match the raw data, cell by cell</dd></div>
     </dl>
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">
@@ -739,9 +739,8 @@
       </div>
     </section>
     <div class="prose">
-      <h2>Why I built this, and what is made up</h2>
-      <p>At work I fix ad tracking for B2B software companies. The same two things break in most of their CRMs. A lead comes in and nobody owns it, so it waits. Or the lead converts and the ad click ID gets dropped on the way, so the ad platform never learns which clicks turned into pipeline.</p>
-      <p>I can't show a client's Salesforce, so I built my own. Roadwren is a made-up fleet software company and every lead in it is invented. The Salesforce org, the Flows, the test runs and the bugs are real, and all of it is in the repo.</p>
+      <h2>What it is</h2>
+      <p>The part of a CRM that decides what happens after someone asks for a demo: who owns the lead, which campaign gets the credit, and whether the ad click is still attached when it becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
 
       <h2>One question decides where a lead goes</h2>
       <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle, so that one answer sets the stage, the sales queue and what the deal is likely worth.</p>
@@ -761,15 +760,11 @@
     </div>
     <figure class="frame">
       <img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage.">
-      <figcaption>The middle of the first Flow. 1: no fleet size, so the lead waits for a person. 2: under 20 vehicles goes to nurture. 3: a free email address is held for review. 4: everything else qualifies. 5: a person can release a held lead by hand. 6: each time the stage changes, the date is stamped, which is how response time gets measured.</figcaption>
-    </figure>
-    <figure class="frame">
-      <img src="../img/salesforce-flow-whole.webp" width="1410" height="1057" loading="lazy" alt="The whole first Flow, zoomed out to show its shape, with five numbered markers.">
-      <figcaption>The whole Flow, zoomed out. 1: an off switch, so a bulk load can skip the automation. 2: work out the channel from the UTM values. 3: look up the fleet size band. 4: decide the stage, shown close up in the picture before this one. 5: stamp the dates.</figcaption>
+      <figcaption>The Flow that judges each lead. 1: no fleet size, so the lead waits for a person. 2: under 20 vehicles goes to nurture. 3: a free email address is held for review. 4: everything else qualifies. 5: a person can release a held lead by hand. 6: each time the stage changes, the date is stamped, which is how response time gets measured.</figcaption>
     </figure>
     <div class="prose">
       <h2>The ad click survives to the deal</h2>
-      <p>When a rep converts a lead, Salesforce drops any custom field that has not been mapped to the opportunity. That is where click IDs usually die. I mapped 18 fields, then walked three leads from form fill to deal and checked each field on the other side.</p>
+      <p>When a rep converts a lead, Salesforce drops any custom field that has not been mapped to the opportunity. That is where click IDs usually die. I mapped the fields across, then took three leads from form fill to deal to check.</p>
       <div class="tw"><table>
         <tr><th>On the lead</th><th>On the deal after conversion</th></tr>
         <tr><td>Click IDs for Google, Microsoft and LinkedIn</td><td>Arrived on 3 of 3</td></tr>
@@ -787,57 +782,14 @@
       <figcaption>Five reports on one page. Top left: where leads sit and which channel sent them. Bottom left: won revenue by campaign, which only works because the campaign follows the lead through conversion. All leads are made up.</figcaption>
     </figure>
     <div class="prose">
-      <p>A report can look right and be wrong. The first time I opened one it showed 20 leads when there were 36, because the editor only previews 20 rows. So for each report I wrote a short script that counts the same thing straight from the data, and compared them cell by cell. All five match.</p>
+      <p>Each report was compared with a count taken straight from the data. All five match.</p>
 
-      <h2>Five choices, and what each one costs</h2>
-      <div class="tw"><table>
-        <tr><th>I chose</th><th>Because</th><th>The cost</th></tr>
-        <tr><td>Fleet size as the qualifying question, not employee count</td><td>The price is per vehicle</td><td>A lead who skips the question can't be judged, so it waits for a person</td></tr>
-        <tr><td>Never block a lead</td><td>A blocked web lead is never created, so nobody can review it</td><td>The review queue needs someone to work it</td></tr>
-        <tr><td>The Salesforce API, not Web-to-Lead</td><td>Web-to-Lead never tells the site whether the lead saved</td><td>A secret to store, and a sign-in to lock down</td></tr>
-        <tr><td>Thresholds in a lookup table</td><td>A change is one record, with no Flow edit</td><td>One more thing to deploy</td></tr>
-        <tr><td>The owner is set by a second Flow, after the save</td><td>Salesforce runs its own assignment after a before-save Flow and can overwrite the owner</td><td>Each new lead saves twice</td></tr>
-      </table></div>
-      <p>The site signs in as its own user. That user can create and edit leads, only on the fields the form sends. It cannot delete, and it cannot read an opportunity.</p>
+      <h2 id="proof">It was tested</h2>
+      <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in the repo.</p>
 
-      <h2 id="proof">Proof: graded against an answer key</h2>
-      <p>Before the Flows existed, a script worked out the right result for 35 test leads from the written rules: stage, reason, segment, value, channel, campaign and queue. After loading the leads, a second script read them back from Salesforce and compared all seven. Every lead matched. These are the cases that usually break routing.</p>
-      <div class="tw"><table>
-        <tr><th>Case</th><th>Should happen</th><th>Did it</th></tr>
-        <tr><td>50 to 199 vehicles, work email, paid search click</td><td>MQL, Mid-market queue, $11,400, channel Paid Search</td><td>Pass</td></tr>
-        <tr><td>Under 20 vehicles</td><td>Nurture with a reason, Nurture queue</td><td>Pass</td></tr>
-        <tr><td>No fleet size</td><td>New, Needs Review queue</td><td>Pass</td></tr>
-        <tr><td>Gmail address, 50 to 199 vehicles</td><td>Held as New, "Free email needs review"</td><td>Pass</td></tr>
-        <tr><td>Gmail address, under 20 vehicles</td><td>Nurture, because size is checked first</td><td>Pass</td></tr>
-        <tr><td>UTM medium typed as "CPC"</td><td>Same channel as "cpc"</td><td>Pass</td></tr>
-        <tr><td>UTM medium mistyped as "paidsocial"</td><td>Channel Other, so the typo stays visible</td><td>Pass</td></tr>
-        <tr><td>No UTM values, came from an AI assistant</td><td>Channel AI Search</td><td>Pass</td></tr>
-        <tr><td>The same person fills in the form twice</td><td>One lead, form fill count 2</td><td>Pass</td></tr>
-        <tr><td>A bot fills the hidden field</td><td>Thanks page, no lead</td><td>Pass</td></tr>
-        <tr><td>Convert a lead a rep has not qualified</td><td>Refused: "Move the lead to SQL before converting it."</td><td>Pass</td></tr>
-        <tr><td>Visitor accepts cookies, then submits</td><td>Click ID stored and consent ticked</td><td>Failed first. Fixed, then passed</td></tr>
-        <tr><td>The site's sign-in reads a field it was not given</td><td>Refused</td><td>Failed first. Fixed, then passed</td></tr>
-      </table></div>
-      <p>The first eight are from the graded file of 35. The rest were run live, on the real form or against the org.</p>
-
-      <h2>What the tests caught</h2>
-      <h3>A click ID with no consent</h3>
-      <p>The first live form test produced a lead with click ID TEST123 and both consent boxes empty. A lead like that can never be sent to an ad platform. The browser had saved the visitor's yes before it saved the time of the yes, and my code only sent consent when a time was present. Now a saved yes is sent either way.</p>
-      <h3>A sign-in that could read too much</h3>
-      <p>My check script signs in as the site's user and tries three reads. It came back 2 of 3: the user could read Expected Annual Value, which I never gave it. Salesforce ticks every new field for every profile by default, and a profile's access adds to whatever else the user has. I took the fields off the profile by hand. Now I set who can see a field when I create it.</p>
-      <h3>An answer leaking into the test</h3>
-      <p>The import wizard matched my answer column, expected_annual_value, to the real field with the same name. Left that way it would have handed Salesforce the answer before the Flow ran, and the test would have passed for nothing. I caught it on the mapping screen. Later loads use a file with the answer columns removed.</p>
-      <h3>A qualified lead that could not be converted</h3>
-      <p>Salesforce refused with "Unable to convert lead that is in use by workflow." The one-day alert timer was still waiting on that lead. Once a rep picks the lead up, the timer is cancelled and the convert works. No fix needed, but I would not have known without running it.</p>
-
-      <h2>What this does not prove</h2>
-      <ul>
-        <li>A few dozen invented leads in a free account say nothing about volume or messy real data.</li>
-        <li>No revenue moved. The dollar figures on the dashboard come from made-up deals.</li>
-        <li>The alert counts 24 hours by the clock, so a Friday evening lead is flagged on Saturday. Still unsolved.</li>
-        <li>Leads go to queues. Sharing leads out between reps is not built.</li>
-      </ul>
-      <p>Every rule, both answer keys, the Flows as files and the full test notes are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the build's README</a>.</p>
+      <h2>What it is not</h2>
+      <p>It runs on a few dozen invented leads in a free account, with no ad account connected. It shows the logic works. It does not show volume or revenue.</p>
+      <p>The rules, the Flows as files and the full test notes are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the build's README</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">
