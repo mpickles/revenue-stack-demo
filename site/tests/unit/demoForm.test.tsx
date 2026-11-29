@@ -251,3 +251,23 @@ describe("the consent banner and the time of the choice", () => {
     expect(banner()).not.toBeNull();
   });
 });
+
+describe("DemoForm bot checks", () => {
+  it("has a trap field a person cannot see or tab to, and it starts empty", () => {
+    renderPage();
+    const trap = container.querySelector<HTMLInputElement>('input[name="website"]')!;
+    expect(trap).not.toBeNull();
+    expect(trap.value).toBe("");
+    expect(trap.tabIndex).toBe(-1);
+    expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(trap.required).toBe(false);
+  });
+
+  it("sends the empty trap and how long the form was open, as a number", async () => {
+    renderPage();
+    const payload = await fillAndSubmit();
+    expect(payload.website).toBe("");
+    expect(typeof payload.form_ms).toBe("number");
+    expect(payload.form_ms as number).toBeGreaterThanOrEqual(0);
+  });
+});
