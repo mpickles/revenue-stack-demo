@@ -10,7 +10,7 @@ after each step:
     4. Give the opportunity an Amount and a close date of today. The first two
        are marked Closed Won, the third stays open.
 
-Then the guard: it tries to convert a fourth lead that is still MQL. Expect it
+Then the guard: it moves a fourth lead to Working and tries to convert it. Expect it
 refused with "Move the lead to SQL before converting it." (Convert_Only_From_SQL).
 That needs Setup, Lead Settings, Require Validation for Converted Leads ticked.
 
@@ -174,12 +174,16 @@ def main(argv):
         tally(check("Primary Campaign Source filled", bool(opp["CampaignId"]),
                     (opp.get("Campaign") or {}).get("Name", "blank")))
 
-    print(f"\nGuard: convert {GUARD} while it is still MQL")
+    print(f"\nGuard: convert {GUARD} at Working, before SQL")
     guard = lead(GUARD, org)
     if guard["IsConverted"]:
         tally(check("refused", False, "already converted on an earlier run: the guard did not stop it"))
         print(f"\n{passed} checks passed, {failed} failed.")
         return 1
+    if guard["Lifecycle_Stage__c"] == "MQL":
+        # An MQL lead still has the Part U timer pending, and Salesforce refuses to convert a
+        # lead "in use by workflow" before any rule runs. Working clears the timer.
+        update("Lead", guard["Id"], "Lifecycle_Stage__c='Working'", org)
     ok, detail = convert(guard["Id"], org)
     tally(check("refused", not ok and "SQL" in detail, detail))
 
