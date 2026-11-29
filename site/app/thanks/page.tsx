@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Thanks | Roadwren",
+  description: "Your Roadwren demo request is in. Roadwren is fictional, so no one will contact you.",
 };
 
 export default function Thanks() {

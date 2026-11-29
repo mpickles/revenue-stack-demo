@@ -4,6 +4,7 @@ import { DemoForm } from "./DemoForm";
 
 export const metadata: Metadata = {
   title: "Book a demo | Roadwren",
+  description: "Book a 30-minute Roadwren demo. Roadwren is fictional, so please use a made-up email address.",
 };
 
 export default async function DemoPage({
