@@ -235,4 +235,25 @@ The full list, one line each, is in [`docs/decisions.md`](../../docs/decisions.m
 
 ## Results
 
-Nothing has been run yet. Added once the runs are done: how many leads matched each answer key, what happened to the repeat leads, and what broke.
+The answer key runs (Parts H and L) have not been done yet. Added once they are: how many leads matched each key and what broke.
+
+### Part G: the form to Salesforce, six live tests (Nov 28, 2026)
+
+Run by hand on the live demo site against the practice account. Every lead here is made up. 6 of 6 passed, after one fix.
+
+| Test | What was sent | Result |
+| --- | --- | --- |
+| 1. Cookies accepted | 50-199 vehicles, a link with a test click ID and cpc | Lead created by the Integration user. MQL, Mid-Market, $11,400, Mid-market Queue, Paid Search, click ID stored, Form Fill Count 1 |
+| 2. Cookies rejected | 20-49 vehicles, the same kind of link | Lead still created. No click ID, no UTM values, both consent boxes unticked, the time of the refusal stored. MQL, Small Business Queue, Lead Source Direct |
+| 3. The same person again | Same email, 200-499 vehicles | Still one lead. Form Fill Count 2, Latest Form Fill Date filled, $45,600, still MQL, MQL Count still 1, click ID kept |
+| 4. The bot trap | Hidden field filled in through DevTools | Thanks page, no lead |
+| 5. A free email, sent twice | A gmail address, 50-199 then 200-499 | One lead, still New, reason Free email needs review, Needs Review Queue, Form Fill Count 2 |
+| 6. A recycled lead comes back | A 200-499 lead set to Nurture by hand, then the form sent again with the same fleet size | Back to MQL, reason cleared, Mid-market Queue, MQL Count 2, First MQL Date unchanged, Latest MQL Date new, Form Fill Count 3 |
+
+What broke: test 1 arrived with a click ID and both consent boxes unticked. The browser had accepted cookies before the site stored the time of the choice, so it sent a yes and no time, and the CRM code only sent consent when a time was present. That lead would never have reached the upload file. Fixed in pull request 74: a saved yes is sent with or without its time. Test 3 confirmed the fix.
+
+What test 1 settled: Flow 1 sets Segment on a save made by the Integration user, who has no Edit on Segment.
+
+Test 6 needed Flow 1 version with one more case in the JudgeStage formula: Form Fill Count changed and the stage is Nurture. Changed in Setup on Nov 28. The Flow file in this repo is the version before that change until the next pull.
+
+Not tested: a rate limit on sends per address, and two open leads with one email.
