@@ -1,6 +1,6 @@
 import unittest
 
-from count_leads import BLANK, conversion, grid, opportunities, table
+from count_leads import BLANK, conversion, grid, opportunities, response, table, won
 
 
 class GridTest(unittest.TestCase):
@@ -46,6 +46,22 @@ class OpportunitiesTest(unittest.TestCase):
         self.assertTrue(next(l for l in out if l.startswith(BLANK)).rstrip().endswith("$0"))
         self.assertTrue(out[-1].rstrip().endswith("$57,000"))
         self.assertIn(" 3 ", out[-1])
+
+
+class WonTest(unittest.TestCase):
+    def test_totals(self):
+        rows = [{"Name": "A", "expr0": 1, "expr1": 45600}, {"Name": "B", "expr0": 1, "expr1": 11400}]
+        self.assertTrue(won(rows).splitlines()[-1].rstrip().endswith("$57,000"))
+
+
+class ResponseTest(unittest.TestCase):
+    def test_share_by_owner_name(self):
+        rows = [
+            {"OwnerId": "00G1", "Response_Overdue__c": True, "expr0": 1},
+            {"OwnerId": "00G1", "Response_Overdue__c": False, "expr0": 3},
+        ]
+        out = response(rows, {"00G1": "Mid-market Queue"}).splitlines()
+        self.assertIn("25.0%", next(l for l in out if l.startswith("Mid-market Queue")))
 
 
 if __name__ == "__main__":
