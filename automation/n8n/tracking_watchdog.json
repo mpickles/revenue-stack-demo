@@ -1,0 +1,168 @@
+{
+  "name": "Tracking watchdog",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2707ad3b-6bd0-42ea-a6ef-4b5187b87cd3",
+      "name": "Every day at 9:10"
+    },
+    {
+      "parameters": {
+        "jsCode": "// The watchdog looks at leads created in the last 24 hours.\nconst clean = (d) => d.toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nreturn [{ json: { since: clean(new Date(Date.now() - 24 * 60 * 60 * 1000)) } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ca4ecc39-e99f-4f4b-bda7-7ad733f05798",
+      "name": "Last 24 hours"
+    },
+    {
+      "parameters": {
+        "url": "https://orgfarm-05da8af91c-dev-ed.develop.my.salesforce.com/services/data/v66.0/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "=SELECT Id, Company, LeadSource, Ad_User_Data_Consent__c, Ad_Consent_Timestamp__c, GCLID__c, GBRAID__c, WBRAID__c, MSCLKID__c, LI_FAT_ID__c, CreatedDate FROM Lead WHERE CreatedDate >= {{ $json.since }} AND Form_Fill_Count__c != null AND Email != 'monitor@roadwren-monitor.example' ORDER BY CreatedDate"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7365c4f0-d034-41f2-a136-df4894243b76",
+      "name": "New leads",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "pb33otnWbBDVo6Za",
+          "name": "Salesforce Roadwren"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tracking watchdog. Two rules over leads created in the last 24 hours, the\n// monitor's test lead left out by the query. Posts nothing when clean.\n// Design: automation/monitors/README.md\nconst PAID_SOURCES = ['Paid Search', 'Paid Social'];\nconst CLICK_IDS = ['GCLID__c', 'GBRAID__c', 'WBRAID__c', 'MSCLKID__c', 'LI_FAT_ID__c'];\nconst LEAD_URL = 'https://orgfarm-05da8af91c-dev-ed.develop.lightning.force.com/lightning/r/Lead/';\nconst blank = (value) => value === null || value === undefined || String(value).trim() === '';\n\nconst records = $input.first().json.records || [];\nconst hits = [];\nfor (const lead of records) {\n  // Both rules are about leads that said yes to ad data.\n  if (lead.Ad_User_Data_Consent__c !== true) continue;\n  const link = `<${LEAD_URL}${lead.Id}/view|open>`;\n  // Rule 1: a paid lead that consented should carry a click ID. None means\n  // the ID was lost between the ad click and Salesforce.\n  if (PAID_SOURCES.includes(lead.LeadSource) && CLICK_IDS.every((f) => blank(lead[f]))) {\n    hits.push(`\u2022 ${lead.Company}: ${lead.LeadSource} lead with consent but no click ID (${link})`);\n  }\n  // Rule 2: consent yes with no consent time, the bug found in Part G test 1.\n  if (blank(lead.Ad_Consent_Timestamp__c)) {\n    hits.push(`\u2022 ${lead.Company}: consent yes but no consent time (${link})`);\n  }\n}\n\nif (hits.length === 0) return [];\nconst title = `:mag: *Tracking watchdog: ${hits.length} problem${hits.length === 1 ? '' : 's'} in leads from the last 24 hours*`;\nreturn [{ json: { text: [title, ...hits].join('\\n') } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "2890e18f-e8d3-4dad-afa2-33ae55c33706",
+      "name": "Check the rules"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "alerts-errors",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        896,
+        0
+      ],
+      "id": "1a57e97f-0036-4811-90f5-21cef37973c7",
+      "name": "Post to alerts-errors",
+      "webhookId": "5bae7909-2950-49ec-a737-cd086691629e",
+      "credentials": {
+        "slackApi": {
+          "id": "M50LqzWUuVx9jmMU",
+          "name": "Slack Roadwren Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every day at 9:10": {
+      "main": [
+        [
+          {
+            "node": "Last 24 hours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Last 24 hours": {
+      "main": [
+        [
+          {
+            "node": "New leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New leads": {
+      "main": [
+        [
+          {
+            "node": "Check the rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the rules": {
+      "main": [
+        [
+          {
+            "node": "Post to alerts-errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago",
+    "errorWorkflow": "iB28udpk8YJaWuyP",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": []
+}

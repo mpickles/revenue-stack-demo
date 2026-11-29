@@ -20,7 +20,7 @@
           "value": "alerts-errors",
           "mode": "name"
         },
-        "text": "=:warning: *MQL alert failed* at {{ $json.execution.lastNodeExecuted }}: {{ $json.execution.error.message }}",
+        "text": "=:warning: *{{ $json.workflow.name }} failed* at {{ $json.execution.lastNodeExecuted }}: {{ $json.execution.error.message }}",
         "otherOptions": {}
       },
       "type": "n8n-nodes-base.slack",
