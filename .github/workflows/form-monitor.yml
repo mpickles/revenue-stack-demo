@@ -1,0 +1,44 @@
+# Build 0, broken form monitor, half A. Every hour GitHub fills the live /demo
+# form in a real browser and checks the lead API delivered it and the visitor
+# saw thanks. A failed scheduled run makes GitHub email the repo owner.
+# Half B, in n8n, checks the lead reached Salesforce. See automation/monitors/README.md.
+name: form monitor
+
+on:
+  schedule:
+    # Minute 5, not 0: GitHub's queue is busiest on the hour and runs late.
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never two monitor runs at once, so they cannot both write the test lead.
+concurrency:
+  group: form-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.monitor.config.ts
+      - name: Keep the trace of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: form-monitor-trace
+          path: site/test-results/
+          retention-days: 7
