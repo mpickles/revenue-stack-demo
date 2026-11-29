@@ -39,9 +39,9 @@
         <assertions>
             <conditions>
                 <leftValueReference>$Record.Stage_Reason__c</leftValueReference>
-                <operator>IsNull</operator>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <stringValue></stringValue>
                 </rightValue>
             </conditions>
         </assertions>
