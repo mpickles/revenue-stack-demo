@@ -1,6 +1,6 @@
 import unittest
 
-from strip_queue_members import strip
+from strip_queue_members import strip, strip_dashboard
 
 WITH_MEMBERS = """<?xml version="1.0" encoding="UTF-8"?>
 <Queue xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -43,6 +43,22 @@ class StripQueueMembers(unittest.TestCase):
 
     def test_running_twice_changes_nothing_more(self):
         self.assertEqual(strip(strip(WITH_MEMBERS)), WITHOUT_MEMBERS)
+
+
+
+class StripDashboardUser(unittest.TestCase):
+    DASH = ("<Dashboard>\n    <dashboardType>SpecifiedUser</dashboardType>\n"
+            "    <runningUser>someone@example.com</runningUser>\n    <title>Roadwren funnel</title>\n</Dashboard>\n")
+
+    def test_running_user_is_removed(self):
+        out = strip_dashboard(self.DASH)
+        self.assertNotIn("runningUser", out)
+        self.assertNotIn("@", out)
+        self.assertIn("<title>Roadwren funnel</title>", out)
+
+    def test_running_twice_changes_nothing_more(self):
+        once = strip_dashboard(self.DASH)
+        self.assertEqual(strip_dashboard(once), once)
 
 
 if __name__ == "__main__":

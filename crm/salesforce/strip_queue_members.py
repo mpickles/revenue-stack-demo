@@ -1,8 +1,9 @@
-"""Remove queue members from the pulled queue files.
+"""Remove usernames from the pulled queue and dashboard files.
 
-A pull writes each queue's members into its file as Salesforce usernames.
-This repo is public, and a username only exists in one Salesforce account,
-so members stay out of the files. Run this after every pull:
+A pull writes each queue's members into its file as Salesforce usernames, and
+each dashboard's running user the same way. This repo is public, and a username
+only exists in one Salesforce account, so both stay out of the files. Run this
+after every pull:
 
     python strip_queue_members.py          remove the members
     python strip_queue_members.py --check  change nothing, exit 1 if any file has members
@@ -11,8 +12,11 @@ import pathlib
 import re
 import sys
 
-QUEUES = pathlib.Path(__file__).parent / "force-app" / "main" / "default" / "queues"
+DEFAULT = pathlib.Path(__file__).parent / "force-app" / "main" / "default"
+QUEUES = DEFAULT / "queues"
+DASHBOARDS = DEFAULT / "dashboards"
 MEMBERS = re.compile(r"[ \t]*<queueMembers>.*?</queueMembers>\r?\n?", re.S)
+RUNNING_USER = re.compile(r"[ \t]*<runningUser>.*?</runningUser>\r?\n?", re.S)
 
 
 def strip(text):
@@ -20,20 +24,27 @@ def strip(text):
     return MEMBERS.sub("", text)
 
 
+def strip_dashboard(text):
+    """Return the dashboard file's text with the runningUser line taken out."""
+    return RUNNING_USER.sub("", text)
+
+
 def main(argv):
     check = "--check" in argv
     found = []
-    for path in sorted(QUEUES.glob("*.queue-meta.xml")):
+    files = [(p, strip) for p in sorted(QUEUES.glob("*.queue-meta.xml"))]
+    files += [(p, strip_dashboard) for p in sorted(DASHBOARDS.rglob("*.dashboard-meta.xml"))]
+    for path, clean in files:
         before = path.read_bytes().decode("utf-8")
-        after = strip(before)
+        after = clean(before)
         if after != before:
             found.append(path.name)
             if not check:
                 path.write_bytes(after.encode("utf-8"))
     if not found:
-        print("No queue file has members. Nothing to do.")
+        print("No queue or dashboard file has a username. Nothing to do.")
         return 0
-    verb = "has members" if check else "members removed"
+    verb = "has a username" if check else "username removed"
     for name in found:
         print(f"{name}: {verb}")
     return 1 if check else 0
