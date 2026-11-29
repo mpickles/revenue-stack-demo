@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Integration_Read_Edit_All_Leads</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Part V. With Lead sharing Private, the Integration user (n8n, the site form) still has to find and update any lead. Shares every lead with the group, read and edit. What it may edit is still limited field by field by the Roadwren Integration permission set.</description>
+        <label>Integration: read and edit all leads</label>
+        <sharedTo>
+            <group>Roadwren_Integration_Access</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Company</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>
