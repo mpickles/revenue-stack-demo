@@ -254,6 +254,6 @@ What broke: test 1 arrived with a click ID and both consent boxes unticked. The 
 
 What test 1 settled: Flow 1 sets Segment on a save made by the Integration user, who has no Edit on Segment.
 
-Test 6 needed Flow 1 version with one more case in the JudgeStage formula: Form Fill Count changed and the stage is Nurture. Changed in Setup on Nov 28. The Flow file in this repo is the version before that change until the next pull.
+Test 6 needed one more case in Flow 1's JudgeStage formula: Form Fill Count changed and the stage is Nurture. Changed in Setup on Nov 28 and pulled into this repo the same day. A rate limit on sends per address was left out by choice: the trap field and the timer are enough for a demo site.
 
-Not tested: a rate limit on sends per address, and two open leads with one email.
+Not tested: two open leads with one email.

@@ -605,6 +605,10 @@
       ISPICKVAL({!$Record.Lifecycle_Stage__c}, &quot;MQL&quot;),
       ISPICKVAL({!$Record.Lifecycle_Stage__c}, &quot;Nurture&quot;)
     )
+  ),
+  AND(
+    ISCHANGED({!$Record.Form_Fill_Count__c}),
+    ISPICKVAL({!$Record.Lifecycle_Stage__c}, &quot;Nurture&quot;)
   )
 )</expression>
     </formulas>
