@@ -1,7 +1,7 @@
 """Remove usernames from the pulled queue and dashboard files.
 
 A pull writes each queue's members into its file as Salesforce usernames, and
-each dashboard's running user the same way. This repo is public, and a username
+each dashboard's running user and owner the same way. This repo is public, and a username
 only exists in one Salesforce account, so both stay out of the files. Run this
 after every pull:
 
@@ -16,7 +16,7 @@ DEFAULT = pathlib.Path(__file__).parent / "force-app" / "main" / "default"
 QUEUES = DEFAULT / "queues"
 DASHBOARDS = DEFAULT / "dashboards"
 MEMBERS = re.compile(r"[ \t]*<queueMembers>.*?</queueMembers>\r?\n?", re.S)
-RUNNING_USER = re.compile(r"[ \t]*<runningUser>.*?</runningUser>\r?\n?", re.S)
+RUNNING_USER = re.compile(r"[ \t]*<(runningUser|owner)>.*?</\1>\r?\n?", re.S)
 
 
 def strip(text):
@@ -25,7 +25,7 @@ def strip(text):
 
 
 def strip_dashboard(text):
-    """Return the dashboard file's text with the runningUser line taken out."""
+    """Return the dashboard file's text with the runningUser and owner lines taken out."""
     return RUNNING_USER.sub("", text)
 
 

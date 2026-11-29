@@ -48,11 +48,13 @@ class StripQueueMembers(unittest.TestCase):
 
 class StripDashboardUser(unittest.TestCase):
     DASH = ("<Dashboard>\n    <dashboardType>SpecifiedUser</dashboardType>\n"
-            "    <runningUser>someone@example.com</runningUser>\n    <title>Roadwren funnel</title>\n</Dashboard>\n")
+            "    <runningUser>someone@example.com</runningUser>\n    <title>Roadwren funnel</title>\n"
+            "    <owner>someone@example.com</owner>\n</Dashboard>\n")
 
     def test_running_user_is_removed(self):
         out = strip_dashboard(self.DASH)
         self.assertNotIn("runningUser", out)
+        self.assertNotIn("<owner>", out)
         self.assertNotIn("@", out)
         self.assertIn("<title>Roadwren funnel</title>", out)
 
