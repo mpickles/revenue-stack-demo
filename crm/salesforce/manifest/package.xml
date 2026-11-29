@@ -115,5 +115,9 @@
         <members>Roadwren/IwidlmuBecNMJcMrWDCZNjfweOUYAS</members>
         <name>Dashboard</name>
     </types>
+    <types>
+        <members>Lead.Integration_Read_Edit_All_Leads</members>
+        <name>SharingCriteriaRule</name>
+    </types>
     <version>66.0</version>
 </Package>

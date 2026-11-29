@@ -182,6 +182,24 @@ The profile change is not in these files. It is set by hand in each account. Not
 
 Limits: a permission set only adds access. It cannot take away what a user's profile already gives, so Lead Manager only means something on a user with a small profile, which Part V sets up. Lead Status is not in either file, because Salesforce does not let a permission set control a required standard field.
 
+## The team (Part V)
+
+Roadwren gets one made-up rep, so routing is tested with someone who is not the admin.
+
+| Who | Profile and access | Sees |
+|---|---|---|
+| Dana Reyes, Mid-market rep | Minimum Access - Salesforce, plus Lead Manager | Leads owned by the Mid-market Queue, and her own |
+| Integration user | API only, plus Roadwren Integration | Every lead, through the sharing rule. Edits only its 19 form fields |
+| Admin | System Administrator | Everything |
+
+How it is set up:
+
+1. `python crm/salesforce/make_team.py --email you@example.com` counts licenses, makes the group Roadwren Integration Access with the Integration user in it, makes Dana with Lead Manager, and puts her in the Mid-market Queue. Safe to run again.
+2. By hand: Setup, Sharing Settings, Edit, Lead: Private (internal and external), Save.
+3. `sf project deploy start -o roadwren-dev -d crm/salesforce/force-app/main/default/sharingRules -d crm/salesforce/force-app/main/default/permissionsets/Lead_Manager.permissionset-meta.xml` adds the sharing rule and Lead Manager's tab and Lightning access. The rule needs Private first.
+
+Why the sharing rule: with Lead sharing Private, the Integration user owns no leads and is in no queue, so it would find none. The MQL alert in n8n would post nothing and a repeat form fill would make a second lead. A sharing rule to a group gives it every lead without the Modify All permission, which would also allow deleting.
+
 ## Flow tests
 
 Flow 1 has 11 saved tests, in [`force-app/main/default/flowtests`](force-app/main/default/flowtests). Each is a made-up lead and the result it should get. Salesforce runs them without saving a lead, so a change to the Flow is re-checked in seconds. All 11 passed on Nov 29, 2026.
