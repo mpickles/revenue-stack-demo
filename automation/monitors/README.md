@@ -100,8 +100,12 @@ did not get it (HubSpot did).
 
 ## Monitor 2: tracking watchdog
 
-Daily at 9:10 (Chicago). Reads every lead created in the last 24 hours, except
-the test lead, and checks two rules:
+Daily at 9:10 (Chicago). Reads every lead created through the form in the last
+24 hours, except the test lead, and checks two rules. "Through the form" means
+`Form_Fill_Count__c` is set: the site sets it on every lead it creates, and a
+CSV or CLI import does not. The first run found 32 hits, all Part H and L test
+leads loaded by import with consent yes and no consent time. Imports are not
+what these rules check, so they are left out.
 
 | Rule | Hit when | What it means |
 |---|---|---|

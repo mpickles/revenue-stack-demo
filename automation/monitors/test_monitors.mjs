@@ -97,6 +97,12 @@ test("the watchdog query leaves out the monitor's test lead", () => {
   assert.match(q, /Email != 'monitor@roadwren-monitor\.example'/);
 });
 
+test("the watchdog query only reads leads that came through the form", () => {
+  const wf = JSON.parse(readFileSync(new URL("tracking_watchdog.json", n8nDir), "utf8"));
+  const q = wf.nodes.find((n) => n.name === "New leads").parameters.queryParameters.parameters[0].value;
+  assert.match(q, /Form_Fill_Count__c != null/);
+});
+
 test("both workflows use the shared error workflow", () => {
   for (const file of ["form_monitor_crm_check.json", "tracking_watchdog.json"]) {
     const wf = JSON.parse(readFileSync(new URL(file, n8nDir), "utf8"));

@@ -46,7 +46,7 @@
           "parameters": [
             {
               "name": "q",
-              "value": "=SELECT Id, Company, LeadSource, Ad_User_Data_Consent__c, Ad_Consent_Timestamp__c, GCLID__c, GBRAID__c, WBRAID__c, MSCLKID__c, LI_FAT_ID__c, CreatedDate FROM Lead WHERE CreatedDate >= {{ $json.since }} AND Email != 'monitor@roadwren-monitor.example' ORDER BY CreatedDate"
+              "value": "=SELECT Id, Company, LeadSource, Ad_User_Data_Consent__c, Ad_Consent_Timestamp__c, GCLID__c, GBRAID__c, WBRAID__c, MSCLKID__c, LI_FAT_ID__c, CreatedDate FROM Lead WHERE CreatedDate >= {{ $json.since }} AND Form_Fill_Count__c != null AND Email != 'monitor@roadwren-monitor.example' ORDER BY CreatedDate"
             }
           ]
         },
