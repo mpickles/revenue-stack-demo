@@ -1079,6 +1079,44 @@
       <p>The first command opens a browser to log in. The login is stored on the computer, outside this repo. The second command writes the files into <code>force-app/</code>. The third takes the queue members back out of the queue files. A pull writes them in as Salesforce usernames, this repo is public, and a username only exists in one account, so who sits in each queue is set by hand in each account. <code>python strip_queue_members.py --check</code> changes nothing and fails if a queue file still has members.</p>
       <p>If the installer says it could not update PATH, add <code>C:\Program Files\sf\bin</code> to the user PATH by hand and open a new terminal. If the account is opened with a Google sign-in, the browser page still wants the Salesforce username and password.</p>
       <p><code>manifest/package.xml</code> lists what to pull: every custom field in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/fields.md"><code>fields.md</code></a>, the three validation rules, the off switch permission and its permission set, the Flows and their tests, the queues, the duplicate rules, the lead field mapping, the Fleet Band type with its six records, and the campaign Type and Lead Source lists, which hold the channel names. A field's name is its label with underscores and <code>__c</code> on the end. The consent checkbox is <code>Ad_User_Data_Consent__c</code> on both the Lead and the Opportunity. If a name in your Salesforce account is different, edit the file to match. Campaigns are records, not setup, so the manifest does not pull them. Only their Type list comes across. The manifest was first run on Nov 25, 2026. It found one wrong name, the Lead's consent checkbox, which this file had as <code>Consent_Given__c</code>. Everything not built yet comes back as a &quot;cannot be found&quot; warning, and the rest still downloads.</p>
+      <h2>Who can do what</h2>
+      <p>An outside program never signs in as an administrator. It signs in as its own user, the Integration user, through an External Client App with the client credentials flow, and gets only what one permission set allows. A rep gets a second permission set. The rules are section 9 of the <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/roadwren-brief.md">company brief</a>.</p>
+      <div class="tw"><table>
+      <thead>
+      <tr>
+      <th>Permission set</th>
+      <th>For</th>
+      <th>On Leads</th>
+      <th>May edit</th>
+      <th>May only read</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Roadwren Integration</td>
+      <td>The site form, later n8n</td>
+      <td>Read, Create, Edit. No Delete</td>
+      <td>What the form sends: email, fleet size, the five UTM values, the five click IDs, the three consent fields, Referring Domain, Landing Page, Form Fill Count, Latest Form Fill Date</td>
+      <td>Lifecycle Stage, Segment, Latest MQL Date</td>
+      </tr>
+      <tr>
+      <td>Lead Manager</td>
+      <td>A sales rep</td>
+      <td>Read, Create, Edit. No Delete</td>
+      <td>Lifecycle Stage, Stage Reason, Fleet Size</td>
+      <td>Everything the site or a Flow writes: the UTM values, click IDs and consent fields, Segment, Expected Annual Value, Lead Source, the stage dates, MQL Count, Response Overdue, Lead Email Copy, the two form fill fields, Referring Domain, Landing Page</td>
+      </tr>
+      </tbody>
+      </table></div>
+      <p>Roadwren Integration was built by hand in Setup and pulled into this folder. Lead Manager was written as a file and deployed:</p>
+      <pre><code>sf project deploy start --metadata PermissionSet:Lead_Manager
+      </code></pre>
+      <p>Set by hand in each account, because the files do not carry them: the Integration user and its Salesforce API Integration license, the assignment of each permission set, the External Client App and its Run As user. The key and the secret are never in this repo. Their names are in <code>.env.example</code>.</p>
+      <p>To prove the sign-in is tight, put the three <code>SALESFORCE_</code> values in a <code>.env</code> file and run:</p>
+      <pre><code>python check_signin.py
+      </code></pre>
+      <p>It signs in as the Integration user and makes three reads. A Lead with allowed fields should work. A Lead field that is not on the list and an Opportunity should both be refused. The refusals are the result that matters. It only reads, and it never prints the secret or the token.</p>
+      <p>Limits: a permission set only adds access. It cannot take away what a user's profile already gives, so Lead Manager only means something on a user with a small profile, which Part V sets up. Lead Status is not in either file, because Salesforce does not let a permission set control a required standard field.</p>
       <h2>Flow tests</h2>
       <p>The Flows get saved tests, one per path, so a change can be re-checked in one click. These are the planned tests. None has been run.</p>
       <div class="tw"><table>

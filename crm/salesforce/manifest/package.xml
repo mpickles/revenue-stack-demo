@@ -58,6 +58,8 @@
     </types>
     <types>
         <members>Bypass_Lead_Automation</members>
+        <members>Lead_Manager</members>
+        <members>Roadwren_Integration</members>
         <name>PermissionSet</name>
     </types>
     <types>

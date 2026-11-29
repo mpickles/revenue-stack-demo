@@ -145,6 +145,33 @@ If the installer says it could not update PATH, add `C:\Program Files\sf\bin` to
 
 `manifest/package.xml` lists what to pull: every custom field in [`fields.md`](fields.md), the three validation rules, the off switch permission and its permission set, the Flows and their tests, the queues, the duplicate rules, the lead field mapping, the Fleet Band type with its six records, and the campaign Type and Lead Source lists, which hold the channel names. A field's name is its label with underscores and `__c` on the end. The consent checkbox is `Ad_User_Data_Consent__c` on both the Lead and the Opportunity. If a name in your Salesforce account is different, edit the file to match. Campaigns are records, not setup, so the manifest does not pull them. Only their Type list comes across. The manifest was first run on Nov 25, 2026. It found one wrong name, the Lead's consent checkbox, which this file had as `Consent_Given__c`. Everything not built yet comes back as a "cannot be found" warning, and the rest still downloads.
 
+## Who can do what
+
+An outside program never signs in as an administrator. It signs in as its own user, the Integration user, through an External Client App with the client credentials flow, and gets only what one permission set allows. A rep gets a second permission set. The rules are section 9 of the [company brief](../../docs/roadwren-brief.md).
+
+| Permission set | For | On Leads | May edit | May only read |
+|---|---|---|---|---|
+| Roadwren Integration | The site form, later n8n | Read, Create, Edit. No Delete | What the form sends: email, fleet size, the five UTM values, the five click IDs, the three consent fields, Referring Domain, Landing Page, Form Fill Count, Latest Form Fill Date | Lifecycle Stage, Segment, Latest MQL Date |
+| Lead Manager | A sales rep | Read, Create, Edit. No Delete | Lifecycle Stage, Stage Reason, Fleet Size | Everything the site or a Flow writes: the UTM values, click IDs and consent fields, Segment, Expected Annual Value, Lead Source, the stage dates, MQL Count, Response Overdue, Lead Email Copy, the two form fill fields, Referring Domain, Landing Page |
+
+Roadwren Integration was built by hand in Setup and pulled into this folder. Lead Manager was written as a file and deployed:
+
+```
+sf project deploy start --metadata PermissionSet:Lead_Manager
+```
+
+Set by hand in each account, because the files do not carry them: the Integration user and its Salesforce API Integration license, the assignment of each permission set, the External Client App and its Run As user. The key and the secret are never in this repo. Their names are in `.env.example`.
+
+To prove the sign-in is tight, put the three `SALESFORCE_` values in a `.env` file and run:
+
+```
+python check_signin.py
+```
+
+It signs in as the Integration user and makes three reads. A Lead with allowed fields should work. A Lead field that is not on the list and an Opportunity should both be refused. The refusals are the result that matters. It only reads, and it never prints the secret or the token.
+
+Limits: a permission set only adds access. It cannot take away what a user's profile already gives, so Lead Manager only means something on a user with a small profile, which Part V sets up. Lead Status is not in either file, because Salesforce does not let a permission set control a required standard field.
+
 ## Flow tests
 
 The Flows get saved tests, one per path, so a change can be re-checked in one click. These are the planned tests. None has been run.
