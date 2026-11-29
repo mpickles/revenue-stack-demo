@@ -4,6 +4,7 @@ import { PLANS } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Pricing | Roadwren",
+  description: "Roadwren plans: Core at $19 and Pro at $29 per vehicle a month, and Enterprise with custom pricing. All prices are made up.",
 };
 
 const FEATURED_PLAN = "pro";

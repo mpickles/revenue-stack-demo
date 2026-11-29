@@ -4,6 +4,7 @@ import { REPO_OWNER_PROFILE_URL, contactEmail } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy | Roadwren",
+  description: "What the Roadwren demo site collects, where it is sent, and how to ask for deletion.",
 };
 
 const CONTACT_EMAIL = contactEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
