@@ -1,0 +1,200 @@
+{
+  "name": "MQL Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8aa80a51-4fcf-4c90-9bae-5a3778263b9e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://orgfarm-05da8af91c-dev-ed.develop.my.salesforce.com/services/data/v66.0/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "=SELECT Id, Company, Fleet_Size__c, Segment__c, UTM_Campaign__c, Owner.Name, Latest_MQL_Date__c FROM Lead WHERE Lifecycle_Stage__c = 'MQL' AND Latest_MQL_Date__c > {{ $json.since }} AND Latest_MQL_Date__c <= {{ $json.now }} ORDER BY Latest_MQL_Date__c"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "58fd6b8b-7698-43aa-87f0-657436f310a8",
+      "name": "HTTP Request",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "pb33otnWbBDVo6Za",
+          "name": "Salesforce Roadwren"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const store = $getWorkflowStaticData('global');\nconst clean = d => d.toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nconst now = clean(new Date());\nconst since = store.lastRun || clean(new Date(Date.now() - 5 * 60 * 1000));\nreturn [{ json: { since, now } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "55a0eab9-9664-45a6-aacb-cb73bfb1fa81",
+      "name": "Get last run"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "records",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "821d4830-4069-49b6-8662-18ba84fd4cb7",
+      "name": "One per lead"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "new-leads",
+          "mode": "name"
+        },
+        "text": "=:rotating_light: *New MQL: {{ $json.Company }}* Fleet size: {{ $json.Fleet_Size__c }} · Segment: {{ $json.Segment__c }} Campaign: {{ $json.UTM_Campaign__c || 'none' }} Queue: {{ $json.Owner.Name }} <https://orgfarm-05da8af91c-dev-ed.develop.lightning.force.com/lightning/r/Lead/{{ $json.Id }}/view|Open in Salesforce>",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        896,
+        0
+      ],
+      "id": "986b8111-01ba-4940-a274-0ffed7ea3c66",
+      "name": "Send a message",
+      "webhookId": "57fd040c-f9c2-4377-be84-52330e4d431a",
+      "credentials": {
+        "slackApi": {
+          "id": "M50LqzWUuVx9jmMU",
+          "name": "Slack Roadwren Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const store = $getWorkflowStaticData('global');\nstore.lastRun = $('Get last run').first().json.now;\nreturn [{ json: { savedLastRun: store.lastRun } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "ccd39ca2-f9c6-4e83-b22d-2773530d1b33",
+      "name": "Save last run"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get last run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get last run": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "One per lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One per lead": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Save last run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "iB28udpk8YJaWuyP",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "9db4fe29-c51c-4774-b5bb-03e597efe429",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b97c87a1ae0015f5faaeca96a84d571ae30ce91daf2b1fcdb8349a1c6233e294"
+  },
+  "nodeGroups": [],
+  "id": "TvNG78PAAySMuMnP",
+  "tags": []
+}

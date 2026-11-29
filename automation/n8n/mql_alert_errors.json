@@ -1,0 +1,70 @@
+{
+  "name": "MQL alert errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4087c799-f9db-47ef-9d27-0e1e2077d47d",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "alerts-errors",
+          "mode": "name"
+        },
+        "text": "=:warning: *MQL alert failed* at {{ $json.execution.lastNodeExecuted }}: {{ $json.execution.error.message }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "67f27005-27c5-4165-a2fc-647cf6b8277c",
+      "name": "Send a message",
+      "webhookId": "893b9d85-72c5-4d6c-b4c6-8dd7d9cb2c12",
+      "credentials": {
+        "slackApi": {
+          "id": "M50LqzWUuVx9jmMU",
+          "name": "Slack Roadwren Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4368b33d-bb66-4c5b-bd23-fa7f5dc22ee2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b97c87a1ae0015f5faaeca96a84d571ae30ce91daf2b1fcdb8349a1c6233e294"
+  },
+  "nodeGroups": [],
+  "id": "iB28udpk8YJaWuyP",
+  "tags": []
+}
