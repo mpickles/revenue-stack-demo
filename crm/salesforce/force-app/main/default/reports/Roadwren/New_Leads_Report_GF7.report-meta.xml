@@ -43,6 +43,13 @@
             <operator>equals</operator>
             <value>MQL</value>
         </criteriaItems>
+        <criteriaItems>
+            <column>COMPANY</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Roadwren Monitor</value>
+        </criteriaItems>
         <language>en_US</language>
     </filter>
     <format>Matrix</format>

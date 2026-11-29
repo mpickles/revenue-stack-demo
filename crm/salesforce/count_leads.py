@@ -4,7 +4,8 @@ The report "Leads by stage and source" should show the same grid. Run this,
 then put the two side by side. Every cell should match.
 
 Counts every lead, converted ones too, the same as a Leads report with
-"All time" and no other filters.
+"All time" and one filter: Company is not "Roadwren Monitor", the broken form
+monitor's test lead (automation/monitors/README.md), which the reports leave out.
 
 With --segment it checks the second report instead, "Lead to opportunity
 conversion by segment": leads, converted leads and the share converted, per
@@ -34,6 +35,10 @@ import sys
 from walk_leads import DEFAULT_ORG, query
 
 BLANK = "(blank)"
+
+
+# The reports filter out the monitor's test lead, so the counts do too.
+NOT_MONITOR = "Company != 'Roadwren Monitor'"
 
 
 def grid(rows):
@@ -148,11 +153,11 @@ def main(argv):
         return
     if "--segment" in argv:
         rows = query("SELECT Segment__c, IsConverted, COUNT(Id) FROM Lead "
-                     "GROUP BY Segment__c, IsConverted", org)
+                     f"WHERE {NOT_MONITOR} GROUP BY Segment__c, IsConverted", org)
         print(conversion(rows))
         return
     rows = query("SELECT Lifecycle_Stage__c, LeadSource, COUNT(Id) FROM Lead "
-                 "GROUP BY Lifecycle_Stage__c, LeadSource", org)
+                 f"WHERE {NOT_MONITOR} GROUP BY Lifecycle_Stage__c, LeadSource", org)
     print(table(*grid(rows)))
 
 
