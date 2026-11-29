@@ -469,7 +469,13 @@ def build_pages():
             '      <ul class="repo-links">\n' + indent("\n".join(links), 8) + "\n      </ul>\n    </article>"
         )
         title = page["title"]
-        if build.get("summary"):
+        if build.get("page"):
+            # A page written by hand in templates/builds/. The README stays in the repo and the page links to it.
+            written = (GENERATOR / "templates" / "builds" / build["page"]).read_text(encoding="utf-8").rstrip()
+            written = written.replace("{{scene}}", figure).replace("{{readme_url}}", e(github_url(repo, build["readme"])))
+            title = build["card_title"]
+            sections = [written, recording]
+        elif build.get("summary"):
             # Short version first. The README is still there, folded under "Full notes".
             strip, cols = summary_html(build["summary"], build["tools"])
             title = build["card_title"]

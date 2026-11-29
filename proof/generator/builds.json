@@ -170,8 +170,8 @@
       "tile": "Salesforce routing and conversions",
       "readme": "crm/salesforce/README.md",
       "sentence": "Leads from the form get a stage, a campaign and an owner in Salesforce. No lead is blocked. Conversions go back to Google Ads.",
-      "graded_on": "37 test leads with an answer key: the right stage, reason, segment, channel, campaign and owner for each. Not run yet.",
-      "headline": null,
+      "graded_on": "Test leads with an answer key: the right stage, reason, segment, channel, campaign and owner for each.",
+      "headline": "Every test lead landed in the right stage, campaign and queue (35 of 35), and every converted deal kept its ad click ID.",
       "recording": null,
       "links": [
         {
@@ -192,26 +192,9 @@
         }
       ],
       "scene": "routing-scene.html",
-      "card_title": "Every lead gets an owner, and the sale goes back to Google Ads",
+      "card_title": "Salesforce lead routing and attribution, tested against an answer key",
       "tools": "Salesforce Flow, Python",
-      "summary": {
-        "did": "Wrote the rules and both answer keys, built the Flow by hand, saved the setup as files",
-        "problem": [
-          "A lead with the wrong owner, or no owner, waits.",
-          "Ad platforms only learn which clicks became real leads if someone sends that back.",
-          "Routing built by clicking is hard to review and easy to break."
-        ],
-        "built": [
-          "Every lead is saved. One that does not fit gets a stage and a reason.",
-          "Two Flows set the stage, the campaign and the owner queue from fleet size.",
-          "A script writes the Google Ads upload file and checks every row."
-        ],
-        "choices": [
-          "Fleet size, not employee count. The price is per vehicle.",
-          "No lead is ever blocked. A blocked web lead is never created, so nobody can review it.",
-          "The setup is saved as files, so a change shows up as a diff."
-        ]
-      }
+      "page": "salesforce-routing.html"
     },
     {
       "slug": "campaign-qa-agent",

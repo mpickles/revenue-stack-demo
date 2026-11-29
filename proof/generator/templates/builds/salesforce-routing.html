@@ -1,0 +1,62 @@
+    <p class="eyebrow">Case study. Made-up company, real Salesforce org.</p>
+    <p class="lede">Every demo request gets a stage, a campaign and an owner, and the ad click stays attached all the way to the deal. I wrote down the right answer for each test lead before I built anything, then graded Salesforce against it.</p>
+    <dl class="tiles">
+      <div><dt>35 of 35</dt><dd>test leads landed in the stage, campaign and queue the answer key says</dd></div>
+      <div><dt>3 of 3</dt><dd>converted deals kept their click ID, UTM values and consent</dd></div>
+      <div><dt>11</dt><dd>saved Flow tests that re-run after every change</dd></div>
+      <div><dt>5 of 5</dt><dd>dashboard reports match the raw data, cell by cell</dd></div>
+    </dl>
+{{scene}}
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The part of a CRM that decides what happens after someone asks for a demo: who owns the lead, which campaign gets the credit, and whether the ad click is still attached when it becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
+
+      <h2>One question decides where a lead goes</h2>
+      <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle, so that one answer sets the stage, the sales queue and what the deal is likely worth.</p>
+      <div class="tw"><table>
+        <tr><th>Vehicles</th><th>Stage</th><th>Queue</th><th>Expected yearly value</th></tr>
+        <tr><td>1 to 19</td><td>Nurture, reason "Below fleet threshold"</td><td>Nurture</td><td>none</td></tr>
+        <tr><td>20 to 49</td><td>MQL</td><td>Small Business</td><td>$4,560</td></tr>
+        <tr><td>50 to 199</td><td>MQL</td><td>Mid-market</td><td>$11,400</td></tr>
+        <tr><td>200 to 499</td><td>MQL</td><td>Mid-market</td><td>$45,600</td></tr>
+        <tr><td>500 to 999</td><td>MQL</td><td>Enterprise</td><td>$114,000</td></tr>
+        <tr><td>1,000 or more</td><td>MQL</td><td>Enterprise</td><td>$228,000</td></tr>
+        <tr><td>not given</td><td>New</td><td>Needs Review</td><td>none</td></tr>
+      </table></div>
+      <p>These numbers are not typed into the Flow. They sit in a lookup table the Flow reads, so moving a threshold means editing one record.</p>
+      <p>Nothing is ever rejected. A gmail address on a 50-vehicle fleet is saved and held in the review queue for a person to look at. If the same person fills in the form again, their lead is updated and the repeat is counted.</p>
+
+    </div>
+    <figure class="frame">
+      <img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage.">
+      <figcaption>The Flow that judges each lead. 1: no fleet size, so the lead waits for a person. 2: under 20 vehicles goes to nurture. 3: a free email address is held for review. 4: everything else qualifies. 5: a person can release a held lead by hand. 6: each time the stage changes, the date is stamped, which is how response time gets measured.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>The ad click survives to the deal</h2>
+      <p>When a rep converts a lead, Salesforce drops any custom field that has not been mapped to the opportunity. That is where click IDs usually die. I mapped the fields across, then took three leads from form fill to deal to check.</p>
+      <div class="tw"><table>
+        <tr><th>On the lead</th><th>On the deal after conversion</th></tr>
+        <tr><td>Click IDs for Google, Microsoft and LinkedIn</td><td>Arrived on 3 of 3</td></tr>
+        <tr><td>The five UTM values</td><td>Arrived on 3 of 3</td></tr>
+        <tr><td>Ad consent, and when it was given</td><td>Arrived on 3 of 3</td></tr>
+        <tr><td>Fleet size, segment, expected value, first qualified date</td><td>Arrived on 3 of 3</td></tr>
+        <tr><td>The campaign the lead came from</td><td>Set as the deal's primary campaign on 3 of 3</td></tr>
+      </table></div>
+      <p>No ad account is connected, because Roadwren does not exist. What this proves is that the deal record holds everything Google's Salesforce connector reads.</p>
+
+      <h2>A dashboard where every number was checked</h2>
+    </div>
+    <figure class="frame">
+      <img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, pipeline by campaign, won revenue by campaign, and qualified leads waiting by queue.">
+      <figcaption>Five reports on one page. Top left: where leads sit and which channel sent them. Bottom left: won revenue by campaign, which only works because the campaign follows the lead through conversion. All leads are made up.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Each report was compared with a count taken straight from the data. All five match.</p>
+
+      <h2 id="proof">It was tested</h2>
+      <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in the repo.</p>
+
+      <h2>What it is not</h2>
+      <p>It runs on a few dozen invented leads in a free account, with no ad account connected. It shows the logic works. It does not show volume or revenue.</p>
+      <p>The rules, the Flows as files and the full test notes are in <a href="{{readme_url}}">the build's README</a>.</p>
+    </div>

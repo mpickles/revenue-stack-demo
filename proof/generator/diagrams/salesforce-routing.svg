@@ -1,6 +1,6 @@
 <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="salesforce-routing-t salesforce-routing-d" xmlns="http://www.w3.org/2000/svg">
 <title id="salesforce-routing-t">How a lead is routed in Salesforce</title>
-<desc id="salesforce-routing-d">The Roadwren form sends a lead to Salesforce. Every lead is saved and none is blocked. A lead under 20 vehicles goes to Nurture with a reason. Two Flows set the lifecycle stage from fleet size, add the lead to a campaign and assign a queue. Leads with no fleet size, or a free email address, go to a Needs Review queue. When a lead converts, the click ID carries to the opportunity, and a script writes and checks the conversion upload file for Google Ads.</desc>
+<desc id="salesforce-routing-d">The Roadwren form sends a lead to Salesforce. Every lead is saved and none is blocked. A lead under 20 vehicles goes to Nurture with a reason. Two Flows set the lifecycle stage from fleet size, add the lead to a campaign and assign a queue. Leads with no fleet size, or a free email address, go to a Needs Review queue. When a lead converts, the click ID and consent carry to the opportunity, where Google's Salesforce connector can read them.</desc>
 <defs><marker id="salesforce-routing-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
 <path d="M214 47 L278 47" class="dia-line" marker-end="url(#salesforce-routing-a)"/>
 <path d="M478 47 L542 47" class="dia-line" marker-end="url(#salesforce-routing-a)"/>
@@ -36,6 +36,6 @@
 <text x="378.0" y="492" class="dia-text" text-anchor="middle">Lead converts</text>
 <text x="378.0" y="509" class="dia-sub" text-anchor="middle">click ID kept on the opportunity</text>
 <rect x="542" y="462" width="200" height="66" rx="6" class="dia-box b"/>
-<text x="642.0" y="492" class="dia-text" text-anchor="middle">Upload file for Google Ads</text>
-<text x="642.0" y="509" class="dia-sub" text-anchor="middle">every row checked</text>
+<text x="642.0" y="492" class="dia-text" text-anchor="middle">Google's Salesforce connector</text>
+<text x="642.0" y="509" class="dia-sub" text-anchor="middle">reads the deal and its click ID</text>
 </svg>
