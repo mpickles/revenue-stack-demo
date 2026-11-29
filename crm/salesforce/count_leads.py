@@ -6,7 +6,12 @@ then put the two side by side. Every cell should match.
 Counts every lead, converted ones too, the same as a Leads report with
 "All time" and no other filters.
 
+With --segment it checks the second report instead, "Lead to opportunity
+conversion by segment": leads, converted leads and the share converted, per
+Segment.
+
     python crm/salesforce/count_leads.py
+    python crm/salesforce/count_leads.py --segment
     python crm/salesforce/count_leads.py --org roadwren-dev
 
 Reads only. Standard library only. Uses the Salesforce CLI sign-in from Part O.
@@ -43,8 +48,31 @@ def table(stages, sources, counts):
     return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(line, widths)) for line in lines)
 
 
+def conversion(rows):
+    """Turn GROUP BY Segment, IsConverted rows into lines of segment, leads, converted, percent."""
+    seen = {}
+    for row in rows:
+        seg = row.get("Segment__c") or BLANK
+        total, won = seen.get(seg, (0, 0))
+        seen[seg] = (total + row["expr0"], won + (row["expr0"] if row["IsConverted"] else 0))
+    all_total = sum(t for t, _ in seen.values())
+    all_won = sum(w for _, w in seen.values())
+    lines = [["Segment", "Leads", "Converted", "Rate"]]
+    for seg in sorted(seen):
+        total, won = seen[seg]
+        lines.append([seg, str(total), str(won), f"{100 * won / total:.1f}%"])
+    lines.append(["Total", str(all_total), str(all_won), f"{100 * all_won / all_total:.1f}%" if all_total else "-"])
+    widths = [max(len(line[i]) for line in lines) for i in range(4)]
+    return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(line, widths)) for line in lines)
+
+
 def main(argv):
     org = argv[argv.index("--org") + 1] if "--org" in argv else DEFAULT_ORG
+    if "--segment" in argv:
+        rows = query("SELECT Segment__c, IsConverted, COUNT(Id) FROM Lead "
+                     "GROUP BY Segment__c, IsConverted", org)
+        print(conversion(rows))
+        return
     rows = query("SELECT Lifecycle_Stage__c, LeadSource, COUNT(Id) FROM Lead "
                  "GROUP BY Lifecycle_Stage__c, LeadSource", org)
     print(table(*grid(rows)))

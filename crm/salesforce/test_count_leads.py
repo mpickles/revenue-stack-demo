@@ -1,6 +1,6 @@
 import unittest
 
-from count_leads import BLANK, grid, table
+from count_leads import BLANK, conversion, grid, table
 
 
 class GridTest(unittest.TestCase):
@@ -20,6 +20,19 @@ class GridTest(unittest.TestCase):
         mql = next(line for line in out if line.startswith("MQL"))
         self.assertTrue(mql.rstrip().endswith("22"))
         self.assertTrue(out[-1].rstrip().endswith("23"))
+
+
+class ConversionTest(unittest.TestCase):
+    def test_rate_per_segment_and_total(self):
+        rows = [
+            {"Segment__c": "Mid-Market", "IsConverted": False, "expr0": 9},
+            {"Segment__c": "Mid-Market", "IsConverted": True, "expr0": 1},
+            {"Segment__c": None, "IsConverted": False, "expr0": 2},
+        ]
+        out = conversion(rows).splitlines()
+        self.assertIn("10.0%", next(l for l in out if l.startswith("Mid-Market")))
+        self.assertTrue(next(l for l in out if l.startswith(BLANK)).rstrip().endswith("0.0%"))
+        self.assertTrue(out[-1].rstrip().endswith("8.3%"))
 
 
 if __name__ == "__main__":
