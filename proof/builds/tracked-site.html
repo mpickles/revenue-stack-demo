@@ -779,7 +779,7 @@
     <details class="full">
       <summary>Full notes from the repo</summary>
     <article class="prose">
-      <p>Status: in progress. The site code is live at https://roadwren-demo.vercel.app. The Tag Manager setup, the HubSpot account and the test runs are not done yet.</p>
+      <p>Status: in progress. The site code is live at https://roadwren-demo.vercel.app. Tag Manager and GA4 are live and the accept and reject runs passed on Nov 29, 2026. The HubSpot account, the nurture and the two monitors are not done yet.</p>
       <p>A B2B demo site that only stores a click ID after the visitor accepts, and carries it through the form into the CRM. It is for a marketing team that needs to prove its tracking respects consent and still closes the loop.</p>
       <h2>What works today</h2>
       <ol>
@@ -790,12 +790,61 @@
       <li>The lead API checks the input and creates or updates a HubSpot contact. It never logs an email address.</li>
       </ol>
       <p>The site code is in <a href="https://github.com/mpickles/revenue-stack-demo/tree/main/site"><code>site/</code></a>. The spec it was built from is <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/spec-site.md"><code>docs/spec-site.md</code></a>.</p>
+      <h2>Tag Manager and GA4 (Nov 29, 2026)</h2>
+      <p>Container GTM-NPC2XP3W, exported to <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/container.json"><code>container.json</code></a>. GA4 property G-PLHC4RX21Q.</p>
+      <div class="tw"><table>
+      <thead>
+      <tr>
+      <th>Item</th>
+      <th>What it does</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Google tag - GA4</td>
+      <td>Loads GA4 on Initialization - All Pages. Consent mode is advanced, so it sends cookieless pings while consent is denied</td>
+      </tr>
+      <tr>
+      <td>CE - generate_lead</td>
+      <td>Fires on the site's <code>generate_lead</code> data layer push after a good submit</td>
+      </tr>
+      <tr>
+      <td>GA4 Event - generate_lead</td>
+      <td>Sends <code>generate_lead</code> with <code>form_id</code>, <code>form_type</code> and <code>plan</code></td>
+      </tr>
+      <tr>
+      <td>Four variables</td>
+      <td>The measurement ID as a constant, and the three data layer values</td>
+      </tr>
+      </tbody>
+      </table></div>
+      <p><code>generate_lead</code> is a key event in GA4, with no default value. GA4's own form tracking (enhanced measurement, form interactions) is off, so the site's event is the only lead event.</p>
+      <div class="tw"><table>
+      <thead>
+      <tr>
+      <th>Run</th>
+      <th>Result</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Accept, <code>/demo?gclid=TEST-ACCEPT-1</code></td>
+      <td><code>generate_lead</code> in GA4 Realtime, counted as a key event. Salesforce lead has GCLID <code>TEST-ACCEPT-1</code> and consent true, became MQL, and the n8n alert posted it to Slack</td>
+      </tr>
+      <tr>
+      <td>Reject, <code>/demo?gclid=TEST-REJECT-1</code></td>
+      <td>Google requests carry <code>gcs=G100</code> and <code>npa=1</code>. Salesforce lead has no GCLID and consent false</td>
+      </tr>
+      <tr>
+      <td>No choice made</td>
+      <td>Nothing in Realtime. Same as reject: cookieless pings only, which GA4 does not show in Realtime</td>
+      </tr>
+      </tbody>
+      </table></div>
       <h2>What is left</h2>
       <ul>
-      <li>Tag Manager: a Google tag, three data layer variables, the <code>generate_lead</code> trigger and a GA4 event tag. Then the container is exported into this folder as <code>container.json</code>.</li>
-      <li>GA4: <code>generate_lead</code> marked as a key event.</li>
-      <li>HubSpot: a free account, the contact properties in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-properties.md"><code>docs/hubspot-properties.md</code></a> and a service key.</li>
-      <li>The test runs in the table below, written down with what did not match.</li>
+      <li>HubSpot: a free developer test account, the contact properties in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-properties.md"><code>docs/hubspot-properties.md</code></a> and a service key.</li>
+      <li>The other test runs in the table below (withdraw, returning visitor, iPhone click, repeat submit).</li>
       </ul>
       <h2>How it will be graded</h2>
       <div class="tw"><table>
