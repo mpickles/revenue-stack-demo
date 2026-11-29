@@ -31,6 +31,11 @@ const post = (body: unknown) =>
     }),
   );
 
+const SALESFORCE_ENV = ["SALESFORCE_DOMAIN", "SALESFORCE_CLIENT_ID", "SALESFORCE_CLIENT_SECRET"] as const;
+const clearSalesforceEnv = () => {
+  for (const name of SALESFORCE_ENV) delete process.env[name];
+};
+
 let logged: string[] = [];
 let fetchMock: ReturnType<typeof vi.fn>;
 
@@ -44,6 +49,7 @@ beforeEach(() => {
   fetchMock = vi.fn();
   vi.stubGlobal("fetch", fetchMock);
   delete process.env.HUBSPOT_TOKEN;
+  clearSalesforceEnv();
 });
 
 afterEach(() => {
@@ -55,6 +61,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   delete process.env.HUBSPOT_TOKEN;
+  clearSalesforceEnv();
 });
 
 describe("POST /api/lead without HUBSPOT_TOKEN", () => {
@@ -332,5 +339,150 @@ describe("POST /api/lead with HUBSPOT_TOKEN", () => {
     const res = await post(validLead());
     expect(res.status).toBe(502);
     expect(logged).toHaveLength(1);
+  });
+});
+
+describe("POST /api/lead bot checks", () => {
+  beforeEach(() => {
+    process.env.HUBSPOT_TOKEN = "fake-token-for-tests";
+  });
+
+  it("gives a filled trap field the same thanks and sends no lead anywhere", async () => {
+    const res = await post(validLead({ website: "https://spam.example" }));
+    expect(res.status).toBe(200);
+    expect((await res.json()).ok).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(logged).toEqual(["[lead] dropped: trap"]);
+  });
+
+  it("gives a form sent too fast the same thanks and sends no lead anywhere", async () => {
+    const res = await post(validLead({ form_ms: 400 }));
+    expect(res.status).toBe(200);
+    expect((await res.json()).ok).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(logged).toEqual(["[lead] dropped: too_fast"]);
+  });
+
+  it("sends a lead from a form that was open long enough, with the trap empty", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    const res = await post(validLead({ website: "", form_ms: 45_000 }));
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not pass the trap or the timing on to HubSpot", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    await post(validLead({ website: "", form_ms: 45_000 }));
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const properties = JSON.parse(init.body as string).inputs[0].properties;
+    expect(properties).not.toHaveProperty("website");
+    expect(properties).not.toHaveProperty("form_ms");
+  });
+});
+
+describe("POST /api/lead with Salesforce configured", () => {
+  const SF = "https://fake.my.salesforce.test";
+  const TOKEN = { access_token: "fake-access-token", instance_url: SF };
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+
+  // Answers each request by where it is going, so the order does not matter.
+  const answer = (handlers: { token?: Response; query?: Response; lead?: Response; hubspot?: Response }) => {
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url.includes("/services/oauth2/token")) return (handlers.token ?? json(TOKEN)).clone();
+      if (url.includes("/query")) return (handlers.query ?? json({ records: [] })).clone();
+      if (url.includes("/sobjects/Lead")) return (handlers.lead ?? json({ id: "00Qfake" }, 201)).clone();
+      if (url.includes("hubapi.com")) return (handlers.hubspot ?? json({}, 200)).clone();
+      throw new Error("unexpected request");
+    });
+  };
+  const urls = () => fetchMock.mock.calls.map(([url]) => String(url));
+
+  beforeEach(() => {
+    process.env.SALESFORCE_DOMAIN = SF;
+    process.env.SALESFORCE_CLIENT_ID = "fake-id";
+    process.env.SALESFORCE_CLIENT_SECRET = "fake-secret";
+    process.env.HUBSPOT_TOKEN = "fake-token-for-tests";
+  });
+
+  it("creates the lead in Salesforce and still sends the contact to HubSpot", async () => {
+    answer({});
+    const res = await post(validLead());
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(urls().some((url) => url.endsWith("/sobjects/Lead"))).toBe(true);
+    expect(urls().some((url) => url.includes("hubapi.com"))).toBe(true);
+    expect(logged).toEqual([]);
+  });
+
+  it("does not send stage, segment or owner to Salesforce", async () => {
+    answer({});
+    await post(validLead());
+    const create = fetchMock.mock.calls.find(([url]) => String(url).endsWith("/sobjects/Lead")) as [string, RequestInit];
+    const body = JSON.parse(create[1].body as string);
+    expect(body).toMatchObject({ Fleet_Size__c: "50-199", GCLID__c: "TEST123", Form_Fill_Count__c: 1 });
+    for (const name of ["Lifecycle_Stage__c", "Segment__c", "OwnerId", "LeadSource"]) {
+      expect(body).not.toHaveProperty(name);
+    }
+  });
+
+  it("shows thanks, logs one line with the status only, and still sends HubSpot when Salesforce refuses the lead", async () => {
+    answer({ lead: json([{ message: `Duplicate of ${EMAIL}`, errorCode: "DUPLICATES_DETECTED" }], 400) });
+    const res = await post(validLead());
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(urls().some((url) => url.includes("hubapi.com"))).toBe(true);
+    expect(logged).toEqual(["[lead] Salesforce create failed: status=400, form_id=demo"]);
+  });
+
+  it("shows thanks and logs one line when Salesforce cannot be reached", async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url.includes("hubapi.com")) return new Response("{}", { status: 200 });
+      throw new TypeError(`fetch failed for ${EMAIL}`);
+    });
+    const res = await post(validLead());
+    expect(res.status).toBe(200);
+    expect(logged).toEqual(["[lead] Salesforce request failed: TypeError, form_id=demo"]);
+  });
+
+  it("never logs the token or the secret", async () => {
+    answer({ query: json([{ errorCode: "INVALID_SESSION_ID" }], 401) });
+    await post(validLead());
+    for (const line of logged) {
+      expect(line).not.toContain("fake-access-token");
+      expect(line).not.toContain("fake-secret");
+    }
+    expect(logged).toEqual(["[lead] Salesforce lookup failed: status=401, form_id=demo"]);
+  });
+
+  it("shows thanks when HubSpot fails and Salesforce has the lead", async () => {
+    answer({ hubspot: json({ message: "down" }, 500) });
+    const res = await post(validLead());
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(logged).toHaveLength(1);
+    expect(logged[0]).toContain("HubSpot");
+  });
+
+  it("returns 502 only when both fail", async () => {
+    answer({ hubspot: json({}, 500), token: json({ error: "invalid_client" }, 401) });
+    const res = await post(validLead());
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ ok: false, delivered: false, reason: "crm_error" });
+    expect(logged).toHaveLength(2);
+  });
+
+  it("works with Salesforce alone, when HubSpot is not configured", async () => {
+    delete process.env.HUBSPOT_TOKEN;
+    answer({});
+    const res = await post(validLead());
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(urls().some((url) => url.includes("hubapi.com"))).toBe(false);
+  });
+
+  it("treats a half-set Salesforce config as not configured", async () => {
+    delete process.env.SALESFORCE_CLIENT_SECRET;
+    answer({});
+    await post(validLead());
+    expect(urls().some((url) => url.includes("salesforce"))).toBe(false);
   });
 });

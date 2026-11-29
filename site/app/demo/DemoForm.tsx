@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { HiddenAttributionFields } from "@/components/HiddenAttributionFields";
+import { TIMING_FIELD, TRAP_FIELD } from "@/lib/botCheck";
 import { readConsentState } from "@/lib/consent";
 import { push } from "@/lib/dataLayer";
 import { FLEET_SIZE_BANDS } from "@/lib/fleetSize";
@@ -24,12 +25,18 @@ type Status = { kind: "idle" } | { kind: "sending" } | { kind: "error"; message:
 export function DemoForm({ plan }: { plan: PlanId | null }) {
   const router = useRouter();
   const started = useRef(false);
+  // When the form appeared, to tell a person from a bot that sends at once.
+  const shownAt = useRef(0);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [attempted, setAttempted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   // After a blocked submit, show every invalid field, not only touched ones.
   // "invalid" does not bubble, so listen in the capture phase on the form.
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+
   useEffect(() => {
     const form = formRef.current;
     if (!form) return;
@@ -59,7 +66,13 @@ export function DemoForm({ plan }: { plan: PlanId | null }) {
       res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, ...consent, form_id: FORM_ID, plan }),
+        body: JSON.stringify({
+          ...fields,
+          ...consent,
+          form_id: FORM_ID,
+          plan,
+          [TIMING_FIELD]: Date.now() - shownAt.current,
+        }),
       });
     } catch {
       setStatus({ kind: "error", message: "Could not reach the server. Please try again." });
@@ -143,6 +156,12 @@ export function DemoForm({ plan }: { plan: PlanId | null }) {
           ))}
         </select>
         <span className="field-error-text">Choose a fleet size.</span>
+      </div>
+      {/* A trap for bots. A person never sees or reaches it. Off screen and
+          not display:none, because some bots skip fields that are hidden. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <HiddenAttributionFields />
       {status.kind === "error" && (
