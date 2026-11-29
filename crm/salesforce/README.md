@@ -196,7 +196,14 @@ How it is set up:
 
 1. `python crm/salesforce/make_team.py --email you@example.com` counts licenses, makes the group Roadwren Integration Access with the Integration user in it, makes Dana with Lead Manager, and puts her in the Mid-market Queue. Safe to run again.
 2. By hand: Setup, Sharing Settings, Edit, Lead: Private (internal and external), Save.
-3. `sf project deploy start -o roadwren-dev -d crm/salesforce/force-app/main/default/sharingRules -d crm/salesforce/force-app/main/default/permissionsets/Lead_Manager.permissionset-meta.xml` adds the sharing rule and Lead Manager's tab and Lightning access. The rule needs Private first.
+3. From `crm/salesforce`: `sf project deploy start -o roadwren-dev -d force-app/main/default/sharingRules -d force-app/main/default/permissionsets/Lead_Manager.permissionset-meta.xml` adds the sharing rule and Lead Manager's tab and Lightning access. The rule needs Private first.
+
+Checked on Nov 29, 2026, after Lead sharing went Private:
+
+| Check | Result |
+|---|---|
+| `check_signin.py`, signed in as the Integration user | 3 of 3. It still reads leads |
+| Logged in as Dana, All Open Leads | 15 leads, every one owned by Mid-market Queue. No Enterprise, Small Business, Nurture or Needs Review lead |
 
 Why the sharing rule: with Lead sharing Private, the Integration user owns no leads and is in no queue, so it would find none. The MQL alert in n8n would post nothing and a repeat form fill would make a second lead. A sharing rule to a group gives it every lead without the Modify All permission, which would also allow deleting.
 
@@ -301,7 +308,7 @@ Each of these was found by a test, not by reading the setup.
 - A free Developer Edition account, a few dozen made-up leads and one person. Nothing here shows how it holds up at volume or with real data.
 - No Google Ads account. The conversion path is proven up to the deal record the connector reads, not into Google.
 - The response alert counts 24 hours by the clock, weekends included. The brief says one business day.
-- Leads go to queues only. No round robin, and no second user has tested who can see what. Part V does that.
+- Leads go to queues only. No round robin. One rep, Dana, in one queue (Part V); the other queues have only the admin.
 - A repeat is matched on the exact email. The same person on a second address is a second lead.
 - Flow 2 and the alert Flow have no saved tests. The answer keys cover Flow 2, and the alert was tested live.
 - Some setup lives only in the account and is not in these files: the profile's field access, the integration user, the External Client App, the alert settings. A second account needs them set by hand.
