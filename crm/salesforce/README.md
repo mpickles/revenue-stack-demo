@@ -183,25 +183,39 @@ Limits: a permission set only adds access. It cannot take away what a user's pro
 
 ## Flow tests
 
-The Flows get saved tests, one per path, so a change can be re-checked in one click. These are the planned tests. None has been run.
+Flow 1 has 11 saved tests, in [`force-app/main/default/flowtests`](force-app/main/default/flowtests). Each is a made-up lead and the result it should get. Salesforce runs them without saving a lead, so a change to the Flow is re-checked in seconds. All 11 passed on Nov 29, 2026.
 
 | Test | Lead | Checks |
 |---|---|---|
-| MQL, enterprise | Fleet size 500-999, business email | Stage is MQL, segment is Enterprise, value is 114,000 |
-| MQL, small business | Fleet size 20-49, business email | Stage is MQL, segment is Small Business |
-| Below threshold | Fleet size 1-19 | Stage is Nurture, reason is "Below fleet threshold" |
-| Free email | Fleet size 20-49, gmail address | Stage is New, reason is "Free email needs review" |
-| No fleet size | Fleet size blank | Stage is New, no reason |
-| Mixed case | utm_medium `CPC` | Lead Source is Paid Search |
-| No UTM | Referring domain `gemini.google.com` | Lead Source is AI Search |
+| MQL mid-market | New, 50-199, medium `cpc` | MQL, Mid-Market, 11,400, Paid Search, First MQL Date filled. Saved by hand in Flow Builder |
+| MQL enterprise | New, 500-999, `cpc` | MQL, Enterprise, 114,000 |
+| Below the floor | New, 1-19 | Nurture, Below fleet threshold, Below Threshold |
+| No fleet size | New, no fleet size | New, Segment blank |
+| Free email | New, 20-49, gmail address | New, Free email needs review |
+| Mixed case medium | New, medium `CPC` | Paid Search |
+| Unknown medium | New, medium `paidsocial` | Other |
+| Email copy | New lead | Lead Email Copy equals Email |
+| Update: free email gets a fleet size | A gmail lead with no fleet size, then 50-199 | Still New, Free email needs review |
+| Update: released MQL changes fleet size | An MQL, then 50-199 to 200-499 | Still MQL, 45,600 |
+| Update: Nurture lead fills the form again | Nurture, Form Fill Count 1 to 2 | MQL, Stage Reason blank |
 
-Limits of Flow tests, from Salesforce: up to 200 tests per flow, only paths that run immediately, and a test can only check the lead itself. So a test cannot confirm the campaign member was created. The owner is set after the save, so a test of the first Flow cannot see it either. Both are checked by the answer keys.
+Learned while writing them:
 
-Run them from the terminal:
+- A saved test can run an update. It takes the lead before and after, and the Flow's ISCHANGED checks see the difference.
+- A blank check is "equals blank", not "is null". Flow 1 clears a field by setting it to blank text. Salesforce stores that as empty when the lead is saved, but a test reads the lead before the save, where blank text is not null.
+- Flow 2 has no saved test. Two were written, for the named campaign and the catch-all, and in a test the Flow never reached the campaign lookup ("hasn't been set"). The answer keys check the campaign and the owner queue on all 37 test leads, so they cover Flow 2.
+- The response alert Flow has no saved test. A test only runs paths that run immediately, and its path waits a day. Part U tested it live.
+
+Limits, from Salesforce: up to 200 tests per flow, only paths that run immediately, and a test checks the lead itself. The owner and the campaign member are set after the save, so the answer keys check those.
+
+The first test was made in Flow Builder (View Tests, then New Test, Run from Org Data) and pulled into this repo. The other ten were written to the same format and deployed. Run them all:
 
 ```
 sf flow run test --target-org roadwren-dev --test-level RunLocalTests
+sf flow get test -i <the run id it prints> -o roadwren-dev
 ```
+
+`--synchronous` ran 0 tests in this account. Use the two steps above.
 
 ## What the tests show, and what they do not
 
