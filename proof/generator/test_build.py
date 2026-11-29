@@ -216,6 +216,17 @@ class CommittedPages(unittest.TestCase):
             else:
                 self.assertNotIn('<details class="full">', page)
 
+    def test_a_hand_written_build_page_opens_with_its_results_and_links_the_notes(self):
+        for item in self.config["builds"]:
+            if not item.get("page"):
+                continue
+            page = self.pages[f'builds/{item["slug"]}.html']
+            self.assertTrue((build.GENERATOR / "templates" / "builds" / item["page"]).is_file(), item["slug"])
+            self.assertNotIn("{{", page, "every slot in the page file is filled")
+            self.assertLess(page.index('class="tiles"'), page.index('<div class="prose">'), "the counted results come before the story")
+            self.assertIn(html.escape(build.github_url(self.config["repo"], item["readme"])), page, "the full notes are one click away")
+            self.assertNotIn("Part ", re.sub(r"<[^>]+>", " ", page[page.index('class="eyebrow"'):page.index('class="pager"')]), "no build-order letters on the page")
+
     def test_the_page_about_how_the_site_was_made_exists_and_is_linked(self):
         self.assertIn("colophon.html", self.pages)
         self.assertNotIn('href="colophon.html"', self.pages["index.html"], "it describes an older version of the site, so the home page does not send people there")
