@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Build 0 monitors: broken form check and tracking watchdog | Max Pickard</title>
+  <title>Two monitors that catch a broken form before anyone notices | Max Pickard</title>
   <meta name="description" content="Two monitors that catch a broken form before anyone notices">
-  <meta property="og:title" content="Build 0 monitors: broken form check and tracking watchdog | Max Pickard">
+  <meta property="og:title" content="Two monitors that catch a broken form before anyone notices | Max Pickard">
   <meta property="og:description" content="Two monitors that catch a broken form before anyone notices">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/builds/monitoring.html">
@@ -730,13 +730,16 @@
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 7 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-monitoring" viewBox="0 0 400 250" role="img" aria-label="A steady line of checks; one drops, and a mark in colour appears above it" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="170" x2="360" y2="170"/><circle class="c-dot" cx="70" cy="170" r="7"/><circle class="c-dot" cx="114" cy="170" r="7"/><circle class="c-dot" cx="158" cy="170" r="7"/><circle class="c-dot" cx="202" cy="170" r="7"/><circle class="c-hollow m-pop" style="--i:4" cx="246" cy="170" r="7"/><circle class="c-dot" cx="290" cy="170" r="7"/><circle class="c-dot" cx="334" cy="170" r="7"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M246 152V96"/><rect class="c-on-box m-fill" style="--i:11" x="214" y="52" width="64" height="40" rx="6"/></svg></div>
     <header class="writeup-head">
-      <h1 data-rise>Build 0 monitors: broken form check and tracking watchdog</h1>
+      <h1 data-rise>Two monitors that catch a broken form before anyone notices</h1>
       <p class="status is-live">Live</p>
     </header>
-    <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">A broken page, a missing lead, a stale lead and two planted leads: each one raised the right alert.</p>
-    </div>
+    <p class="eyebrow">Case study. Made-up company, real monitors, running now.</p>
+    <p class="lede">A form that breaks quietly costs a month of leads before anyone notices. Two monitors check the whole path, every hour and every day, and stay silent unless something is wrong.</p>
+    <dl class="tiles">
+      <div><dt>Every hour</dt><dd>a test lead goes through the real form, the way a visitor would</dd></div>
+      <div><dt>5 of 5</dt><dd>planted failures raised an alert</dd></div>
+      <div><dt>0</dt><dd>alerts on a clean run</dd></div>
+    </dl>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 462" role="img" aria-labelledby="monitoring-t monitoring-d" xmlns="http://www.w3.org/2000/svg">
       <title id="monitoring-t">How the two monitors watch the lead pipeline</title>
@@ -759,200 +762,32 @@
       <text x="378" y="398" text-anchor="middle" class="dia-sub">Only when something is wrong</text>
       </svg>
     </div>
-    <article class="prose">
-      <p>Status: live. Both monitors are running and each alert was tested on Nov 29, 2026.</p>
-      <p>Two monitors that check whether the lead pipeline still works, without waiting
-      for someone to notice that leads stopped.</p>
-      <h2>Files</h2>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day's new leads and flags any that lost their tracking on the way in.</p>
+
+      <h2>It checks the destination, not the page</h2>
+      <p>The site says thanks as long as one CRM took the lead, so a page that looks fine can still be losing leads. Each check reads where the lead should have ended up.</p>
       <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>File</th>
-      <th>What it is</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td><code>.github/workflows/form-monitor.yml</code></td>
-      <td>Monitor 1 half A: the hourly schedule on GitHub</td>
-      </tr>
-      <tr>
-      <td><code>site/tests/monitor/form-monitor.spec.ts</code></td>
-      <td>The browser check itself</td>
-      </tr>
-      <tr>
-      <td><code>site/playwright.monitor.config.ts</code></td>
-      <td>Its config: live site, one retry, no local server</td>
-      </tr>
-      <tr>
-      <td><code>automation/n8n/form_monitor_crm_check.json</code></td>
-      <td>Monitor 1 half B: n8n import file</td>
-      </tr>
-      <tr>
-      <td><code>automation/n8n/tracking_watchdog.json</code></td>
-      <td>Monitor 2: n8n import file</td>
-      </tr>
-      <tr>
-      <td><code>automation/n8n/mql_alert_errors.json</code></td>
-      <td>Shared error workflow, now names the workflow that failed</td>
-      </tr>
-      <tr>
-      <td><code>automation/monitors/test_monitors.mjs</code></td>
-      <td>Tests for the code inside both n8n files</td>
-      </tr>
-      </tbody>
+        <tr><th>What breaks</th><th>What catches it</th></tr>
+        <tr><td>The page loads but the form cannot be sent</td><td>The hourly browser check, which fills in the real form</td></tr>
+        <tr><td>The form sends but the lead never reaches Salesforce</td><td>The hourly check of the test lead in Salesforce</td></tr>
+        <tr><td>A paid lead arrives with consent and no click ID</td><td>The daily tracking check</td></tr>
+        <tr><td>A lead arrives with consent and no consent time</td><td>The daily tracking check</td></tr>
       </table></div>
-      <h2>Monitor 1: broken form check</h2>
-      <p><strong>Half A, the browser (GitHub Actions, every hour at :05).</strong> Playwright opens
-      <code>/demo</code> on the live site in Chrome, waits 4 seconds, fills the real form and
-      clicks &quot;Book my demo&quot;. It passes only when <code>/api/lead</code> answers
-      <code>{ ok: true, delivered: true }</code> and the visitor lands on <code>/thanks</code> with its
-      heading. One retry before failing. A failed scheduled run makes GitHub email
-      the repo owner. Runs in the cloud, so the laptop can be off.</p>
-      <p><strong>Half B, the destination (n8n, every hour at :15).</strong> Reads the test lead in
-      Salesforce. Its last fill is <code>Latest_Form_Fill_Date__c</code>, or <code>CreatedDate</code> when
-      that is empty (the first fill creates the lead without it; only repeat fills
-      set it). Missing lead, or last fill older than 75 minutes: post to
-      <code>#alerts-errors</code>. Otherwise nothing.</p>
-      <p><strong>Why two halves.</strong> The site says thanks when either CRM has the lead, so the
-      browser cannot see a Salesforce-only failure. A direct post to <code>/api/lead</code> would
-      miss a break in the browser, like a script that pushes the button out of view.
-      So one half does what a visitor does, and the other reads the destination, not
-      the site's answer.</p>
-      <p><strong>Reading an alert.</strong> n8n alert and GitHub run failed: the site or form is
-      broken. n8n alert and GitHub run passed: the site took the lead but Salesforce
-      did not get it (HubSpot did).</p>
-      <h3>The test lead</h3>
+
+      <h2>Why it is built this way</h2>
       <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Field</th>
-      <th>Value</th>
-      <th>Why</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Email</td>
-      <td><code>monitor@roadwren-monitor.example</code></td>
-      <td>Fixed, so each fill updates one lead (Part G repeat logic) instead of making a new one every hour</td>
-      </tr>
-      <tr>
-      <td>Fleet size</td>
-      <td>1-19</td>
-      <td>Flow 1 makes it Nurture: no MQL Slack post, no response timer, no rep queue</td>
-      </tr>
-      <tr>
-      <td>Company</td>
-      <td>Roadwren Monitor</td>
-      <td>So reports and queries can leave it out</td>
-      </tr>
-      <tr>
-      <td>Name</td>
-      <td>Form Monitor</td>
-      <td></td>
-      </tr>
-      <tr>
-      <td>Consent</td>
-      <td>none chosen</td>
-      <td>The banner is left alone</td>
-      </tr>
-      <tr>
-      <td>Trap field <code>website</code></td>
-      <td>never touched</td>
-      <td>The spec checks it is still empty before sending</td>
-      </tr>
-      </tbody>
+        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
+        <tr><td>A browser that fills in the form</td><td>Sending the lead straight to the server</td><td>A break in the page itself, like a button pushed out of view, is invisible to the server</td></tr>
+        <tr><td>One fixed test lead, sized to stay out of the sales queue</td><td>A new test lead every hour</td><td>No junk leads, no false alerts to sales, and reports can leave it out</td></tr>
+        <tr><td>Passing the bot checks honestly</td><td>A bypass for the monitor</td><td>A bypass is a hole a bot could use</td></tr>
       </table></div>
-      <h3>Edge cases and limits</h3>
-      <ul>
-      <li><strong>Bot check.</strong> The form refuses a send under 3 seconds (<code>form_ms</code>), so the
-      check waits 4. It never fills the hidden <code>website</code> field.</li>
-      <li><strong>Rate limit.</strong> None per address: <code>/api/lead</code> has none, and the Vercel limit
-      was skipped in Part G. Hourly sends are fine.</li>
-      <li><strong>GA4.</strong> Tag Manager and its tags still load and run (so a script that breaks
-      the form still fails the check), but the check drops the hits to GA4, so the
-      monitor is not counted as traffic or a <code>generate_lead</code>.</li>
-      <li><strong>Reports.</strong> The three Lead reports (Leads by stage and source, Lead to opp
-      conversion by segment, New Leads) filter out Company &quot;Roadwren Monitor&quot;, and
-      <code>count_leads.py</code> does the same so its grid still matches. The two
-      Opportunity reports need nothing: the lead is never converted.</li>
-      <li><strong>grade_leads.py</strong> fails on any lead not in its key files. If you grade
-      again, delete the test lead first, or expect that one extra.</li>
-      <li><strong>HubSpot.</strong> The form also updates one HubSpot contact every hour. The
-      HubSpot nurture build must leave out company &quot;Roadwren Monitor&quot; in its
-      enrollment rules, or that contact gets the emails.</li>
-      <li><strong>75-minute window.</strong> GitHub cron often starts late. A run that starts at :20
-      still leaves the :15 check looking at the run before (about 70 minutes).</li>
-      <li><strong>Repeat alerts.</strong> While something is broken, n8n posts every hour. That is
-      on purpose: it stops when the fix lands.</li>
-      <li><strong>Laptop off.</strong> n8n runs on the laptop, so half B and the watchdog pause when
-      it is off. Half A keeps running. In production, host n8n.</li>
-      <li><strong>60 days.</strong> GitHub turns off scheduled workflows in a public repo after 60
-      days with no repo activity. It emails before it does. Any push turns it back
-      on, or re-enable it on the Actions tab.</li>
-      </ul>
-      <h2>Monitor 2: tracking watchdog</h2>
-      <p>Daily at 9:10 (Chicago). Reads every lead created through the form in the last
-      24 hours, except the test lead, and checks two rules. &quot;Through the form&quot; means
-      <code>Form_Fill_Count__c</code> is set: the site sets it on every lead it creates, and a
-      CSV or CLI import does not. The first run found 32 hits, all Part H and L test
-      leads loaded by import with consent yes and no consent time. Imports are not
-      what these rules check, so they are left out.</p>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Rule</th>
-      <th>Hit when</th>
-      <th>What it means</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>1. Click ID lost</td>
-      <td>Lead Source is Paid Search or Paid Social, <code>Ad_User_Data_Consent__c</code> is true, and GCLID, GBRAID, WBRAID, MSCLKID and LI_FAT_ID are all empty</td>
-      <td>A visitor from an ad said yes, but the click ID was lost between the click and Salesforce, so the conversion cannot go back to the ad platform</td>
-      </tr>
-      <tr>
-      <td>2. Consent with no time</td>
-      <td><code>Ad_User_Data_Consent__c</code> is true and <code>Ad_Consent_Timestamp__c</code> is empty</td>
-      <td>The Part G test 1 bug: no proof time on the consent</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <p>It posts one message with a line per hit (company, rule, link to the lead; no
-      email address) and nothing when clean.</p>
-      <p><strong>No &quot;zero leads&quot; rule.</strong> Roadwren has no traffic, so zero leads in a day is
-      normal here. In production, add a third rule: fewer leads than usual for the
-      weekday (or zero by midday) is an alert, since &quot;missing data is the most
-      common issue&quot;.</p>
-      <h2>Access</h2>
-      <p>The Integration user's permission set had read on every field both queries use
-      except Lead Source. That is added (read only) in
-      <code>Roadwren_Integration.permissionset-meta.xml</code>. Company, Email, CreatedDate and
-      IsConverted are always readable. The test lead has a Company, so the Part V
-      sharing rule (Company not blank) lets the Integration user see it.</p>
-      <h2>Tests</h2>
-      <pre><code>node --test automation/monitors/test_monitors.mjs
-      </code></pre>
-      <p>Runs the code inside the two n8n import files against made-up Salesforce
-      answers: fresh, stale, first fill only, missing lead, both rules, clean, empty.
-      The browser check is tested by running it (see the walkthrough in the pull
-      request) and by the break-it tests.</p>
-      <h2>Research</h2>
-      <ul>
-      <li><a href="https://editorialge.com/lead-form-monitoring-tools">Lead form monitoring tools (Editorialge)</a>: uptime checks miss a page that loads while a visitor cannot send an inquiry; use a Playwright-style browser check; wait for visible confirmation, not only an HTTP answer; a deeper check confirms the lead reached its destination; use set test details kept out of the sales queue.</li>
-      <li><a href="https://www.trackingplan.com/blog/what-is-synthetic-monitoring">What is synthetic monitoring? (Trackingplan)</a>: a synthetic check shows the button worked, not that the marketing stack behind it did. That is why half B exists.</li>
-      <li><a href="https://www.trackingplan.com/blog/data-monitoring-best-practices-marketing-analytics-en">Data monitoring best practices (Trackingplan)</a>: completeness is the dimension to watch first; missing data is the most common issue. That is what the watchdog's rules check.</li>
-      <li><a href="https://www.oreilly.com/library/view/complete-web-monitoring/9780596804084/ch09s07.html">Complete Web Monitoring, ch. 9: synthetic monitoring (O'Reilly)</a>: exclude synthetic tests from analytics, or visitor counts run high. That is why the check drops the GA4 hits.</li>
-      <li>Paid tools that do this for real companies: Checkly and Datadog Synthetics (browser checks), Trackingplan and ObservePoint (tracking and tag monitoring on live traffic).</li>
-      </ul>
-      <h2>In the repo</h2>
-      <ul class="repo-links">
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/automation/monitors">Build folder</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md">Decisions</a></li>
-      </ul>
-    </article>
+
+      <h2 id="proof">It was tested</h2>
+      <p>I broke it five ways on purpose: a wrong page, a missing lead, a stale lead, and two leads planted with lost tracking. Each raised its own alert. Clean runs posted nothing. The files and results are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/automation/monitors/README.md">the repo</a>.</p>
+      <p><b>What this proves:</b> each monitor catches the failure it was built for. <b>What it does not:</b> half of it runs on my laptop, where a company would host it, and with no real traffic there is no "leads dropped to zero" check yet.</p>
+    </div>
 
     <nav class="pager" aria-label="More builds">
       <a class="prev" href="lead-qualifier.html"><span>Before</span>Speed to lead</a>
