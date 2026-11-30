@@ -2,8 +2,9 @@
 
 Build 0. Reads nurture_contacts.csv, asks HubSpot for each contact by email,
 and compares three things: Nurture Status (how far the workflow got, blank
-means it never enrolled), Lifecycle Stage, and the Roadwren fit score. Prints
-every miss, then one line: how many matched.
+means it never enrolled), the Salesforce stage as HubSpot sees it through the
+sync (lifecycle_stage__c), and the Roadwren fit score. Prints every miss, then
+one line: how many matched.
 
 It only reads. It changes nothing in HubSpot.
 
@@ -31,6 +32,9 @@ FLEET_POINTS = {"1-19": 5, "20-49": 30, "50-199": 50, "200-499": 60, "500-999": 
 BUSINESS_EMAIL_POINTS = 20
 # After the run, a contact's fleet size is the grown value when it grew.
 GROWN_TO = {"grow_after_email_1": "50-199"}
+# Properties the Salesforce sync fills in HubSpot. Salesforce wins on all of them.
+SF_STAGE = "lifecycle_stage__c"
+SF_FLEET = "fleet_size__c"
 
 
 def load_key(path=KEY_FILE, inbox=""):
@@ -76,7 +80,7 @@ def grade_row(row, props, fit_name):
     misses = []
     checks = [
         ("Nurture Status", row["expected_nurture_status"], props.get("nurture_status")),
-        ("Lifecycle Stage", row["expected_lifecyclestage"], props.get("lifecyclestage")),
+        ("Salesforce stage", row["expected_salesforce_stage"], props.get(SF_STAGE)),
     ]
     if fit_name:
         checks.append(("Fit score", expected_fit(row), props.get(fit_name)))
@@ -113,7 +117,7 @@ def fetch(client, emails, names):
 def grade(client, rows):
     fit_name = find_score_property(client, FIT_LABEL)
     engagement_name = find_score_property(client, ENGAGEMENT_LABEL)
-    names = ["email", "nurture_status", "lifecyclestage", "fleet_size"] + [n for n in (fit_name, engagement_name) if n]
+    names = ["email", "nurture_status", SF_STAGE, SF_FLEET] + [n for n in (fit_name, engagement_name) if n]
     found, counts = fetch(client, [r["email"] for r in rows], names)
 
     if not fit_name:

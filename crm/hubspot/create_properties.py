@@ -46,7 +46,7 @@ NURTURE_STATUSES = [
     ("email_2_sent", "Email 2 sent"),
     ("email_3_sent", "Email 3 sent"),
     ("exited_grew", "Exited: fleet grew"),
-    ("exited_qualified", "Exited: qualified"),
+    ("exited_stage_changed", "Exited: stage changed"),
     ("exited_unsubscribed", "Exited: unsubscribed"),
 ]
 
@@ -106,6 +106,11 @@ def main(argv):
 
     for prop in properties():
         if prop["name"] in have_props:
+            if prop["name"] == "nurture_status" and not check_only:
+                # The status list is this build's own, so keep it in step with the spec.
+                client.patch("/crm/v3/properties/contacts/nurture_status", {"options": prop["options"]})
+                print("nurture_status: already there, options refreshed")
+                continue
             print(f"{prop['name']}: already there")
             continue
         missing += 1
