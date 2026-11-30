@@ -100,6 +100,11 @@
       "Leads get lost between the tools. The list, the outreach, the form, the CRM and the report rarely line up.",
       "One system that finds the accounts, reaches out and follows the lead to the report, on a made-up company, in eight parts.",
       null
+    ],
+    "featured": [
+      "salesforce-routing",
+      "monitoring",
+      "nurture-sync"
     ]
   },
   "builds": [
@@ -194,7 +199,8 @@
       "scene": "routing-scene.html",
       "card_title": "Salesforce lead routing and attribution, tested against an answer key",
       "tools": "Salesforce Flow, Python",
-      "page": "salesforce-routing.html"
+      "page": "salesforce-routing.html",
+      "proof": "35 of 35 test leads landed in the right stage, campaign and queue"
     },
     {
       "slug": "nurture-sync",
@@ -215,7 +221,8 @@
         }
       ],
       "card_title": "A nurture that stops the day the lead qualifies",
-      "tools": "HubSpot, Salesforce"
+      "tools": "HubSpot, Salesforce",
+      "proof": "10 planted contacts against an answer key. Result to come"
     },
     {
       "slug": "lead-qualifier",
@@ -257,7 +264,8 @@
         }
       ],
       "card_title": "Two monitors that catch a broken form before anyone notices",
-      "tools": "GitHub Actions, Playwright, n8n"
+      "tools": "GitHub Actions, Playwright, n8n",
+      "proof": "5 planted failures, 5 alerts. A clean run stays silent"
     },
     {
       "slug": "funnel-and-reporting",
