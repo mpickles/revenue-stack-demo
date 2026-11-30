@@ -1,0 +1,34 @@
+    <p class="eyebrow">Case study. Made-up company, real monitors, running now.</p>
+    <p class="lede">A form that breaks quietly costs a month of leads before anyone notices. Two monitors check the whole path, every hour and every day, and stay silent unless something is wrong.</p>
+    <dl class="tiles">
+      <div><dt>Every hour</dt><dd>a test lead goes through the real form, the way a visitor would</dd></div>
+      <div><dt>5 of 5</dt><dd>planted failures raised an alert</dd></div>
+      <div><dt>0</dt><dd>alerts on a clean run</dd></div>
+    </dl>
+{{scene}}
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day's new leads and flags any that lost their tracking on the way in.</p>
+
+      <h2>It checks the destination, not the page</h2>
+      <p>The site says thanks as long as one CRM took the lead, so a page that looks fine can still be losing leads. Each check reads where the lead should have ended up.</p>
+      <div class="tw"><table>
+        <tr><th>What breaks</th><th>What catches it</th></tr>
+        <tr><td>The page loads but the form cannot be sent</td><td>The hourly browser check, which fills in the real form</td></tr>
+        <tr><td>The form sends but the lead never reaches Salesforce</td><td>The hourly check of the test lead in Salesforce</td></tr>
+        <tr><td>A paid lead arrives with consent and no click ID</td><td>The daily tracking check</td></tr>
+        <tr><td>A lead arrives with consent and no consent time</td><td>The daily tracking check</td></tr>
+      </table></div>
+
+      <h2>Why it is built this way</h2>
+      <div class="tw"><table>
+        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
+        <tr><td>A browser that fills in the form</td><td>Sending the lead straight to the server</td><td>A break in the page itself, like a button pushed out of view, is invisible to the server</td></tr>
+        <tr><td>One fixed test lead, sized to stay out of the sales queue</td><td>A new test lead every hour</td><td>No junk leads, no false alerts to sales, and reports can leave it out</td></tr>
+        <tr><td>Passing the bot checks honestly</td><td>A bypass for the monitor</td><td>A bypass is a hole a bot could use</td></tr>
+      </table></div>
+
+      <h2 id="proof">It was tested</h2>
+      <p>I broke it five ways on purpose: a wrong page, a missing lead, a stale lead, and two leads planted with lost tracking. Each raised its own alert. Clean runs posted nothing. The files and results are in <a href="{{readme_url}}">the repo</a>.</p>
+      <p><b>What this proves:</b> each monitor catches the failure it was built for. <b>What it does not:</b> half of it runs on my laptop, where a company would host it, and with no real traffic there is no "leads dropped to zero" check yet.</p>
+    </div>

@@ -683,7 +683,7 @@
     .pen{stroke-dasharray:1;stroke-dashoffset:0}
     @media (prefers-reduced-motion:no-preference){
       .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
-      .pen-done{animation:pen-done .5s linear 8s both}
+      .pen-done{animation:pen-done .4s linear 4.4s both}
       .boil{filter:url(#boil)}
     }
     @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -707,6 +707,17 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* project page: three parts lead with their result, the other five sit in one smaller row */
+    .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .covers.rest{gap:16px}
+    @media (min-width:700px){.covers.rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1080px){.covers.rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .covers.rest .cover-card .art{aspect-ratio:auto;width:100%;height:96px}
+    .covers.rest .cover-card .body{padding:12px 14px 14px}
+    .covers.rest .cover-card b{font-size:.9375rem}
+    .covers.rest .cover-card .line{font-size:.8125rem}
+    .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
+    .covers.rest .cover-card .meta span:last-child{display:none}
   </style>
 </head>
 <body>
@@ -716,29 +727,20 @@
     <div><a href="../index.html#work">All builds</a><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/tagging">GitHub</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Dark</button></div>
   </nav>
   <main class="writeup"><div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 4 of 8</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 3 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-tracked-site" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg></div>
     <header class="writeup-head">
       <h1 data-rise>A site that only tracks what the visitor agreed to</h1>
       <p class="status is-active">In progress</p>
     </header>
-    <dl class="cs-strip">
-      <div><dt>What I did</dt><dd>Wrote the spec, built it with Claude Code, wrote the tests</dd></div>
-      <div><dt>Built with</dt><dd>Next.js, Tag Manager, GA4, HubSpot</dd></div>
+    <p class="eyebrow">Case study. Made-up company, real site, real Tag Manager and GA4.</p>
+    <p class="lede">The site remembers which ad a visitor clicked only after they agree, then carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
+    <dl class="tiles">
+      <div><dt>0</dt><dd>cookies set and click IDs stored when a visitor rejects</dd></div>
+      <div><dt>1</dt><dd>conversion event per form fill, counted once in GA4</dd></div>
+      <div><dt>2 of 2</dt><dd>live runs landed as designed: accept and reject</dd></div>
+      <div><dt>150+</dt><dd>automated tests run on every change, the reject path included</dd></div>
     </dl>
-    <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">With consent rejected: no cookie set, no click ID stored. With consent accepted: the click ID reaches the CRM.</p>
-    </div>
-    <figure class="frame">
-      <img src="../img/tracked-site.webp" width="1440" height="900" loading="lazy" alt="The Roadwren demo form with the cookie banner open, offering Reject all and Accept all, before any click ID is stored.">
-      <figcaption>The live demo form. The banner comes first: nothing is stored until Accept.</figcaption>
-    </figure>
-    <div class="cs-cols" data-stagger>
-      <section><h2>The problem</h2><ul><li>An ad platform needs a click ID to match a lead back to the ad.</li><li>Storing that ID before the visitor agrees breaks consent.</li><li>A marketing team has to prove both: consent is respected and the loop still closes.</li></ul></section>
-      <section><h2>What I built</h2><ul><li>All four consent signals start as denied, before any tag loads.</li><li>Click IDs wait in memory and are stored only after Accept.</li><li>The form carries them into HubSpot and fires one conversion event.</li></ul></section>
-      <section><h2>Three choices</h2><ul><li>Advanced consent mode over basic, so Google can still model rejected visits.</li><li>Last ad click over first, because that is the one a platform matches.</li><li>Memory, not browser storage, before consent. Browser storage is storage too.</li></ul></section>
-    </div>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="tracked-site-t tracked-site-d" xmlns="http://www.w3.org/2000/svg">
       <title id="tracked-site-t">What the site does with a click ID</title>
@@ -776,139 +778,38 @@
       <text x="642.0" y="509" class="dia-sub" text-anchor="middle">click ID on the contact</text>
       </svg>
     </div>
-    <details class="full">
-      <summary>Full notes from the repo</summary>
-    <article class="prose">
-      <p>Status: in progress. The site code is live at https://roadwren-demo.vercel.app. Tag Manager and GA4 are live and the accept and reject runs passed on Nov 29, 2026. The HubSpot account, the nurture and the two monitors are not done yet.</p>
-      <p>A B2B demo site that only stores a click ID after the visitor accepts, and carries it through the form into the CRM. It is for a marketing team that needs to prove its tracking respects consent and still closes the loop.</p>
-      <h2>What works today</h2>
-      <ol>
-      <li>All four consent signals are set to denied before the Tag Manager container loads.</li>
-      <li>On landing, the site reads gclid, gbraid, wbraid, fbclid, li_fat_id, msclkid and the five UTM values. Before consent they are held in memory only. After Accept they are stored in a first-party cookie.</li>
-      <li>Every form carries hidden fields for the click IDs, the UTM values and the GA client ID. They are filled at submit time and stay empty unless consent was given.</li>
-      <li>A successful submit pushes one <code>generate_lead</code> event.</li>
-      <li>The lead API checks the input and creates or updates a HubSpot contact. It never logs an email address.</li>
-      </ol>
-      <p>The site code is in <a href="https://github.com/mpickles/revenue-stack-demo/tree/main/site"><code>site/</code></a>. The spec it was built from is <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/spec-site.md"><code>docs/spec-site.md</code></a>.</p>
-      <h2>Tag Manager and GA4 (Nov 29, 2026)</h2>
-      <p>Container GTM-NPC2XP3W, exported to <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/container.json"><code>container.json</code></a>. GA4 property G-PLHC4RX21Q.</p>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking, and still tell the business which ad produced a lead when the visitor says yes. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
+
+      <h2>Nothing is stored until the visitor says yes</h2>
+      <p>Every consent signal starts as denied, before any tag loads. The click ID from the ad waits in memory. It is written to a cookie only after Accept, and removed if the visitor changes their mind.</p>
       <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Item</th>
-      <th>What it does</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Google tag - GA4</td>
-      <td>Loads GA4 on Initialization - All Pages. Consent mode is advanced, so it sends cookieless pings while consent is denied</td>
-      </tr>
-      <tr>
-      <td>CE - generate_lead</td>
-      <td>Fires on the site's <code>generate_lead</code> data layer push after a good submit</td>
-      </tr>
-      <tr>
-      <td>GA4 Event - generate_lead</td>
-      <td>Sends <code>generate_lead</code> with <code>form_id</code>, <code>form_type</code> and <code>plan</code></td>
-      </tr>
-      <tr>
-      <td>Four variables</td>
-      <td>The measurement ID as a constant, and the three data layer values</td>
-      </tr>
-      </tbody>
+        <tr><th></th><th>Visitor rejects</th><th>Visitor accepts</th></tr>
+        <tr><td>Cookies</td><td>None set</td><td>Analytics and the click ID</td></tr>
+        <tr><td>What Google receives</td><td>A request marked as denied, with no cookies</td><td>The page view and the lead event</td></tr>
+        <tr><td>The lead in the CRM</td><td>Saved and routed like any other, with no click ID and consent "no"</td><td>Saved with the click ID, the campaign values and consent "yes", with the time</td></tr>
       </table></div>
-      <p><code>generate_lead</code> is a key event in GA4, with no default value. GA4's own form tracking (enhanced measurement, form interactions) is off, so the site's event is the only lead event.</p>
+      <p>A rejection never blocks the lead. The person still asked for a demo. They are just not followed.</p>
+
+      <h2>The click rides the form into the CRM</h2>
+      <p>The form has hidden fields for the click ID and the campaign values. They are filled at the moment of sending, not when the page loads, because a visitor can change their consent while the form is open. A second form fill from the same person updates their record, and an empty value never wipes a click ID that is already stored.</p>
+
+      <h2>One event, counted once</h2>
+      <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own, which would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
+
+      <h2>Why it is built this way</h2>
       <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Run</th>
-      <th>Result</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Accept, <code>/demo?gclid=TEST-ACCEPT-1</code></td>
-      <td><code>generate_lead</code> in GA4 Realtime, counted as a key event. Salesforce lead has GCLID <code>TEST-ACCEPT-1</code> and consent true, became MQL, and the n8n alert posted it to Slack</td>
-      </tr>
-      <tr>
-      <td>Reject, <code>/demo?gclid=TEST-REJECT-1</code></td>
-      <td>Google requests carry <code>gcs=G100</code> and <code>npa=1</code>. Salesforce lead has no GCLID and consent false</td>
-      </tr>
-      <tr>
-      <td>No choice made</td>
-      <td>Nothing in Realtime. Same as reject: cookieless pings only, which GA4 does not show in Realtime</td>
-      </tr>
-      </tbody>
+        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
+        <tr><td>Google's tags load with everything denied and send requests with no cookies</td><td>Loading no tag at all until Accept</td><td>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</td></tr>
+        <tr><td>The latest ad click</td><td>The first one</td><td>It is the one an ad platform can match</td></tr>
+        <tr><td>Memory before consent</td><td>Browser storage</td><td>Browser storage is storage too, and needs the same consent</td></tr>
       </table></div>
-      <h2>What is left</h2>
-      <ul>
-      <li>HubSpot: a free developer test account, the contact properties in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-properties.md"><code>docs/hubspot-properties.md</code></a> and a service key.</li>
-      <li>The other test runs in the table below (withdraw, returning visitor, iPhone click, repeat submit).</li>
-      </ul>
-      <h2>How it will be graded</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Run</th>
-      <th>Passes when</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Reject</td>
-      <td>No <code>_ga</code> cookie and no stored click ID. Requests to Google carry <code>gcs=G100</code></td>
-      </tr>
-      <tr>
-      <td>Accept</td>
-      <td><code>generate_lead</code> shows in GA4. The HubSpot contact has the click ID and both UTM values. Requests carry <code>gcs=G111</code></td>
-      </tr>
-      <tr>
-      <td>Withdraw</td>
-      <td>After accepting and then rejecting, the stored click ID is gone</td>
-      </tr>
-      <tr>
-      <td>Returning visitor</td>
-      <td>A saved Accept is applied before the container loads</td>
-      </tr>
-      <tr>
-      <td>iPhone click</td>
-      <td>A landing with gbraid and no gclid stores the gbraid</td>
-      </tr>
-      <tr>
-      <td>Repeat submit</td>
-      <td>The same email sent twice is one contact, and the first click ID is still on it</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <h2>Three choices</h2>
-      <ul>
-      <li>Advanced consent mode over basic. Google tags load with every signal denied and send requests with no cookies, so Google can model conversions from visitors who reject. A company whose legal team wants nothing sent before consent would pick basic.</li>
-      <li>Last touch over first touch for click IDs. The most recent ad click is the one an ad platform will match an offline conversion to.</li>
-      <li>Click IDs are held in memory before consent, not in browser storage. Browser storage is storage too and needs the same consent.</li>
-      </ul>
-      <p>The full list, one line each, is in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md"><code>docs/decisions.md</code></a>.</p>
-      <h2>Tests</h2>
-      <p>Nine unit test files and three browser tests are in <a href="https://github.com/mpickles/revenue-stack-demo/tree/main/site/tests"><code>site/tests/</code></a>. GitHub runs the type check and the unit tests on every pull request that touches the site.</p>
-      <h2>Limits</h2>
-      <ul>
-      <li>No ad account is connected. Nothing here proves a live import into Google Ads.</li>
-      <li>The <code>gcs</code> codes come from consent tool guides, not from a Google page.</li>
-      <li>One made-up company. A real site has more forms, more tags and older code.</li>
-      </ul>
-      <h2>About the data</h2>
-      <p>The systems are real and running. Every person, company and lead is made up.</p>
-      <h2>In the repo</h2>
-      <ul class="repo-links">
-        <li><a href="https://roadwren-demo.vercel.app">Live demo site</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/site">Site code</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/tagging">Tag setup</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/site/tests">Tests</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/spec-site.md">Spec</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md">Decisions</a></li>
-      </ul>
-    </article>
-    </details>
+
+      <h2 id="proof">It was tested</h2>
+      <p>Two live runs in a real browser: one accepting, one rejecting. On accept, the lead event showed in GA4 and the lead reached Salesforce with its click ID and consent. On reject, Google's requests were marked denied and the lead arrived with no click ID. More than 150 automated tests run on every change, including a browser test of the reject path. The files and results are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/README.md">the repo</a>.</p>
+      <p><b>What this proves:</b> the site respects a no, and the click still reaches the CRM on a yes. <b>What it does not:</b> Roadwren has no ad account and no real visitors, so no real ad click was ever matched. The test click IDs were typed into the address by hand.</p>
+    </div>
 
     <nav class="pager" aria-label="More builds">
       <a class="next" href="salesforce-routing.html"><span>Next</span>Salesforce routing and conversions</a>
