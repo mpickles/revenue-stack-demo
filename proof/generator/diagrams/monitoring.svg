@@ -1,0 +1,20 @@
+<svg class="dia" viewBox="0 0 756 462" role="img" aria-labelledby="monitoring-t monitoring-d" xmlns="http://www.w3.org/2000/svg">
+<title id="monitoring-t">How the two monitors watch the lead pipeline</title>
+<desc id="monitoring-d">Every hour a browser fills in the real demo form with a test lead. A second check reads that lead in Salesforce and alerts if it is missing or stale. Once a day a watchdog reads new form leads and alerts on any that lost a click ID or a consent time.</desc>
+<defs><marker id="monitoring-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<rect x="228" y="14" width="300" height="66" rx="8" class="dia-box "/>
+<text x="378" y="42" text-anchor="middle" class="dia-text">Hourly browser check</text>
+<text x="378" y="62" text-anchor="middle" class="dia-sub">Fills the real form as a visitor would</text>
+<path d="M378 80 L378 126" class="dia-line" marker-end="url(#monitoring-a)"/>
+<rect x="228" y="126" width="300" height="66" rx="8" class="dia-box b"/>
+<text x="378" y="154" text-anchor="middle" class="dia-text">Lead read in Salesforce</text>
+<text x="378" y="174" text-anchor="middle" class="dia-sub">Missing or stale raises an alert</text>
+<path d="M378 192 L378 238" class="dia-line" marker-end="url(#monitoring-a)"/>
+<rect x="228" y="238" width="300" height="66" rx="8" class="dia-box b"/>
+<text x="378" y="266" text-anchor="middle" class="dia-text">Daily tracking watchdog</text>
+<text x="378" y="286" text-anchor="middle" class="dia-sub">Click ID or consent time lost</text>
+<path d="M378 304 L378 350" class="dia-line" marker-end="url(#monitoring-a)"/>
+<rect x="228" y="350" width="300" height="66" rx="8" class="dia-box m"/>
+<text x="378" y="378" text-anchor="middle" class="dia-text">Alert in Slack</text>
+<text x="378" y="398" text-anchor="middle" class="dia-sub">Only when something is wrong</text>
+</svg>

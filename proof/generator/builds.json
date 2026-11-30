@@ -8,11 +8,11 @@
   "project": {
     "hidden": false,
     "title": "GTM system: from a target account to a revenue report",
-    "sentence": "One go-to-market system, outbound and inbound: find and score the accounts, reach out on a signal, then follow the lead through the form, the CRM, routing, scoring and the report. Eight parts, on a made-up company, Roadwren.",
-    "built_with": "Clay, n8n, Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, Claude, Python, SQL, dbt",
+    "sentence": "One go-to-market system, outbound and inbound: find and score the accounts, reach out on a signal, then follow the lead through the form, the CRM, the nurture, the first meeting and the report. Eight parts, on a made-up company, Roadwren.",
+    "built_with": "Clay, n8n, Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, Playwright, Claude, Python, SQL, dbt",
     "headline": null,
     "recording": null,
-    "own": "I designed the whole system and I am building every part of it myself: the account list, the outbound, the tracked site, the lead routing, the scoring, the cleanup and the reporting. The company, Roadwren, is made up, so every file is public.",
+    "own": "I designed the whole system and I am building every part of it myself: the account list, the outbound, the tracked site, the lead routing, the nurture, the speed-to-lead flow, the monitoring and the reporting. The company, Roadwren, is made up, so every file is public.",
     "journey": [
       {
         "slug": "account-list",
@@ -31,14 +31,6 @@
         "why": "A reason to write beats a bigger list. Nothing is sent until every claim in the draft checks out and a person approves it."
       },
       {
-        "slug": "campaign-qa-agent",
-        "short": "Launch check",
-        "name": "The page gets checked",
-        "gets": "A landing page that is about to go live",
-        "hands_on": "A page that passed its checks",
-        "why": "Everything after this depends on the tag firing. One bad page and the leads from it never get counted."
-      },
-      {
         "slug": "tracked-site",
         "short": "Tracked site",
         "name": "The visit is tracked, if the visitor agrees",
@@ -55,20 +47,28 @@
         "why": "A lead nobody owns is a lead nobody calls. And the ad platform only learns if it hears which clicks became real leads."
       },
       {
-        "slug": "lead-qualifier",
-        "short": "Lead scoring",
-        "name": "The lead gets read and scored",
-        "gets": "The routed lead",
-        "hands_on": "A scored lead, with the reasons",
-        "why": "Rules can sort by size. They cannot read a lead. This does, and it asks a person when it is unsure."
+        "slug": "nurture-sync",
+        "short": "Nurture and sync",
+        "name": "The lead that is not ready is kept warm",
+        "gets": "A lead too small for a sales call",
+        "hands_on": "Three emails over three months, stopped the day the lead qualifies",
+        "why": "Most leads are not ready the day they ask. Salesforce decides the stage, HubSpot sees it within minutes, and nobody who became a real lead keeps getting beginner emails."
       },
       {
-        "slug": "crm-cleanup",
-        "short": "Record cleanup",
-        "name": "Duplicates get merged",
-        "gets": "Every record in the CRM",
-        "hands_on": "One record per person and company",
-        "why": "The same person entered twice gets counted twice in every report after this."
+        "slug": "lead-qualifier",
+        "short": "Speed to lead",
+        "name": "The lead is qualified, booked and briefed",
+        "gets": "A lead sales should talk to",
+        "hands_on": "A held meeting, with a brief for the rep",
+        "why": "The first reply decides most deals. Claude scores the lead, a person approves the unsure ones, the lead books itself and the rep walks in prepared."
+      },
+      {
+        "slug": "monitoring",
+        "short": "Monitoring",
+        "name": "The system checks itself",
+        "gets": "Every lead, every hour",
+        "hands_on": "An alert before anyone notices a gap",
+        "why": "A form that breaks quietly is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID."
       },
       {
         "slug": "funnel-and-reporting",
@@ -197,31 +197,31 @@
       "page": "salesforce-routing.html"
     },
     {
-      "slug": "campaign-qa-agent",
-      "tile": "Campaign QA agent",
-      "readme": "agents/tracking_qa/README.md",
-      "sentence": "A Python tool that checks landing pages for tags, consent, the conversion event and UTM values before launch.",
-      "graded_on": "14 pages with a planted bug and 8 clean pages: bugs caught, and false alarms raised.",
+      "slug": "nurture-sync",
+      "tile": "Nurture and sync",
+      "readme": "tagging/README.md",
+      "sentence": "HubSpot and Salesforce kept in step, with Salesforce deciding the stage, and a three-email nurture for fleets too small for sales that stops the day the lead qualifies.",
+      "graded_on": "10 planted contacts against an answer key: who entered, how far each got, and why each one left.",
       "headline": null,
       "recording": null,
       "links": [
         {
           "label": "Build folder",
-          "path": "agents/tracking_qa"
+          "path": "crm"
         },
         {
           "label": "Decisions",
           "path": "docs/decisions.md"
         }
       ],
-      "card_title": "A checker that reads a landing page before the campaign launches",
-      "tools": "Python"
+      "card_title": "A nurture that stops the day the lead qualifies",
+      "tools": "HubSpot, Salesforce"
     },
     {
       "slug": "lead-qualifier",
-      "tile": "Lead qualifier agent",
+      "tile": "Speed to lead",
       "readme": "agents/lead_classifier/README.md",
-      "sentence": "Claude scores each new lead against a written rubric, routes the strong ones and asks a person when unsure.",
+      "sentence": "Claude scores each new lead against a written rubric, a person approves the unsure ones, the lead books itself, the rep gets a brief the day before, and a no-show is followed up.",
       "graded_on": "Agreement with 36 hand labels, and whether a person's edit survives a second run.",
       "headline": null,
       "recording": null,
@@ -235,8 +235,29 @@
           "path": "docs/decisions.md"
         }
       ],
-      "card_title": "Leads scored against a written rubric, with the reasoning shown",
-      "tools": "Python, Claude"
+      "card_title": "From a qualified lead to a held meeting, with no gaps",
+      "tools": "Claude, n8n, Salesforce"
+    },
+    {
+      "slug": "monitoring",
+      "tile": "Monitoring",
+      "readme": "automation/monitors/README.md",
+      "sentence": "A test lead goes through the real form every hour and is checked in Salesforce, and a daily check flags leads that lost their click ID or consent time.",
+      "graded_on": "A broken page, a missing lead, a stale lead and two planted leads: each one raised the right alert.",
+      "headline": null,
+      "recording": null,
+      "links": [
+        {
+          "label": "Build folder",
+          "path": "automation/monitors"
+        },
+        {
+          "label": "Decisions",
+          "path": "docs/decisions.md"
+        }
+      ],
+      "card_title": "Two monitors that catch a broken form before anyone notices",
+      "tools": "GitHub Actions, Playwright, n8n"
     },
     {
       "slug": "funnel-and-reporting",
@@ -266,27 +287,6 @@
       ],
       "card_title": "One funnel in SQL, and a report that refuses to publish a wrong number",
       "tools": "SQL, dbt"
-    },
-    {
-      "slug": "crm-cleanup",
-      "tile": "CRM cleanup",
-      "readme": "crm/salesforce_dedupe/README.md",
-      "sentence": "Duplicate accounts and contacts in Salesforce found and merged by script, with every merge graded.",
-      "graded_on": "Merges right and wrong against an answer key, with decoys that must be left alone.",
-      "headline": null,
-      "recording": null,
-      "links": [
-        {
-          "label": "Build folder",
-          "path": "crm/salesforce_dedupe"
-        },
-        {
-          "label": "Decisions",
-          "path": "docs/decisions.md"
-        }
-      ],
-      "card_title": "Duplicate records merged and checked against an answer key",
-      "tools": "Salesforce"
     },
     {
       "slug": "account-list",
