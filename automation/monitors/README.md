@@ -1,5 +1,7 @@
 # Build 0 monitors: broken form check and tracking watchdog
 
+Status: live. Both monitors are running and each alert was tested on Nov 29, 2026.
+
 Two monitors that check whether the lead pipeline still works, without waiting
 for someone to notice that leads stopped.
 

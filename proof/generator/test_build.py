@@ -105,11 +105,21 @@ class CommittedPages(unittest.TestCase):
                 self.assertIn(target, self.pages, f"{path} links to {href}")
 
     def test_a_build_without_a_result_says_so_on_its_write_up(self):
+        """A part that is not built shows no result tiles. It says how it will be tested. A built part says it was tested."""
         for item in self.config["builds"]:
             page = self.pages[f'builds/{item["slug"]}.html']
-            if not item.get("headline"):
-                self.assertIn("Not graded yet", page)
-                self.assertIn(html.escape(item["graded_on"]), page)
+            written = (build.GENERATOR / "templates" / "builds" / item["page"]).read_text(encoding="utf-8")
+            if 'class="tiles"' in written:
+                self.assertIn('<h2 id="proof">It was tested</h2>', page, item["slug"])
+                self.assertIn("What this proves:", page, item["slug"])
+                self.assertIn("What it does not:", page, item["slug"])
+            else:
+                self.assertIn('<h2 id="proof">How it will be tested</h2>', page, item["slug"])
+                self.assertNotIn("It was tested", page, item["slug"])
+            status = build.read_status((build.REPO_ROOT / item["readme"]).read_text(encoding="utf-8"))
+            if status == "planned":
+                self.assertNotIn('class="tiles"', written, f'{item["slug"]} is planned, so it has no results to count')
+                self.assertTrue(written.lstrip().startswith('<p class="eyebrow">Planned. Not built yet.</p>'), item["slug"])
 
     def test_a_result_or_recording_is_shown_only_once_it_exists(self):
         """Invented results are not allowed. On the home page a row appears exactly when the real thing exists; write-ups still say Not graded yet."""
@@ -216,16 +226,25 @@ class CommittedPages(unittest.TestCase):
             else:
                 self.assertNotIn('<details class="full">', page)
 
-    def test_a_hand_written_build_page_opens_with_its_results_and_links_the_notes(self):
+    def test_every_build_page_follows_the_same_skeleton(self):
+        """One shape for every part: an opening line, results if there are any, the picture, what it is, then the proof."""
         for item in self.config["builds"]:
-            if not item.get("page"):
-                continue
+            self.assertTrue(item.get("page"), f'{item["slug"]} has a page written by hand')
             page = self.pages[f'builds/{item["slug"]}.html']
             self.assertTrue((build.GENERATOR / "templates" / "builds" / item["page"]).is_file(), item["slug"])
             self.assertNotIn("{{", page, "every slot in the page file is filled")
-            self.assertLess(page.index('class="tiles"'), page.index('<div class="prose">'), "the counted results come before the story")
-            self.assertIn(html.escape(build.github_url(self.config["repo"], item["readme"])), page, "the full notes are one click away")
-            self.assertNotIn("Part ", re.sub(r"<[^>]+>", " ", page[page.index('class="eyebrow"'):page.index('class="pager"')]), "no build-order letters on the page")
+            body = page[page.index('class="eyebrow"'):page.index('class="pager"')]
+            order = ['class="eyebrow"', 'class="lede"', '<div class="prose">', "<h2>What it is</h2>", '<h2 id="proof">']
+            marks = [body.index(mark) for mark in order]
+            self.assertEqual(marks, sorted(marks), item["slug"])
+            prose = body[body.index('<div class="prose">'):]
+            self.assertEqual(prose.index("<h2"), prose.index("<h2>What it is</h2>"), f'{item["slug"]}: What it is opens the story')
+            if 'class="tiles"' in body:
+                self.assertLess(body.index('class="tiles"'), body.index('<div class="prose">'), "the counted results come before the story")
+                self.assertIn("this way</h2>", body, f'{item["slug"]}: a built part says why it is built the way it is')
+                self.assertIn(html.escape(build.github_url(self.config["repo"], item["readme"])), page, "the full notes are one click away")
+            self.assertNotIn("Part ", re.sub(r"<[^>]+>", " ", body), "no build-order letters on the page")
+            self.assertNotIn("\u2014", body, "no em dashes")
 
     def test_the_page_about_how_the_site_was_made_exists_and_is_linked(self):
         self.assertIn("colophon.html", self.pages)
@@ -258,14 +277,25 @@ class CommittedPages(unittest.TestCase):
     def test_the_project_page_mirrors_the_platform_page(self):
         page = self.pages["project.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        order = ["How it is put together</h2>", "Follow one lead</h2>", "Why it is built the way it is</h2>", '<nav class="pager"']
+        order = ["Start with these three</h2>", "The rest of the system</h2>", "Follow one lead</h2>", "Why it is built the way it is</h2>", '<nav class="pager"']
         marks = [body.index(mark) for mark in order]
         self.assertEqual(marks, sorted(marks), "the same sections in the same order as the platform page")
-        tiles = body[body.index('<div class="covers ptiles n4" data-stagger>'):body.index("Follow one lead</h2>")]
+        first = body[body.index('<div class="covers ptiles feat" data-stagger>'):body.index("The rest of the system</h2>")]
+        rest = body[body.index('<div class="covers ptiles rest" data-stagger>'):body.index("Follow one lead</h2>")]
         journey = self.config["project"]["journey"]
-        self.assertEqual(tiles.count('<a class="cover-card'), len(journey))
+        featured = self.config["project"]["featured"]
+        self.assertEqual(len(featured), 3)
+        self.assertEqual(first.count('<a class="cover-card'), 3)
+        self.assertEqual(rest.count('<a class="cover-card'), len(journey) - 3)
+        by_slug = {item["slug"]: item for item in self.config["builds"]}
         for n, step in enumerate(journey, 1):
-            self.assertIn(f'<b><i>{n}</i>{html.escape(step["short"])}</b><span class="line">{html.escape(step["name"])}</span>', tiles)
+            where = first if step["slug"] in featured else rest
+            self.assertIn(f'<b><i>{n}</i>{html.escape(step["short"])}</b><span class="line">{html.escape(step["name"])}</span>', where)
+        for slug in featured:
+            status = build.read_status((build.REPO_ROOT / by_slug[slug]["readme"]).read_text(encoding="utf-8"))
+            self.assertNotEqual(status, "planned", f"{slug}: a featured part is one that exists")
+            self.assertIn(html.escape(by_slug[slug]["proof"]), first, f"{slug}: a featured part shows its result")
+        self.assertNotIn('class="proof-line"', rest)
         self.assertNotIn('class="part-links"', body, "the tiles replace the plain list")
         self.assertNotIn('<p class="sub">', body)
         self.assertNotIn("made", html.unescape(self.config["project"]["title"]).lower(), "the title says what the system does")

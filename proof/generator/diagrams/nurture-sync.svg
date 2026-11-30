@@ -1,0 +1,24 @@
+<svg class="dia" viewBox="0 0 756 574" role="img" aria-labelledby="nurture-sync-t nurture-sync-d" xmlns="http://www.w3.org/2000/svg">
+<title id="nurture-sync-t">How the nurture follows the Salesforce stage</title>
+<desc id="nurture-sync-d">The form writes a lead to Salesforce and a contact to HubSpot. Salesforce Flows set the stage. The sync carries the stage to HubSpot. A lead in Nurture for a small fleet gets three emails. Before the second and third email the stage is checked again, and the contact leaves if it changed or they unsubscribed.</desc>
+<defs><marker id="nurture-sync-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<rect x="228" y="14" width="300" height="66" rx="8" class="dia-box "/>
+<text x="378" y="42" text-anchor="middle" class="dia-text">Form fill</text>
+<text x="378" y="62" text-anchor="middle" class="dia-sub">Lead in Salesforce, contact in HubSpot</text>
+<path d="M378 80 L378 126" class="dia-line" marker-end="url(#nurture-sync-a)"/>
+<rect x="228" y="126" width="300" height="66" rx="8" class="dia-box b"/>
+<text x="378" y="154" text-anchor="middle" class="dia-text">Salesforce sets the stage</text>
+<text x="378" y="174" text-anchor="middle" class="dia-sub">Nurture, for a fleet under 20</text>
+<path d="M378 192 L378 238" class="dia-line" marker-end="url(#nurture-sync-a)"/>
+<rect x="228" y="238" width="300" height="66" rx="8" class="dia-box b"/>
+<text x="378" y="266" text-anchor="middle" class="dia-text">Sync to HubSpot</text>
+<text x="378" y="286" text-anchor="middle" class="dia-sub">Salesforce wins on every field</text>
+<path d="M378 304 L378 350" class="dia-line" marker-end="url(#nurture-sync-a)"/>
+<rect x="228" y="350" width="300" height="66" rx="8" class="dia-box b"/>
+<text x="378" y="378" text-anchor="middle" class="dia-text">Email 1, then wait</text>
+<text x="378" y="398" text-anchor="middle" class="dia-sub">Three emails over three months</text>
+<path d="M378 416 L378 462" class="dia-line" marker-end="url(#nurture-sync-a)"/>
+<rect x="228" y="462" width="300" height="66" rx="8" class="dia-box m"/>
+<text x="378" y="490" text-anchor="middle" class="dia-text">Still in Nurture?</text>
+<text x="378" y="510" text-anchor="middle" class="dia-sub">If not, stop and record why</text>
+</svg>

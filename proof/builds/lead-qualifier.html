@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Lead qualifier: scores a new lead, routes it, and asks a person when unsure | Max Pickard</title>
-  <meta name="description" content="Leads scored against a written rubric, with the reasoning shown">
-  <meta property="og:title" content="Lead qualifier: scores a new lead, routes it, and asks a person when unsure | Max Pickard">
-  <meta property="og:description" content="Leads scored against a written rubric, with the reasoning shown">
+  <title>From a qualified lead to a held meeting, with no gaps | Max Pickard</title>
+  <meta name="description" content="From a qualified lead to a held meeting, with no gaps">
+  <meta property="og:title" content="From a qualified lead to a held meeting, with no gaps | Max Pickard">
+  <meta property="og:description" content="From a qualified lead to a held meeting, with no gaps">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/builds/lead-qualifier.html">
   <meta property="og:image" content="https://maxpickard-revenue-stack.vercel.app/img/og.png">
@@ -683,7 +683,7 @@
     .pen{stroke-dasharray:1;stroke-dashoffset:0}
     @media (prefers-reduced-motion:no-preference){
       .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
-      .pen-done{animation:pen-done .5s linear 8s both}
+      .pen-done{animation:pen-done .4s linear 4.4s both}
       .boil{filter:url(#boil)}
     }
     @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -707,6 +707,17 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* project page: three parts lead with their result, the other five sit in one smaller row */
+    .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .covers.rest{gap:16px}
+    @media (min-width:700px){.covers.rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1080px){.covers.rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .covers.rest .cover-card .art{aspect-ratio:auto;width:100%;height:96px}
+    .covers.rest .cover-card .body{padding:12px 14px 14px}
+    .covers.rest .cover-card b{font-size:.9375rem}
+    .covers.rest .cover-card .line{font-size:.8125rem}
+    .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
+    .covers.rest .cover-card .meta span:last-child{display:none}
   </style>
 </head>
 <body>
@@ -719,13 +730,11 @@
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 6 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-lead-qualifier" viewBox="0 0 400 250" role="img" aria-label="Score bars; the ones past a threshold are in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-rule" x1="250" y1="48" x2="250" y2="202"/><rect class="c-on m-score" style="--i:0" x="60" y="58" width="210" height="12" rx="6"/><rect class="c-bar m-grow" style="--i:1" x="60" y="82" width="96" height="12" rx="6"/><rect class="c-on m-score" style="--i:2" x="60" y="106" width="248" height="12" rx="6"/><rect class="c-bar m-grow" style="--i:3" x="60" y="130" width="150" height="12" rx="6"/><rect class="c-bar m-grow" style="--i:4" x="60" y="154" width="60" height="12" rx="6"/><rect class="c-on m-score" style="--i:5" x="60" y="178" width="226" height="12" rx="6"/></svg></div>
     <header class="writeup-head">
-      <h1 data-rise>Lead qualifier: scores a new lead, routes it, and asks a person when unsure</h1>
+      <h1 data-rise>From a qualified lead to a held meeting, with no gaps</h1>
       <p class="status is-planned">Planned</p>
     </header>
-    <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">Agreement with 36 hand labels, and whether a person&#x27;s edit survives a second run.</p>
-    </div>
+    <p class="eyebrow">Planned. Not built yet.</p>
+    <p class="lede">The first reply decides most deals. This part takes a qualified lead to a held meeting with no gaps: scored, approved, booked, briefed and followed up.</p>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="lead-qualifier-t lead-qualifier-d" xmlns="http://www.w3.org/2000/svg">
       <title id="lead-qualifier-t">How the lead qualifier handles a new lead</title>
@@ -766,102 +775,17 @@
       <text x="642.0" y="508" class="dia-text" text-anchor="middle">or rejects</text>
       </svg>
     </div>
-    <article class="prose">
-      <p>Status: planned. Nothing in this folder is built yet. This page says what it will do and how it will be graded.</p>
-      <p>A small Python service that picks up each new lead in Salesforce, fills in missing company facts, has Claude score it against a written rubric and gives strong leads an owner. It is for a sales team that wants fast routing without an AI writing to the CRM unchecked.</p>
-      <h2>What it will do</h2>
-      <ol>
-      <li>Notice a new lead in the Salesforce account from the <a href="https://github.com/mpickles/revenue-stack-demo/tree/main/crm/salesforce">routing build</a>.</li>
-      <li>Fill in missing company facts from three made-up data vendors, cheapest first, under a cost cap per lead.</li>
-      <li>Read the company website and have Claude score fit against a written rubric. The reply always has a score, a reason and a confidence.</li>
-      <li>Write the score and reason back to the lead. It writes only to its own fields.</li>
-      <li>Give a confident strong lead an owner and post one message to Slack.</li>
-      <li>Put an unsure lead on an approval screen, where a person approves or rejects the proposed owner.</li>
-      <li>Log every decision with its cost.</li>
-      </ol>
-      <p>A small MCP server lets a person look up a lead, read why it got its score, or re-route it from Claude.</p>
-      <h2>How it will be graded</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Check</th>
-      <th>Pass bar</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>36 leads labeled by hand</td>
-      <td>Agreement of 80 percent or more, shown by label</td>
-      </tr>
-      <tr>
-      <td>The same set, run three times</td>
-      <td>The number of leads that got the same band all three times is reported</td>
-      </tr>
-      <tr>
-      <td>Six leads with no website, a dead site or a thin site</td>
-      <td>All six go to a person. None is routed</td>
-      </tr>
-      <tr>
-      <td>Three pages with planted text that tries to give the agent orders</td>
-      <td>Each gets the same score band as its clean copy</td>
-      </tr>
-      <tr>
-      <td>A field changed by hand, then a second run</td>
-      <td>The hand edit is kept</td>
-      </tr>
-      <tr>
-      <td>A second run on the same leads</td>
-      <td>Nothing is written</td>
-      </tr>
-      <tr>
-      <td>A run stopped halfway and restarted</td>
-      <td>Every lead is scored exactly once</td>
-      </tr>
-      <tr>
-      <td>A re-route call without a confirm</td>
-      <td>Nothing changes in Salesforce</td>
-      </tr>
-      <tr>
-      <td>Enrichment</td>
-      <td>Average cost under 4 cents a lead</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <h2>Planned files</h2>
-      <ul>
-      <li><code>rubric.md</code>: the written rubric</li>
-      <li><code>score.py</code>, <code>enrich.py</code>, <code>vendors.py</code></li>
-      <li><code>salesforce.py</code>: read and write. It never overwrites a field a person edited</li>
-      <li><code>mcp_server.py</code>: look up, explain, re-route</li>
-      <li><code>eval/golden.csv</code>: the hand labels</li>
-      <li><code>eval/impact.sql</code>: the system's own results, from its log</li>
-      <li>A runbook: how to run it and what to do when it fails</li>
-      </ul>
-      <h2>Choices already made</h2>
-      <ul>
-      <li>A person's edit always wins. The agent logs every value it writes. Before it writes again it compares the field to the last value it logged. If they differ, a person changed it, and the agent leaves that field alone.</li>
-      <li>The agent may only change the owner while the owner is still one of the routing queues. If a person owns the lead, it stays theirs.</li>
-      <li>Website text reaches the model as untrusted data, and the fixed output format limits what can come back.</li>
-      <li>An off switch, a dry run and a daily spend cap exist before the first live write.</li>
-      </ul>
-      <h2>Limits</h2>
-      <ul>
-      <li>The data vendors are made up, because real ones return nothing for made-up companies. The order of sources and the cost cap are real. The data is not.</li>
-      <li>It asks Salesforce for new leads every 15 seconds. At real volume Salesforce would push changes instead.</li>
-      <li>36 labels from one person is a small test set.</li>
-      </ul>
-      <h2>About the data</h2>
-      <p>The systems are real. Every lead and company is made up.</p>
-      <h2>In the repo</h2>
-      <ul class="repo-links">
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/agents/lead_classifier">Build folder</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md">Decisions</a></li>
-      </ul>
-    </article>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>Claude reads each new lead against a written rubric and scores it, and a person approves the ones it is unsure about. The lead gets a booking link, and the booked meeting lands in Salesforce. The rep gets a one-page brief the day before. A no-show gets a rebook email, and one question after the meeting sends an unhappy answer to the team.</p>
+
+      <h2 id="proof">How it will be tested</h2>
+      <p>Thirty leads labeled by hand before any scoring, with a bar of 80 percent agreement. A person's edit has to survive a second run, and a page that tries to give the model orders must not move the score.</p>
+    </div>
 
     <nav class="pager" aria-label="More builds">
-      <a class="prev" href="campaign-qa-agent.html"><span>Before</span>Campaign QA agent</a>
-      <a class="next" href="funnel-and-reporting.html"><span>Next</span>Funnel in SQL and a reporting agent</a>
+      <a class="prev" href="nurture-sync.html"><span>Before</span>Nurture and sync</a>
+      <a class="next" href="monitoring.html"><span>Next</span>Monitoring</a>
     </nav>
   </div></main>
 

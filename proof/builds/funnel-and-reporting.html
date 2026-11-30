@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Funnel in SQL, and a reporting agent that cannot misquote | Max Pickard</title>
+  <title>One funnel in SQL, and a report that refuses to publish a wrong number | Max Pickard</title>
   <meta name="description" content="One funnel in SQL, and a report that refuses to publish a wrong number">
-  <meta property="og:title" content="Funnel in SQL, and a reporting agent that cannot misquote | Max Pickard">
+  <meta property="og:title" content="One funnel in SQL, and a report that refuses to publish a wrong number | Max Pickard">
   <meta property="og:description" content="One funnel in SQL, and a report that refuses to publish a wrong number">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/builds/funnel-and-reporting.html">
@@ -683,7 +683,7 @@
     .pen{stroke-dasharray:1;stroke-dashoffset:0}
     @media (prefers-reduced-motion:no-preference){
       .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
-      .pen-done{animation:pen-done .5s linear 8s both}
+      .pen-done{animation:pen-done .4s linear 4.4s both}
       .boil{filter:url(#boil)}
     }
     @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -707,6 +707,17 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* project page: three parts lead with their result, the other five sit in one smaller row */
+    .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .covers.rest{gap:16px}
+    @media (min-width:700px){.covers.rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1080px){.covers.rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .covers.rest .cover-card .art{aspect-ratio:auto;width:100%;height:96px}
+    .covers.rest .cover-card .body{padding:12px 14px 14px}
+    .covers.rest .cover-card b{font-size:.9375rem}
+    .covers.rest .cover-card .line{font-size:.8125rem}
+    .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
+    .covers.rest .cover-card .meta span:last-child{display:none}
   </style>
 </head>
 <body>
@@ -719,13 +730,11 @@
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 8 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-funnel-and-reporting" viewBox="0 0 400 250" role="img" aria-label="Five bars narrowing to a coloured last step" xmlns="http://www.w3.org/2000/svg"><rect class="c-bar m-tint" style="--i:0;--t:8" x="60" y="52" width="280" height="20" rx="4"/><rect class="c-bar m-tint" style="--i:1;--t:10" x="93" y="83" width="214" height="20" rx="4"/><rect class="c-bar m-tint" style="--i:2;--t:13" x="125" y="114" width="150" height="20" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:15" x="152" y="145" width="96" height="20" rx="4"/><rect class="c-on m-pop" style="--i:19" x="174" y="176" width="52" height="20" rx="4"/><circle class="c-on m-fall" style="--i:8;--d:160" cx="200" cy="186" r="7"/></svg></div>
     <header class="writeup-head">
-      <h1 data-rise>Funnel in SQL, and a reporting agent that cannot misquote</h1>
+      <h1 data-rise>One funnel in SQL, and a report that refuses to publish a wrong number</h1>
       <p class="status is-planned">Planned</p>
     </header>
-    <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">Credit adds up to exactly 100 percent, and three planted wrong summaries are rejected.</p>
-    </div>
+    <p class="eyebrow">Planned. Not built yet.</p>
+    <p class="lede">This is where a mistake anywhere earlier shows up. The funnel and ad credit are worked out in SQL, and a weekly summary is only published after code has checked every number in it.</p>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="funnel-and-reporting-t funnel-and-reporting-d" xmlns="http://www.w3.org/2000/svg">
       <title id="funnel-and-reporting-t">How a number gets from SQL into the weekly summary</title>
@@ -769,94 +778,17 @@
       <text x="642.0" y="509" class="dia-sub" text-anchor="middle">one number not in the block</text>
       </svg>
     </div>
-    <article class="prose">
-      <p>Status: planned. Nothing in this folder is built yet. This page says what it will do and how it will be graded.</p>
-      <p>Roadwren's leads, opportunities and ad spend modeled in SQL, plus a weekly summary written by Claude where code checks every number before anything is published. It is for a marketing lead who needs to trust a report they did not write.</p>
-      <h2>What it will do</h2>
-      <ol>
-      <li>Generate made-up leads, opportunities and daily ad spend from a fixed seed, so every run gives the same data.</li>
-      <li>Pull the real test leads out of Salesforce as files and load them next to the made-up data.</li>
-      <li>Model the funnel by source, and credit by channel under first touch and last touch, in dbt on DuckDB.</li>
-      <li>Hand Claude a block of figures taken from the SQL output and ask for a weekly summary.</li>
-      <li>Check every number in the summary against the figures block. One number that is not there and nothing is published.</li>
-      <li>Push one field, a segment worked out in SQL, back onto the lead in Salesforce.</li>
-      </ol>
-      <h2>How it will be graded</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Check</th>
-      <th>Pass bar</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Funnel</td>
-      <td>Every lead is counted once</td>
-      </tr>
-      <tr>
-      <td>Attribution</td>
-      <td>Each model hands out exactly 100 percent of opportunities</td>
-      </tr>
-      <tr>
-      <td>Five funnel edge cases, as unit tests</td>
-      <td>All pass. Each is three to six rows that can be read aloud</td>
-      </tr>
-      <tr>
-      <td>Three planted failures: a wrong number, a number only in the notes, no figures block</td>
-      <td>All three are rejected</td>
-      </tr>
-      <tr>
-      <td>Number check on rounding, formats and numbers that are not metrics</td>
-      <td>Each case has a test and a written rule</td>
-      </tr>
-      <tr>
-      <td>Score check</td>
-      <td>One query shows conversion by score band and names the group where the score misleads</td>
-      </tr>
-      <tr>
-      <td>Salesforce in</td>
-      <td>The lead count in the warehouse matches Salesforce</td>
-      </tr>
-      <tr>
-      <td>Salesforce out</td>
-      <td>The segment shows on the lead. A second run changes nothing</td>
-      </tr>
-      <tr>
-      <td>Two made-up A/B tests</td>
-      <td>The first is called a real win. The second is called cannot tell yet</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <h2>Planned files</h2>
-      <ul>
-      <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/pipelines/synthetic"><code>pipelines/synthetic/</code></a>: <code>make_data.py</code></li>
-      <li><code>models/</code>: staging, funnel, attribution. The funnel model is written by hand</li>
-      <li><code>tests/assert_attribution_reconciles.sql</code></li>
-      <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/agents/analyst"><code>agents/analyst/</code></a>: <code>summary.py</code>, <code>verify_numbers.py</code> and their tests</li>
-      </ul>
-      <h2>One choice already made</h2>
-      <p>dbt Core with DuckDB on my own machine, not a hosted warehouse. It is free, it runs in CI, and a reviewer can run the whole build in one command.</p>
-      <h2>Limits</h2>
-      <ul>
-      <li>Most of the data is made up, so the funnel shape is one I chose. The 37 real test leads are too few for a funnel. They prove the pipe works end to end.</li>
-      <li>Two attribution models only. Nothing here settles which model is right.</li>
-      <li>The number check proves each number is in the data. It does not prove the sentence around the number is fair.</li>
-      </ul>
-      <h2>About the data</h2>
-      <p>The systems are real. The records are made up from a fixed seed.</p>
-      <h2>In the repo</h2>
-      <ul class="repo-links">
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/warehouse">SQL models</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/pipelines/synthetic">Made-up data</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/agents/analyst">Reporting agent</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md">Decisions</a></li>
-      </ul>
-    </article>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>Leads and deals pulled from Salesforce into a warehouse, modeled in SQL with tests, and turned into a funnel and a view of which campaigns earned the credit. Claude writes the weekly summary. Code works out each number first and rejects the summary if a single figure does not match.</p>
+
+      <h2 id="proof">How it will be tested</h2>
+      <p>Credit across campaigns has to add up to exactly 100 percent, and three planted wrong summaries have to be rejected.</p>
+    </div>
 
     <nav class="pager" aria-label="More builds">
-      <a class="prev" href="lead-qualifier.html"><span>Before</span>Lead qualifier agent</a>
-      <a class="next" href="crm-cleanup.html"><span>Next</span>CRM cleanup</a>
+      <a class="prev" href="monitoring.html"><span>Before</span>Monitoring</a>
+      <a class="next" href="account-list.html"><span>Next</span>Account list in Clay</a>
     </nav>
   </div></main>
 

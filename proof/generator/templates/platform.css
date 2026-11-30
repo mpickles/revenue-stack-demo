@@ -825,3 +825,4 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .linefig.seen .mk{opacity:.7;transition:opacity .4s var(--ease) .5s}
 @media (max-width:600px){.resbars>div{grid-template-columns:minmax(0,1fr) 3.5rem}.resbars>div>span{grid-column:1 / -1}}
 .flowfig svg>g>text.sub{fill:var(--muted);font:13px var(--sans)}
+.nums b.soon{color:var(--muted)}

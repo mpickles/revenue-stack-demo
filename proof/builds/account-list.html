@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Account list: the right companies found, enriched and scored in Clay | Max Pickard</title>
+  <title>A target account list, enriched and scored in Clay | Max Pickard</title>
   <meta name="description" content="A target account list, enriched and scored in Clay">
-  <meta property="og:title" content="Account list: the right companies found, enriched and scored in Clay | Max Pickard">
+  <meta property="og:title" content="A target account list, enriched and scored in Clay | Max Pickard">
   <meta property="og:description" content="A target account list, enriched and scored in Clay">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/builds/account-list.html">
@@ -683,7 +683,7 @@
     .pen{stroke-dasharray:1;stroke-dashoffset:0}
     @media (prefers-reduced-motion:no-preference){
       .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
-      .pen-done{animation:pen-done .5s linear 8s both}
+      .pen-done{animation:pen-done .4s linear 4.4s both}
       .boil{filter:url(#boil)}
     }
     @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -707,6 +707,17 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* project page: three parts lead with their result, the other five sit in one smaller row */
+    .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .covers.rest{gap:16px}
+    @media (min-width:700px){.covers.rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1080px){.covers.rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .covers.rest .cover-card .art{aspect-ratio:auto;width:100%;height:96px}
+    .covers.rest .cover-card .body{padding:12px 14px 14px}
+    .covers.rest .cover-card b{font-size:.9375rem}
+    .covers.rest .cover-card .line{font-size:.8125rem}
+    .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
+    .covers.rest .cover-card .meta span:last-child{display:none}
   </style>
 </head>
 <body>
@@ -719,13 +730,11 @@
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 1 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-account-list" viewBox="0 0 400 250" role="img" aria-label="A scatter of companies passes a filter and becomes a short ranked list, the top row in colour" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="64" cy="70" r="7"/><circle class="c-dot m-pop" style="--i:1" cx="98" cy="104" r="7"/><circle class="c-dot m-pop" style="--i:2" cx="58" cy="132" r="7"/><circle class="c-dot m-pop" style="--i:3" cx="104" cy="160" r="7"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="188" r="7"/><circle class="c-dot m-pop" style="--i:5" cx="126" cy="76" r="7"/><circle class="c-dot m-pop" style="--i:6" cx="134" cy="128" r="7"/><circle class="c-dot m-pop" style="--i:7" cx="132" cy="190" r="7"/><path class="c-line m-draw" style="--i:6" pathLength="1" d="M172 125h46m-9-8 9 8-9 8"/><rect class="c-on m-pass" style="--i:9;--d:60" x="244" y="68" width="110" height="18" rx="9"/><rect class="c-bar m-pop" style="--i:11" x="244" y="100" width="90" height="18" rx="9"/><rect class="c-bar m-pop" style="--i:12" x="244" y="132" width="72" height="18" rx="9"/><rect class="c-bar m-pop" style="--i:13" x="244" y="164" width="50" height="18" rx="9"/></svg></div>
     <header class="writeup-head">
-      <h1 data-rise>Account list: the right companies found, enriched and scored in Clay</h1>
+      <h1 data-rise>A target account list, enriched and scored in Clay</h1>
       <p class="status is-planned">Planned</p>
     </header>
-    <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">The score&#x27;s tier against 30 hand labels, fill rate by source, and a second load that adds nothing.</p>
-    </div>
+    <p class="eyebrow">Planned. Not built yet.</p>
+    <p class="lede">Outbound is only as good as the list. This part turns a written definition of the right customer into about 150 real companies, enriched, scored and loaded into the CRM.</p>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="account-list-t account-list-d" xmlns="http://www.w3.org/2000/svg">
       <title id="account-list-t">How the account list is built, scored and loaded</title>
@@ -768,73 +777,16 @@
       <text x="114.0" y="509" class="dia-sub" text-anchor="middle">credits per usable contact</text>
       </svg>
     </div>
-    <article class="prose">
-      <p>Status: planned. Nothing in this folder is built yet. This page says what it will do and how it will be graded.</p>
-      <p>A written definition of who Roadwren sells to, a list of real companies that fit it, the missing details filled in from several data sources, and a score that sorts them into tiers. It is for a team that wants outbound to start from a list it can defend, not from whoever was easy to find.</p>
-      <h2>What it will do</h2>
-      <ol>
-      <li>Write the ideal customer on one page: who buys, who does not, and three things that rule a company out. It comes from <code>docs/roadwren-brief.md</code>.</li>
-      <li>Find about 150 real companies that fit, in Clay.</li>
-      <li>Fill in three fields with a waterfall: try the cheapest source first and stop at the first answer.</li>
-      <li>Score each company with a formula whose weights are written down, then sort into tiers A, B and C.</li>
-      <li>Find two or three people at each Tier A company by a written title rule, with a verified work email.</li>
-      <li>Load the Tier A companies and people into Salesforce through an n8n workflow, matched on website domain so nothing is created twice.</li>
-      <li>Write down what each company and each usable contact cost in credits.</li>
-      </ol>
-      <h2>How it will be graded</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Check</th>
-      <th>Pass bar</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>30 companies labeled by hand before the score is written</td>
-      <td>The score's tier matches the hand label on at least 24 of 30. Each miss is listed with the reason</td>
-      </tr>
-      <tr>
-      <td>Fill rate for each of the three fields</td>
-      <td>Stated for each source and for the waterfall as a whole</td>
-      </tr>
-      <tr>
-      <td>Tier A contacts</td>
-      <td>Each has a verified email, or is left out and counted</td>
-      </tr>
-      <tr>
-      <td>A second run of the Salesforce load</td>
-      <td>Creates nothing and changes nothing</td>
-      </tr>
-      <tr>
-      <td>Cost</td>
-      <td>Credits per company and per usable contact are stated</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <h2>Planned files</h2>
-      <ul>
-      <li><code>icp.md</code>: the one-page definition</li>
-      <li><code>score.md</code>: the formula, the weights and why</li>
-      <li><code>labels.csv</code>: the 30 hand labels, with company names replaced by an ID</li>
-      <li><code>n8n/accounts_to_salesforce.json</code>: the exported workflow</li>
-      <li><code>results.md</code>: counts, fill rates and cost</li>
-      </ul>
-      <h2>Choices already made</h2>
-      <ul>
-      <li>This repo holds no real company names. The list itself lives in Clay and in the practice Salesforce account. The repo holds the rules, the workflow and the counts.</li>
-      <li>Clay's free plan allows 200 rows a table and has no Salesforce connection, so the load goes through a sheet export and n8n.</li>
-      <li>The hand labels are written before the score, so the score is checked against a judgment it could not have been tuned to.</li>
-      </ul>
-      <h2>In the repo</h2>
-      <ul class="repo-links">
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/outbound/accounts">Build folder</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md">Decisions</a></li>
-      </ul>
-    </article>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>A target account list built in Clay from Roadwren's customer definition. Missing details are filled from several data sources in turn, cheapest first. A fit score sorts the companies into three tiers, and the top tier is loaded into Salesforce with the people to reach.</p>
+
+      <h2 id="proof">How it will be tested</h2>
+      <p>Thirty companies are labeled by hand before the score exists, and the score is graded against those labels. The fill rate and cost of each data source are written down. A second load into Salesforce has to add nothing.</p>
+    </div>
 
     <nav class="pager" aria-label="More builds">
-      <a class="prev" href="crm-cleanup.html"><span>Before</span>CRM cleanup</a>
+      <a class="prev" href="funnel-and-reporting.html"><span>Before</span>Funnel in SQL and a reporting agent</a>
       <a class="next" href="signal-outbound.html"><span>Next</span>Signal-based outbound</a>
     </nav>
   </div></main>
