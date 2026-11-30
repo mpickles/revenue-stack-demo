@@ -707,6 +707,17 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* project page: three parts lead with their result, the other five sit in one smaller row */
+    .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .covers.rest{gap:16px}
+    @media (min-width:700px){.covers.rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1080px){.covers.rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .covers.rest .cover-card .art{aspect-ratio:auto;width:100%;height:96px}
+    .covers.rest .cover-card .body{padding:12px 14px 14px}
+    .covers.rest .cover-card b{font-size:.9375rem}
+    .covers.rest .cover-card .line{font-size:.8125rem}
+    .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
+    .covers.rest .cover-card .meta span:last-child{display:none}
   </style>
 </head>
 <body>
@@ -716,7 +727,7 @@
     <div><a href="../index.html#work">All builds</a><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/crm/salesforce">GitHub</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Dark</button></div>
   </nav>
   <main class="writeup"><div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 5 of 8</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 4 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-salesforce-routing" viewBox="0 0 400 250" role="img" aria-label="A dot in colour follows one of three routes to a box, which fills with colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line" d="M78 125H150M150 125C190 125 190 62 230 62H300M150 125H300M150 125C190 125 190 188 230 188H300"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M78 125H150C190 125 190 62 230 62H300"/><circle class="c-on m-lead" style="--i:0" cx="70" cy="125" r="8"/><rect class="c-on-box m-fill" style="--i:15" x="300" y="44" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="107" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="170" width="52" height="36" rx="6"/></svg></div>
     <header class="writeup-head">
       <h1 data-rise>Salesforce lead routing and attribution, tested against an answer key</h1>
@@ -765,6 +776,8 @@
       <p>These numbers are not typed into the Flow. They sit in a lookup table the Flow reads, so moving a threshold means editing one record.</p>
       <p>Nothing is ever rejected. A gmail address on a 50-vehicle fleet is saved and held in the review queue for a person to look at. If the same person fills in the form again, their lead is updated and the repeat is counted.</p>
 
+      <h2>Inside the Flow</h2>
+
     </div>
     <figure class="frame">
       <a href="../img/salesforce-flow-stage.webp" aria-label="Open the picture at full size"><img src="../img/salesforce-flow-stage.webp" width="1379" height="736" loading="lazy" alt="The middle of the first Flow in Salesforce Flow Builder. A decision named Which stage has four branches: no fleet size, below threshold, free email hold, and qualifies. A second decision stamps a date when a lead enters a new stage."></a>
@@ -792,13 +805,30 @@
     <div class="prose">
       <p>Each report was compared with a count taken straight from the data. All five match.</p>
 
+      <h2>Why it is built this way</h2>
+      <div class="tw"><table>
+        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
+        <tr><td>The site creates the lead through the Salesforce API</td><td>Salesforce's built-in web form</td><td>The site is told whether the lead saved, and a repeat from the same person updates their lead</td></tr>
+        <tr><td>Two Flows: one sets the stage before the save, one sets the owner after</td><td>One Flow that does both</td><td>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</td></tr>
+        <tr><td>Fleet thresholds held in a lookup table</td><td>Typing them into the Flow</td><td>Moving a threshold is an edit to one record, not a change to the automation</td></tr>
+      </table></div>
+
+      <h2>What I would do differently at a real company</h2>
+      <div class="tw"><table>
+        <tr><th>Here</th><th>At a real company</th><th>Why</th></tr>
+        <tr><td>The alert workflow asks Salesforce for new leads every minute, from my laptop</td><td>Host it, and have Salesforce send each new lead to it</td><td>A laptop has no public address and goes to sleep</td></tr>
+        <tr><td>One day to reply means 24 hours by the clock</td><td>Count business hours</td><td>A Friday evening lead should not be overdue on Saturday</td></tr>
+        <tr><td>A lead keeps only its latest ad click</td><td>Keep the first touch and the latest touch apart</td><td>One shows what started the deal, the other what closed it</td></tr>
+      </table></div>
+
       <h2 id="proof">It was tested</h2>
       <p>I wrote the correct result for 35 test leads before building, and a script graded Salesforce against it: all 35 matched. Eleven saved tests re-check the rules after any change. Three leads were taken all the way to a deal with every tracked field intact. The test files and results are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the repo</a>.</p>
+      <p><b>What this proves:</b> the rules do what the brief says, on every case I could think to plant. <b>What it does not:</b> the leads are made up and no ad account is connected, so nothing here shows how it holds up under real volume or real mess.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">
       <a class="prev" href="tracked-site.html"><span>Before</span>Tracked site</a>
-      <a class="next" href="campaign-qa-agent.html"><span>Next</span>Campaign QA agent</a>
+      <a class="next" href="nurture-sync.html"><span>Next</span>Nurture and sync</a>
     </nav>
   </div></main>
 

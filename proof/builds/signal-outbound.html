@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Outbound: a hiring signal starts a checked, approved email sequence | Max Pickard</title>
+  <title>A signal starts an email sequence that is checked before it is sent | Max Pickard</title>
   <meta name="description" content="A signal starts an email sequence that is checked before it is sent">
-  <meta property="og:title" content="Outbound: a hiring signal starts a checked, approved email sequence | Max Pickard">
+  <meta property="og:title" content="A signal starts an email sequence that is checked before it is sent | Max Pickard">
   <meta property="og:description" content="A signal starts an email sequence that is checked before it is sent">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/builds/signal-outbound.html">
@@ -707,6 +707,17 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* project page: three parts lead with their result, the other five sit in one smaller row */
+    .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .covers.rest{gap:16px}
+    @media (min-width:700px){.covers.rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1080px){.covers.rest{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .covers.rest .cover-card .art{aspect-ratio:auto;width:100%;height:96px}
+    .covers.rest .cover-card .body{padding:12px 14px 14px}
+    .covers.rest .cover-card b{font-size:.9375rem}
+    .covers.rest .cover-card .line{font-size:.8125rem}
+    .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
+    .covers.rest .cover-card .meta span:last-child{display:none}
   </style>
 </head>
 <body>
@@ -719,13 +730,11 @@
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 2 of 8</span></nav>
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-signal-outbound" viewBox="0 0 400 250" role="img" aria-label="A signal from one company travels along a line, passes a check, and reaches an envelope that fills with colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="52" y="98" width="54" height="54" rx="8"/><circle class="c-on m-lead" style="--i:0" cx="79" cy="125" r="8"/><path class="c-line" d="M106 125H276"/><path class="c-on-line m-draw" style="--i:4" pathLength="1" d="M106 125H276"/><circle class="c-on m-pop" style="--i:8" cx="194" cy="125" r="22"/><path class="c-tick m-draw" style="--i:10" pathLength="1" d="M184 126l8 8 14-16"/><rect class="c-on-box m-fill" style="--i:14" x="278" y="92" width="76" height="66" rx="8"/><path class="c-tick" d="M286 102l30 24 30-24"/></svg></div>
     <header class="writeup-head">
-      <h1 data-rise>Outbound: a hiring signal starts a checked, approved email sequence</h1>
+      <h1 data-rise>A signal starts an email sequence that is checked before it is sent</h1>
       <p class="status is-planned">Planned</p>
     </header>
-    <div class="headline">
-      <p class="headline-label">Not graded yet. It will be graded on</p>
-      <p class="headline-value">20 planted signals against an answer key, and 10 drafts with a planted false claim that must all be rejected.</p>
-    </div>
+    <p class="eyebrow">Planned. Not built yet.</p>
+    <p class="lede">A reason to write beats a bigger list. This part watches the best accounts for a hiring signal, drafts a short email sequence, checks every claim in it, and waits for a person to approve.</p>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="signal-outbound-t signal-outbound-d" xmlns="http://www.w3.org/2000/svg">
       <title id="signal-outbound-t">How a signal becomes a checked, approved email</title>
@@ -768,76 +777,13 @@
       <text x="114.0" y="509" class="dia-sub" text-anchor="middle">Salesforce updated</text>
       </svg>
     </div>
-    <article class="prose">
-      <p>Status: planned. Nothing in this folder is built yet. This page says what it will do and how it will be graded.</p>
-      <p>A workflow that watches the Tier A accounts for a reason to reach out, drafts a short sequence with Claude, checks every claim in the draft, waits for a person to approve it, and logs each step in Salesforce. It is for a team that wants outbound to be timely and specific without anyone sending something untrue.</p>
-      <h2>What it will do</h2>
-      <ol>
-      <li>Watch each Tier A account's public job board once a day. A new posting for a fleet, dispatch or logistics role is the signal.</li>
-      <li>Save each new signal once. A repeat of the same posting is ignored.</li>
-      <li>Ask Claude for a three-email plain-text sequence, written from the signal and the account record in a fixed format.</li>
-      <li>Check the draft in code: every claim must trace to the signal or the account record, or the draft is rejected.</li>
-      <li>Hold every draft for a person to approve, edit or reject.</li>
-      <li>Respect a do-not-contact list, one sequence per person in 30 days, and a daily cap.</li>
-      <li>Send from a domain set up with SPF, DKIM and DMARC.</li>
-      <li>Write each step to Salesforce as a task, and keep a sequence status on the contact.</li>
-      <li>Read each reply, sort it (interested, not now, unsubscribe, wrong person) and update Salesforce.</li>
-      </ol>
-      <h2>How it will be graded</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Check</th>
-      <th>Pass bar</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>20 planted signals with an answer key</td>
-      <td>Every signal that should start a sequence does. None of the ones that must not (a repeat, the wrong role, a suppressed account, a contact reached in the last 30 days) does</td>
-      </tr>
-      <tr>
-      <td>10 drafts with a planted false claim</td>
-      <td>All 10 rejected by the check</td>
-      </tr>
-      <tr>
-      <td>Drafts</td>
-      <td>Nothing is queued without an approval on record</td>
-      </tr>
-      <tr>
-      <td>Authentication</td>
-      <td>SPF, DKIM and DMARC all pass on a test message</td>
-      </tr>
-      <tr>
-      <td>Planted replies</td>
-      <td>Each is sorted into the right group, and an unsubscribe adds the person to the do-not-contact list</td>
-      </tr>
-      <tr>
-      <td>A second run on the same day</td>
-      <td>Sends nothing new</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <h2>Planned files</h2>
-      <ul>
-      <li><code>signal_rule.md</code>: which postings count, and why</li>
-      <li><code>n8n/signal_to_sequence.json</code>: the exported workflow</li>
-      <li><code>prompts/sequence.md</code> and <code>check_claims.py</code></li>
-      <li><code>signals_planted.json</code> and <code>answer_key.json</code></li>
-      <li><code>results.md</code></li>
-      </ul>
-      <h2>Choices already made</h2>
-      <ul>
-      <li>Roadwren is made up, so no email goes to a real prospect. Sends go only to test inboxes I own. The system is real; the audience is not, and the page says so.</li>
-      <li>A person approves every draft. The check in code is there to catch what a tired reviewer would miss, not to replace the reviewer.</li>
-      <li>Hiring is the signal because a public job board can be read for free and a new fleet or dispatch role says something true about the account.</li>
-      </ul>
-      <h2>In the repo</h2>
-      <ul class="repo-links">
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/outbound/signals">Build folder</a></li>
-        <li><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/decisions.md">Decisions</a></li>
-      </ul>
-    </article>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>A workflow that reads the job boards of top-tier accounts each day. When a posting matches the signal rule, Claude drafts three plain emails from the signal and the account. Code checks each claim against its source, a person approves or edits, and every step is logged in Salesforce. Sends go to test inboxes only, because Roadwren is made up.</p>
+
+      <h2 id="proof">How it will be tested</h2>
+      <p>Twenty planted signals with the right answer written down first, and ten drafts each carrying one planted false claim that the check has to catch.</p>
+    </div>
 
     <nav class="pager" aria-label="More builds">
       <a class="prev" href="account-list.html"><span>Before</span>Account list in Clay</a>
