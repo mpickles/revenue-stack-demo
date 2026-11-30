@@ -127,14 +127,20 @@ def link_url(link, repo):
     return link["url"] if "url" in link else github_url(repo, link["path"])
 
 
+# How long the sketch on the home page takes to draw itself, start to finish.
+SKETCH_SECONDS = 4.0
+
+
 def self_portrait():
     """Max's sketch of himself, drawn in stroke by stroke. The picture is the real drawing; the strokes
     are only a mask that follows its lines (self-portrait-pen.txt: start, seconds, width, path), bold
     structure first and light detail last, so the page shows it the way a hand would draw it."""
+    rows = [row.split(" ", 3) for row in (GENERATOR / "self-portrait-pen.txt").read_text().splitlines()]
+    # The pen file is timed for a slow draw. Squeeze it so the last stroke ends at SKETCH_SECONDS.
+    scale = SKETCH_SECONDS / max(float(start) + float(seconds) for start, seconds, _, _ in rows)
     strokes = []
-    for row in (GENERATOR / "self-portrait-pen.txt").read_text().splitlines():
-        start, seconds, width, path = row.split(" ", 3)
-        strokes.append(f'<path class="pen" style="--t:{start}s;--d:{seconds}s" stroke-width="{width}" pathLength="1" d="{path}"/>')
+    for start, seconds, width, path in rows:
+        strokes.append(f'<path class="pen" style="--t:{float(start) * scale:.3f}s;--d:{float(seconds) * scale:.3f}s" stroke-width="{width}" pathLength="1" d="{path}"/>')
     return (
         '<svg class="me" viewBox="0 0 883 1000" role="img" aria-label="A sketch of Max, drawn by Max">'
         '<filter id="boil" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="1" seed="1">'

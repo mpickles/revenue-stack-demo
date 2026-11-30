@@ -648,7 +648,7 @@ div.hw.note a:hover{color:var(--accent)}
 .pen{stroke-dasharray:1;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){
   .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
-  .pen-done{animation:pen-done .5s linear 8s both}
+  .pen-done{animation:pen-done .4s linear 4.4s both}
   .boil{filter:url(#boil)}
 }
 @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
