@@ -549,16 +549,26 @@ def build_pages():
 
     stops, journey = journey_html(project, builds, status_of)
     by_slug = {b["slug"]: b for b in builds}
-    tiles = "\n".join(
-        f'<a class="cover-card{" off" if status_of[step["slug"]] == "planned" else ""}" href="builds/{e(step["slug"])}.html">{cover(step["slug"])}'
-        f'<span class="body"><b><i>{n}</i>{e(step["short"])}</b><span class="line">{e(step["name"])}</span>'
-        f'<span class="meta"><span class="status {STATUSES[status_of[step["slug"]]][1]}">{STATUSES[status_of[step["slug"]]][0]}</span><span>{e(by_slug[step["slug"]]["tools"])}</span></span></span></a>'
-        for n, step in enumerate(project["journey"], 1)
-    )
+    def tile(n, step, big):
+        slug = step["slug"]
+        proof = by_slug[slug].get("proof") if big else None
+        return (
+            f'<a class="cover-card{" off" if status_of[slug] == "planned" else ""}" href="builds/{e(slug)}.html">{cover(slug)}'
+            f'<span class="body"><b><i>{n}</i>{e(step["short"])}</b><span class="line">{e(step["name"])}</span>'
+            + (f'<span class="proof-line">{e(proof)}</span>' if proof else "")
+            + f'<span class="meta"><span class="status {STATUSES[status_of[slug]][1]}">{STATUSES[status_of[slug]][0]}</span><span>{e(by_slug[slug]["tools"])}</span></span></span></a>'
+        )
+
+    # The parts worth opening first get a large card and their result. The rest sit in one smaller row.
+    featured = project.get("featured", [])
+    numbered = list(enumerate(project["journey"], 1))
+    tiles = "\n".join(tile(n, step, True) for n, step in sorted(numbered, key=lambda x: featured.index(x[1]["slug"]) if x[1]["slug"] in featured else 99) if step["slug"] in featured)
+    rest = "\n".join(tile(n, step, False) for n, step in numbered if step["slug"] not in featured)
     first = project["journey"][0]
     first_text, first_class = STATUSES[status_of[first["slug"]]]
     pages["project.html"] = template("project.html").substitute(
         tiles=indent(tiles, 8),
+        rest=indent(rest, 8),
         contact=inner_contact,
         contact_nav=inner_nav,
         style=style,
