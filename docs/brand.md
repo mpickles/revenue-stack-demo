@@ -26,7 +26,7 @@ Each choice is marked **Measured** (read from the live home pages of 17 fleet an
 | Corners of 0, 4 and 8px | Measured. Of the 14 sites where the button was captured, 11 use 0 to 8px. |
 | Photo first screen with at most one small product crop | Measured on the three sites screenshotted. |
 | Text contrast 4.5:1, large text and control edges 3:1 | Standard: WCAG 2.2 AA. |
-| 8-point spacing with a 4-point fine step, body lines of 50 to 75 characters | Standard: common design-system and readability guidance. |
+| 8-point spacing with a 4-point fine step, body lines of 50 to 75 characters | Standard. See Sources. |
 | No serif italics, ticker bars, tracked-out capital labels or rust on cream | Our choice. These are the marks of machine-made design. |
 
 ## Tokens
@@ -221,3 +221,15 @@ Basis: B2B buyers want products and services on the home page first, then compan
 - Section padding `space-8` on a desktop, `space-7` on a phone.
 
 Basis: the grid numbers are our choice.
+
+## Sources
+
+| Rule | Source |
+|---|---|
+| Text contrast 4.5:1, large text and control edges 3:1 | W3C, WCAG 2.2: https://www.w3.org/TR/WCAG22/ |
+| Body line length 50 to 75 characters, hard cap 80 | Baymard Institute: https://baymard.com/blog/line-length-readability |
+| Spacing on multiples of 8 with a 4 fine step | IBM Carbon Design System: https://carbondesignsystem.com/elements/spacing/overview/ |
+| Home page shows products and services first, then company and contact details; pricing is the top "must have" and is most often missing | KoMarketing and Huff, B2B Web Usability Report 2015: http://www.huffindustrialmarketing.com/2015-Report.pdf |
+| Informative photos get studied, generic stock gets ignored | Nielsen Norman Group: https://www.nngroup.com/articles/photos-as-web-content/ |
+
+The "Measured" lines come from a private audit of 17 live sites. Those companies are not named here.
