@@ -98,29 +98,6 @@ function Icon({ name }: { name: string }) {
   );
 }
 
-// A van seen from above, nose to the right. Drawn here, so no image files.
-function Van({ className, tone = "#f6f7f3" }: { className?: string; tone?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 264 120" aria-hidden="true" focusable="false">
-      <ellipse className="van-shadow" cx="132" cy="66" rx="128" ry="50" />
-      <rect x="182" y="2" width="16" height="12" rx="4" fill="#0e1513" />
-      <rect x="182" y="106" width="16" height="12" rx="4" fill="#0e1513" />
-      <rect x="6" y="12" width="252" height="96" rx="22" fill={tone} />
-      <path d="M234 22 Q250 60 234 98 L212 98 Q220 60 212 22 Z" fill="rgba(11,26,23,0.08)" />
-      <rect x="247" y="20" width="7" height="16" rx="3.5" fill="#ffe9a8" />
-      <rect x="247" y="84" width="7" height="16" rx="3.5" fill="#ffe9a8" />
-      <path d="M204 22 Q214 60 204 98 L172 92 Q178 60 172 28 Z" fill="#12201c" />
-      <path d="M200 30 Q207 60 203 78 L180 70 Q182 50 178 34 Z" fill="rgba(255,255,255,0.14)" />
-      <rect x="28" y="20" width="138" height="80" rx="8" fill="#ffffff" opacity="0.9" />
-      <path d="M62 28 V92 M88 28 V92 M114 28 V92 M140 28 V92" stroke="rgba(11,26,23,0.1)" strokeWidth="2" />
-      <rect x="14" y="30" width="6" height="60" rx="3" fill="#12201c" />
-      <rect x="9" y="18" width="5" height="12" rx="2.5" fill="#e2574c" />
-      <rect x="9" y="90" width="5" height="12" rx="2.5" fill="#e2574c" />
-      <path className="van-beam" d="M254 28 L330 4 L330 52 Z M254 92 L330 68 L330 116 Z" />
-    </svg>
-  );
-}
-
 function Check() {
   return (
     <svg className="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -133,12 +110,12 @@ export default function Home() {
   return (
     <main className="home">
       <RevealOnScroll />
-      <section className="hero band-night">
+      <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow eyebrow-pill">Fleet telematics for delivery and service fleets</p>
+            <p className="eyebrow">Fleet telematics for delivery and service fleets</p>
             <h1 className="hero-title">
-              Know where every vehicle is, <span className="hero-accent">and how it is driven</span>
+              Know where every vehicle is, and how it is driven
             </h1>
             <p className="hero-sub">
               Live location, driver safety scores and maintenance alerts in one place.
@@ -154,6 +131,7 @@ export default function Home() {
             </div>
           </div>
 
+          <div className="hero-field">
           {/* A made-up fleet map with three alerts on it. Decorative. */}
           <div className="console" aria-hidden="true">
             <div className="console-bar">
@@ -220,23 +198,9 @@ export default function Home() {
               </div>
             </div>
           </div>
+          </div>
         </div>
       </section>
-
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy}>
-              {FLEETS.map((fleet) => (
-                <li key={fleet.title}>
-                  <Icon name={fleet.icon} />
-                  {fleet.title}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
 
       <section className="facts" aria-label="Roadwren at a glance">
         <ul className="wrap facts-grid">
@@ -254,30 +218,6 @@ export default function Home() {
           Stop calling drivers to ask where they are. See every vehicle, score how each one is
           driven, and service it before it breaks down.
         </p>
-      </section>
-
-      {/* A road seen from above. Made-up vans drive across it with their readings. */}
-      <section className="road band-night" aria-hidden="true">
-        <div className="road-lane road-lane-a">
-          <div className="road-rig road-rig-1">
-            <Van className="road-van" />
-            <span className="tag"><b>Van 14</b>38 mph, Route 3</span>
-          </div>
-          <div className="road-rig road-rig-2">
-            <Van className="road-van" tone="#f0b25a" />
-            <span className="tag tag-warn"><b>Van 09</b>Harsh braking</span>
-          </div>
-        </div>
-        <div className="road-lane road-lane-b">
-          <div className="road-rig road-rig-3">
-            <Van className="road-van" />
-            <span className="tag"><b>Truck 07</b>Oil change in 400 mi</span>
-          </div>
-          <div className="road-rig road-rig-4">
-            <Van className="road-van" tone="#9be3c6" />
-            <span className="tag tag-go"><b>Van 22</b>On time, stop 2 of 9</span>
-          </div>
-        </div>
       </section>
 
       <section className="section" id="product" aria-labelledby="product-title">
@@ -446,9 +386,6 @@ export default function Home() {
       </section>
 
       <section className="cta-band band-night" aria-labelledby="cta-title">
-        <div className="cta-drive" aria-hidden="true">
-          <Van className="cta-van" />
-        </div>
         <div className="wrap cta-inner" data-reveal>
           <h2 id="cta-title">See Roadwren on your own routes</h2>
           <p>A 30-minute demo. Tell us your fleet size and we will show you the rest.</p>
