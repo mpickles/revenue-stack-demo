@@ -1,0 +1,26 @@
+name: Email templates
+
+on:
+  pull_request:
+    paths:
+      - "crm/hubspot/email_templates/**"
+      - "site/public/email/**"
+      - ".github/workflows/email-templates.yml"
+  push:
+    branches: [main]
+    paths:
+      - "crm/hubspot/email_templates/**"
+      - "site/public/email/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s crm/hubspot/email_templates -p "test_*.py"
