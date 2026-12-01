@@ -1,27 +1,51 @@
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2");
+}
+
 /* ---------- Tokens ---------- */
 :root {
-  --ink: #17202a;
-  --slate: #5b6672;
-  --paper: #ffffff;
-  --surface: #f4f6f7;
-  --line: #dce1e5;
-  --field-line: #8a949d;
-  --accent: #006b54;
-  --accent-hover: #00563f;
+  /* Colour, type, spacing and corners follow docs/brand.md. */
+  --ink: #191816;
+  --slate: #55524b;
+  --paper: #f4f1ea;
+  --surface: #ffffff;
+  --line: #d9d4c8;
+  --field-line: #827e74;
+  --accent: #0e4f52;
+  --accent-hover: #0a3d40;
   --accent-ink: #ffffff;
-  --accent-soft: #e3f2ed;
+  --accent-soft: #e4ecea;
   --danger: #b42318;
-  --banner-bg: #17202a;
-  --banner-ink: #e6ebee;
+  --banner-bg: #191816;
+  --banner-ink: #f4f1ea;
 
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Hanken Grotesk", Helvetica, Arial, sans-serif;
   --t-sm: 0.875rem;
   --t-base: 1rem;
-  --t-md: 1.125rem;
-  --t-lg: 1.375rem;
-  --t-xl: 1.75rem;
-  --t-2xl: 2.5rem;
-  --t-hero: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
+  --t-md: 1.1875rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.875rem;
+  --t-2xl: 2.75rem;
+  --t-hero: clamp(2.5rem, 1.4rem + 4vw, 3.875rem);
 
   --s-1: 4px;
   --s-2: 8px;
@@ -33,43 +57,41 @@
   --s-8: 64px;
   --s-9: 96px;
 
-  --r-control: 8px;
-  --r-card: 16px;
-  --shadow-float: 0 12px 32px rgba(23, 32, 42, 0.16);
-  --shadow-card: 0 1px 2px rgba(23, 32, 42, 0.06), 0 8px 24px rgba(23, 32, 42, 0.06);
+  --r-control: 4px;
+  --r-card: 8px;
+  --shadow-float: 0 8px 24px rgba(25, 24, 22, 0.18);
+  --shadow-card: none;
 
-  /* The dark bands (hero, closing band, footer). The same in light and dark. */
-  --night: #0b1a17;
-  --night-panel: #10231f;
-  --night-line: rgba(255, 255, 255, 0.1);
-  --night-ink: #f1f6f4;
-  --night-slate: #a5b8b1;
-  --night-accent: #4cc29a;
+  /* The teal bands (the field behind the hero map, the closing band). The same in light and dark. */
+  --night: #0e4f52;
+  --night-panel: #141716;
+  --night-line: rgba(255, 255, 255, 0.12);
+  --night-ink: #f4f1ea;
+  --night-slate: #c9d6d4;
+  --night-accent: #7fd0cc;
   --go: #1f9d6b;
   --warn: #d98a00;
   --stop: #d2483b;
-  --page-width: 1120px;
+  --page-width: 1200px;
   --gutter: 16px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #e6ebee;
-    --slate: #9aa6b0;
-    --paper: #0f1418;
-    --surface: #161c21;
-    --line: #28323a;
-    --field-line: #5f6c77;
-    --accent: #4cc29a;
-    --accent-hover: #6fd3b0;
-    --accent-ink: #062b20;
-    --accent-soft: #12302a;
+    --ink: #f1eee7;
+    --slate: #aaa69c;
+    --paper: #121413;
+    --surface: #1c1f1e;
+    --line: #3a3e3c;
+    --field-line: #7f8582;
+    --accent: #7fd0cc;
+    --accent-hover: #a3e0dc;
+    --accent-ink: #0b2a2b;
+    --accent-soft: #1d3233;
     --danger: #ff8a80;
-    --banner-bg: #1d252c;
-    --banner-ink: #e6ebee;
-    --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-    --night: #0a1513;
+    --banner-bg: #1c1f1e;
+    --banner-ink: #f1eee7;
+    --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.5);
     --go: #4cc29a;
     --warn: #f0b25a;
     --stop: #ff8a80;
@@ -277,16 +299,6 @@ code { font-size: 0.92em; background: var(--surface); border: 1px solid var(--li
   color: var(--accent);
 }
 .band-night .eyebrow { color: var(--night-accent); }
-.eyebrow-pill {
-  display: inline-block;
-  padding: 6px var(--s-3);
-  border: 1px solid var(--night-line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  letter-spacing: 0.04em;
-  text-transform: none;
-  margin-bottom: var(--s-5);
-}
 
 /* Hero */
 .hero {
@@ -398,7 +410,6 @@ code { font-size: 0.92em; background: var(--surface); border: 1px solid var(--li
 }
 
 /* Hero entrance and depth */
-.hero-accent { background: linear-gradient(100deg, #4cc29a, #9af0d0 60%, #4cc29a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: accent-shift 6s ease-in-out infinite alternate; }
 @keyframes accent-shift { to { background-position: 100% 0; } }
 .hero-copy > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
@@ -422,12 +433,6 @@ code { font-size: 0.92em; background: var(--surface); border: 1px solid var(--li
 .button:active { transform: translateY(0) scale(0.98); }
 
 /* Ticker of fleet types under the hero */
-.ticker { background: var(--night); border-top: 1px solid var(--night-line); color: var(--night-slate); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.ticker-track { display: flex; width: max-content; animation: ticker 32s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker ul { list-style: none; margin: 0; padding: var(--s-4) 0; display: flex; gap: var(--s-7); padding-right: var(--s-7); }
-.ticker li { display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; font-weight: 600; font-size: 0.9375rem; }
-.ticker .icon { color: var(--night-accent); }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* Icons */
@@ -490,47 +495,16 @@ code { font-size: 0.92em; background: var(--surface); border: 1px solid var(--li
 @keyframes fill-in { to { background-position: 0 0; } }
 
 /* The road band: vans seen from above drive across the page */
-.road {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--s-6);
-  background: #262f2c;
-  border-block: 10px solid #1a2220;
-  box-shadow: inset 0 6px 0 #e9c75a, inset 0 -6px 0 #e9c75a;
-}
-.road::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: -160px;
-  top: 50%;
-  height: 6px;
-  margin-top: -3px;
-  background: repeating-linear-gradient(90deg, #f4f5f0 0 70px, transparent 70px 160px);
-  opacity: 0.85;
-  animation: lane-run 1.6s linear infinite;
-}
 @keyframes lane-run { to { transform: translateX(-160px); } }
-.road-lane { position: relative; height: 150px; }
 @media (min-width: 720px) {
   .road-lane { height: 190px; }
 }
-.road-rig { position: absolute; top: 50%; left: 0; display: flex; align-items: center; gap: var(--s-3); margin-top: -50px; animation: drive linear infinite; will-change: transform; }
-.road-lane-b .road-rig { flex-direction: row-reverse; animation-name: drive-back; }
-.road-lane-b .road-van { transform: scaleX(-1); }
-.road-van { width: 190px; height: auto; overflow: visible; flex: none; }
 @media (min-width: 720px) {
   .road-van { width: 250px; }
   .road-rig { margin-top: -60px; }
 }
-.road-rig-1 { animation-duration: 17s; }
-.road-rig-2 { animation-duration: 23s; animation-delay: -9s; }
-.road-rig-3 { animation-duration: 20s; animation-delay: -4s; }
-.road-rig-4 { animation-duration: 27s; animation-delay: -15s; }
 @keyframes drive { from { transform: translateX(-520px); } to { transform: translateX(110vw); } }
 @keyframes drive-back { from { transform: translateX(110vw); } to { transform: translateX(-520px); } }
-.van-shadow { fill: rgba(0, 0, 0, 0.35); filter: blur(8px); }
-.van-beam { fill: rgba(255, 233, 168, 0.16); }
 .tag {
   display: grid;
   gap: 2px;
@@ -544,16 +518,9 @@ code { font-size: 0.92em; background: var(--surface); border: 1px solid var(--li
   white-space: nowrap;
 }
 .tag b { color: var(--night-ink); font-size: 0.8125rem; font-weight: 650; }
-.tag-warn { border-color: rgba(240, 178, 90, 0.6); }
-.tag-warn b { color: #f0b25a; }
-.tag-go { border-color: rgba(76, 194, 154, 0.6); }
-.tag-go b { color: #4cc29a; }
 
 /* A van that drives into the closing band */
 .cta-band { position: relative; overflow: hidden; }
-.cta-drive { position: absolute; left: 0; right: 0; bottom: 18px; height: 80px; opacity: 0.5; pointer-events: none; }
-.cta-drive::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 40px, transparent 40px 90px); }
-.cta-van { position: absolute; top: 50%; left: 0; width: 170px; margin-top: -39px; overflow: visible; animation: drive 14s linear infinite; }
 .cta-inner { position: relative; padding-bottom: var(--s-8); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -910,3 +877,39 @@ code { font-size: 0.92em; background: var(--surface); border: 1px solid var(--li
 .prose strong { font-weight: 650; }
 .prose .link-button { color: var(--accent); }
 .prose .link-button:hover { color: var(--accent-hover); }
+
+/* ---------- Brand: docs/brand.md ---------- */
+/* Light, large headlines. Size does the loud work, never weight. */
+h1, h2 { font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+h2 { font-weight: 400; letter-spacing: -0.02em; }
+h3 { font-weight: 600; letter-spacing: 0; }
+.wordmark { font-weight: 600; letter-spacing: -0.03em; text-transform: lowercase; }
+.wordmark::before { content: none; }
+
+/* The main button is ink on paper. Teal is for links and one large field. */
+.button-primary, .cta { background: var(--ink); color: var(--paper); }
+.button-primary:hover, .cta:hover { background: var(--accent); color: var(--accent-ink); }
+.band-night .button-primary { background: var(--night-ink); color: #191816; }
+.band-night .button-primary:hover { background: #ffffff; color: #191816; }
+.hero .button-ghost { color: var(--ink); border-color: var(--field-line); }
+.hero .button-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+/* First screen: paper on the left, the product map set into one flat teal field on the right. */
+.hero { background: var(--paper); color: var(--ink); }
+.hero::after { content: none; }
+.hero-title { font-size: var(--t-hero); font-weight: 300; line-height: 1.04; }
+.hero-sub { color: var(--slate); }
+.hero .eyebrow { color: var(--slate); letter-spacing: 0; font-weight: 400; }
+.hero-field { background: var(--night); padding: var(--s-6) 0 0 var(--s-6); }
+.console { border: 0; border-radius: 0; box-shadow: none; }
+.console::before { content: none; }
+.float-card, .icon-badge, .tag { border-radius: var(--r-control); }
+.chip { border-radius: var(--r-control); }
+.eyebrow { letter-spacing: 0; }
+.eyebrow, .footer-heading { text-transform: none; letter-spacing: 0; }
+.statement p { font-weight: 300; letter-spacing: -0.03em; padding-inline: var(--gutter); }
+.fact-figure { font-weight: 400; letter-spacing: -0.02em; }
+.site-footer { background: #191816; }
+.statement p { max-width: var(--page-width); margin-inline: auto; }
+.cta-band { background: var(--night); }
+.cta-band::before, .cta-band::after { content: none; }

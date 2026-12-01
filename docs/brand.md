@@ -110,6 +110,7 @@ Rules:
 - No readable real company names, logos or number plates. Roadwren is made up and so is every customer.
 - Every photo has alt text that says what is in it.
 - Email is the exception: it uses flat diagrams and product crops in token colours, not photos, so nothing depends on stock pictures. The site still leads with photos.
+- Until licensed photos are added, the site's first screen shows the product map set into the teal field instead of a photo.
 - Product is shown as one small crop laid on the photo (a chip with a van number and a time), not a full dashboard screenshot.
 
 

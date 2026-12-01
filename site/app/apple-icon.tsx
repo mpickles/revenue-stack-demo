@@ -14,10 +14,10 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0b1a17",
+          background: "#0e4f52",
         }}
       >
-        <div style={{ width: 104, height: 34, borderRadius: 17, background: "#4cc29a" }} />
+        <div style={{ width: 104, height: 34, borderRadius: 17, background: "#7fd0cc" }} />
       </div>
     ),
     size,
