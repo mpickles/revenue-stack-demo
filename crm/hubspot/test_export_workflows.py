@@ -24,6 +24,11 @@ class Export(unittest.TestCase):
         self.assertEqual(x.as_text(a), x.as_text(b))
         self.assertEqual(json.loads(x.as_text(a)), {"id": "1", "name": "A"})
 
+    def test_data_sources_order_does_not_matter(self):
+        a = {"dataSources": [{"name": "fetched_2", "objectTypeId": "0-3"}, {"name": "fetched_1", "objectTypeId": "0-2"}]}
+        b = {"dataSources": [{"name": "fetched_1", "objectTypeId": "0-2"}, {"name": "fetched_2", "objectTypeId": "0-3"}]}
+        self.assertEqual(x.as_text(a), x.as_text(b))
+
     def test_pick_matches_names_and_reports_missing(self):
         flows = [{"id": "10", "name": "small fleet nurture "}, {"id": "11", "name": "Other"}]
         found, missing = x.pick(flows, x.WANTED)
