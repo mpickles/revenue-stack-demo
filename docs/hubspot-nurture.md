@@ -14,7 +14,7 @@ It runs in a HubSpot developer test account. Marketing email from a test
 account only reaches users of that account, so planted contacts are graded on
 what the workflow recorded, and the owner's own address gets the real emails.
 
-Status: built and tested on Dec 1, 2026. Live with the real waits.
+Status: built and tested on Dec 1, 2026: four cases by hand, then the 10-contact scripted run, 10 of 10. Live with the real waits.
 
 ## The flow
 
@@ -123,6 +123,19 @@ Four contacts, 15-minute waits, one hour end to end.
 5. **The status stamp runs even when HubSpot drops a send.** "Email N sent" means the workflow reached that step, not that the email was delivered. Delivery is read from the email report.
 6. **A free-mail sender address is rewritten and can land in spam.** A real company sends from its own domain with its email records set.
 
+## Scripted run, Dec 1, 2026, evening
+
+`run_nurture_test.py` with 15-minute waits: 10 planted contacts, graded on
+Nurture Status, Salesforce stage and fit score. Final grade: **10 of 10**.
+It found two bugs the hand test had not, both fixed in HubSpot during the run:
+
+7. **The entry rule shut out every new contact.** The Marketing Information opt-out check, added to the entry rule after finding 1, had "include empty" unticked. A new contact has that field blank, so nobody could enroll: after 20 minutes all ten were correct in Salesforce and none had entered. Same cause as finding 2, in a new place. Fixed by ticking "include empty"; the waiting contacts then enrolled.
+8. **The work-email points went to free email.** The Roadwren fit rule read "is equal to any of" the free domains instead of "is not equal to any of", so gmail addresses got the 20 points and work addresses got none. Every fit score missed on the first grade. Fixed; the regrade matched all ten.
+
+Every Nurture Status and Salesforce stage matched the key on the first grade: six enrolled, four never entered (a customer, a 20-49 fleet, the monitor's company, no fleet size), the fleet that grew exited as grown, the disqualified lead exited as stage changed, the opt-out exited as unsubscribed, and the double form fill made one contact and one run.
+
+The hand test's four contacts were made by the form, which writes to Salesforce directly. The scripted run makes contacts in HubSpot only and relies on the sync to create the Salesforce leads, so it also proved that path: all leads appeared in Salesforce within seconds and the stages came back to HubSpot.
+
 ## Tracking, as observed
 
 The templates tag every link with `utm_source=hubspot`, `utm_medium=email`,
@@ -159,6 +172,8 @@ and a lead with no fleet size, none of which should enroll twice or at all.
 
 ## Known limits
 
+- HubSpot's Lifecycle stage only moves forward. When Salesforce moves a lead back (SQL to Nurture, say), "Lifecycle stage from Salesforce" is blocked and HubSpot keeps the later stage. Seen in the scripted run on N05, planted as a customer while Salesforce said Nurture, which is the right outcome there. Accepted: Salesforce's stage is the one the nurture and the reports read. The usual workaround, clearing the stage before setting it, would let a sync error demote a real customer.
+- The nurture is in HubSpot's classic workflow builder, which HubSpot now offers to convert. Not converted: the tested behavior and the exported file are for the classic version, and a conversion would need the scripted run again.
 - The lifecycle workflow was built with HubSpot's AI builder. Workflows made there cannot be enrolled by hand, so contacts that already had a stage were not backfilled.
 - The sync signs in to Salesforce as the admin user, not a dedicated integration user.
 - The sync is not instant. A change in Salesforce can take minutes to reach HubSpot, so a gate can read a stale value. The real waits are days, so this only matters in a test.
