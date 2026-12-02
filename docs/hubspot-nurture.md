@@ -136,6 +136,22 @@ So the site and GA4 can tell that a visit came from this nurture and from
 which email. Which link was clicked comes from HubSpot's click report for the
 email.
 
+## Scripts
+
+All in `crm/hubspot/`, standard library only, key in `.env` (`HUBSPOT_ADMIN_KEY`, `NURTURE_INBOX`).
+
+| Script | What it does |
+|---|---|
+| `create_properties.py` | Makes the Roadwren property groups, the site's properties and Nurture Status (Enrolled, Email 1 to 5 sent, three exits). Safe to run twice. `--check` only lists what is missing |
+| `run_nurture_test.py` | Plants the 10 contacts in `nurture_contacts.csv`, acts on cue (fleet grows and a rep disqualifies after email 1, an opt-out of Marketing Information only after email 2), then grades. Needs the four waits at 15 minutes and the Salesforce CLI signed in. About 75 minutes. `--delete` removes the planted contacts and leads |
+| `grade_nurture.py` | Reads only. Compares each planted contact's Nurture Status, Salesforce stage and fit score with the key |
+| `export_workflows.py` | Reads only. Writes both workflows to `crm/hubspot/workflows/` as sorted JSON with the per-save fields left out, so a change in HubSpot is a diff in git. Needs the `automation` scope |
+| `test_nurture.py`, `test_export_workflows.py` | Offline tests: `python -m unittest discover -s crm/hubspot -p "test_*.py"` |
+
+The 10-contact run is wider than the four-contact run on Dec 1: it adds a
+customer, a free-mail address, a 20-49 fleet, a double form fill, the monitor
+and a lead with no fleet size, none of which should enroll twice or at all.
+
 ## Known limits
 
 - The lifecycle workflow was built with HubSpot's AI builder. Workflows made there cannot be enrolled by hand, so contacts that already had a stage were not backfilled.
@@ -144,4 +160,4 @@ email.
 - After day 90 the workflow ends. There is no later fleet check and no sunset rule yet.
 - A reply to the day 90 email lands in an inbox. Nothing reads it.
 - Not checked in Outlook or on a phone's mail app. Checked in Chrome and in Gmail on the web.
-- The test scripts on the `build-0-hubspot-nurture` branch still describe the first three-email design.
+- Workflow export depends on HubSpot's workflows API, which can hide or refuse workflows that set properties. Both of these do. If the export cannot reach one, the JSON for it is missing and the screenshots stay the record.

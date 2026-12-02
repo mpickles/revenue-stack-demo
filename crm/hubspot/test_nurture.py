@@ -1,0 +1,197 @@
+"""Offline tests for the nurture scripts. No HubSpot calls.
+
+    python -m unittest discover -s crm/hubspot -p "test_*.py"
+"""
+
+import unittest
+from pathlib import Path
+
+import create_properties
+import grade_nurture as g
+import run_nurture_test as r
+from hubspot_api import parse_env, setting
+
+INBOX = "me@example.org"
+
+
+class KeyFile(unittest.TestCase):
+    def setUp(self):
+        self.rows = g.load_key(inbox=INBOX)
+
+    def test_ten_rows_unique_keys_and_emails(self):
+        self.assertEqual(len(self.rows), 10)
+        self.assertEqual(len({x["key"] for x in self.rows}), 10)
+        self.assertEqual(len({x["email"] for x in self.rows}), 10)
+
+    def test_inbox_replaces_placeholder(self):
+        self.assertEqual(self.rows[0]["email"], INBOX)
+
+    def test_statuses_are_real_options(self):
+        allowed = {v for v, _ in create_properties.NURTURE_STATUSES} | {""}
+        for row in self.rows:
+            self.assertIn(row["expected_nurture_status"], allowed, row["key"])
+
+    def test_status_list_matches_five_email_build(self):
+        values = [v for v, _ in create_properties.NURTURE_STATUSES]
+        for n in range(1, 6):
+            self.assertIn(f"email_{n}_sent", values)
+        for gone in ("exited_grew", "exited_stage_changed", "exited_unsubscribed"):
+            self.assertIn(gone, values)
+
+    def test_stayers_finish_on_email_5(self):
+        for row in self.rows:
+            if row["action"] in ("none", "send_twice") and row["expected_nurture_status"]:
+                self.assertEqual(row["expected_nurture_status"], "email_5_sent", row["key"])
+
+    def test_fleet_sizes_are_real_options(self):
+        for row in self.rows:
+            self.assertIn(row["fleet_size"], create_properties.FLEET_SIZES + [""], row["key"])
+
+    def test_only_rows_under_20_enroll(self):
+        for row in self.rows:
+            if row["expected_nurture_status"]:
+                self.assertEqual(row["fleet_size"], "1-19", row["key"])
+
+    def test_monitor_company_never_enrolls(self):
+        for row in self.rows:
+            if row["company"] == "Roadwren Monitor":
+                self.assertEqual(row["expected_nurture_status"], "")
+
+    def test_no_real_monitor_address(self):
+        self.assertNotIn("monitor@roadwren-monitor.example", [x["email"] for x in self.rows])
+
+
+class FitScore(unittest.TestCase):
+    def row(self, email, fleet, action="none"):
+        return {"email": email, "fleet_size": fleet, "action": action}
+
+    def test_business_email_small_fleet(self):
+        self.assertEqual(g.expected_fit(self.row("a@b.example.com", "1-19")), 25)
+
+    def test_free_email_gets_no_email_points(self):
+        self.assertEqual(g.expected_fit(self.row("a@gmail.com", "1-19")), 5)
+
+    def test_domain_match_is_exact(self):
+        # A "contains" rule would call acme.com free email because it contains me.com.
+        self.assertEqual(g.expected_fit(self.row("a@acme.com", "1-19")), 25)
+        self.assertEqual(g.expected_fit(self.row("a@me.com", "1-19")), 5)
+
+    def test_no_fleet_size(self):
+        self.assertEqual(g.expected_fit(self.row("a@b.example.com", "")), 20)
+
+    def test_grown_contact_is_scored_on_new_size(self):
+        self.assertEqual(g.expected_fit(self.row("a@b.example.com", "1-19", "grow_after_email_1")), 70)
+
+    def test_score_never_over_100(self):
+        for fleet in create_properties.FLEET_SIZES:
+            self.assertLessEqual(g.expected_fit(self.row("a@b.example.com", fleet)), 100)
+
+
+class Grading(unittest.TestCase):
+    row = {"key": "N01", "email": INBOX, "fleet_size": "1-19", "action": "none",
+           "expected_nurture_status": "email_5_sent", "expected_salesforce_stage": "Nurture"}
+
+    def test_match(self):
+        props = {"nurture_status": "email_5_sent", "lifecycle_stage__c": "Nurture", "fit": "25.0"}
+        self.assertEqual(g.grade_row(self.row, props, "fit"), [])
+
+    def test_missing_contact(self):
+        self.assertEqual(g.grade_row(self.row, None, "fit"), ["no contact found with this email"])
+
+    def test_wrong_status_is_reported(self):
+        props = {"nurture_status": "email_2_sent", "lifecycle_stage__c": "Nurture", "fit": "25"}
+        misses = g.grade_row(self.row, props, "fit")
+        self.assertEqual(len(misses), 1)
+        self.assertIn("Nurture Status", misses[0])
+
+    def test_never_enrolled_blank_matches_none(self):
+        row = dict(self.row, expected_nurture_status="")
+        props = {"nurture_status": None, "lifecycle_stage__c": "Nurture"}
+        self.assertEqual(g.grade_row(row, props, ""), [])
+
+    def test_no_fit_property_skips_fit(self):
+        props = {"nurture_status": "email_5_sent", "lifecycle_stage__c": "Nurture"}
+        self.assertEqual(g.grade_row(self.row, props, ""), [])
+
+
+class Cues(unittest.TestCase):
+    rows = g.load_key(inbox=INBOX)
+
+    def email(self, key):
+        return next(x["email"] for x in self.rows if x["key"] == key)
+
+    def test_grow_fires_on_email_1(self):
+        due = r.due_actions(self.rows, {self.email("N02"): "email_1_sent"}, set())
+        self.assertEqual([x["key"] for x in due], ["N02"])
+
+    def test_action_fires_once(self):
+        due = r.due_actions(self.rows, {self.email("N02"): "email_1_sent"}, {"N02"})
+        self.assertEqual(due, [])
+
+    def test_unsubscribe_waits_for_email_2(self):
+        self.assertEqual(r.due_actions(self.rows, {self.email("N04"): "email_1_sent"}, set()), [])
+        due = r.due_actions(self.rows, {self.email("N04"): "email_2_sent"}, set())
+        self.assertEqual([x["key"] for x in due], ["N04"])
+
+    def test_finished_needs_every_enrolled_row(self):
+        enrolled = [x for x in self.rows if x["expected_nurture_status"]]
+        partway = {x["email"]: "email_5_sent" for x in enrolled[1:]}
+        self.assertFalse(r.finished(self.rows, partway))
+        partway[enrolled[0]["email"]] = "exited_grew"
+        self.assertTrue(r.finished(self.rows, partway))
+
+    def test_disqualify_fires_on_email_1(self):
+        due = r.due_actions(self.rows, {self.email("N03"): "email_1_sent"}, set())
+        self.assertEqual([x["key"] for x in due], ["N03"])
+
+    def test_every_cued_action_is_known(self):
+        for row in self.rows:
+            if row["action"] not in ("none", "send_twice"):
+                self.assertIn(row["action"], r.CUES, row["key"])
+
+    def test_planted_contacts_are_on_the_sync_list_and_carry_fleet_size(self):
+        n02 = next(x for x in self.rows if x["key"] == "N02")
+        props = r.contact_input(n02)["properties"]
+        self.assertTrue(props["form_id"], "Lead form is what puts a contact on the Sync to Salesforce list")
+        self.assertEqual(props["fleet_size__c"], "1-19")
+
+    def test_salesforce_stages_are_real_stages(self):
+        for row in self.rows:
+            self.assertIn(row["expected_salesforce_stage"], ("New", "MQL", "Working", "SQL", "Nurture", "Disqualified"), row["key"])
+
+    def test_enrolled_rows_start_as_nurture_in_salesforce(self):
+        for row in self.rows:
+            if row["expected_nurture_status"] in ("email_5_sent", "exited_unsubscribed"):
+                self.assertEqual(row["expected_salesforce_stage"], "Nurture", row["key"])
+
+    def test_customer_planted_with_stage_and_no_blank_fleet(self):
+        n05 = next(x for x in self.rows if x["key"] == "N05")
+        self.assertEqual(r.contact_input(n05)["properties"]["lifecyclestage"], "customer")
+        n10 = next(x for x in self.rows if x["key"] == "N10")
+        self.assertNotIn("fleet_size", r.contact_input(n10)["properties"])
+
+
+class Properties(unittest.TestCase):
+    def test_every_documented_property_is_created(self):
+        doc = (Path(__file__).resolve().parents[2] / "docs" / "hubspot-properties.md").read_text(encoding="utf-8")
+        custom = doc.split("## Custom: create these", 1)[1].split("\n\n", 2)[1]
+        documented = {line.split("|")[1].strip() for line in custom.splitlines()
+                      if line.startswith("|") and not line.startswith("|--") and "Internal name" not in line}
+        made = {p["name"] for p in create_properties.properties()}
+        self.assertEqual(documented - made, set())
+
+    def test_fleet_options_exact(self):
+        fleet = next(p for p in create_properties.properties() if p["name"] == "fleet_size")
+        self.assertEqual([o["value"] for o in fleet["options"]], create_properties.FLEET_SIZES)
+
+
+class Env(unittest.TestCase):
+    def test_parse_env(self):
+        self.assertEqual(parse_env("# x\nA=1\nB='two'\n\n"), {"A": "1", "B": "two"})
+
+    def test_environment_wins(self):
+        self.assertEqual(setting("A", {"A": "env"}, []), "env")
+
+
+if __name__ == "__main__":
+    unittest.main()

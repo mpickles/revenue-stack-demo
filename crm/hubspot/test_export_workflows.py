@@ -1,0 +1,35 @@
+"""Offline tests for export_workflows.py. No HubSpot calls.
+
+    python -m unittest discover -s crm/hubspot -p "test_*.py"
+"""
+
+import json
+import unittest
+
+import export_workflows as x
+
+
+class Export(unittest.TestCase):
+    def test_slug(self):
+        self.assertEqual(x.slug("Small fleet nurture"), "small-fleet-nurture")
+        self.assertEqual(x.slug("Lifecycle stage from Salesforce"), "lifecycle-stage-from-salesforce")
+
+    def test_volatile_fields_dropped_at_every_level(self):
+        flow = {"id": "1", "revisionId": "9", "actions": [{"updatedAt": 5, "type": "DELAY"}]}
+        self.assertEqual(x.clean(flow), {"id": "1", "actions": [{"type": "DELAY"}]})
+
+    def test_same_flow_same_text_whatever_key_order(self):
+        a = {"name": "A", "id": "1", "revisionId": "1"}
+        b = {"revisionId": "2", "id": "1", "name": "A"}
+        self.assertEqual(x.as_text(a), x.as_text(b))
+        self.assertEqual(json.loads(x.as_text(a)), {"id": "1", "name": "A"})
+
+    def test_pick_matches_names_and_reports_missing(self):
+        flows = [{"id": "10", "name": "small fleet nurture "}, {"id": "11", "name": "Other"}]
+        found, missing = x.pick(flows, x.WANTED)
+        self.assertEqual(found, {"Small fleet nurture": "10"})
+        self.assertEqual(missing, ["Lifecycle stage from Salesforce"])
+
+
+if __name__ == "__main__":
+    unittest.main()
