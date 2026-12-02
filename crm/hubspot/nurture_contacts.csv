@@ -7,5 +7,5 @@ N05,owen.price@tallowelectric.example.com,Owen,Price,Tallow Electric,1-19,custom
 N06,jo.barrett.nurture@gmail.com,Jo,Barrett,Barrett Lawn Care,1-19,,none,Email 5 sent,Nurture,Free email under 20: the fleet size rule wins
 N07,mia.chen@quarryline.example.com,Mia,Chen,Quarryline Distribution,20-49,,none,,MQL,20 or more vehicles: MQL in Salesforce and never enters. Posts once to new-leads
 N08,abe.ruiz@cinderroute.example.com,Abe,Ruiz,Cinder Route Delivery,1-19,,send_twice,Email 5 sent,Nurture,Sent twice: one contact and one run
-N09,n09.check@roadwren-monitor.example,Nora,Check,Roadwren Monitor,1-19,,none,,Nurture,The hourly monitor's company: never enters
+N09,n09.check@roadwren-monitor.example.com,Nora,Check,Roadwren Monitor,1-19,,none,,Nurture,The hourly monitor's company: never enters
 N10,ida.kerr@sableplumbing.example.com,Ida,Kerr,Sable Plumbing,,,none,,New,No fleet size: New in Salesforce and never enters
