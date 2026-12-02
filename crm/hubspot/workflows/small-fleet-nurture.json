@@ -262,7 +262,7 @@
         "nextActionId": "13"
       },
       "fields": {
-        "delta": "20161",
+        "delta": "20160",
         "time_unit": "MINUTES"
       },
       "type": "SINGLE_CONNECTION"
@@ -901,6 +901,18 @@
   "dataSources": [
     {
       "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 279,
+      "name": "fetched_object_1731728121",
+      "objectTypeId": "0-2",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
       "associationTypeId": 199,
       "name": "fetched_object_1731729083",
       "objectTypeId": "0-47",
@@ -922,20 +934,9 @@
         "property": "hs_lastmodifieddate"
       },
       "type": "ASSOCIATION"
-    },
-    {
-      "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 279,
-      "name": "fetched_object_1731728121",
-      "objectTypeId": "0-2",
-      "sortBy": {
-        "missing": null,
-        "order": "DESC",
-        "property": "hs_lastmodifieddate"
-      },
-      "type": "ASSOCIATION"
     }
   ],
+  "description": "Sends a series of nurture emails to contacts with small fleets who meet specific criteria, exiting if they unsubscribe, change stage, or grow their fleet size.",
   "enrollmentCriteria": {
     "listFilterBranch": {
       "filterBranchOperator": "OR",
@@ -1007,7 +1008,7 @@
             {
               "filterType": "PROPERTY",
               "operation": {
-                "includeObjectsWithNoValueSet": false,
+                "includeObjectsWithNoValueSet": true,
                 "operationType": "ENUMERATION",
                 "operator": "IS_NONE_OF",
                 "values": [
