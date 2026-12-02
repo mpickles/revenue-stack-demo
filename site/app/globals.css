@@ -913,3 +913,5 @@ h3 { font-weight: 600; letter-spacing: 0; }
 .statement p { max-width: var(--page-width); margin-inline: auto; }
 .cta-band { background: var(--night); }
 .cta-band::before, .cta-band::after { content: none; }
+.email-fix { margin-top: var(--s-1); }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }

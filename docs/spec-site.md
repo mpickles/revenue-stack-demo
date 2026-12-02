@@ -26,6 +26,16 @@ Pages
  - The six bands, sent exactly as written: 1-19, 20-49, 50-199, 200-499,
   500-999, 1,000+.
  - No band is blocked. A fleet under 20 vehicles is still saved as a lead.
+ - ?fleet= preselects the fleet size when its value is exactly one of the six
+  bands (for example /demo?fleet=20-49, the links in the day 90 nurture
+  email). Any other value is ignored and the select stays on "Choose a
+  range". The visitor can still change it, and still has to submit.
+ - Email typo check. When the visitor leaves the email field and the domain
+  is a known misspelling of a big provider (gmial.com, hotmial.com,
+  outlok.com and the like) or ends in a slip for .com (.con, .cmo, .comm,
+  .vom, .xom), the form shows "Did you mean" with the corrected address as
+  a button. Clicking it fills the field. It never blocks the submit, and it
+  shows nothing for an address that looks right.
 - /start a three-step form (role, company size, contact). One event per step.
 - /hs an embedded HubSpot form
 - /framed a page that embeds a form from a second origin in an iframe

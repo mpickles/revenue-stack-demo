@@ -6,7 +6,8 @@ import { HiddenAttributionFields } from "@/components/HiddenAttributionFields";
 import { TIMING_FIELD, TRAP_FIELD } from "@/lib/botCheck";
 import { readConsentState } from "@/lib/consent";
 import { push } from "@/lib/dataLayer";
-import { FLEET_SIZE_BANDS } from "@/lib/fleetSize";
+import { suggestEmail } from "@/lib/emailTypo";
+import { FLEET_SIZE_BANDS, type FleetSizeBand } from "@/lib/fleetSize";
 import type { PlanId } from "@/lib/plans";
 
 const FORM_ID = "demo";
@@ -22,7 +23,7 @@ const FIELD_LABELS: Record<string, string> = {
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "error"; message: string };
 
-export function DemoForm({ plan }: { plan: PlanId | null }) {
+export function DemoForm({ plan, fleet = null }: { plan: PlanId | null; fleet?: FleetSizeBand | null }) {
   const router = useRouter();
   const started = useRef(false);
   // When the form appeared, to tell a person from a bot that sends at once.
@@ -30,6 +31,9 @@ export function DemoForm({ plan }: { plan: PlanId | null }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [attempted, setAttempted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  // A likely fix for a mistyped email domain, offered once the field is left.
+  const [emailFix, setEmailFix] = useState<string | null>(null);
 
   // After a blocked submit, show every invalid field, not only touched ones.
   // "invalid" does not bubble, so listen in the capture phase on the form.
@@ -132,7 +136,25 @@ export function DemoForm({ plan }: { plan: PlanId | null }) {
           required
           maxLength={254}
           aria-describedby="email-hint"
+          ref={emailRef}
+          onBlur={(event) => setEmailFix(suggestEmail(event.currentTarget.value))}
         />
+        {emailFix && (
+          <p className="hint email-fix" role="status">
+            Did you mean{" "}
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => {
+                if (emailRef.current) emailRef.current.value = emailFix;
+                setEmailFix(null);
+              }}
+            >
+              {emailFix}
+            </button>
+            ?
+          </p>
+        )}
         <span id="email-hint" className="hint">
           This is a demo. Please use a made-up address.
         </span>
@@ -145,7 +167,7 @@ export function DemoForm({ plan }: { plan: PlanId | null }) {
       </div>
       <div className="field">
         <label htmlFor="fleet_size">Fleet size (vehicles)</label>
-        <select id="fleet_size" name="fleet_size" required defaultValue="">
+        <select id="fleet_size" name="fleet_size" required defaultValue={fleet ?? ""}>
           <option value="" disabled>
             Choose a range
           </option>
