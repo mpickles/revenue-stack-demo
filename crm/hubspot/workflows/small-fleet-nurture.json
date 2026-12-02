@@ -70,7 +70,7 @@
         "nextActionId": "6"
       },
       "fields": {
-        "delta": "10080",
+        "delta": "15",
         "time_unit": "MINUTES"
       },
       "type": "SINGLE_CONNECTION"
@@ -262,7 +262,7 @@
         "nextActionId": "13"
       },
       "fields": {
-        "delta": "20161",
+        "delta": "15",
         "time_unit": "MINUTES"
       },
       "type": "SINGLE_CONNECTION"
@@ -488,7 +488,7 @@
         "nextActionId": "20"
       },
       "fields": {
-        "delta": "34560",
+        "delta": "15",
         "time_unit": "MINUTES"
       },
       "type": "SINGLE_CONNECTION"
@@ -697,7 +697,7 @@
         "nextActionId": "27"
       },
       "fields": {
-        "delta": "64800",
+        "delta": "15",
         "time_unit": "MINUTES"
       },
       "type": "SINGLE_CONNECTION"
@@ -913,9 +913,9 @@
     },
     {
       "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 4,
-      "name": "fetched_object_1731729082",
-      "objectTypeId": "0-3",
+      "associationTypeId": 279,
+      "name": "fetched_object_1731728121",
+      "objectTypeId": "0-2",
       "sortBy": {
         "missing": null,
         "order": "DESC",
@@ -925,9 +925,9 @@
     },
     {
       "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 279,
-      "name": "fetched_object_1731728121",
-      "objectTypeId": "0-2",
+      "associationTypeId": 4,
+      "name": "fetched_object_1731729082",
+      "objectTypeId": "0-3",
       "sortBy": {
         "missing": null,
         "order": "DESC",
@@ -1007,7 +1007,7 @@
             {
               "filterType": "PROPERTY",
               "operation": {
-                "includeObjectsWithNoValueSet": false,
+                "includeObjectsWithNoValueSet": true,
                 "operationType": "ENUMERATION",
                 "operator": "IS_NONE_OF",
                 "values": [
