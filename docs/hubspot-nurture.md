@@ -172,6 +172,8 @@ and a lead with no fleet size, none of which should enroll twice or at all.
 
 ## Known limits
 
+- HubSpot's Lifecycle stage only moves forward. When Salesforce moves a lead back (SQL to Nurture, say), "Lifecycle stage from Salesforce" is blocked and HubSpot keeps the later stage. Seen in the scripted run on N05, planted as a customer while Salesforce said Nurture, which is the right outcome there. Accepted: Salesforce's stage is the one the nurture and the reports read. The usual workaround, clearing the stage before setting it, would let a sync error demote a real customer.
+- The nurture is in HubSpot's classic workflow builder, which HubSpot now offers to convert. Not converted: the tested behavior and the exported file are for the classic version, and a conversion would need the scripted run again.
 - The lifecycle workflow was built with HubSpot's AI builder. Workflows made there cannot be enrolled by hand, so contacts that already had a stage were not backfilled.
 - The sync signs in to Salesforce as the admin user, not a dedicated integration user.
 - The sync is not instant. A change in Salesforce can take minutes to reach HubSpot, so a gate can read a stale value. The real waits are days, so this only matters in a test.
