@@ -1,0 +1,210 @@
+{
+  "actions": [
+    {
+      "actionId": "1",
+      "branches": [
+        {
+          "branchName": "MQL",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "2"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "ffc94970-5634-4954-923c-468ba5acaf29",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "MQL"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "33eefbb8-bb55-4376-b9ab-7e41bf1eaf9d",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "SQL",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "3"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "6a149c7f-461a-4bb1-8688-1fe34c743057",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "SQL"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "ddf551b0-36c4-49b2-88e3-1bb7dfb3a076",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        }
+      ],
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "4"
+      },
+      "type": "CRITERIA_BRANCH"
+    },
+    {
+      "actionId": "2",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "lifecyclestage",
+        "value": {
+          "staticValue": "marketingqualifiedlead",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "3",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "lifecyclestage",
+        "value": {
+          "staticValue": "salesqualifiedlead",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "4",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "lifecyclestage",
+        "value": {
+          "staticValue": "lead",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    }
+  ],
+  "blockedDates": [],
+  "crmObjectCreationStatus": "COMPLETE",
+  "customProperties": {},
+  "dataSources": [
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 4,
+      "name": "fetched_object_1731881680",
+      "objectTypeId": "0-3",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 279,
+      "name": "fetched_object_1731881679",
+      "objectTypeId": "0-2",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 199,
+      "name": "fetched_object_1731881681",
+      "objectTypeId": "0-47",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    }
+  ],
+  "description": "Updates HubSpot Lifecycle stage from Salesforce Lifecycle Stage: MQL to Marketing Qualified Lead, SQL to Sales Qualified Lead, otherwise Lead.",
+  "enrollmentCriteria": {
+    "eventFilterBranches": [
+      {
+        "eventTypeId": "4-655002",
+        "filterBranchOperator": "AND",
+        "filterBranchType": "UNIFIED_EVENTS",
+        "filterBranches": [],
+        "filters": [
+          {
+            "filterType": "PROPERTY",
+            "operation": {
+              "includeObjectsWithNoValueSet": false,
+              "operationType": "STRING",
+              "operator": "IS_EQUAL_TO",
+              "value": "lifecycle_stage__c"
+            },
+            "property": "hs_name"
+          },
+          {
+            "filterType": "PROPERTY",
+            "operation": {
+              "includeObjectsWithNoValueSet": false,
+              "operationType": "ALL_PROPERTY",
+              "operator": "IS_KNOWN"
+            },
+            "property": "hs_value"
+          }
+        ],
+        "operator": "HAS_COMPLETED"
+      }
+    ],
+    "listMembershipFilterBranches": [],
+    "shouldReEnroll": true,
+    "type": "EVENT_BASED"
+  },
+  "flowType": "WORKFLOW",
+  "id": "5537566445",
+  "isEnabled": true,
+  "name": "Lifecycle stage from Salesforce",
+  "nextAvailableActionId": "5",
+  "objectTypeId": "0-0",
+  "startActionId": "1",
+  "timeWindows": [],
+  "type": "PLATFORM_FLOW",
+  "uuid": "wf-5537566445"
+}
