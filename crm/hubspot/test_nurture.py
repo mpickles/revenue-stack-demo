@@ -3,6 +3,7 @@
     python -m unittest discover -s crm/hubspot -p "test_*.py"
 """
 
+import json
 import unittest
 from pathlib import Path
 
@@ -32,16 +33,17 @@ class KeyFile(unittest.TestCase):
             self.assertIn(row["expected_nurture_status"], allowed, row["key"])
 
     def test_status_list_matches_five_email_build(self):
-        values = [v for v, _ in create_properties.NURTURE_STATUSES]
+        labels = [l for _, l in create_properties.NURTURE_STATUSES]
         for n in range(1, 6):
-            self.assertIn(f"email_{n}_sent", values)
-        for gone in ("exited_grew", "exited_stage_changed", "exited_unsubscribed"):
+            self.assertIn(f"Email {n} sent", labels)
+        values = [v for v, _ in create_properties.NURTURE_STATUSES]
+        for gone in ("exited_grew", "exited_qualified", "exited_unsubscribed"):
             self.assertIn(gone, values)
 
     def test_stayers_finish_on_email_5(self):
         for row in self.rows:
             if row["action"] in ("none", "send_twice") and row["expected_nurture_status"]:
-                self.assertEqual(row["expected_nurture_status"], "email_5_sent", row["key"])
+                self.assertEqual(row["expected_nurture_status"], "Email 5 sent", row["key"])
 
     def test_fleet_sizes_are_real_options(self):
         for row in self.rows:
@@ -59,6 +61,24 @@ class KeyFile(unittest.TestCase):
 
     def test_no_real_monitor_address(self):
         self.assertNotIn("monitor@roadwren-monitor.example", [x["email"] for x in self.rows])
+
+
+class ExportedWorkflow(unittest.TestCase):
+    """The exported workflow is the truth: every value it writes must be a known status."""
+    path = Path(__file__).resolve().parent / "workflows" / "small-fleet-nurture.json"
+
+    def written(self):
+        flow = json.loads(self.path.read_text(encoding="utf-8"))
+        return {a["fields"]["value"]["staticValue"] for a in flow["actions"]
+                if a.get("fields", {}).get("property_name") == "nurture_status"}
+
+    def test_every_written_status_is_an_option(self):
+        known = {v for v, _ in create_properties.NURTURE_STATUSES}
+        self.assertEqual(self.written() - known, set())
+
+    def test_every_option_is_written(self):
+        known = {v for v, _ in create_properties.NURTURE_STATUSES}
+        self.assertEqual(known - self.written(), set())
 
 
 class FitScore(unittest.TestCase):
@@ -89,10 +109,10 @@ class FitScore(unittest.TestCase):
 
 class Grading(unittest.TestCase):
     row = {"key": "N01", "email": INBOX, "fleet_size": "1-19", "action": "none",
-           "expected_nurture_status": "email_5_sent", "expected_salesforce_stage": "Nurture"}
+           "expected_nurture_status": "Email 5 sent", "expected_salesforce_stage": "Nurture"}
 
     def test_match(self):
-        props = {"nurture_status": "email_5_sent", "lifecycle_stage__c": "Nurture", "fit": "25.0"}
+        props = {"nurture_status": "Email 5 sent", "lifecycle_stage__c": "Nurture", "fit": "25.0"}
         self.assertEqual(g.grade_row(self.row, props, "fit"), [])
 
     def test_missing_contact(self):
@@ -110,7 +130,7 @@ class Grading(unittest.TestCase):
         self.assertEqual(g.grade_row(row, props, ""), [])
 
     def test_no_fit_property_skips_fit(self):
-        props = {"nurture_status": "email_5_sent", "lifecycle_stage__c": "Nurture"}
+        props = {"nurture_status": "Email 5 sent", "lifecycle_stage__c": "Nurture"}
         self.assertEqual(g.grade_row(self.row, props, ""), [])
 
 
@@ -135,7 +155,7 @@ class Cues(unittest.TestCase):
 
     def test_finished_needs_every_enrolled_row(self):
         enrolled = [x for x in self.rows if x["expected_nurture_status"]]
-        partway = {x["email"]: "email_5_sent" for x in enrolled[1:]}
+        partway = {x["email"]: "Email 5 sent" for x in enrolled[1:]}
         self.assertFalse(r.finished(self.rows, partway))
         partway[enrolled[0]["email"]] = "exited_grew"
         self.assertTrue(r.finished(self.rows, partway))
@@ -161,7 +181,7 @@ class Cues(unittest.TestCase):
 
     def test_enrolled_rows_start_as_nurture_in_salesforce(self):
         for row in self.rows:
-            if row["expected_nurture_status"] in ("email_5_sent", "exited_unsubscribed"):
+            if row["expected_nurture_status"] in ("Email 5 sent", "exited_unsubscribed"):
                 self.assertEqual(row["expected_salesforce_stage"], "Nurture", row["key"])
 
     def test_customer_planted_with_stage_and_no_blank_fleet(self):

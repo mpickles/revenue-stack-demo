@@ -50,7 +50,7 @@ POLL_SECONDS = 30
 TIMEOUT_SECONDS = 105 * 60
 SF_ORG = "roadwren-dev"
 FORM_ID = "nurture-test"
-TERMINAL = {"email_5_sent", "exited_grew", "exited_stage_changed", "exited_unsubscribed"}
+TERMINAL = {"Email 5 sent", "exited_grew", "exited_qualified", "exited_unsubscribed"}
 CUES = {"grow_after_email_1": "email_1_sent", "disqualify_after_email_1": "email_1_sent",
         "unsubscribe_after_email_2": "email_2_sent"}
 # What each Salesforce action writes on the lead.

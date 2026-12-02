@@ -45,10 +45,12 @@ NURTURE_STATUSES = [
     ("email_1_sent", "Email 1 sent"),
     ("email_2_sent", "Email 2 sent"),
     ("email_3_sent", "Email 3 sent"),
-    ("email_4_sent", "Email 4 sent"),
-    ("email_5_sent", "Email 5 sent"),
+    # Added by hand in HubSpot, so the internal value is the label.
+    ("Email 4 sent", "Email 4 sent"),
+    ("Email 5 sent", "Email 5 sent"),
     ("exited_grew", "Exited: fleet grew"),
-    ("exited_stage_changed", "Exited: stage changed"),
+    # Renamed from "Exited: qualified" in HubSpot. The internal value cannot change.
+    ("exited_qualified", "Exited: stage changed"),
     ("exited_unsubscribed", "Exited: unsubscribed"),
 ]
 
