@@ -126,9 +126,9 @@
   "dataSources": [
     {
       "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 4,
-      "name": "fetched_object_1731881680",
-      "objectTypeId": "0-3",
+      "associationTypeId": 199,
+      "name": "fetched_object_1731881681",
+      "objectTypeId": "0-47",
       "sortBy": {
         "missing": null,
         "order": "DESC",
@@ -150,9 +150,9 @@
     },
     {
       "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 199,
-      "name": "fetched_object_1731881681",
-      "objectTypeId": "0-47",
+      "associationTypeId": 4,
+      "name": "fetched_object_1731881680",
+      "objectTypeId": "0-3",
       "sortBy": {
         "missing": null,
         "order": "DESC",

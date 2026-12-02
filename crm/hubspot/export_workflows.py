@@ -37,9 +37,13 @@ def slug(name):
 
 
 def clean(value):
-    """Drop volatile keys at every level, keep everything else."""
+    """Drop volatile keys at every level, and put lists HubSpot returns in a
+    random order (dataSources) into a fixed one. Keep everything else."""
     if isinstance(value, dict):
-        return {k: clean(v) for k, v in value.items() if k not in VOLATILE}
+        out = {k: clean(v) for k, v in value.items() if k not in VOLATILE}
+        if isinstance(out.get("dataSources"), list):
+            out["dataSources"] = sorted(out["dataSources"], key=lambda d: json.dumps(d, sort_keys=True))
+        return out
     if isinstance(value, list):
         return [clean(v) for v in value]
     return value

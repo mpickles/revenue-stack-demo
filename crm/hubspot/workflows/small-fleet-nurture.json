@@ -913,9 +913,9 @@
     },
     {
       "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 4,
-      "name": "fetched_object_1731729082",
-      "objectTypeId": "0-3",
+      "associationTypeId": 279,
+      "name": "fetched_object_1731728121",
+      "objectTypeId": "0-2",
       "sortBy": {
         "missing": null,
         "order": "DESC",
@@ -925,9 +925,9 @@
     },
     {
       "associationCategory": "HUBSPOT_DEFINED",
-      "associationTypeId": 279,
-      "name": "fetched_object_1731728121",
-      "objectTypeId": "0-2",
+      "associationTypeId": 4,
+      "name": "fetched_object_1731729082",
+      "objectTypeId": "0-3",
       "sortBy": {
         "missing": null,
         "order": "DESC",
