@@ -15,10 +15,10 @@ What it does:
   3. When N02 reaches "Email 1 sent": its Fleet Size becomes 50-199 in
      Salesforce. Flow 1 makes it MQL.
   4. When N03 reaches "Email 1 sent": a rep disqualifies it in Salesforce.
-  5. When N04 reaches "Email 2 sent": it stops and asks you to opt N04 out
-     of Marketing Information by hand in HubSpot (one click path, printed),
-     then carries on. Only that one type, not "Unsubscribe from all": this is
-     the case the first gate missed on Dec 1 (docs/hubspot-nurture.md).
+  5. When N04 reaches "Email 2 sent": it opts N04 out of Marketing
+     Information through the API. Only that one type, not "Unsubscribe from
+     all": this is the case the first gate missed on Dec 1
+     (docs/hubspot-nurture.md). Nobody has to watch the run.
   6. When every enrolled contact has finished or exited, or after 105
      minutes, it waits two minutes for the sync and the scores, then grades.
 
@@ -33,7 +33,8 @@ N07 is a 20-49 fleet, so it becomes MQL in Salesforce: expect one post in
 new-leads, and an overdue alert a day later unless you run --delete.
 
 Needs HUBSPOT_ADMIN_KEY with crm.objects.contacts.read and .write and
-crm.schemas.contacts.read, NURTURE_INBOX, and the Salesforce CLI signed in
+crm.schemas.contacts.read and communication_preferences.write,
+NURTURE_INBOX, and the Salesforce CLI signed in
 (the Part O sign-in, roadwren-dev). Standard library only.
 """
 
@@ -49,6 +50,8 @@ from hubspot_api import Client, setting
 POLL_SECONDS = 30
 TIMEOUT_SECONDS = 105 * 60
 SF_ORG = "roadwren-dev"
+# Marketing Information, as the workflow's gate reads it (hs_email_optout_4275270528 in workflows/).
+MARKETING_INFO_SUBSCRIPTION = "4275270528"
 FORM_ID = "nurture-test"
 TERMINAL = {"Email 5 sent", "exited_grew", "exited_qualified", "exited_unsubscribed"}
 CUES = {"grow_after_email_1": "email_1_sent", "disqualify_after_email_1": "email_1_sent",
@@ -135,7 +138,12 @@ def lead_ids(emails):
     return found
 
 
-def act(row):
+def optout_body(email):
+    """Opt out of one subscription type only, the case the first gate missed."""
+    return {"emailAddress": email, "subscriptionId": MARKETING_INFO_SUBSCRIPTION}
+
+
+def act(client, row):
     if row["action"] in SF_VALUES:
         ids = lead_ids([row["email"]]).get(row["email"], [])
         if not ids:
@@ -145,11 +153,8 @@ def act(row):
             "--values", SF_VALUES[row["action"]]])
         print(f"{row['key']}: Salesforce lead updated ({SF_VALUES[row['action']]})")
     elif row["action"] == "unsubscribe_after_email_2":
-        print(f"\n{row['key']} just got email 2. Opt it out now, by hand, in HubSpot:")
-        print(f"  Contacts, open {row['firstname']} {row['lastname']} ({row['email']}),")
-        print("  left panel, Communication subscriptions, Manage subscriptions,")
-        print("  turn off Marketing Information only (leave 'Unsubscribe from all' alone), Save.")
-        input("  Press Enter here when it is done... ")
+        client.post("/communication-preferences/v3/unsubscribe", optout_body(row["email"]))
+        print(f"{row['key']}: opted out of Marketing Information only")
     return True
 
 
@@ -197,7 +202,7 @@ def main(argv):
             sent_twice = True
         now = statuses(client, emails)
         for row in due_actions(rows, now, done):
-            if act(row):
+            if act(client, row):
                 done.add(row["key"])
         line = "  ".join(f"{k}={now.get(by_key[k]['email'], '') or '-'}" for k in by_key)
         print(f"{int(time.time() - started) // 60}m  {line}")
