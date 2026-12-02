@@ -4,11 +4,12 @@ import { DemoBanner } from "@/components/DemoBanner";
 import { AttributionCapture } from "@/components/AttributionCapture";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { DemoFooter } from "@/components/DemoFooter";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CONSENT_DEFAULT_SCRIPT, gtmId, gtmScript } from "@/lib/headScripts";
+import { organizationSchema, SITE_URL } from "@/lib/schema";
 import "./globals.css";
 
-const SITE_URL = "https://roadwren-demo.vercel.app";
 const DESCRIPTION =
   "Fleet telematics for delivery and service fleets: live vehicle location, driver safety scores and maintenance alerts. Roadwren is a fictional company in a demo project.";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {GTM_ID && <script dangerouslySetInnerHTML={{ __html: gtmScript(GTM_ID) }} />}
       </head>
       <body>
+        <JsonLd data={organizationSchema()} />
         {GTM_ID && (
           <noscript>
             <iframe
