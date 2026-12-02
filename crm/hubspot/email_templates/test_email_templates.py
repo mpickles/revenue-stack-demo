@@ -86,6 +86,16 @@ class EmailTemplates(unittest.TestCase):
             self.assertTrue(all(s >= 12 or s == 1 for s in sizes), f"email {n}: {sorted(set(sizes))}")
             self.assertIn("font-size:16px;line-height:24px", t)
 
+    def test_personal_details_always_have_a_fallback(self):
+        for n in ALL:
+            t = template(n)
+            self.assertIn("Hi {{ personalization_token('contact.firstname', 'there') }},", t, f"email {n}")
+            # A bare contact token would print nothing for a contact with an empty field.
+            self.assertEqual(re.findall(r"\{\{\s*contact\.", t), [], f"email {n} has a token with no fallback")
+            for prop, fallback in re.findall(r"personalization_token\('([^']+)', '([^']*)'\)", t):
+                self.assertTrue(fallback.strip(), f"email {n}: {prop} has an empty fallback")
+        self.assertIn("personalization_token('contact.company', 'your shop')", template(5))
+
     def test_voice_rules(self):
         for n in ALL:
             t = template(n)

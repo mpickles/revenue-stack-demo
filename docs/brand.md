@@ -176,6 +176,7 @@ One template for the four designed nurture emails, one plain template for the da
 ### Rules
 
 - 70 to 130 words in the body. One main button. Text links may repeat the button's target.
+- Personal details are used only where they change the sentence: a first-name greeting on every email, and the company name in the day 90 question. Every one has a fallback ("there", "your shop"), so an empty field never prints a blank. Fleet size is not shown back to the reader, because everyone in this sequence is in the same band.
 - Words stay as live text. No words baked into an image.
 - Dark mode is supported: every colour in the template has a dark value from the tokens, and links switch to the light teal.
 - Every link carries the UTM set: `utm_source=hubspot`, `utm_medium=email`, `utm_campaign=nurture_below_threshold`, `utm_content=e{n}_{cta}`.

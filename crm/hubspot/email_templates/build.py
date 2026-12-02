@@ -80,6 +80,9 @@ TAIL='''
 </body>
 </html>
 '''
+# Every personal detail has a fallback, so a contact with an empty field never sees a blank.
+def token(prop,fallback): return "{{ personalization_token('"+prop+"', '"+fallback+"') }}"
+HI=p("Hi "+token("contact.firstname","there")+",")
 def designed(n,total,label,h1,body):
     return (HEAD % {"label":label}) + f'''<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
 <tr><td class="pad hd" bgcolor="{PAPER}" style="background-color:{PAPER};padding:8px 32px 20px 32px;">
@@ -90,6 +93,7 @@ def designed(n,total,label,h1,body):
 </td></tr>
 <tr><td class="pad card" bgcolor="#ffffff" style="background-color:#ffffff;padding:32px 32px 8px 32px;">
 <h1 class="h1" style="margin:0 0 16px 0;font-family:{FONT};font-size:26px;line-height:32px;font-weight:400;color:{INK};letter-spacing:-0.5px;">{h1}</h1>
+{HI}
 {body}
 {SIGN}
 </td></tr>
@@ -98,6 +102,7 @@ def designed(n,total,label,h1,body):
 def plain(label,body):
     return (HEAD % {"label":label}) + f'''<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
 <tr><td class="pad card" bgcolor="#ffffff" style="background-color:#ffffff;padding:32px 32px 8px 32px;">
+{HI}
 {body}
 {SIGN}
 </td></tr>
@@ -136,7 +141,7 @@ e4=(p("Most fleets do not outgrow the whiteboard slowly. They hit a wall at abou
  + button("See what changes at 20", SITE+"/"+utm(4,"button")))
 def pick(t,band): return a(t, SITE+"/demo"+utm(5,"pick_"+band.replace(",","").replace("+","plus"))+"&fleet="+band)
 e5=(p("When you first asked about Roadwren, you ran fewer than 20 vans.")
- + p("Most shops start to feel the strain at about 20. How many do you run now?")
+ + p("Most shops start to feel the strain at about 20. How many does "+token("contact.company","your shop")+" run now?")
  + p(pick("20 to 49","20-49")+" &nbsp;&middot;&nbsp; "+pick("50 to 199","50-199")+" &nbsp;&middot;&nbsp; "+pick("200 or more","200-499"))
  + p("Pick one and confirm on the next page. A person will get back to you within a day.")
  + p("Still under 20? Nothing to do. Or just reply to this email with a number.",22))
@@ -152,7 +157,7 @@ def render(n):
         if k==n: return designed(k,4,label,h1,body) if h1 else plain(label,body)
 def body_words(n):
     for k,label,subj,prev,h1,body,day in EMAILS:
-        if k==n: return len(re.sub(r"<[^>]+>"," ",H.unescape(body)).split())
+        if k==n: return len(re.sub(r"<[^>]+>"," ",H.unescape(re.sub(r"\{\{.*?\}\}","word",HI+body))).split())
 def main():
     for k,label,subj,prev,h1,body,day in EMAILS:
         (HERE/f"roadwren-nurture-{k}.html").write_text(render(k))
