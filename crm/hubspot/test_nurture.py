@@ -160,6 +160,14 @@ class Cues(unittest.TestCase):
         partway[enrolled[0]["email"]] = "exited_grew"
         self.assertTrue(r.finished(self.rows, partway))
 
+    def test_optout_is_marketing_information_only(self):
+        body = r.optout_body("a@b.example.com")
+        self.assertEqual(body, {"emailAddress": "a@b.example.com", "subscriptionId": "4275270528"})
+
+    def test_optout_matches_the_gate_in_the_exported_workflow(self):
+        flow = (Path(__file__).resolve().parent / "workflows" / "small-fleet-nurture.json").read_text(encoding="utf-8")
+        self.assertIn("hs_email_optout_" + r.MARKETING_INFO_SUBSCRIPTION, flow)
+
     def test_disqualify_fires_on_email_1(self):
         due = r.due_actions(self.rows, {self.email("N03"): "email_1_sent"}, set())
         self.assertEqual([x["key"] for x in due], ["N03"])
