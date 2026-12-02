@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/JsonLd";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { FAQS } from "@/lib/faqs";
+import { faqSchema } from "@/lib/schema";
 
 // Every number, vehicle and driver on this page is made up, like the company.
 
@@ -58,25 +61,6 @@ const FLEETS = [
   { title: "Pest control", icon: "shield", body: "Keep recurring routes tight and vehicles serviced on time." },
 ];
 
-const FAQS = [
-  {
-    q: "How big does a fleet need to be?",
-    a: "Roadwren is built for fleets of 20 to 2,000 vehicles. Smaller fleets can still ask for a demo.",
-  },
-  {
-    q: "How is it priced?",
-    a: "Per vehicle, per month. Core is $19 and Pro is $29. Enterprise is priced for each fleet.",
-  },
-  {
-    q: "What kinds of vehicles does it cover?",
-    a: "Light and medium duty vans and trucks used for delivery and field service work.",
-  },
-  {
-    q: "Is Roadwren a real company?",
-    a: "No. Roadwren is a fictional company made for a demo project. The prices, vehicles and numbers on this site are made up, and no one will contact you.",
-  },
-];
-
 // Line icons, drawn here so the site ships no image files.
 const ICONS: Record<string, ReactNode> = {
   box: <path d="M3 8l9-5 9 5v8l-9 5-9-5V8zm0 0l9 5 9-5m-9 5v8" />,
@@ -109,6 +93,7 @@ function Check() {
 export default function Home() {
   return (
     <main className="home">
+      <JsonLd data={faqSchema(FAQS)} />
       <RevealOnScroll />
       <section className="hero">
         <div className="wrap hero-grid">

@@ -152,6 +152,16 @@ Tests
  payload has no click ID, referrer or landing page, and has both consent
  booleans as false with a timestamp.
 
+Structured data (schema.org JSON-LD)
+- Every page: an Organization for Roadwren, its description saying it is fictional.
+- / : a FAQPage built from the same list the FAQ section shows, word for word.
+- /pricing: a SoftwareApplication with one Offer per priced plan (Core, Pro),
+ price and currency from lib/plans.ts, per vehicle per month. Enterprise has
+ no price, so no Offer.
+- Built from the page's own data, never typed twice, so markup and page cannot
+ disagree. "<" is escaped so no value can end the script tag.
+- The site stays noindex: this shows how it is done, not a ranking attempt.
+
 Proof page (proof/index.html, its own Vercel project and free address)
 - Plain HTML and CSS. No framework, no tracking.
 - My name, two sentences, then one line with my three or four best real

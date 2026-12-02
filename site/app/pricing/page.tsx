@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PLANS } from "@/lib/plans";
+import { softwareSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Pricing | Roadwren",
@@ -18,6 +20,7 @@ function splitPrice(price: string) {
 export default function Pricing() {
   return (
     <main>
+      <JsonLd data={softwareSchema(PLANS)} />
       <div className="page-intro">
         <h1>Plans and pricing</h1>
         <p>Prices are per vehicle, billed monthly. All prices are made up.</p>
