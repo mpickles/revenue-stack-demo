@@ -8,3 +8,10 @@ export type FleetSizeBand = (typeof FLEET_SIZE_BANDS)[number];
 export function isFleetSizeBand(value: unknown): value is FleetSizeBand {
   return (FLEET_SIZE_BANDS as readonly unknown[]).includes(value);
 }
+
+// Reads ?fleet= and returns a valid band or null. The day 90 nurture email
+// links to /demo?fleet=20-49 and so on, so the answer is already chosen.
+export function toFleetSizeBand(raw: string | string[] | undefined): FleetSizeBand | null {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return isFleetSizeBand(value) ? value : null;
+}

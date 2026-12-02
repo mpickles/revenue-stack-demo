@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { toFleetSizeBand } from "@/lib/fleetSize";
 import { PLANS, toPlanId } from "@/lib/plans";
 import { DemoForm } from "./DemoForm";
 
@@ -12,7 +13,9 @@ export default async function DemoPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const plan = toPlanId((await searchParams).plan);
+  const params = await searchParams;
+  const plan = toPlanId(params.plan);
+  const fleet = toFleetSizeBand(params.fleet);
   const planName = PLANS.find((p) => p.id === plan)?.name;
 
   return (
@@ -33,7 +36,7 @@ export default async function DemoPage({
           </ul>
         </div>
         <div className="form-card">
-          <DemoForm plan={plan} />
+          <DemoForm plan={plan} fleet={fleet} />
         </div>
       </div>
     </main>
