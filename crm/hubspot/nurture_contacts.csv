@@ -1,11 +1,12 @@
-key,email,firstname,lastname,company,fleet_size,plant_lifecycle,action,expected_nurture_status,expected_salesforce_stage,case
-N01,{NURTURE_INBOX},Max,Inbox,Pinecrest Plumbing,1-19,,none,Email 5 sent,Nurture,Your own inbox: gets the real emails. Click one to see engagement points
-N02,tess.okafor@bramblecouriers.example.com,Tess,Okafor,Bramble Couriers,1-19,,grow_after_email_1,exited_grew,MQL,Fleet size becomes 50-199 in Salesforce after email 1. Flow 1 makes it MQL
-N03,ravi.sun@ketchhvac.example.com,Ravi,Sun,Ketch HVAC,1-19,,disqualify_after_email_1,exited_qualified,Disqualified,A rep disqualifies the lead in Salesforce after email 1
-N04,lena.moss@fernpest.example.com,Lena,Moss,Fern Pest Control,1-19,,unsubscribe_after_email_2,exited_unsubscribed,Nurture,Unsubscribes in HubSpot after email 2
-N05,owen.price@tallowelectric.example.com,Owen,Price,Tallow Electric,1-19,customer,none,,Nurture,Already a customer in HubSpot: suppressed
-N06,jo.barrett.nurture@gmail.com,Jo,Barrett,Barrett Lawn Care,1-19,,none,Email 5 sent,Nurture,Free email under 20: the fleet size rule wins
-N07,mia.chen@quarryline.example.com,Mia,Chen,Quarryline Distribution,20-49,,none,,MQL,20 or more vehicles: MQL in Salesforce and never enters. Posts once to new-leads
-N08,abe.ruiz@cinderroute.example.com,Abe,Ruiz,Cinder Route Delivery,1-19,,send_twice,Email 5 sent,Nurture,Sent twice: one contact and one run
-N09,n09.check@roadwren-monitor.example.com,Nora,Check,Roadwren Monitor,1-19,,none,,Nurture,The hourly monitor's company: never enters
-N10,ida.kerr@sableplumbing.example.com,Ida,Kerr,Sable Plumbing,,,none,,New,No fleet size: New in Salesforce and never enters
+key,email,firstname,lastname,company,fleet_size,plant_lifecycle,action,expected_nurture_status,expected_salesforce_stage,expected_nurture_entries,expected_exit_date,case
+N01,{NURTURE_INBOX},Max,Inbox,Pinecrest Plumbing,1-19,,none,exited_sunset,Nurture,1,set,Your own inbox: gets the real emails and the three check-ins. Click one to see engagement points
+N02,tess.okafor@bramblecouriers.example.com,Tess,Okafor,Bramble Couriers,1-19,,grow_after_email_1,exited_grew,MQL,1,set,Fleet size becomes 50-199 in Salesforce after email 1. Flow 1 makes it MQL
+N03,ravi.sun@ketchhvac.example.com,Ravi,Sun,Ketch HVAC,1-19,,disqualify_then_return_late,exited_sunset,Nurture,2,set,Disqualified after email 1. Its exit date is set back 100 days and Salesforce puts it back to Nurture: it re-enters once and runs to the sunset
+N04,lena.moss.r2@fernpest.example.com,Lena,Moss,Fern Pest Control,1-19,,unsubscribe_after_email_2,exited_unsubscribed,Nurture,1,set,Unsubscribes in HubSpot after email 2
+N05,owen.price@tallowelectric.example.com,Owen,Price,Tallow Electric,1-19,customer,none,,Nurture,,blank,Already a customer in HubSpot: suppressed
+N06,jo.barrett.nurture@gmail.com,Jo,Barrett,Barrett Lawn Care,1-19,,none,exited_sunset,Nurture,1,set,Free email under 20: the fleet size rule wins
+N07,mia.chen@quarryline.example.com,Mia,Chen,Quarryline Distribution,20-49,,none,,MQL,,blank,20 or more vehicles: MQL in Salesforce and never enters. Posts once to new-leads
+N08,abe.ruiz@cinderroute.example.com,Abe,Ruiz,Cinder Route Delivery,1-19,,send_twice,exited_sunset,Nurture,1,set,Sent twice: one contact and one run
+N09,n09.check@roadwren-monitor.example.com,Nora,Check,Roadwren Monitor,1-19,,none,,Nurture,,blank,The hourly monitor's company: never enters
+N10,ida.kerr@sableplumbing.example.com,Ida,Kerr,Sable Plumbing,,,none,,New,,blank,No fleet size: New in Salesforce and never enters
+N11,pia.lund@marrowmovers.example.com,Pia,Lund,Marrow Movers,1-19,,disqualify_then_return_early,exited_qualified,Nurture,1,set,Disqualified after email 1 and back to Nurture the same day: under 90 days since the exit, so it does not re-enter
