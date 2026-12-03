@@ -1,9 +1,10 @@
-"""Grade the 10 planted nurture contacts against the answer key.
+"""Grade the 11 planted nurture contacts against the answer key.
 
 Build 0. Reads nurture_contacts.csv, asks HubSpot for each contact by email,
-and compares three things: Nurture Status (how far the workflow got, blank
+and compares five things: Nurture Status (how far the workflows got, blank
 means it never enrolled), the Salesforce stage as HubSpot sees it through the
-sync (lifecycle_stage__c), and the Roadwren fit score. Prints every miss, then
+sync (lifecycle_stage__c), Nurture entries (2 only for the one re-entry),
+whether Nurture exit date is set, and the Roadwren fit score. Prints every miss, then
 one line: how many matched.
 
 It only reads. It changes nothing in HubSpot.
@@ -83,6 +84,8 @@ def grade_row(row, props, fit_name):
     checks = [
         ("Nurture Status", row["expected_nurture_status"], props.get("nurture_status")),
         ("Salesforce stage", row["expected_salesforce_stage"], props.get(SF_STAGE)),
+        ("Nurture entries", row["expected_nurture_entries"], props.get("nurture_entries")),
+        ("Nurture exit date", row["expected_exit_date"], "set" if props.get("nurture_exit_date") else "blank"),
     ]
     if fit_name:
         checks.append(("Fit score", expected_fit(row), props.get(fit_name)))
@@ -119,7 +122,7 @@ def fetch(client, emails, names):
 def grade(client, rows):
     fit_name = find_score_property(client, FIT_LABEL)
     engagement_name = find_score_property(client, ENGAGEMENT_LABEL)
-    names = ["email", "nurture_status", SF_STAGE, SF_FLEET] + [n for n in (fit_name, engagement_name) if n]
+    names = ["email", "nurture_status", "nurture_entries", "nurture_exit_date", SF_STAGE, SF_FLEET] + [n for n in (fit_name, engagement_name) if n]
     found, counts = fetch(client, [r["email"] for r in rows], names)
 
     if not fit_name:

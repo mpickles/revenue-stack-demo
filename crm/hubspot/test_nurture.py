@@ -19,10 +19,10 @@ class KeyFile(unittest.TestCase):
     def setUp(self):
         self.rows = g.load_key(inbox=INBOX)
 
-    def test_ten_rows_unique_keys_and_emails(self):
-        self.assertEqual(len(self.rows), 10)
-        self.assertEqual(len({x["key"] for x in self.rows}), 10)
-        self.assertEqual(len({x["email"] for x in self.rows}), 10)
+    def test_eleven_rows_unique_keys_and_emails(self):
+        self.assertEqual(len(self.rows), 11)
+        self.assertEqual(len({x["key"] for x in self.rows}), 11)
+        self.assertEqual(len({x["email"] for x in self.rows}), 11)
 
     def test_inbox_replaces_placeholder(self):
         self.assertEqual(self.rows[0]["email"], INBOX)
@@ -55,10 +55,26 @@ class KeyFile(unittest.TestCase):
         self.assertEqual((prop["type"], prop["fieldType"]), ("number", "number"))
         self.assertEqual(prop["groupName"], create_properties.NURTURE_GROUP[0])
 
-    def test_stayers_finish_on_email_5(self):
+    def test_stayers_finish_on_the_sunset(self):
         for row in self.rows:
             if row["action"] in ("none", "send_twice") and row["expected_nurture_status"]:
-                self.assertEqual(row["expected_nurture_status"], "Email 5 sent", row["key"])
+                self.assertEqual(row["expected_nurture_status"], "exited_sunset", row["key"])
+
+    def test_one_re_entry_only_after_90_days(self):
+        by_key = {x["key"]: x for x in self.rows}
+        self.assertEqual(by_key["N03"]["expected_nurture_entries"], "2")
+        self.assertEqual(by_key["N03"]["expected_nurture_status"], "exited_sunset")
+        self.assertEqual(by_key["N11"]["expected_nurture_entries"], "1")
+        self.assertEqual(by_key["N11"]["expected_nurture_status"], "exited_qualified")
+        self.assertGreater(r.BACKDATE_DAYS, create_properties.RE_ENTRY_DAYS)
+
+    def test_entries_and_exit_date_follow_enrollment(self):
+        for row in self.rows:
+            if row["expected_nurture_status"]:
+                self.assertIn(row["expected_nurture_entries"], ("1", "2"), row["key"])
+                self.assertEqual(row["expected_exit_date"], "set", row["key"])
+            else:
+                self.assertEqual((row["expected_nurture_entries"], row["expected_exit_date"]), ("", "blank"), row["key"])
 
     def test_fleet_sizes_are_real_options(self):
         for row in self.rows:
@@ -244,29 +260,39 @@ class FitScore(unittest.TestCase):
 
 class Grading(unittest.TestCase):
     row = {"key": "N01", "email": INBOX, "fleet_size": "1-19", "action": "none",
-           "expected_nurture_status": "Email 5 sent", "expected_salesforce_stage": "Nurture"}
+           "expected_nurture_status": "exited_sunset", "expected_salesforce_stage": "Nurture",
+           "expected_nurture_entries": "1", "expected_exit_date": "set"}
+    done = {"nurture_status": "exited_sunset", "lifecycle_stage__c": "Nurture",
+            "nurture_entries": "1", "nurture_exit_date": "1764720000000"}
 
     def test_match(self):
-        props = {"nurture_status": "Email 5 sent", "lifecycle_stage__c": "Nurture", "fit": "25.0"}
-        self.assertEqual(g.grade_row(self.row, props, "fit"), [])
+        self.assertEqual(g.grade_row(self.row, dict(self.done, fit="25.0"), "fit"), [])
 
     def test_missing_contact(self):
         self.assertEqual(g.grade_row(self.row, None, "fit"), ["no contact found with this email"])
 
     def test_wrong_status_is_reported(self):
-        props = {"nurture_status": "email_2_sent", "lifecycle_stage__c": "Nurture", "fit": "25"}
-        misses = g.grade_row(self.row, props, "fit")
+        misses = g.grade_row(self.row, dict(self.done, nurture_status="email_2_sent", fit="25"), "fit")
         self.assertEqual(len(misses), 1)
         self.assertIn("Nurture Status", misses[0])
 
+    def test_wrong_entry_count_is_reported(self):
+        misses = g.grade_row(self.row, dict(self.done, nurture_entries="2"), "")
+        self.assertEqual(len(misses), 1)
+        self.assertIn("Nurture entries", misses[0])
+
+    def test_missing_exit_date_is_reported(self):
+        misses = g.grade_row(self.row, dict(self.done, nurture_exit_date=None), "")
+        self.assertEqual(len(misses), 1)
+        self.assertIn("Nurture exit date", misses[0])
+
     def test_never_enrolled_blank_matches_none(self):
-        row = dict(self.row, expected_nurture_status="")
+        row = dict(self.row, expected_nurture_status="", expected_nurture_entries="", expected_exit_date="blank")
         props = {"nurture_status": None, "lifecycle_stage__c": "Nurture"}
         self.assertEqual(g.grade_row(row, props, ""), [])
 
     def test_no_fit_property_skips_fit(self):
-        props = {"nurture_status": "Email 5 sent", "lifecycle_stage__c": "Nurture"}
-        self.assertEqual(g.grade_row(self.row, props, ""), [])
+        self.assertEqual(g.grade_row(self.row, self.done, ""), [])
 
 
 class Cues(unittest.TestCase):
@@ -288,12 +314,36 @@ class Cues(unittest.TestCase):
         due = r.due_actions(self.rows, {self.email("N04"): "email_2_sent"}, set())
         self.assertEqual([x["key"] for x in due], ["N04"])
 
-    def test_finished_needs_every_enrolled_row(self):
+    def test_finished_needs_every_row_at_its_final_status(self):
         enrolled = [x for x in self.rows if x["expected_nurture_status"]]
-        partway = {x["email"]: "Email 5 sent" for x in enrolled[1:]}
-        self.assertFalse(r.finished(self.rows, partway))
-        partway[enrolled[0]["email"]] = "exited_grew"
-        self.assertTrue(r.finished(self.rows, partway))
+        returned = {x["key"] for x in self.rows if x["action"] in r.RETURNS}
+        final = {x["email"]: x["expected_nurture_status"] for x in enrolled}
+        self.assertTrue(r.finished(self.rows, final, returned))
+        partway = dict(final, **{self.email("N03"): "exited_qualified"})
+        self.assertFalse(r.finished(self.rows, partway, returned))
+
+    def test_finished_waits_for_the_returns(self):
+        final = {x["email"]: x["expected_nurture_status"] for x in self.rows if x["expected_nurture_status"]}
+        self.assertFalse(r.finished(self.rows, final, {"N03"}))
+
+    def test_return_waits_for_exit_and_exit_date(self):
+        n03 = self.email("N03")
+        self.assertEqual(r.due_returns(self.rows, {n03: {"status": "exited_qualified", "exit_date": ""}}, set()), [])
+        self.assertEqual(r.due_returns(self.rows, {n03: {"status": "email_1_sent", "exit_date": "x"}}, set()), [])
+        due = r.due_returns(self.rows, {n03: {"status": "exited_qualified", "exit_date": "1764720000000"}}, set())
+        self.assertEqual([x["key"] for x in due], ["N03"])
+        self.assertEqual(r.due_returns(self.rows, {n03: {"status": "exited_qualified", "exit_date": "x"}}, {"N03"}), [])
+
+    def test_inbox_reset_clears_stage_with_the_entries(self):
+        self.assertEqual(set(r.RESET_INBOX), {"nurture_status", "nurture_entries", "nurture_exit_date", g.SF_STAGE})
+
+    def test_only_n03_is_backdated(self):
+        self.assertTrue(r.RETURNS["disqualify_then_return_late"])
+        self.assertFalse(r.RETURNS["disqualify_then_return_early"])
+
+    def test_backdated_is_midnight_utc_100_days_before(self):
+        from datetime import date
+        self.assertEqual(r.backdated(date(2026, 12, 3)), "1787616000000")  # 2026-08-25 00:00 UTC
 
     def test_optout_is_marketing_information_only(self):
         body = r.optout_body("a@b.example.com")
@@ -304,8 +354,9 @@ class Cues(unittest.TestCase):
         self.assertIn("hs_email_optout_" + r.MARKETING_INFO_SUBSCRIPTION, flow)
 
     def test_disqualify_fires_on_email_1(self):
-        due = r.due_actions(self.rows, {self.email("N03"): "email_1_sent"}, set())
-        self.assertEqual([x["key"] for x in due], ["N03"])
+        for key in ("N03", "N11"):
+            due = r.due_actions(self.rows, {self.email(key): "email_1_sent"}, set())
+            self.assertEqual([x["key"] for x in due], [key])
 
     def test_every_cued_action_is_known(self):
         for row in self.rows:
@@ -324,7 +375,7 @@ class Cues(unittest.TestCase):
 
     def test_enrolled_rows_start_as_nurture_in_salesforce(self):
         for row in self.rows:
-            if row["expected_nurture_status"] in ("Email 5 sent", "exited_unsubscribed"):
+            if row["expected_nurture_status"] in ("exited_sunset", "exited_unsubscribed"):
                 self.assertEqual(row["expected_salesforce_stage"], "Nurture", row["key"])
 
     def test_customer_planted_with_stage_and_no_blank_fleet(self):
