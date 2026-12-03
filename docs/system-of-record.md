@@ -2,7 +2,8 @@
 
 HubSpot and Salesforce share a lead. This is who owns each field, what the
 sync does with it, and where the two can disagree. Source: the contact field
-mappings exported from the Roadwren HubSpot account on Dec 2, 2026 (66 rows),
+mappings exported from the Roadwren HubSpot account on Dec 2, 2026 (66 rows,
+exported again after the changes below),
 read against the Salesforce field descriptions in `crm/salesforce/` and the
 site code in `site/`.
 
@@ -23,15 +24,15 @@ writes the form values to both at once. Nothing is owned by two systems.
 
 ## Roadwren fields
 
-| Field (Salesforce, HubSpot copy is the same name in lower case) | Who writes it | Sync rule now | Should be | Why |
+| Field (Salesforce, HubSpot copy is the same name in lower case) | Who writes it | Sync rule before Dec 2 | Sync rule now | Why |
 |---|---|---|---|---|
-| Lifecycle_Stage__c, Stage_Reason__c, Segment__c | Lead Flow 1 | Prefer Salesforce unless blank | **Always use Salesforce** | The stage is decided in one place. A HubSpot edit on a lead whose stage is blank would write a stage into Salesforce that no Flow judged |
-| Expected_Annual_Value__c | Lead Flow 1, from Fleet Band | Prefer Salesforce unless blank | **Always use Salesforce** | Calculated. It is also the conversion value sent to ad platforms |
-| First_MQL_Date__c, Latest_MQL_Date__c, MQL_Count__c, SQL_Date__c, Disqualified_Date__c, First_Response_Date__c | Lead Flow 1 | Prefer Salesforce unless blank | **Always use Salesforce** | Stamped once by a Flow. These are blank until the stage is reached, which is exactly when "unless blank" lets HubSpot write them |
+| Lifecycle_Stage__c, Stage_Reason__c, Segment__c | Lead Flow 1 | Prefer Salesforce unless blank | **Always use Salesforce** (changed Dec 2) | The stage is decided in one place. A HubSpot edit on a lead whose stage is blank would write a stage into Salesforce that no Flow judged |
+| Expected_Annual_Value__c | Lead Flow 1, from Fleet Band | Prefer Salesforce unless blank | **Always use Salesforce** (changed Dec 2) | Calculated. It is also the conversion value sent to ad platforms |
+| First_MQL_Date__c, Latest_MQL_Date__c, MQL_Count__c, SQL_Date__c, Disqualified_Date__c, First_Response_Date__c | Lead Flow 1 | Prefer Salesforce unless blank | **Always use Salesforce** (changed Dec 2) | Stamped once by a Flow. These are blank until the stage is reached, which is exactly when "unless blank" lets HubSpot write them |
 | Response_Overdue__c | Part U alert Flow | Always use Salesforce | Always use Salesforce | Already right |
-| Form_Fill_Count__c, Latest_Form_Fill_Date__c | The site, on Salesforce | Prefer Salesforce unless blank | **Always use Salesforce** | Counted on the Salesforce side only |
+| Form_Fill_Count__c, Latest_Form_Fill_Date__c | The site, on Salesforce | Prefer Salesforce unless blank | **Always use Salesforce** (changed Dec 2) | Counted on the Salesforce side only |
 | Ad_User_Data_Consent__c, Ad_Personalization_Consent__c | The site, on both | Always use Salesforce | Always use Salesforce | Already right |
-| Ad_Consent_Timestamp__c | The site, on both | Prefer Salesforce unless blank | **Always use Salesforce** | Must move with the two consent fields above. Today the time could reach Salesforce without the answers it belongs to |
+| Ad_Consent_Timestamp__c | The site, on both | Prefer Salesforce unless blank | **Always use Salesforce** (changed Dec 2) | Must move with the two consent fields above. Today the time could reach Salesforce without the answers it belongs to |
 | Fleet_Size__c | The site; a rep can correct it in Salesforce | Prefer Salesforce unless blank | Prefer Salesforce unless blank | Keep. The scripted test creates contacts in HubSpot and relies on this to carry fleet size to the new lead. A rep's correction in Salesforce still wins |
 | GCLID__c, GBRAID__c, WBRAID__c, MSCLKID__c, LI_FAT_ID__c, UTM_*__c, Landing_Page__c, Referring_Domain__c | The site, on both | Prefer Salesforce unless blank | Prefer Salesforce unless blank | First touch is captured once. If Salesforce somehow missed it, HubSpot's copy fills the gap |
 | Lead_Email_Copy__c | Lead Flow 1, on creation | Prefer Salesforce unless blank | Prefer Salesforce unless blank | Exists only to map email onto the Opportunity. Harmless either way |
