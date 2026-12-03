@@ -38,7 +38,7 @@
             <name>emailBody</name>
             <value>
                 <inputConfiguratorMode>Custom</inputConfiguratorMode>
-                <stringValue>Lead Flow 2 failed on lead {!$Record.Id}. Error: {!$Flow.FaultMessage}</stringValue>
+                <stringValue>Lead Flow 2 failed on lead {!$Record.Id}. A Flow Error record was written. Error: {!$Flow.FaultMessage}</stringValue>
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
@@ -78,7 +78,7 @@
             <name>emailBody</name>
             <value>
                 <inputConfiguratorMode>Custom</inputConfiguratorMode>
-                <stringValue>Lead Flow 2 could not set the owner on lead {!$Record.Id}. Error: {!$Flow.FaultMessage}</stringValue>
+                <stringValue>Lead Flow 2 could not set the owner on lead {!$Record.Id}. The lead was moved to the Routing Failed Queue if that worked, and a Flow Error record was written. Error: {!$Flow.FaultMessage}</stringValue>
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
@@ -164,7 +164,7 @@
         <locationY>0</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
-            <targetReference>Email_the_error</targetReference>
+            <targetReference>Log_campaign_error</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No campaign</defaultConnectorLabel>
         <rules>
@@ -240,7 +240,7 @@
         <locationY>0</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
-            <targetReference>Email_the_owner_error</targetReference>
+            <targetReference>Log_owner_error</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No queue</defaultConnectorLabel>
         <rules>
@@ -328,6 +328,32 @@
             <label>Nurture</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Routing_failed_queue_found</name>
+        <label>Routing failed queue found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Email_the_owner_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No queue</defaultConnectorLabel>
+        <rules>
+            <name>Yes_routing_failed_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_routing_failed_queue</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_owner_to_routing_failed</targetReference>
+            </connector>
+            <label>Yes, found</label>
+        </rules>
+    </decisions>
     <description>Runs after a lead is saved. Adds a new lead to its campaign with the status Responded, and sets the owner to a queue. Rules are in docs/roadwren-brief.md.</description>
     <environments>Default</environments>
     <formulas>
@@ -363,6 +389,18 @@
   )
 )</expression>
     </formulas>
+    <formulas>
+        <description>The fault message, or the reason when nothing faulted: no campaign to add the lead to.</description>
+        <name>CampaignErrorMessage</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Flow.FaultMessage}), &quot;No campaign named like the lead&apos;s UTM Campaign and no catch-all campaign.&quot;, {!$Flow.FaultMessage})</expression>
+    </formulas>
+    <formulas>
+        <description>The fault message, or the reason when nothing faulted: no queue with the name the Flow picked.</description>
+        <name>OwnerErrorMessage</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Flow.FaultMessage}), &quot;No queue named &quot; &amp; {!QueueName} &amp; &quot; was found.&quot;, {!$Flow.FaultMessage})</expression>
+    </formulas>
     <interviewLabel>Lead - After Save - Owner and Campaign {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - After Save - Owner and Campaign</label>
     <processMetadataValues>
@@ -385,6 +423,86 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
+        <description>Writes a Flow Error record when the lead could not be added to a campaign, then emails the admin. Routing carries on.</description>
+        <name>Log_campaign_error</name>
+        <label>Log campaign error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Email_the_error</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Email_the_error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Flow__c</field>
+            <value>
+                <stringValue>Lead Flow 2</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>CampaignErrorMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Step__c</field>
+            <value>
+                <stringValue>Campaign</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Flow_Error__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <description>Writes a Flow Error record when the lead could not be routed, then moves it to the Routing Failed Queue so it never sits without an owner.</description>
+        <name>Log_owner_error</name>
+        <label>Log owner error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_routing_failed_queue</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Get_routing_failed_queue</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Flow__c</field>
+            <value>
+                <stringValue>Lead Flow 2</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>OwnerErrorMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Step__c</field>
+            <value>
+                <stringValue>Owner</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Flow_Error__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>Add_to_catch_all_campaign</name>
         <label>Add to catch-all campaign</label>
         <locationX>0</locationX>
@@ -394,7 +512,7 @@
         </connector>
         <faultConnector>
             <isGoTo>true</isGoTo>
-            <targetReference>Email_the_error</targetReference>
+            <targetReference>Log_campaign_error</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>CampaignId</field>
@@ -427,7 +545,7 @@
             <targetReference>Route_the_owner</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Email_the_error</targetReference>
+            <targetReference>Log_campaign_error</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>CampaignId</field>
@@ -557,6 +675,35 @@
         <object>Group</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <description>Finds the Routing Failed Queue, where leads go when routing fails.</description>
+        <name>Get_routing_failed_queue</name>
+        <label>Get routing failed queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Routing_failed_queue_found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Routing_Failed_Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <description>Sets the lead&apos;s owner to the queue that was found.</description>
         <name>Set_owner_to_queue</name>
@@ -564,12 +711,33 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <faultConnector>
-            <targetReference>Email_the_owner_error</targetReference>
+            <targetReference>Log_owner_error</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
                 <elementReference>Get_queue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Gives the lead to the Routing Failed Queue so a person sees it.</description>
+        <name>Set_owner_to_routing_failed</name>
+        <label>Set owner to routing failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Email_the_owner_error</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Email_the_owner_error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_routing_failed_queue.Id</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>

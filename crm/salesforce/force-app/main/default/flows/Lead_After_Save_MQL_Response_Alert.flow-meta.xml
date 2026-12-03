@@ -9,7 +9,7 @@
         <actionType>emailSimple</actionType>
         <faultConnector>
             <isGoTo>true</isGoTo>
-            <targetReference>Email_the_error</targetReference>
+            <targetReference>Log_alert_error</targetReference>
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
@@ -131,6 +131,46 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Writes a Flow Error record when the overdue alert fails, then emails the admin.</description>
+        <name>Log_alert_error</name>
+        <label>Log alert error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Email_the_error</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Email_the_error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Flow__c</field>
+            <value>
+                <stringValue>Lead Flow 3</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Step__c</field>
+            <value>
+                <stringValue>Response alert</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Flow_Error__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
     <recordUpdates>
         <name>Tick_Response_Overdue</name>
         <label>Tick Response Overdue</label>
@@ -140,7 +180,7 @@
             <targetReference>Email_the_alert</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Email_the_error</targetReference>
+            <targetReference>Log_alert_error</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>Response_Overdue__c</field>

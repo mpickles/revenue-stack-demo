@@ -303,6 +303,59 @@ Each of these was found by a test, not by reading the setup.
 | S | The report editor previews only 20 records, and a row-level formula cannot read the Converted checkbox | Reports are read after Run. The conversion rate is a summary formula over a Converted column grouping |
 | S | Pulling the reports wrote the Salesforce username into the dashboard and folder files, in a public repo | `strip_queue_members.py` now removes it after every pull |
 
+## When a Flow fails (hardening, up-b1-1)
+
+Before: a failure in Flow 2 or Flow 3 sent one email and nothing else. A lead
+that could not be routed kept whatever owner it had, often nobody useful, and
+the only record of the failure was in an inbox.
+
+Now:
+
+```mermaid
+flowchart LR
+  F[Fault, or no campaign / no queue] --> L[Write a Flow Error record]
+  L -->|campaign or alert| E[Email the admin]
+  L -->|owner| Q[Give the lead to Routing Failed Queue] --> E2[Email the admin]
+```
+
+- **Flow Error** (`Flow_Error__c`): one record per failure, with the Flow, the
+  step (Campaign, Owner, Response alert), Salesforce's message or a plain
+  reason when nothing faulted, and the lead. Reportable, so "how often does
+  routing fail" has an answer. If the log itself fails, the Flow still emails.
+- **Routing Failed Queue**: a Lead queue that emails its members. A lead the
+  Flow cannot route lands here instead of sitting with no owner. The admin is
+  its member in the queue file, so the deploy sets it.
+- `test_flow_errors.py` checks the Flow files offline: every fault path goes
+  through a log, nothing emails an error without logging first, every log
+  writes all four fields, and owner failures end in the queue.
+
+Deploy, from `crm/salesforce`:
+
+```
+sf project deploy start -o roadwren-dev -d force-app/main/default/objects/Flow_Error__c -d force-app/main/default/queues/Routing_Failed_Queue.queue-meta.xml -d force-app/main/default/flows/Lead_After_Save_Owner_and_Campaign.flow-meta.xml -d force-app/main/default/flows/Lead_After_Save_MQL_Response_Alert.flow-meta.xml
+```
+
+Live test: rename Nurture Queue for a minute so Flow 2 cannot find it, create
+one Nurture lead (fleet 1-19), and check three things: a Flow Error record
+with step Owner and "No queue named Nurture Queue was found.", the lead owned
+by Routing Failed Queue, and the error email. Rename the queue back.
+
+Result, Dec 3, 2026: passed, after one fix. Nurture Queue renamed "Nurture
+Queue TEST", a lead "Harden Test" made by hand at 1-19 vehicles. Flow 2 wrote
+Flow Error FE-00000 (Flow "Lead Flow 2", Step "Owner", Message "No queue named
+Nurture Queue was found.", Lead "Harden Test"), the lead's owner became Routing
+Failed Queue, and the lead still joined its campaign (Direct - Other). Queue
+renamed back. The error email goes to the queue's member and was not checked
+here. The test lead is kept as the record of the run.
+
+Found: nobody could read the four Flow Error fields, the admin included. The
+object was deployed as a file with no field access, so the Flow (which runs in
+system mode) could write the record but no person could see what it said, in a
+list, a page or a report. Fix, by hand in each account: Visible and Read-Only
+on Flow, Step, Message and Lead for the System Administrator profile, plus a
+list view "All Flow Errors" with those four columns. Same lesson as Part R:
+set who sees a field when it is created.
+
 ## Limits
 
 - A free Developer Edition account, a few dozen made-up leads and one person. Nothing here shows how it holds up at volume or with real data.
