@@ -2,7 +2,8 @@
 
 Build 0. Makes the two property groups and every custom property the site
 sends (docs/hubspot-properties.md) plus Nurture Status, which the nurture
-workflow sets at each step. A property that already exists is left alone and
+workflow sets at each step, and Nurture exit date, which the "Nurture exit
+date" workflow stamps when Nurture Status turns to an exit. A property that already exists is left alone and
 reported. Safe to run twice.
 
     python crm/hubspot/create_properties.py          # create what is missing
@@ -54,6 +55,9 @@ NURTURE_STATUSES = [
     ("exited_unsubscribed", "Exited: unsubscribed"),
 ]
 
+# The statuses that end the nurture. The "Nurture exit date" workflow triggers on these.
+EXIT_STATUSES = ["exited_grew", "exited_qualified", "exited_unsubscribed"]
+
 
 def options(pairs):
     return [{"value": v, "label": l, "displayOrder": i, "hidden": False} for i, (v, l) in enumerate(pairs)]
@@ -89,6 +93,9 @@ def properties():
          "fieldType": "select", "groupName": NURTURE_GROUP[0],
          "description": "Set by the Small fleet nurture workflow at each step. Read by grade_nurture.py.",
          "options": options(NURTURE_STATUSES)},
+        {"name": "nurture_exit_date", "label": "Nurture exit date", "type": "date",
+         "fieldType": "date", "groupName": NURTURE_GROUP[0],
+         "description": "Set by the Nurture exit date workflow when Nurture Status turns to an exit."},
     ]
     return props
 
