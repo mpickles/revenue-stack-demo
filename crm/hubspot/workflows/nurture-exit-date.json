@@ -83,6 +83,7 @@
               "values": [
                 "exited_unsubscribed",
                 "exited_grew",
+                "exited_sunset",
                 "exited_qualified"
               ]
             },

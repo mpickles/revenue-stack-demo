@@ -47,6 +47,62 @@ Internal values, as HubSpot stores them: `enrolled`, `email_1_sent` to
 `email_3_sent`, `Email 4 sent`, `Email 5 sent`, `exited_grew`,
 `exited_qualified` (label "Exited: stage changed"), `exited_unsubscribed`.
 
+## Builder conversion (Dec 3)
+
+"Small fleet nurture" was built by hand in HubSpot's legacy workflow builder
+and converted to the new builder on Dec 3, so all the nurture workflows live in
+one builder and can be edited with Breeze. Checked by comparing the exports
+before and after: the trigger is identical, all 32 actions keep their IDs and
+order, and the four gates carry the same properties, values, blank handling
+and next steps. Only the format changed (list branches became criteria
+branches, the suppression list moved into a filter).
+
+## After day 90: check-ins, sunset and one re-entry
+
+Status: built and live Dec 3: check-ins, sunset exit date, one re-entry. The scripted test run is next.
+
+```mermaid
+flowchart TD
+  E5[Nurture: Email 5 sent, day 90] --> W1[Wait 90 days]
+  W1 --> C1{Gate} -->|pass| S1[Resend fleet question. Check-in 1 sent, day 180]
+  S1 --> W2[Wait 90 days] --> C2{Gate} -->|pass| S2[Resend. Check-in 2 sent, day 270]
+  S2 --> W3[Wait 95 days] --> C3{Gate} -->|pass| S3[Resend. Check-in 3 sent, day 365]
+  S3 --> SU[Exited: no change after a year]
+  C1 & C2 & C3 -->|fleet not 1-19 / stage not Nurture / unsubscribed| X[Same three exits as the nurture]
+```
+
+- **"Small fleet check-ins"**, a second workflow. Starts when Nurture Status
+  changes to Email 5 sent, every time it does. Each quarter it runs the same
+  gate as the nurture, then resends email 5 ("how many vans now?"), because
+  fleet size only changes when the contact answers. After the day 365 send it
+  sets **Exited: no change after a year** (`exited_sunset`), which stamps
+  Nurture exit date like the other exits.
+- **One re-entry.** The nurture raises **Nurture entries** (`nurture_entries`)
+  by 1 at enrollment and has re-enrollment on. Its trigger adds: Nurture
+  entries is unknown, or Nurture entries is 1 and Nurture Status is Exited:
+  fleet grew or Exited: stage changed and Nurture exit date is more than 90
+  days ago. Unsubscribed and sunset never come back.
+- New statuses: Check-in 1 sent, Check-in 2 sent, Check-in 3 sent, Exited: no
+  change after a year.
+- Re-entry was built Dec 3: two filter groups on the nurture's trigger ("first
+  time in" and "the one re-entry"), "Records can repeat runs" on, and an
+  "Increase property value" step right after Enrolled. Published with "only
+  start runs when records become eligible after publishing", so nobody already
+  matching got the emails again. Breeze added the counter step but cannot edit
+  triggers, so the two groups were set by hand. **Breeze's miss:** its counter
+  step pointed at a property HubSpot flagged as "no longer exists"; it would
+  have failed on every contact. Caught in the editor before publishing and
+  re-picked by hand.
+
+Built Dec 3 with Breeze Assistant from a one-paragraph spec (the trigger, the
+three waits, the gate in order, the email to resend, the statuses), approved
+as a draft, published after a look at the canvas, then checked against the
+export. Breeze's one choice: a single shared set of the three exit steps that
+all three gates point to, over three copies per gate as in the nurture. Same
+behavior with fewer steps. `test_nurture.py` checks that every gate leads to
+the right exit, the waits add up to day 365, every send is email 5, and the
+statuses run Check-in 1, 2, 3, then the sunset.
+
 **Nurture exit date** (`nurture_exit_date`, date) records when a contact left.
 A separate workflow, "Nurture exit date", triggers when Nurture Status changes
 to any of the three exits, lets a contact run again on a later exit, and sets
@@ -91,7 +147,7 @@ checked by `test_email_templates.py` against `docs/brand.md`.
 |---|---|---|
 | Who enters | All of: Salesforce stage is Nurture, Stage Reason is Below fleet threshold, Salesforce Fleet Size is 1-19, Company name is not Roadwren Monitor, Unsubscribed from all email is not true (blank counts as not true) | One rule, decided in Salesforce. A lead parked in Nurture for another reason is a 20+ fleet and gets different emails |
 | Who never enters, or is removed at any point | Anyone on the segment "Do not nurture": HubSpot Lifecycle stage is Customer or Evangelist, or Company name is Roadwren Monitor | A second safety net beside the enrollment rule |
-| Enrolls | Once. Re-enrollment off | A second form fill must not restart the emails |
+| Enrolls | Once, plus one re-entry 90 days after a "fleet grew" or "stage changed" exit (see "After day 90") | A second form fill must not restart the emails |
 | Marketing contact | Set before the first send | HubSpot only sends marketing email to marketing contacts, and contacts synced from Salesforce are not marked as one |
 | Gate before emails 2, 3, 4 and 5 | Checked in this order: Fleet Size is not 1-19, Salesforce stage is not Nurture, Unsubscribed from all email is true OR Opted out of email: Marketing Information is yes | The first match wins, so the recorded reason is the most specific one |
 | Remove when the enrollment rule stops matching | Off | With it on, a contact would leave before a gate could record why |
@@ -201,7 +257,7 @@ and a lead with no fleet size, none of which should enroll twice or at all.
 - The lifecycle workflow was built with HubSpot's AI builder. Workflows made there cannot be enrolled by hand, so contacts that already had a stage were not backfilled.
 - The sync signs in to Salesforce as the admin user, not a dedicated integration user.
 - The sync is not instant. A change in Salesforce can take minutes to reach HubSpot, so a gate can read a stale value. The real waits are days, so this only matters in a test.
-- After day 90 the workflow ends. There is no later fleet check and no sunset rule yet.
+- Re-entry happens when a stage or fleet change brings the contact back into the nurture's trigger. If that change comes before the 90 days are up, the contact does not re-enter later on its own.
 - A reply to the day 90 email lands in an inbox. Nothing reads it.
 - Not checked in Outlook or on a phone's mail app. Checked in Chrome and in Gmail on the web.
 - Workflow export depends on HubSpot's workflows API, which can hide or refuse workflows that set properties. Both of these do. If the export cannot reach one, the JSON for it is missing and the screenshots stay the record.

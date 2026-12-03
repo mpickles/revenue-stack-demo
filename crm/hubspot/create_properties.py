@@ -2,8 +2,9 @@
 
 Build 0. Makes the two property groups and every custom property the site
 sends (docs/hubspot-properties.md) plus Nurture Status, which the nurture
-workflow sets at each step, and Nurture exit date, which the "Nurture exit
-date" workflow stamps when Nurture Status turns to an exit. A property that already exists is left alone and
+workflow sets at each step, Nurture exit date, which the "Nurture exit date"
+workflow stamps when Nurture Status turns to an exit, and Nurture entries,
+which the nurture raises by 1 at each enrollment. A property that already exists is left alone and
 reported. Safe to run twice.
 
     python crm/hubspot/create_properties.py          # create what is missing
@@ -53,10 +54,21 @@ NURTURE_STATUSES = [
     # Renamed from "Exited: qualified" in HubSpot. The internal value cannot change.
     ("exited_qualified", "Exited: stage changed"),
     ("exited_unsubscribed", "Exited: unsubscribed"),
+    # Set by "Small fleet check-ins", the quarterly fleet question after email 5.
+    ("checkin_1_sent", "Check-in 1 sent"),
+    ("checkin_2_sent", "Check-in 2 sent"),
+    ("checkin_3_sent", "Check-in 3 sent"),
+    ("exited_sunset", "Exited: no change after a year"),
 ]
 
 # The statuses that end the nurture. The "Nurture exit date" workflow triggers on these.
-EXIT_STATUSES = ["exited_grew", "exited_qualified", "exited_unsubscribed"]
+EXIT_STATUSES = ["exited_grew", "exited_qualified", "exited_unsubscribed", "exited_sunset"]
+# Exits that may come back once, at least RE_ENTRY_DAYS after the exit date.
+RE_ENTRY_STATUSES = ["exited_grew", "exited_qualified"]
+RE_ENTRY_DAYS = 90
+MAX_ENTRIES = 2
+# Days after email 5 (day 90) between check-ins: day 180, 270, 365.
+CHECKIN_WAITS = [90, 90, 95]
 
 
 def options(pairs):
@@ -96,6 +108,9 @@ def properties():
         {"name": "nurture_exit_date", "label": "Nurture exit date", "type": "date",
          "fieldType": "date", "groupName": NURTURE_GROUP[0],
          "description": "Set by the Nurture exit date workflow when Nurture Status turns to an exit."},
+        {"name": "nurture_entries", "label": "Nurture entries", "type": "number",
+         "fieldType": "number", "groupName": NURTURE_GROUP[0],
+         "description": "Raised by 1 each time Small fleet nurture enrolls the contact. Re-entry needs this to be 1."},
     ]
     return props
 
