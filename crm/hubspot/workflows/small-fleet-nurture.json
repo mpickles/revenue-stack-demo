@@ -6,7 +6,7 @@
       "actionTypeVersion": 0,
       "connection": {
         "edgeType": "STANDARD",
-        "nextActionId": "3"
+        "nextActionId": "33"
       },
       "fields": {
         "property_name": "nurture_status",
@@ -944,6 +944,21 @@
         }
       },
       "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "33",
+      "actionTypeId": "0-261589386",
+      "actionTypeVersion": 1,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "3"
+      },
+      "fields": {
+        "numericValue": "1",
+        "targetObject": "{{ enrolled_object }}",
+        "targetProperty": "0-1/nurture_entries"
+      },
+      "type": "SINGLE_CONNECTION"
     }
   ],
   "blockedDates": [],
@@ -1067,6 +1082,138 @@
                 ]
               },
               "property": "hs_email_optout_4275270528"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "ALL_PROPERTY",
+                "operator": "IS_UNKNOWN"
+              },
+              "property": "nurture_entries"
+            }
+          ]
+        },
+        {
+          "filterBranchOperator": "AND",
+          "filterBranchType": "AND",
+          "filterBranches": [],
+          "filters": [
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "ENUMERATION",
+                "operator": "IS_ANY_OF",
+                "values": [
+                  "Nurture"
+                ]
+              },
+              "property": "lifecycle_stage__c"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "ENUMERATION",
+                "operator": "IS_ANY_OF",
+                "values": [
+                  "Below fleet threshold"
+                ]
+              },
+              "property": "stage_reason__c"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "ENUMERATION",
+                "operator": "IS_ANY_OF",
+                "values": [
+                  "1-19"
+                ]
+              },
+              "property": "fleet_size__c"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "MULTISTRING",
+                "operator": "IS_NOT_EQUAL_TO",
+                "values": [
+                  "Roadwren Monitor"
+                ]
+              },
+              "property": "company"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": true,
+                "operationType": "BOOL",
+                "operator": "IS_NOT_EQUAL_TO",
+                "value": true
+              },
+              "property": "hs_email_optout"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": true,
+                "operationType": "ENUMERATION",
+                "operator": "IS_NONE_OF",
+                "values": [
+                  "true"
+                ]
+              },
+              "property": "hs_email_optout_4275270528"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "NUMBER",
+                "operator": "IS_EQUAL_TO",
+                "value": 1.0
+              },
+              "property": "nurture_entries"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "ENUMERATION",
+                "operator": "IS_ANY_OF",
+                "values": [
+                  "exited_grew",
+                  "exited_qualified"
+                ]
+              },
+              "property": "nurture_status"
+            },
+            {
+              "filterType": "PROPERTY",
+              "operation": {
+                "endpointBehavior": "EXCLUSIVE",
+                "includeObjectsWithNoValueSet": false,
+                "operationType": "TIME_POINT",
+                "operator": "IS_BEFORE",
+                "propertyParser": "VALUE_WITH_ZONE_SAME_LOCAL_CONVERSION",
+                "timePoint": {
+                  "indexReference": {
+                    "referenceType": "TODAY"
+                  },
+                  "offset": {
+                    "days": -90
+                  },
+                  "timeType": "INDEXED",
+                  "timezoneSource": "CUSTOM",
+                  "zoneId": "US/Eastern"
+                },
+                "type": "TIME_POINT"
+              },
+              "property": "nurture_exit_date"
             }
           ]
         }
@@ -1074,7 +1221,7 @@
       "filters": []
     },
     "reEnrollmentTriggersFilterBranches": [],
-    "shouldReEnroll": false,
+    "shouldReEnroll": true,
     "type": "LIST_BASED",
     "unEnrollObjectsNotMeetingCriteria": false
   },
