@@ -59,7 +59,7 @@ branches, the suppression list moved into a filter).
 
 ## After day 90: check-ins, sunset and one re-entry
 
-Status: built and live Dec 3: check-ins, sunset exit date, one re-entry. The scripted test run is next.
+Status: built and live Dec 3: check-ins, sunset exit date, one re-entry. Scripted run Dec 3: 9 of 11, both misses in the test harness (see "Scripted run, Dec 3").
 
 ```mermaid
 flowchart TD
@@ -151,7 +151,7 @@ checked by `test_email_templates.py` against `docs/brand.md`.
 | Marketing contact | Set before the first send | HubSpot only sends marketing email to marketing contacts, and contacts synced from Salesforce are not marked as one |
 | Gate before emails 2, 3, 4 and 5 | Checked in this order: Fleet Size is not 1-19, Salesforce stage is not Nurture, Unsubscribed from all email is true OR Opted out of email: Marketing Information is yes | The first match wins, so the recorded reason is the most specific one |
 | Remove when the enrollment rule stops matching | Off | With it on, a contact would leave before a gate could record why |
-| Waits | 7, 14, 24 and 45 days. 15 minutes each in the test run | Emails land on day 0, 7, 21, 45 and 90 |
+| Waits | 7, 14, 24 and 45 days; check-ins 90, 90 and 95 days. 15 minutes each in the test run | Emails land on day 0, 7, 21, 45 and 90; check-ins on day 180, 270 and 365 |
 | The day 90 answer | A link to `/demo?fleet=<band>`, then a normal form submit | A click alone never changes a lead, so a mail scanner that follows links cannot qualify anyone |
 | HubSpot Lifecycle stage | Follows Salesforce through the workflow "Lifecycle stage from Salesforce": MQL is Marketing Qualified Lead, SQL is Sales Qualified Lead, everything else is Lead | HubSpot's own reports read HubSpot's field |
 | Lead scores | Inform, never qualify | Brief section 10: MQL is a rule, not a score |
@@ -216,6 +216,35 @@ Every Nurture Status and Salesforce stage matched the key on the first grade: si
 
 The hand test's four contacts were made by the form, which writes to Salesforce directly. The scripted run makes contacts in HubSpot only and relies on the sync to create the Salesforce leads, so it also proved that path: all leads appeared in Salesforce within seconds and the stages came back to HubSpot.
 
+## Scripted run, Dec 3, 2026
+
+`run_nurture_test.py` with every wait at 15 minutes, 11 contacts, now also
+graded on Nurture entries and Nurture exit date. Final grade: **9 of 11**.
+
+Every case the new work added matched the key: N03 was disqualified, its exit
+date set back 100 days, sent back to Nurture, re-entered (entries 2) and ran
+through the three check-ins to the sunset; N11, sent back under 90 days, did
+not re-enter; every exit stamped an exit date; the grown, disqualified and
+never-enrolled contacts matched as on Dec 1.
+
+The two misses never entered the nurture at all, for reasons in the test
+setup, not the workflows:
+
+9. **N01 had no Salesforce lead.** `--delete` deleted N01's lead but kept
+   the HubSpot contact (the owner's inbox), which still pointed at the deleted
+   lead. The sync never made a new one, so no stage came back and the entry
+   rule never matched. Checked in Salesforce: no Pinecrest Plumbing lead.
+   Fix: `--delete` now deletes N01's contact like the others.
+10. **N04 was already opted out.** HubSpot keeps an address's unsubscribe after
+   the contact is deleted, and N04's address was opted out on purpose in the
+   Dec 1 run. The re-planted contact matched every rule but the opt-out one,
+   which is the entry rule working. Its Salesforce lead is there, at Nurture.
+   Fix: N04 has a new address, and the run now stops a minute in if any
+   planted contact starts out unsubscribed.
+
+Not re-run for these two: the unsubscribe exit passed on Dec 1, and N01's path
+(stay to the sunset) is the one N03 took after its re-entry.
+
 ## Tracking, as observed
 
 The templates tag every link with `utm_source=hubspot`, `utm_medium=email`,
@@ -241,8 +270,8 @@ All in `crm/hubspot/`, standard library only, key in `.env` (`HUBSPOT_ADMIN_KEY`
 | Script | What it does |
 |---|---|
 | `create_properties.py` | Makes the Roadwren property groups, the site's properties and Nurture Status (Enrolled, Email 1 to 5 sent, three exits) and Nurture exit date. Safe to run twice. `--check` only lists what is missing |
-| `run_nurture_test.py` | Plants the 10 contacts in `nurture_contacts.csv`, acts on cue (fleet grows and a rep disqualifies after email 1, an opt-out of Marketing Information only after email 2, made through the API), then grades. Nobody has to watch it. Needs the four waits at 15 minutes and the Salesforce CLI signed in. About 75 minutes. `--delete` removes the planted contacts and leads |
-| `grade_nurture.py` | Reads only. Compares each planted contact's Nurture Status, Salesforce stage and fit score with the key |
+| `run_nurture_test.py` | Plants the 11 contacts in `nurture_contacts.csv`, acts on cue (fleet grows and two reps disqualify after email 1, an opt-out of Marketing Information only after email 2, made through the API), sends the two disqualified contacts back to Nurture once their exit date is stamped (N03 with the date set back 100 days, so it re-enters once; N11 the same day, so it does not), then grades status, Salesforce stage, Nurture entries, exit date and fit. Nobody has to watch it. Needs all seven waits at 15 minutes and the Salesforce CLI signed in. About 130 minutes. `--delete` removes every planted contact, the inbox one included, and their leads. Stops a minute in if a planted contact starts out unsubscribed |
+| `grade_nurture.py` | Reads only. Compares each planted contact's Nurture Status, Salesforce stage, Nurture entries, exit date and fit score with the key |
 | `export_workflows.py` | Reads only. Writes the three workflows to `crm/hubspot/workflows/` as sorted JSON with the per-save fields left out, so a change in HubSpot is a diff in git. Needs the `automation` scope |
 | `test_nurture.py`, `test_export_workflows.py` | Offline tests: `python -m unittest discover -s crm/hubspot -p "test_*.py"` |
 
