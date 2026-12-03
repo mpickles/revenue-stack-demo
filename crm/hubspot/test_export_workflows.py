@@ -4,7 +4,9 @@
 """
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import export_workflows as x
 
@@ -35,6 +37,13 @@ class Export(unittest.TestCase):
         found, missing = x.pick(flows, x.WANTED)
         self.assertEqual(found, {"Small fleet nurture": "10"})
         self.assertEqual(missing, ["Lifecycle stage from Salesforce", "Nurture exit date"])
+
+
+    def test_written_files_use_lf_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "flow.json"
+            x.write(path, x.as_text({"name": "A", "actions": [{"type": "DELAY"}]}))
+            self.assertNotIn(b"\r\n", path.read_bytes())
 
 
 if __name__ == "__main__":

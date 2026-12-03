@@ -49,6 +49,12 @@ def clean(value):
     return value
 
 
+def write(path, text):
+    """Always LF, so a run on Windows does not show every file as changed."""
+    with open(path, "w", encoding="utf-8", newline="\n") as out:
+        out.write(text)
+
+
 def as_text(flow):
     return json.dumps(clean(flow), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
@@ -95,7 +101,7 @@ def main(argv):
             failed.append(name)
             continue
         path = OUT / f"{slug(name)}.json"
-        path.write_text(as_text(flow), encoding="utf-8")
+        write(path, as_text(flow))
         print(f"{name}: written to {path.relative_to(HERE.parent.parent)}")
     for name in missing:
         print(f"{name}: not in the list this key can see (see the note at the top of this file)")
