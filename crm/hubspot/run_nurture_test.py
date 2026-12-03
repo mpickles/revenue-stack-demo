@@ -31,9 +31,15 @@ What it does:
     python crm/hubspot/run_nurture_test.py            # the full run
     python crm/hubspot/run_nurture_test.py --delete   # remove the planted contacts and leads
 
-A second run needs --delete first. N01 is your own inbox: --delete leaves its
-HubSpot contact in place, clears its three nurture fields (status, entries,
-exit date) so it can enroll as new, and removes its Salesforce lead.
+A second run needs --delete first. It deletes every planted contact, N01
+(your inbox) included, and their Salesforce leads. N01 has to go too: a
+HubSpot contact keeps its link to a deleted Salesforce lead, so the sync never
+made it a new one and N01 never enrolled (Dec 3 run).
+
+N04 needs a new address after every run that reached its opt-out. HubSpot
+keeps an address's unsubscribe after the contact is deleted, so a re-planted
+N04 is already opted out and never enrolls (Dec 3 run). About a minute in,
+the run stops if any planted contact is already unsubscribed and says which.
 
 N07 is a 20-49 fleet, so it becomes MQL in Salesforce: expect one post in
 new-leads, and an overdue alert a day later unless you run --delete.
@@ -60,6 +66,8 @@ SF_ORG = "roadwren-dev"
 # Marketing Information, as the workflow's gate reads it (hs_email_optout_4275270528 in workflows/).
 MARKETING_INFO_SUBSCRIPTION = "4275270528"
 FORM_ID = "nurture-test"
+# The two opt-outs the nurture's entry rule reads: all email, and Marketing Information only.
+OPTOUT_PROPS = ["hs_email_optout", "hs_email_optout_" + MARKETING_INFO_SUBSCRIPTION]
 DISQUALIFY = "Lifecycle_Stage__c=Disqualified Stage_Reason__c='Not a fleet operator'"
 BACK_TO_NURTURE = "Lifecycle_Stage__c=Nurture Stage_Reason__c='Below fleet threshold'"
 CUES = {"grow_after_email_1": "email_1_sent",
@@ -98,7 +106,7 @@ def search(client, emails):
         return []
     body = {
         "filterGroups": [{"filters": [{"propertyName": "email", "operator": "IN", "values": emails}]}],
-        "properties": ["email", "nurture_status", "nurture_exit_date", "nurture_entries"],
+        "properties": ["email", "nurture_status", "nurture_exit_date", "nurture_entries"] + OPTOUT_PROPS,
         "limit": 100,
     }
     return client.post("/crm/v3/objects/contacts/search", body)["results"]
@@ -217,25 +225,22 @@ def send_back(client, row, contact_id):
     return True
 
 
-# Cleared on N01 after its Salesforce lead is gone. The stage goes too, in the
-# same write: clearing the entries alone would make N01 match "first time in"
-# again on the spot and start the emails before the run.
-RESET_INBOX = {"nurture_status": "", "nurture_entries": "", "nurture_exit_date": "", SF_STAGE: ""}
+def already_opted_out(hits):
+    """Emails of planted contacts that start the run unsubscribed. None should."""
+    return sorted(h["properties"]["email"].lower() for h in hits
+                  if any(str(h["properties"].get(p) or "").lower() == "true" for p in OPTOUT_PROPS))
 
 
-def delete(client, rows, inbox):
+def delete(client, rows):
     emails = [r["email"] for r in rows]
     gone = 0
-    for hit in search(client, [e for e in emails if e != inbox]):
+    for hit in search(client, emails):
         client.call("DELETE", f"/crm/v3/objects/contacts/{hit['id']}")
         gone += 1
     leads = [i for ids in lead_ids(emails).values() for i in ids]
     for lead in leads:
         sf(["data", "delete", "record", "--sobject", "Lead", "--record-id", lead])
-    for hit in search(client, [inbox]):
-        client.patch(f"/crm/v3/objects/contacts/{hit['id']}", {"properties": RESET_INBOX})
-    print(f"{gone} HubSpot contacts and {len(leads)} Salesforce leads deleted. "
-          "N01's HubSpot contact, your inbox, was kept with its nurture fields cleared.")
+    print(f"{gone} HubSpot contacts and {len(leads)} Salesforce leads deleted.")
 
 
 def main(argv):
@@ -247,11 +252,11 @@ def main(argv):
     emails = [r["email"] for r in rows]
 
     if "--delete" in argv:
-        delete(client, rows, inbox)
+        delete(client, rows)
         return 0
 
     sf(["org", "display"])  # fail now, not 20 minutes in, if the CLI is not signed in
-    stale = {e: s for e, s in statuses(client, emails).items() if s and e != inbox}
+    stale = {e: s for e, s in statuses(client, emails).items() if s}
     if stale:
         sys.exit(f"{len(stale)} planted contacts already have a Nurture Status from an earlier run. "
                  "Run with --delete first.")
@@ -267,6 +272,11 @@ def main(argv):
             upsert(client, again)
             print(", ".join(r["key"] for r in again) + ": sent a second time")
             sent_twice = True
+            blocked = already_opted_out(search(client, emails))
+            if blocked:
+                sys.exit(f"Already unsubscribed before the run: {', '.join(blocked)}. HubSpot keeps an "
+                         "opt-out after the contact is deleted, so these never enroll. Give each a new "
+                         "address in nurture_contacts.csv, run --delete, then run again.")
         snap = snapshot(client, emails)
         now = {e: v["status"] for e, v in snap.items()}
         for row in due_actions(rows, now, done):

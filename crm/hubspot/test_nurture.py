@@ -334,8 +334,18 @@ class Cues(unittest.TestCase):
         self.assertEqual([x["key"] for x in due], ["N03"])
         self.assertEqual(r.due_returns(self.rows, {n03: {"status": "exited_qualified", "exit_date": "x"}}, {"N03"}), [])
 
-    def test_inbox_reset_clears_stage_with_the_entries(self):
-        self.assertEqual(set(r.RESET_INBOX), {"nurture_status", "nurture_entries", "nurture_exit_date", g.SF_STAGE})
+    def test_already_opted_out_reads_both_opt_outs(self):
+        def hit(email, **props):
+            return {"properties": dict(email=email, **props)}
+        hits = [hit("a@x.example", hs_email_optout="true"),
+                hit("b@x.example", **{"hs_email_optout_" + r.MARKETING_INFO_SUBSCRIPTION: "true"}),
+                hit("c@x.example", hs_email_optout="false"),
+                hit("d@x.example")]
+        self.assertEqual(r.already_opted_out(hits), ["a@x.example", "b@x.example"])
+
+    def test_search_reads_the_opt_outs(self):
+        self.assertIn("hs_email_optout", r.OPTOUT_PROPS)
+        self.assertIn("hs_email_optout_4275270528", r.OPTOUT_PROPS)
 
     def test_only_n03_is_backdated(self):
         self.assertTrue(r.RETURNS["disqualify_then_return_late"])
