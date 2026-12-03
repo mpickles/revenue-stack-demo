@@ -94,6 +94,8 @@ def upsert(client, rows):
 
 
 def search(client, emails):
+    if not emails:
+        return []
     body = {
         "filterGroups": [{"filters": [{"propertyName": "email", "operator": "IN", "values": emails}]}],
         "properties": ["email", "nurture_status", "nurture_exit_date", "nurture_entries"],
@@ -270,10 +272,12 @@ def main(argv):
         for row in due_actions(rows, now, done):
             if act(client, row):
                 done.add(row["key"])
-        ids = {h["properties"]["email"].lower(): h["id"] for h in search(client, [r["email"] for r in due_returns(rows, snap, returned)])}
-        for row in due_returns(rows, snap, returned):
-            if row["email"] in ids and send_back(client, row, ids[row["email"]]):
-                returned.add(row["key"])
+        back = due_returns(rows, snap, returned)
+        if back:  # HubSpot refuses a search with an empty list
+            ids = {h["properties"]["email"].lower(): h["id"] for h in search(client, [r["email"] for r in back])}
+            for row in back:
+                if row["email"] in ids and send_back(client, row, ids[row["email"]]):
+                    returned.add(row["key"])
         line = "  ".join(f"{k}={now.get(by_key[k]['email'], '') or '-'}" for k in by_key)
         print(f"{int(time.time() - started) // 60}m  {line}")
         if sent_twice and finished(rows, now, returned):
