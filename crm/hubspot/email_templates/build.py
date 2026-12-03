@@ -10,7 +10,7 @@ INK,MUTED,PAPER,LINE,BRAND,TINT="#191816","#55524b","#f4f1ea","#d9d4c8","#0e4f52
 def utm(n,c): return f"?utm_source=hubspot&utm_medium=email&utm_campaign=nurture_below_threshold&utm_content=e{n}_{c}"
 def p(t,mb=16): return f'<p class="tx" style="margin:0 0 {mb}px 0;font-family:{FONT};font-size:16px;line-height:24px;color:{INK};">{t}</p>'
 def a(t,href): return f'<a class="lk" href="{href}" style="color:{BRAND};text-decoration:underline;font-weight:600;">{t}</a>'
-SIZES={"route-map.png":(1200,640),"dispatch-map.png":(1200,640),"friday-report.png":(1200,560)}
+SIZES={"route-map.png":(1200,640),"dispatch-map.png":(1200,640),"friday-report.png":(1200,560),"twenty-van-wall.png":(1200,640)}
 def img(name,w,h,alt):
     name=name.replace(".png","-v2.png"); iw,ih=SIZES[name.replace("-v2","")]; h=round(536*ih/iw)
     return f'<img src="{IMG}{name}" width="536" height="{h}" alt="{alt}" style="display:block;width:100%;max-width:536px;height:auto;border:0;margin:8px 0 24px 0;">'
@@ -133,6 +133,7 @@ e3=(p("Five things, one person, every Friday before the vans go home. Print it o
  + img("friday-report.png",520,243,"A Roadwren Friday report showing the same five checks filled in: miles, service due, tires and lights, fuel, and next week's jobs.")
  + button("See the Friday report", SITE+"/"+utm(3,"button")))
 e4=(p("Most fleets do not outgrow the whiteboard slowly. They hit a wall at about 20 vans. These are the three signs it is close.")
+ + img("twenty-van-wall.png",536,286,"Bar chart of dispatch workload by fleet size from 1 to 24 vans: it rises slowly, then steeply near 20, where a wall marks the limit. Three marks before the wall show where the three signs appear.")
  + box(row(1,"Dispatch needs two people","One person can no longer hold the whole day in their head.")
      + row(2,"Drivers call in to ask what is next","The plan lives in one place, and they are not in it.")
      + row(3,"A customer tells you a van is late","You hear about it from them, not from your own team."))
