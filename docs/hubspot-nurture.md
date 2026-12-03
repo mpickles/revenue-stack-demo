@@ -78,10 +78,18 @@ flowchart TD
   sets **Exited: no change after a year** (`exited_sunset`), which stamps
   Nurture exit date like the other exits.
 - **One re-entry.** The nurture raises **Nurture entries** (`nurture_entries`)
-  by 1 at enrollment and has re-enrollment on. Its trigger adds: Nurture
-  entries is unknown, or Nurture entries is 1 and Nurture Status is Exited:
-  fleet grew or Exited: stage changed and Nurture exit date is more than 90
-  days ago. Unsubscribed and sunset never come back.
+  by 1 at enrollment and has re-enrollment on. Its trigger has two groups:
+  the entry rule with Nurture entries unknown ("first time in"), or member of
+  the active segment **Nurture re-entry due** (id 67): the entry rule plus
+  Nurture entries is 1, Nurture Status is Exited: fleet grew or Exited: stage
+  changed, and Nurture exit date is more than 90 days ago. Unsubscribed and
+  sunset never come back.
+- **Why a segment (Dec 3).** A date filter inside a workflow trigger only
+  re-enrolls when that date property changes (HubSpot's re-enrollment rules),
+  so a contact back at Nurture before day 90 would never re-enter by time
+  alone. A segment's membership is rechecked as the days pass, and joining a
+  segment re-enrolls. The segment was made from the trigger group's own
+  filters, so the rule is the same, only the timing changed.
 - New statuses: Check-in 1 sent, Check-in 2 sent, Check-in 3 sent, Exited: no
   change after a year.
 - Re-entry was built Dec 3: two filter groups on the nurture's trigger ("first
@@ -151,7 +159,7 @@ checked by `test_email_templates.py` against `docs/brand.md`.
 | Marketing contact | Set before the first send | HubSpot only sends marketing email to marketing contacts, and contacts synced from Salesforce are not marked as one |
 | Gate before emails 2, 3, 4 and 5 | Checked in this order: Fleet Size is not 1-19, Salesforce stage is not Nurture, Unsubscribed from all email is true OR Opted out of email: Marketing Information is yes | The first match wins, so the recorded reason is the most specific one |
 | Remove when the enrollment rule stops matching | Off | With it on, a contact would leave before a gate could record why |
-| Waits | 7, 14, 24 and 45 days; check-ins 90, 90 and 95 days. 15 minutes each in the test run | Emails land on day 0, 7, 21, 45 and 90; check-ins on day 180, 270 and 365 |
+| Waits | 7, 14, 24 and 45 days; check-ins 90, 90 and 95 days. 5 minutes each in the test run (15 before Dec 3) | Emails land on day 0, 7, 21, 45 and 90; check-ins on day 180, 270 and 365 |
 | The day 90 answer | A link to `/demo?fleet=<band>`, then a normal form submit | A click alone never changes a lead, so a mail scanner that follows links cannot qualify anyone |
 | HubSpot Lifecycle stage | Follows Salesforce through the workflow "Lifecycle stage from Salesforce": MQL is Marketing Qualified Lead, SQL is Sales Qualified Lead, everything else is Lead | HubSpot's own reports read HubSpot's field |
 | Lead scores | Inform, never qualify | Brief section 10: MQL is a rule, not a score |
@@ -286,7 +294,6 @@ and a lead with no fleet size, none of which should enroll twice or at all.
 - The lifecycle workflow was built with HubSpot's AI builder. Workflows made there cannot be enrolled by hand, so contacts that already had a stage were not backfilled.
 - The sync signs in to Salesforce as the admin user, not a dedicated integration user.
 - The sync is not instant. A change in Salesforce can take minutes to reach HubSpot, so a gate can read a stale value. The real waits are days, so this only matters in a test.
-- Re-entry happens when a stage or fleet change brings the contact back into the nurture's trigger. If that change comes before the 90 days are up, the contact does not re-enter later on its own.
 - A reply to the day 90 email lands in an inbox. Nothing reads it.
 - Not checked in Outlook or on a phone's mail app. Checked in Chrome and in Gmail on the web.
 - Workflow export depends on HubSpot's workflows API, which can hide or refuse workflows that set properties. Both of these do. If the export cannot reach one, the JSON for it is missing and the screenshots stay the record.
