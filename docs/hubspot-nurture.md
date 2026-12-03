@@ -47,6 +47,16 @@ Internal values, as HubSpot stores them: `enrolled`, `email_1_sent` to
 `email_3_sent`, `Email 4 sent`, `Email 5 sent`, `exited_grew`,
 `exited_qualified` (label "Exited: stage changed"), `exited_unsubscribed`.
 
+## Builder conversion (Dec 3)
+
+"Small fleet nurture" was built by hand in HubSpot's legacy workflow builder
+and converted to the new builder on Dec 3, so all the nurture workflows live in
+one builder and can be edited with Breeze. Checked by comparing the exports
+before and after: the trigger is identical, all 32 actions keep their IDs and
+order, and the four gates carry the same properties, values, blank handling
+and next steps. Only the format changed (list branches became criteria
+branches, the suppression list moved into a filter).
+
 ## After day 90: check-ins, sunset and one re-entry
 
 Status: designed Dec 3, being built.
