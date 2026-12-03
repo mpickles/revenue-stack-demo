@@ -59,7 +59,7 @@ branches, the suppression list moved into a filter).
 
 ## After day 90: check-ins, sunset and one re-entry
 
-Status: designed Dec 3, being built.
+Status: check-ins built and live Dec 3. Re-entry and the sunset exit date are next.
 
 ```mermaid
 flowchart TD
@@ -84,6 +84,15 @@ flowchart TD
   days ago. Unsubscribed and sunset never come back.
 - New statuses: Check-in 1 sent, Check-in 2 sent, Check-in 3 sent, Exited: no
   change after a year.
+
+Built Dec 3 with Breeze Assistant from a one-paragraph spec (the trigger, the
+three waits, the gate in order, the email to resend, the statuses), approved
+as a draft, published after a look at the canvas, then checked against the
+export. Breeze's one choice: a single shared set of the three exit steps that
+all three gates point to, over three copies per gate as in the nurture. Same
+behavior with fewer steps. `test_nurture.py` checks that every gate leads to
+the right exit, the waits add up to day 365, every send is email 5, and the
+statuses run Check-in 1, 2, 3, then the sunset.
 
 **Nurture exit date** (`nurture_exit_date`, date) records when a contact left.
 A separate workflow, "Nurture exit date", triggers when Nurture Status changes

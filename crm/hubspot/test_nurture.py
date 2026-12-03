@@ -172,10 +172,16 @@ class CheckinsWorkflow(unittest.TestCase):
         main_line = [w for w in writes if w.startswith("checkin_") or w == "exited_sunset"]
         self.assertEqual(main_line, ["checkin_1_sent", "checkin_2_sent", "checkin_3_sent", "exited_sunset"])
 
-    def test_every_gate_has_the_three_exits(self):
-        writes = static_writes(self.flow, "nurture_status")
-        for exit_ in ("exited_grew", "exited_qualified", "exited_unsubscribed"):
-            self.assertEqual(writes.count(exit_), 3, exit_)
+    def test_every_gate_leads_to_the_three_exits(self):
+        by_id = {a["actionId"]: a for a in self.flow["actions"]}
+        want = {"Fleet grew": "exited_grew", "Stage changed": "exited_qualified",
+                "Unsubscribed": "exited_unsubscribed"}
+        gates = [a for a in self.flow["actions"] if a.get("type") == "CRITERIA_BRANCH"]
+        self.assertEqual(len(gates), 3)
+        for gate in gates:
+            got = {b["branchName"]: by_id[b["connection"]["nextActionId"]]["fields"]["value"]["staticValue"]
+                   for b in gate["branches"]}
+            self.assertEqual(got, want, gate["actionId"])
 
 
 class NurtureReEntry(unittest.TestCase):
