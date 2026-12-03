@@ -50,6 +50,11 @@ class KeyFile(unittest.TestCase):
         self.assertEqual(prop["groupName"], create_properties.NURTURE_GROUP[0])
         self.assertEqual(prop["label"], "Nurture exit date")
 
+    def test_entries_is_a_number_in_the_nurture_group(self):
+        prop = {p["name"]: p for p in create_properties.properties()}["nurture_entries"]
+        self.assertEqual((prop["type"], prop["fieldType"]), ("number", "number"))
+        self.assertEqual(prop["groupName"], create_properties.NURTURE_GROUP[0])
+
     def test_stayers_finish_on_email_5(self):
         for row in self.rows:
             if row["action"] in ("none", "send_twice") and row["expected_nurture_status"]:
@@ -73,14 +78,27 @@ class KeyFile(unittest.TestCase):
         self.assertNotIn("monitor@roadwren-monitor.example", [x["email"] for x in self.rows])
 
 
+WORKFLOWS = Path(__file__).resolve().parent / "workflows"
+
+
+def load_flow(name):
+    return json.loads((WORKFLOWS / name).read_text(encoding="utf-8"))
+
+
+def static_writes(flow, prop):
+    """Values the workflow writes to prop with a fixed value, in action order."""
+    return [a["fields"]["value"]["staticValue"] for a in flow["actions"]
+            if a.get("fields", {}).get("property_name") == prop
+            and a["fields"].get("value", {}).get("type") == "STATIC_VALUE"]
+
+
 class ExportedWorkflow(unittest.TestCase):
-    """The exported workflow is the truth: every value it writes must be a known status."""
-    path = Path(__file__).resolve().parent / "workflows" / "small-fleet-nurture.json"
+    """The exported workflows are the truth: every status they write is an option, and
+    every option is written by the nurture or the check-ins."""
+    files = ["small-fleet-nurture.json", "small-fleet-checkins.json"]
 
     def written(self):
-        flow = json.loads(self.path.read_text(encoding="utf-8"))
-        return {a["fields"]["value"]["staticValue"] for a in flow["actions"]
-                if a.get("fields", {}).get("property_name") == "nurture_status"}
+        return {v for f in self.files for v in static_writes(load_flow(f), "nurture_status")}
 
     def test_every_written_status_is_an_option(self):
         known = {v for v, _ in create_properties.NURTURE_STATUSES}
@@ -102,7 +120,7 @@ class ExitDateWorkflow(unittest.TestCase):
         self.assertTrue(self.flow["isEnabled"])
         self.assertTrue(self.flow["enrollmentCriteria"]["shouldReEnroll"])
 
-    def test_triggers_on_exactly_the_three_exits(self):
+    def test_triggers_on_exactly_the_exit_statuses(self):
         values = set()
         for branch in self.flow["enrollmentCriteria"]["eventFilterBranches"]:
             for f in branch["filters"]:
@@ -118,6 +136,72 @@ class ExitDateWorkflow(unittest.TestCase):
         fields = actions[0]["fields"]
         self.assertEqual(fields["property_name"], "nurture_exit_date")
         self.assertEqual(fields["value"]["timestampType"], "EXECUTION_TIME")
+
+
+class CheckinsWorkflow(unittest.TestCase):
+    """"Small fleet check-ins" matches docs/hubspot-nurture.md: starts on Email 5 sent,
+    three gated resends of the fleet question, then the sunset exit."""
+
+    def setUp(self):
+        self.flow = load_flow("small-fleet-checkins.json")
+        self.nurture = load_flow("small-fleet-nurture.json")
+
+    def test_on_and_runs_each_time(self):
+        self.assertTrue(self.flow["isEnabled"])
+        self.assertTrue(self.flow["enrollmentCriteria"]["shouldReEnroll"])
+
+    def test_starts_when_email_5_is_sent(self):
+        text = json.dumps(self.flow["enrollmentCriteria"])
+        self.assertIn('"nurture_status"', text)
+        self.assertIn('"Email 5 sent"', text)
+
+    def test_resends_email_5_three_times(self):
+        email_5 = [a["fields"]["content_id"] for a in self.nurture["actions"]
+                   if a.get("actionTypeId") == "0-4"][-1]
+        sends = [a["fields"]["content_id"] for a in self.flow["actions"] if a.get("actionTypeId") == "0-4"]
+        self.assertEqual(sends, [email_5] * 3)
+
+    def test_waits_reach_day_365(self):
+        days = [int(a["fields"]["delta"]) / 1440 for a in self.flow["actions"]
+                if a.get("actionTypeId") == "0-1"]
+        self.assertEqual(days, [float(d) for d in create_properties.CHECKIN_WAITS])
+        self.assertEqual(90 + sum(days), 365)
+
+    def test_writes_each_check_in_then_sunset(self):
+        writes = static_writes(self.flow, "nurture_status")
+        main_line = [w for w in writes if w.startswith("checkin_") or w == "exited_sunset"]
+        self.assertEqual(main_line, ["checkin_1_sent", "checkin_2_sent", "checkin_3_sent", "exited_sunset"])
+
+    def test_every_gate_has_the_three_exits(self):
+        writes = static_writes(self.flow, "nurture_status")
+        for exit_ in ("exited_grew", "exited_qualified", "exited_unsubscribed"):
+            self.assertEqual(writes.count(exit_), 3, exit_)
+
+
+class NurtureReEntry(unittest.TestCase):
+    """The nurture lets a contact in once more, per docs/hubspot-nurture.md."""
+
+    def setUp(self):
+        self.flow = load_flow("small-fleet-nurture.json")
+        self.trigger = json.dumps(self.flow["enrollmentCriteria"])
+
+    def test_re_enrollment_on(self):
+        self.assertTrue(self.flow["enrollmentCriteria"]["shouldReEnroll"])
+
+    def test_counts_entries(self):
+        counts = [a for a in self.flow["actions"]
+                  if a.get("fields", {}).get("property_name") == "nurture_entries"]
+        self.assertEqual(len(counts), 1)
+
+    def test_trigger_reads_entries_exit_date_and_re_entry_exits(self):
+        for name in ("nurture_entries", "nurture_exit_date"):
+            self.assertIn(f'"{name}"', self.trigger)
+        for status in create_properties.RE_ENTRY_STATUSES:
+            self.assertIn(f'"{status}"', self.trigger)
+
+    def test_never_lets_unsubscribed_or_sunset_back(self):
+        self.assertNotIn("exited_unsubscribed", create_properties.RE_ENTRY_STATUSES)
+        self.assertNotIn("exited_sunset", create_properties.RE_ENTRY_STATUSES)
 
 
 class FitScore(unittest.TestCase):
