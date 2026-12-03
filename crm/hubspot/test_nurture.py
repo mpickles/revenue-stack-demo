@@ -40,6 +40,16 @@ class KeyFile(unittest.TestCase):
         for gone in ("exited_grew", "exited_qualified", "exited_unsubscribed"):
             self.assertIn(gone, values)
 
+    def test_exit_statuses_are_the_exited_options(self):
+        exited = [v for v, _ in create_properties.NURTURE_STATUSES if v.startswith("exited_")]
+        self.assertEqual(sorted(create_properties.EXIT_STATUSES), sorted(exited))
+
+    def test_exit_date_is_a_date_in_the_nurture_group(self):
+        prop = {p["name"]: p for p in create_properties.properties()}["nurture_exit_date"]
+        self.assertEqual((prop["type"], prop["fieldType"]), ("date", "date"))
+        self.assertEqual(prop["groupName"], create_properties.NURTURE_GROUP[0])
+        self.assertEqual(prop["label"], "Nurture exit date")
+
     def test_stayers_finish_on_email_5(self):
         for row in self.rows:
             if row["action"] in ("none", "send_twice") and row["expected_nurture_status"]:
