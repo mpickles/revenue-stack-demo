@@ -1,0 +1,695 @@
+{
+  "actions": [
+    {
+      "actionId": "1",
+      "actionTypeId": "0-1",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "2"
+      },
+      "fields": {
+        "delta": "129600",
+        "time_unit": "MINUTES"
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "2",
+      "branches": [
+        {
+          "branchName": "Fleet grew",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "13"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "40e7d1e6-cd6a-4b7a-80b7-853c7e58801b",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "1-19"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "d64a6508-cbc3-4074-a3d3-83e953fbdc36",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "NOT_IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "Stage changed",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "14"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "6eed17f4-e583-48af-a08d-0200ef07c843",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "Nurture"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "765efd01-2251-4033-aeb6-e3ec5cfcddce",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "NOT_IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "Unsubscribed",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "15"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "457ef4e9-fe5f-49f5-86ed-c993d84b3517",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "78344800-ce78-4a51-8080-9b85a76da7a6",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "15ab23f5-011d-410f-a9eb-ed34ff9541d7",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "true"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "6d79a11a-8e90-4dc0-ae90-c001b2565471",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        }
+      ],
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "3"
+      },
+      "type": "CRITERIA_BRANCH"
+    },
+    {
+      "actionId": "3",
+      "actionTypeId": "0-4",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "4"
+      },
+      "fields": {
+        "content_id": "439051635431"
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "4",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "5"
+      },
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "checkin_1_sent",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "5",
+      "actionTypeId": "0-1",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "6"
+      },
+      "fields": {
+        "delta": "129600",
+        "time_unit": "MINUTES"
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "6",
+      "branches": [
+        {
+          "branchName": "Fleet grew",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "13"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "e4e7e2d7-1a3d-4065-8a65-3eba62c52384",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "1-19"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "f0a646a2-9f18-403d-a60a-07b586037ef8",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "NOT_IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "Stage changed",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "14"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "3c208492-879b-40c3-88c4-976cd4c511a2",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "Nurture"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "e50584a1-a56d-4ef4-9d92-a062f635dbe5",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "NOT_IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "Unsubscribed",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "15"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "749e7620-5f5f-4f9f-8299-8f188eda7fff",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "d85645a8-fa97-4e8b-8564-f8871a32bc37",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "d782b94f-6e29-4096-bd6c-2f2e13cc1cfe",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "true"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "49c932bc-350b-4042-bf55-0c4d9caad179",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        }
+      ],
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "7"
+      },
+      "type": "CRITERIA_BRANCH"
+    },
+    {
+      "actionId": "7",
+      "actionTypeId": "0-4",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "8"
+      },
+      "fields": {
+        "content_id": "439051635431"
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "8",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "9"
+      },
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "checkin_2_sent",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "9",
+      "actionTypeId": "0-1",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "10"
+      },
+      "fields": {
+        "delta": "136800",
+        "time_unit": "MINUTES"
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "10",
+      "branches": [
+        {
+          "branchName": "Fleet grew",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "13"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "f30ed419-ff64-48b1-8247-879abd19ff0b",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "1-19"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "a8b3052d-013a-4952-ac9f-10ea709d112d",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "NOT_IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "Stage changed",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "14"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "6569e79c-d987-47af-a579-b52cfea2499a",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "Nurture"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "aa32e7be-6f2c-49e1-b798-7468635a4e3c",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "NOT_IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        },
+        {
+          "branchName": "Unsubscribed",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "15"
+          },
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "a58b4395-2ef9-4ae8-8afa-6d46551d3933",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "ca31cd6c-ce84-48d0-81e3-3967746587fb",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "b4c368ac-3206-43c3-8c4e-202a127adc42",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
+                        "true"
+                      ]
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "4a616f55-d700-4645-a7a7-7ceeb825cda3",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "IN",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
+        }
+      ],
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "11"
+      },
+      "type": "CRITERIA_BRANCH"
+    },
+    {
+      "actionId": "11",
+      "actionTypeId": "0-4",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "12"
+      },
+      "fields": {
+        "content_id": "439051635431"
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "12",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "16"
+      },
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "checkin_3_sent",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "13",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "exited_grew",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "14",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "exited_qualified",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "15",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "exited_unsubscribed",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    },
+    {
+      "actionId": "16",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "nurture_status",
+        "value": {
+          "staticValue": "exited_sunset",
+          "type": "STATIC_VALUE"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    }
+  ],
+  "blockedDates": [],
+  "crmObjectCreationStatus": "COMPLETE",
+  "customProperties": {},
+  "dataSources": [
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 199,
+      "name": "fetched_object_1739721417",
+      "objectTypeId": "0-47",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 279,
+      "name": "fetched_object_1739721415",
+      "objectTypeId": "0-2",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 4,
+      "name": "fetched_object_1739721416",
+      "objectTypeId": "0-3",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    }
+  ],
+  "description": "Sends three fleet-size check-ins after 90, 90, and 95 days, exits for fleet growth, stage changes, or opt-outs, then marks unchanged contacts as exited.",
+  "enrollmentCriteria": {
+    "eventFilterBranches": [
+      {
+        "eventTypeId": "4-655002",
+        "filterBranchOperator": "AND",
+        "filterBranchType": "UNIFIED_EVENTS",
+        "filterBranches": [],
+        "filters": [
+          {
+            "filterType": "PROPERTY",
+            "operation": {
+              "includeObjectsWithNoValueSet": false,
+              "operationType": "STRING",
+              "operator": "IS_EQUAL_TO",
+              "value": "nurture_status"
+            },
+            "property": "hs_name"
+          },
+          {
+            "filterType": "PROPERTY",
+            "operation": {
+              "includeObjectsWithNoValueSet": false,
+              "operationType": "ENUMERATION",
+              "operator": "IS_ANY_OF",
+              "values": [
+                "Email 5 sent"
+              ]
+            },
+            "property": "hs_value"
+          }
+        ],
+        "operator": "HAS_COMPLETED"
+      }
+    ],
+    "listMembershipFilterBranches": [],
+    "shouldReEnroll": true,
+    "type": "EVENT_BASED"
+  },
+  "flowType": "WORKFLOW",
+  "id": "5553481428",
+  "isEnabled": true,
+  "name": "Small fleet check-ins",
+  "nextAvailableActionId": "17",
+  "objectTypeId": "0-0",
+  "startActionId": "1",
+  "timeWindows": [],
+  "type": "PLATFORM_FLOW",
+  "uuid": "wf-5553481428"
+}
