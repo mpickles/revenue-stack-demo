@@ -48,9 +48,28 @@ Internal values, as HubSpot stores them: `enrolled`, `email_1_sent` to
 `exited_qualified` (label "Exited: stage changed"), `exited_unsubscribed`.
 
 **Nurture exit date** (`nurture_exit_date`, date) records when a contact left.
-A separate workflow, "Nurture exit date", triggers when Nurture Status becomes
-any of the three exits, re-enrolls on every change of Nurture Status, and sets
-the date to the date of the step.
+A separate workflow, "Nurture exit date", triggers when Nurture Status changes
+to any of the three exits, lets a contact run again on a later exit, and sets
+the date to the day the action runs. Export: `crm/hubspot/workflows/nurture-exit-date.json`.
+
+Built Dec 3 with HubSpot's Breeze Assistant from this prompt:
+
+```
+Create a contact-based workflow named "Nurture exit date".
+Enrollment trigger: Nurture Status is any of Exited: fleet grew, Exited: stage changed, Exited: unsubscribed.
+Turn on re-enrollment when Nurture Status changes.
+One action: edit record, set Nurture exit date to the date of step.
+Do not enroll contacts who already meet the trigger.
+```
+
+What Breeze chose: a "Property value changed" event trigger in place of the
+filter trigger the prompt asked for. Kept, because an event trigger fires on
+each change and never picks up contacts who already had an exit, which covers
+both the re-enrollment and the no-backfill lines of the prompt. It created the
+workflow as a draft. Checked by hand before publishing: the three exits on the
+trigger, "Records can repeat runs" on, and the action set to "Use the date the
+action completes". `test_nurture.py` checks the same three things against the
+export.
 The last two emails' options were added by hand, so their value is the label.
 
 ## The emails
