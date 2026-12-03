@@ -95,7 +95,7 @@ def static_writes(flow, prop):
 class ExportedWorkflow(unittest.TestCase):
     """The exported workflows are the truth: every status they write is an option, and
     every option is written by the nurture or the check-ins."""
-    files = ["small-fleet-nurture.json", "small-fleet-checkins.json"]
+    files = ["small-fleet-nurture.json", "small-fleet-check-ins.json"]
 
     def written(self):
         return {v for f in self.files for v in static_writes(load_flow(f), "nurture_status")}
@@ -143,7 +143,7 @@ class CheckinsWorkflow(unittest.TestCase):
     three gated resends of the fleet question, then the sunset exit."""
 
     def setUp(self):
-        self.flow = load_flow("small-fleet-checkins.json")
+        self.flow = load_flow("small-fleet-check-ins.json")
         self.nurture = load_flow("small-fleet-nurture.json")
 
     def test_on_and_runs_each_time(self):
