@@ -93,6 +93,10 @@ class RoutingFailed(unittest.TestCase):
         self.assertEqual(q.findtext("m:doesSendEmailToMembers", namespaces=NS), "true")
         self.assertEqual(q.findtext("m:queueSobject/m:sobjectType", namespaces=NS), "Lead")
 
+    def test_the_queue_has_a_named_member(self):
+        q = ET.parse(ROOT / "queues" / "Routing_Failed_Queue.queue-meta.xml").getroot()
+        self.assertTrue(q.findall("m:queueMembers/m:users/m:user", NS), "a queue with no member emails nobody")
+
     def test_lead_ends_with_the_queue_then_the_email(self):
         self.assertEqual(target(self.els["Set_owner_to_routing_failed"], "connector"), "Email_the_owner_error")
         self.assertEqual(target(self.els["Routing_failed_queue_found"], "defaultConnector"), "Email_the_owner_error")

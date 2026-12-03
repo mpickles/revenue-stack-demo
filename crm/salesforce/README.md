@@ -323,8 +323,8 @@ flowchart LR
   reason when nothing faulted, and the lead. Reportable, so "how often does
   routing fail" has an answer. If the log itself fails, the Flow still emails.
 - **Routing Failed Queue**: a Lead queue that emails its members. A lead the
-  Flow cannot route lands here instead of sitting with no owner. Add yourself
-  as a member in Setup > Queues after the deploy.
+  Flow cannot route lands here instead of sitting with no owner. The admin is
+  its member in the queue file, so the deploy sets it.
 - `test_flow_errors.py` checks the Flow files offline: every fault path goes
   through a log, nothing emails an error without logging first, every log
   writes all four fields, and owner failures end in the queue.
