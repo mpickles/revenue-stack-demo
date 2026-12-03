@@ -340,6 +340,22 @@ one Nurture lead (fleet 1-19), and check three things: a Flow Error record
 with step Owner and "No queue named Nurture Queue was found.", the lead owned
 by Routing Failed Queue, and the error email. Rename the queue back.
 
+Result, Dec 3, 2026: passed, after one fix. Nurture Queue renamed "Nurture
+Queue TEST", a lead "Harden Test" made by hand at 1-19 vehicles. Flow 2 wrote
+Flow Error FE-00000 (Flow "Lead Flow 2", Step "Owner", Message "No queue named
+Nurture Queue was found.", Lead "Harden Test"), the lead's owner became Routing
+Failed Queue, and the lead still joined its campaign (Direct - Other). Queue
+renamed back. The error email goes to the queue's member and was not checked
+here. The test lead is kept as the record of the run.
+
+Found: nobody could read the four Flow Error fields, the admin included. The
+object was deployed as a file with no field access, so the Flow (which runs in
+system mode) could write the record but no person could see what it said, in a
+list, a page or a report. Fix, by hand in each account: Visible and Read-Only
+on Flow, Step, Message and Lead for the System Administrator profile, plus a
+list view "All Flow Errors" with those four columns. Same lesson as Part R:
+set who sees a field when it is created.
+
 ## Limits
 
 - A free Developer Edition account, a few dozen made-up leads and one person. Nothing here shows how it holds up at volume or with real data.
