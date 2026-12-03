@@ -1,10 +1,10 @@
 """Run the nurture test end to end: plant 11 contacts, act on cue, grade.
 
-Build 0. Use it with every wait set to 15 minutes: the nurture's four and the
+Build 0. Use it with every wait set to 5 minutes: the nurture's four and the
 check-ins' three (the test setting in docs/hubspot-nurture.md). The waits must
 be longer than the HubSpot and Salesforce sync takes, or an exit check runs
-before the change has arrived. A full run is about 130 minutes, mostly
-waiting: 60 to email 5, 45 more to the sunset, and N03's second pass.
+before the change has arrived. A full run is about 50 minutes, mostly
+waiting: 20 to email 5, 15 more to the sunset, and the two second passes.
 
 What it does:
 
@@ -24,7 +24,9 @@ What it does:
      the "Nurture exit date" workflow has stamped the date, both go back to
      Nurture in Salesforce. N03's exit date is first set back 100 days, so it
      may re-enter once (Nurture entries becomes 2). N11's stays today, under
-     90 days, so it must not re-enter.
+     90 days: it must stay out for two minutes (checked and printed), then its
+     exit date is set back 100 days, which stands in for 90 days passing. The
+     "Nurture re-entry due" segment then takes it in and it re-enters once.
   7. When every enrolled contact has reached its final status, or after 150
      minutes, it waits two minutes for the sync and the scores, then grades.
 
@@ -83,6 +85,8 @@ SF_VALUES = {
 # True means the exit date is set back first, past the 90 days re-entry needs.
 RETURNS = {"disqualify_then_return_late": True, "disqualify_then_return_early": False}
 BACKDATE_DAYS = 100
+# How long an early return must stay out before its exit date is set back.
+HOLD_SECONDS = 120
 
 
 def contact_input(row):
@@ -140,6 +144,19 @@ def backdated(today, days=BACKDATE_DAYS):
     """A HubSpot date property value: midnight UTC, in milliseconds, `days` before today."""
     day = today - timedelta(days=days)
     return str(int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp() * 1000))
+
+
+def due_late_dates(rows, returned_at, dated, now, hold=HOLD_SECONDS):
+    """Early returns whose hold is over, so their exit date is set back now. Pure."""
+    return [r for r in rows
+            if r["action"] in RETURNS and not RETURNS[r["action"]]
+            and r["key"] in returned_at and r["key"] not in dated
+            and now - returned_at[r["key"]] >= hold]
+
+
+def stayed_out(snap_row):
+    """An early return held out: still exited as stage changed, entered once."""
+    return snap_row.get("status") == "exited_qualified" and str(snap_row.get("entries")) in ("1", "1.0")
 
 
 def due_actions(rows, status_by_email, done):
@@ -263,6 +280,7 @@ def main(argv):
 
     print(f"Planted {upsert(client, rows)} contacts. Watching every {POLL_SECONDS} seconds.")
     started, done, returned, sent_twice = time.time(), set(), set(), False
+    returned_at, dated, held = {}, set(), {}
     by_key = {r["key"]: r for r in rows}
 
     while time.time() - started < TIMEOUT_SECONDS:
@@ -288,6 +306,18 @@ def main(argv):
             for row in back:
                 if row["email"] in ids and send_back(client, row, ids[row["email"]]):
                     returned.add(row["key"])
+                    returned_at[row["key"]] = time.time()
+        late = due_late_dates(rows, returned_at, dated, time.time())
+        if late:
+            ids = {h["properties"]["email"].lower(): h["id"] for h in search(client, [r["email"] for r in late])}
+            for row in late:
+                held[row["key"]] = stayed_out(snap.get(row["email"], {}))
+                print(f"{row['key']}: stayed out under 90 days: {'yes' if held[row['key']] else 'NO'}")
+                value = backdated(datetime.now(timezone.utc).date())
+                client.patch(f"/crm/v3/objects/contacts/{ids[row['email']]}",
+                             {"properties": {"nurture_exit_date": value}})
+                print(f"{row['key']}: exit date set back {BACKDATE_DAYS} days (stands in for 90 days passing)")
+                dated.add(row["key"])
         line = "  ".join(f"{k}={now.get(by_key[k]['email'], '') or '-'}" for k in by_key)
         print(f"{int(time.time() - started) // 60}m  {line}")
         if sent_twice and finished(rows, now, returned):
@@ -297,7 +327,11 @@ def main(argv):
 
     print("Waiting two minutes for the sync and the scores...")
     time.sleep(120)
-    return 0 if grade(client, rows) else 1
+    graded = grade(client, rows)
+    early = [r["key"] for r in rows if r["action"] in RETURNS and not RETURNS[r["action"]]]
+    held_ok = all(held.get(k) for k in early)
+    print("Early return stayed out until 90 days: " + ("yes" if held_ok else "NO"))
+    return 0 if graded and held_ok else 1
 
 
 if __name__ == "__main__":

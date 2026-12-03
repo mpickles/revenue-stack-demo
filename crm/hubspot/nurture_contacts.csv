@@ -9,4 +9,4 @@ N07,mia.chen@quarryline.example.com,Mia,Chen,Quarryline Distribution,20-49,,none
 N08,abe.ruiz@cinderroute.example.com,Abe,Ruiz,Cinder Route Delivery,1-19,,send_twice,exited_sunset,Nurture,1,set,Sent twice: one contact and one run
 N09,n09.check@roadwren-monitor.example.com,Nora,Check,Roadwren Monitor,1-19,,none,,Nurture,,blank,The hourly monitor's company: never enters
 N10,ida.kerr@sableplumbing.example.com,Ida,Kerr,Sable Plumbing,,,none,,New,,blank,No fleet size: New in Salesforce and never enters
-N11,pia.lund@marrowmovers.example.com,Pia,Lund,Marrow Movers,1-19,,disqualify_then_return_early,exited_qualified,Nurture,1,set,Disqualified after email 1 and back to Nurture the same day: under 90 days since the exit, so it does not re-enter
+N11,pia.lund@marrowmovers.example.com,Pia,Lund,Marrow Movers,1-19,,disqualify_then_return_early,exited_sunset,Nurture,2,set,Disqualified after email 1 and back to Nurture the same day: it stays out while under 90 days, then its exit date is set back past 90 days and it re-enters once and runs to the sunset
