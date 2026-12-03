@@ -36,7 +36,7 @@ class Export(unittest.TestCase):
         flows = [{"id": "10", "name": "small fleet nurture "}, {"id": "11", "name": "Other"}]
         found, missing = x.pick(flows, x.WANTED)
         self.assertEqual(found, {"Small fleet nurture": "10"})
-        self.assertEqual(missing, ["Lifecycle stage from Salesforce", "Nurture exit date"])
+        self.assertEqual(missing, ["Lifecycle stage from Salesforce", "Nurture exit date", "Small fleet check-ins"])
 
 
     def test_written_files_use_lf_only(self):
