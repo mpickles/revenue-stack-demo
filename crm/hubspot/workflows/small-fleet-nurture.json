@@ -77,43 +77,41 @@
     },
     {
       "actionId": "6",
-      "defaultBranch": {
-        "edgeType": "STANDARD",
-        "nextActionId": "10"
-      },
-      "listBranches": [
+      "branches": [
         {
           "branchName": "Fleet grew",
           "connection": {
             "edgeType": "STANDARD",
             "nextActionId": "7"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "deac238e-859c-4845-b69c-85dc680e20d5",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "1-19"
                       ]
-                    },
-                    "property": "fleet_size__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "c81bd84c-5b00-47d6-9003-7b2d86c632a8",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Stage changed",
@@ -121,32 +119,34 @@
             "edgeType": "STANDARD",
             "nextActionId": "8"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "a0295bca-389a-45f8-a948-ca47602b7a6c",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "Nurture"
                       ]
-                    },
-                    "property": "lifecycle_stage__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "9dba31f1-ad88-4b65-865c-14282698c2ee",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Unsubscribed",
@@ -154,52 +154,65 @@
             "edgeType": "STANDARD",
             "nextActionId": "9"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "BOOL",
-                      "operator": "IS_EQUAL_TO",
-                      "value": true
-                    },
-                    "property": "hs_email_optout"
-                  }
-                ]
-              },
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_ANY_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "92ad0fcd-f9ce-477f-b3c9-6a4670dcf9cb",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "464d5216-b50f-4f29-9a20-eeee3589938b",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "624c46a1-562f-4deb-b6ad-e1dfbc12d8f7",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "true"
                       ]
-                    },
-                    "property": "hs_email_optout_4275270528"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "08f5ab0a-1f32-4c25-958e-a26f5e59736e",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_CONTAINS_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         }
       ],
-      "type": "LIST_BRANCH"
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "10"
+      },
+      "type": "CRITERIA_BRANCH"
     },
     {
       "actionId": "7",
@@ -286,43 +299,41 @@
     },
     {
       "actionId": "13",
-      "defaultBranch": {
-        "edgeType": "STANDARD",
-        "nextActionId": "17"
-      },
-      "listBranches": [
+      "branches": [
         {
           "branchName": "Fleet grew",
           "connection": {
             "edgeType": "STANDARD",
             "nextActionId": "14"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "21039fcb-ffdf-4329-b40f-e736d9594f29",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "1-19"
                       ]
-                    },
-                    "property": "fleet_size__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "79d7d593-1639-4feb-91ab-182890469a4f",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Stage changed",
@@ -330,32 +341,34 @@
             "edgeType": "STANDARD",
             "nextActionId": "15"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "15305301-c526-414e-89ef-afd14f949c38",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "Nurture"
                       ]
-                    },
-                    "property": "lifecycle_stage__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "e923e2ed-db81-4272-84c7-28f7e1c10a74",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Unsubscribed",
@@ -363,52 +376,65 @@
             "edgeType": "STANDARD",
             "nextActionId": "16"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "OR",
-                "filterBranchType": "OR",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "BOOL",
-                      "operator": "IS_EQUAL_TO",
-                      "value": true
-                    },
-                    "property": "hs_email_optout"
-                  }
-                ]
-              },
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_ANY_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "0bb7ce16-938b-4707-8642-f2e7d144cfa1",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "f5e94b42-c95e-4d4c-b468-2aa2855763db",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "2d346fa8-f0f1-495f-8adb-707a3dcdd306",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "true"
                       ]
-                    },
-                    "property": "hs_email_optout_4275270528"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "4f9140b6-4c02-4021-850c-2c279e58555e",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_CONTAINS_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         }
       ],
-      "type": "LIST_BRANCH"
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "17"
+      },
+      "type": "CRITERIA_BRANCH"
     },
     {
       "actionId": "14",
@@ -495,43 +521,41 @@
     },
     {
       "actionId": "20",
-      "defaultBranch": {
-        "edgeType": "STANDARD",
-        "nextActionId": "24"
-      },
-      "listBranches": [
+      "branches": [
         {
           "branchName": "Fleet grew",
           "connection": {
             "edgeType": "STANDARD",
             "nextActionId": "21"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "c1bca4f5-fe6e-4fdb-ab48-0743f3b21de5",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "1-19"
                       ]
-                    },
-                    "property": "fleet_size__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "7a014edc-d320-4f78-904a-c7d4c51092f1",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Stage changed",
@@ -539,32 +563,34 @@
             "edgeType": "STANDARD",
             "nextActionId": "22"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "8993ab24-4d2f-4493-9d47-54a15152494c",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "Nurture"
                       ]
-                    },
-                    "property": "lifecycle_stage__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "d08b2038-4c76-4a5c-b517-c981a0e3a518",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Unsubscribed",
@@ -572,52 +598,65 @@
             "edgeType": "STANDARD",
             "nextActionId": "23"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "BOOL",
-                      "operator": "IS_EQUAL_TO",
-                      "value": true
-                    },
-                    "property": "hs_email_optout"
-                  }
-                ]
-              },
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_ANY_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "9f0f6657-c308-445c-b624-3d1d1b4d0d32",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "dff37c01-0ac9-4e9b-b366-86f1302f5753",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "eb138c79-de5b-45bf-9050-87445eecd463",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "true"
                       ]
-                    },
-                    "property": "hs_email_optout_4275270528"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "732355d8-179d-4c28-96da-543e738a57bc",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_CONTAINS_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         }
       ],
-      "type": "LIST_BRANCH"
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "24"
+      },
+      "type": "CRITERIA_BRANCH"
     },
     {
       "actionId": "21",
@@ -704,43 +743,41 @@
     },
     {
       "actionId": "27",
-      "defaultBranch": {
-        "edgeType": "STANDARD",
-        "nextActionId": "31"
-      },
-      "listBranches": [
+      "branches": [
         {
           "branchName": "Fleet grew",
           "connection": {
             "edgeType": "STANDARD",
             "nextActionId": "28"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "b67961c1-58a7-431a-9cc2-210bc7d86188",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "1-19"
                       ]
-                    },
-                    "property": "fleet_size__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "65342d8b-c293-4829-8b64-3b87128aad0b",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.fleet_size__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Stage changed",
@@ -748,32 +785,34 @@
             "edgeType": "STANDARD",
             "nextActionId": "29"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_NONE_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "5b581026-4ffd-403a-8e26-ee86841b443a",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "Nurture"
                       ]
-                    },
-                    "property": "lifecycle_stage__c"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "f8157600-29ea-41cf-b5c2-b02e998aa671",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.lifecycle_stage__c }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_DOES_NOT_CONTAIN_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         },
         {
           "branchName": "Unsubscribed",
@@ -781,52 +820,65 @@
             "edgeType": "STANDARD",
             "nextActionId": "30"
           },
-          "filterBranch": {
-            "filterBranchOperator": "OR",
-            "filterBranchType": "OR",
-            "filterBranches": [
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "BOOL",
-                      "operator": "IS_EQUAL_TO",
-                      "value": true
-                    },
-                    "property": "hs_email_optout"
-                  }
-                ]
-              },
-              {
-                "filterBranchOperator": "AND",
-                "filterBranchType": "AND",
-                "filterBranches": [],
-                "filters": [
-                  {
-                    "filterType": "PROPERTY",
-                    "operation": {
-                      "includeObjectsWithNoValueSet": false,
-                      "operationType": "ENUMERATION",
-                      "operator": "IS_ANY_OF",
-                      "values": [
+          "criteriaGroups": [
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "ff4e63c0-0875-4ee1-916c-986820649cca",
+                    "value": {
+                      "staticValue": "true",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "f8948a2b-1e50-440a-9dff-1f229848e39d",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "EQUALS",
+                  "type": "BOOLEAN"
+                }
+              ],
+              "ilsCriteria": []
+            },
+            {
+              "criteria": [
+                {
+                  "comparison": {
+                    "inputId": "fc7b3562-a277-4b90-bc01-eebf6f44ddec",
+                    "value": {
+                      "type": "MULTI_VALUE",
+                      "value": [
                         "true"
                       ]
-                    },
-                    "property": "hs_email_optout_4275270528"
-                  }
-                ]
-              }
-            ],
-            "filters": []
-          }
+                    }
+                  },
+                  "includeRecordsWithNoValue": false,
+                  "input": {
+                    "inputId": "2e0de3d0-2bc5-43e2-91e8-51d285aacdab",
+                    "value": {
+                      "staticValue": "{{ enrolled_object.hs_email_optout_4275270528 }}",
+                      "type": "STATIC_VALUE"
+                    }
+                  },
+                  "operator": "SET_CONTAINS_ANY_OF",
+                  "type": "STRING"
+                }
+              ],
+              "ilsCriteria": []
+            }
+          ]
         }
       ],
-      "type": "LIST_BRANCH"
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "31"
+      },
+      "type": "CRITERIA_BRANCH"
     },
     {
       "actionId": "28",
@@ -895,7 +947,6 @@
     }
   ],
   "blockedDates": [],
-  "canEnrollFromSalesforce": false,
   "crmObjectCreationStatus": "COMPLETE",
   "customProperties": {},
   "dataSources": [
@@ -1032,11 +1083,20 @@
   "isEnabled": true,
   "name": "Small fleet nurture",
   "nextAvailableActionId": "34",
-  "objectTypeId": "0-1",
+  "objectTypeId": "0-0",
   "startActionId": "1",
-  "suppressionListIds": [
-    18
-  ],
+  "suppressionFilterBranch": {
+    "filterBranchOperator": "OR",
+    "filterBranchType": "OR",
+    "filterBranches": [],
+    "filters": [
+      {
+        "filterType": "IN_LIST",
+        "listId": "18",
+        "operator": "IN_LIST"
+      }
+    ]
+  },
   "timeWindows": [],
-  "type": "CONTACT_FLOW"
+  "type": "PLATFORM_FLOW"
 }
