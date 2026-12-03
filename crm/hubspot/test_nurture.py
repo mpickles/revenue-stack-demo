@@ -194,16 +194,22 @@ class NurtureReEntry(unittest.TestCase):
     def test_re_enrollment_on(self):
         self.assertTrue(self.flow["enrollmentCriteria"]["shouldReEnroll"])
 
-    def test_counts_entries(self):
+    def test_counts_entries_by_one_right_after_enrolled(self):
+        # The new builder's "Increase or decrease property value" action names the
+        # property as "<object type>/<name>" in targetProperty.
         counts = [a for a in self.flow["actions"]
-                  if a.get("fields", {}).get("property_name") == "nurture_entries"]
+                  if a.get("fields", {}).get("targetProperty", "").endswith("/nurture_entries")]
         self.assertEqual(len(counts), 1)
+        self.assertEqual(counts[0]["fields"]["numericValue"], "1")
+        first = next(a for a in self.flow["actions"] if a["actionId"] == "1")
+        self.assertEqual(first["connection"]["nextActionId"], counts[0]["actionId"])
 
     def test_trigger_reads_entries_exit_date_and_re_entry_exits(self):
         for name in ("nurture_entries", "nurture_exit_date"):
             self.assertIn(f'"{name}"', self.trigger)
         for status in create_properties.RE_ENTRY_STATUSES:
             self.assertIn(f'"{status}"', self.trigger)
+        self.assertIn(f'"days": -{create_properties.RE_ENTRY_DAYS}', self.trigger)
 
     def test_never_lets_unsubscribed_or_sunset_back(self):
         self.assertNotIn("exited_unsubscribed", create_properties.RE_ENTRY_STATUSES)

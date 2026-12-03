@@ -59,7 +59,7 @@ branches, the suppression list moved into a filter).
 
 ## After day 90: check-ins, sunset and one re-entry
 
-Status: check-ins built and live Dec 3. Re-entry and the sunset exit date are next.
+Status: built and live Dec 3: check-ins, sunset exit date, one re-entry. The scripted test run is next.
 
 ```mermaid
 flowchart TD
@@ -84,6 +84,15 @@ flowchart TD
   days ago. Unsubscribed and sunset never come back.
 - New statuses: Check-in 1 sent, Check-in 2 sent, Check-in 3 sent, Exited: no
   change after a year.
+- Re-entry was built Dec 3: two filter groups on the nurture's trigger ("first
+  time in" and "the one re-entry"), "Records can repeat runs" on, and an
+  "Increase property value" step right after Enrolled. Published with "only
+  start runs when records become eligible after publishing", so nobody already
+  matching got the emails again. Breeze added the counter step but cannot edit
+  triggers, so the two groups were set by hand. **Breeze's miss:** its counter
+  step pointed at a property HubSpot flagged as "no longer exists"; it would
+  have failed on every contact. Caught in the editor before publishing and
+  re-picked by hand.
 
 Built Dec 3 with Breeze Assistant from a one-paragraph spec (the trigger, the
 three waits, the gate in order, the email to resend, the statuses), approved
