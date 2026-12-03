@@ -1,7 +1,7 @@
-"""Export the two nurture workflows from HubSpot into the repo as JSON files.
+"""Export the nurture workflows from HubSpot into the repo as JSON files.
 
-Build 0. Reads "Small fleet nurture" and "Lifecycle stage from Salesforce"
-through the workflows API (v4) and writes each to crm/hubspot/workflows/ as
+Build 0. Reads "Small fleet nurture", "Lifecycle stage from Salesforce" and
+"Nurture exit date" through the workflows API (v4) and writes each to crm/hubspot/workflows/ as
 sorted JSON, so a change made in HubSpot shows up as a diff in git. It only
 reads. It changes nothing in HubSpot.
 
@@ -26,7 +26,7 @@ from hubspot_api import Client, HubSpotError, setting
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "workflows"
-WANTED = ["Small fleet nurture", "Lifecycle stage from Salesforce"]
+WANTED = ["Small fleet nurture", "Lifecycle stage from Salesforce", "Nurture exit date"]
 # Fields that change on every save or read. Left out so the files only differ
 # when the workflow itself changed.
 VOLATILE = {"revisionId", "createdAt", "updatedAt", "lastUpdatedBy", "lastUpdatedByUserId"}

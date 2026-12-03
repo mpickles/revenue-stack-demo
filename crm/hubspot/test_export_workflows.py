@@ -13,6 +13,7 @@ class Export(unittest.TestCase):
     def test_slug(self):
         self.assertEqual(x.slug("Small fleet nurture"), "small-fleet-nurture")
         self.assertEqual(x.slug("Lifecycle stage from Salesforce"), "lifecycle-stage-from-salesforce")
+        self.assertEqual(x.slug("Nurture exit date"), "nurture-exit-date")
 
     def test_volatile_fields_dropped_at_every_level(self):
         flow = {"id": "1", "revisionId": "9", "actions": [{"updatedAt": 5, "type": "DELAY"}]}
@@ -33,7 +34,7 @@ class Export(unittest.TestCase):
         flows = [{"id": "10", "name": "small fleet nurture "}, {"id": "11", "name": "Other"}]
         found, missing = x.pick(flows, x.WANTED)
         self.assertEqual(found, {"Small fleet nurture": "10"})
-        self.assertEqual(missing, ["Lifecycle stage from Salesforce"])
+        self.assertEqual(missing, ["Lifecycle stage from Salesforce", "Nurture exit date"])
 
 
 if __name__ == "__main__":

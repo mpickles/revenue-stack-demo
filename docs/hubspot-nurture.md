@@ -46,6 +46,11 @@ unsubscribed. Blank means the contact never entered.
 Internal values, as HubSpot stores them: `enrolled`, `email_1_sent` to
 `email_3_sent`, `Email 4 sent`, `Email 5 sent`, `exited_grew`,
 `exited_qualified` (label "Exited: stage changed"), `exited_unsubscribed`.
+
+**Nurture exit date** (`nurture_exit_date`, date) records when a contact left.
+A separate workflow, "Nurture exit date", triggers when Nurture Status becomes
+any of the three exits, re-enrolls on every change of Nurture Status, and sets
+the date to the date of the step.
 The last two emails' options were added by hand, so their value is the label.
 
 ## The emails
@@ -160,10 +165,10 @@ All in `crm/hubspot/`, standard library only, key in `.env` (`HUBSPOT_ADMIN_KEY`
 
 | Script | What it does |
 |---|---|
-| `create_properties.py` | Makes the Roadwren property groups, the site's properties and Nurture Status (Enrolled, Email 1 to 5 sent, three exits). Safe to run twice. `--check` only lists what is missing |
+| `create_properties.py` | Makes the Roadwren property groups, the site's properties and Nurture Status (Enrolled, Email 1 to 5 sent, three exits) and Nurture exit date. Safe to run twice. `--check` only lists what is missing |
 | `run_nurture_test.py` | Plants the 10 contacts in `nurture_contacts.csv`, acts on cue (fleet grows and a rep disqualifies after email 1, an opt-out of Marketing Information only after email 2, made through the API), then grades. Nobody has to watch it. Needs the four waits at 15 minutes and the Salesforce CLI signed in. About 75 minutes. `--delete` removes the planted contacts and leads |
 | `grade_nurture.py` | Reads only. Compares each planted contact's Nurture Status, Salesforce stage and fit score with the key |
-| `export_workflows.py` | Reads only. Writes both workflows to `crm/hubspot/workflows/` as sorted JSON with the per-save fields left out, so a change in HubSpot is a diff in git. Needs the `automation` scope |
+| `export_workflows.py` | Reads only. Writes the three workflows to `crm/hubspot/workflows/` as sorted JSON with the per-save fields left out, so a change in HubSpot is a diff in git. Needs the `automation` scope |
 | `test_nurture.py`, `test_export_workflows.py` | Offline tests: `python -m unittest discover -s crm/hubspot -p "test_*.py"` |
 
 The 10-contact run is wider than the four-contact run on Dec 1: it adds a
