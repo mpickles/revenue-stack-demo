@@ -91,6 +91,35 @@ class ExportedWorkflow(unittest.TestCase):
         self.assertEqual(known - self.written(), set())
 
 
+class ExitDateWorkflow(unittest.TestCase):
+    """The exported "Nurture exit date" workflow matches docs/hubspot-nurture.md."""
+    path = Path(__file__).resolve().parent / "workflows" / "nurture-exit-date.json"
+
+    def setUp(self):
+        self.flow = json.loads(self.path.read_text(encoding="utf-8"))
+
+    def test_on_and_re_enrolls(self):
+        self.assertTrue(self.flow["isEnabled"])
+        self.assertTrue(self.flow["enrollmentCriteria"]["shouldReEnroll"])
+
+    def test_triggers_on_exactly_the_three_exits(self):
+        values = set()
+        for branch in self.flow["enrollmentCriteria"]["eventFilterBranches"]:
+            for f in branch["filters"]:
+                if f["property"] == "hs_name":
+                    self.assertEqual(f["operation"]["value"], "nurture_status")
+                if f["property"] == "hs_value":
+                    values |= set(f["operation"]["values"])
+        self.assertEqual(values, set(create_properties.EXIT_STATUSES))
+
+    def test_one_action_stamps_the_date_of_the_step(self):
+        actions = self.flow["actions"]
+        self.assertEqual(len(actions), 1)
+        fields = actions[0]["fields"]
+        self.assertEqual(fields["property_name"], "nurture_exit_date")
+        self.assertEqual(fields["value"]["timestampType"], "EXECUTION_TIME")
+
+
 class FitScore(unittest.TestCase):
     def row(self, email, fleet, action="none"):
         return {"email": email, "fleet_size": fleet, "action": action}

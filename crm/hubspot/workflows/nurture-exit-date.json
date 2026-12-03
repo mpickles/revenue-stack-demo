@@ -1,0 +1,109 @@
+{
+  "actions": [
+    {
+      "actionId": "1",
+      "actionTypeId": "0-5",
+      "actionTypeVersion": 0,
+      "fields": {
+        "property_name": "nurture_exit_date",
+        "value": {
+          "timestampType": "EXECUTION_TIME",
+          "type": "TIMESTAMP"
+        }
+      },
+      "type": "SINGLE_CONNECTION"
+    }
+  ],
+  "blockedDates": [],
+  "crmObjectCreationStatus": "COMPLETE",
+  "customProperties": {},
+  "dataSources": [
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 199,
+      "name": "fetched_object_1739645688",
+      "objectTypeId": "0-47",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 279,
+      "name": "fetched_object_1739645686",
+      "objectTypeId": "0-2",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    },
+    {
+      "associationCategory": "HUBSPOT_DEFINED",
+      "associationTypeId": 4,
+      "name": "fetched_object_1739645687",
+      "objectTypeId": "0-3",
+      "sortBy": {
+        "missing": null,
+        "order": "DESC",
+        "property": "hs_lastmodifieddate"
+      },
+      "type": "ASSOCIATION"
+    }
+  ],
+  "description": "Updates Nurture exit date to the date of step whenever Nurture Status changes to one of the three exit statuses.",
+  "enrollmentCriteria": {
+    "eventFilterBranches": [
+      {
+        "eventTypeId": "4-655002",
+        "filterBranchOperator": "AND",
+        "filterBranchType": "UNIFIED_EVENTS",
+        "filterBranches": [],
+        "filters": [
+          {
+            "filterType": "PROPERTY",
+            "operation": {
+              "includeObjectsWithNoValueSet": false,
+              "operationType": "STRING",
+              "operator": "IS_EQUAL_TO",
+              "value": "nurture_status"
+            },
+            "property": "hs_name"
+          },
+          {
+            "filterType": "PROPERTY",
+            "operation": {
+              "includeObjectsWithNoValueSet": false,
+              "operationType": "ENUMERATION",
+              "operator": "IS_ANY_OF",
+              "values": [
+                "exited_unsubscribed",
+                "exited_grew",
+                "exited_qualified"
+              ]
+            },
+            "property": "hs_value"
+          }
+        ],
+        "operator": "HAS_COMPLETED"
+      }
+    ],
+    "listMembershipFilterBranches": [],
+    "shouldReEnroll": true,
+    "type": "EVENT_BASED"
+  },
+  "flowType": "WORKFLOW",
+  "id": "5553226446",
+  "isEnabled": true,
+  "name": "Nurture exit date",
+  "nextAvailableActionId": "2",
+  "objectTypeId": "0-0",
+  "startActionId": "1",
+  "timeWindows": [],
+  "type": "PLATFORM_FLOW",
+  "uuid": "wf-5553226446"
+}
