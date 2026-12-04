@@ -1,6 +1,6 @@
 # Tracked site: consent, click IDs and one conversion event
 
-Status: in progress. The site code is live at https://roadwren-demo.vercel.app. Tag Manager and GA4 are live and the accept and reject runs passed on Nov 29, 2026. The HubSpot account, the nurture and the two monitors are not done yet.
+Status: live. The site code is live at https://roadwren-demo.vercel.app. Tag Manager and GA4 are live and the accept and reject runs passed on Nov 29, 2026. The HubSpot account, the nurture and the two monitors were finished by Dec 3, 2026.
 
 A B2B demo site that only stores a click ID after the visitor accepts, and carries it through the form into the CRM. It is for a marketing team that needs to prove its tracking respects consent and still closes the loop.
 

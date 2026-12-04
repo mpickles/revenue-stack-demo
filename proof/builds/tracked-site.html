@@ -707,6 +707,15 @@
     .frame a{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
     .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
+    /* screenshot rows: small enough that a section fits on one screen, full size on a click, no captions */
+    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shots.n1{grid-template-columns:minmax(0,1fr)}
+    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .shots a{display:block;height:clamp(150px,30svh,260px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
+    .shots.tall a{height:clamp(220px,40svh,340px)}
+    .shots a:hover,.shots a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+    .shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+    @media (prefers-reduced-motion:reduce){.shots a{transition:none}.shots a:hover{transform:none}}
     /* project page: three parts lead with their result, the other five sit in one smaller row */
     .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
     .covers.rest{gap:16px}
@@ -731,7 +740,7 @@
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-tracked-site" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg></div>
     <header class="writeup-head">
       <h1 data-rise>A site that only tracks what the visitor agreed to</h1>
-      <p class="status is-active">In progress</p>
+      <p class="status is-live">Live</p>
     </header>
     <p class="eyebrow">Case study. Made-up company, real site, real Tag Manager and GA4.</p>
     <p class="lede">The site remembers which ad a visitor clicked only after they agree, then carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
@@ -876,7 +885,7 @@
       if (steps.length) pick(0);
 
       // A screenshot opens large over the page on a click. A click anywhere, or Escape, closes it.
-      $$(".frame a").forEach(function (link) {
+      $$(".frame a, .shots a").forEach(function (link) {
         link.addEventListener("click", function (event) {
           event.preventDefault();
           var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");

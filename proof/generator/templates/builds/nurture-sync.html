@@ -1,19 +1,72 @@
-    <p class="eyebrow">In progress. The two systems are connected. The emails and the graded test run are next.</p>
-    <p class="lede">Most leads are not ready the day they ask. This part keeps a lead that is too small for sales warm with three emails over three months, and stops the day Salesforce says the lead has qualified.</p>
+    <p class="eyebrow">Case study. Made-up company, real HubSpot and Salesforce accounts.</p>
+    <p class="lede">Most leads are not ready the day they ask. This part keeps a fleet too small for sales warm with five emails over 90 days, checks in each quarter for a year, and stops the day Salesforce says the lead has qualified.</p>
+    <dl class="tiles">
+      <div><dt>11 of 11</dt><dd>planted contacts matched the answer key in the last scripted run</dd></div>
+      <div><dt>4</dt><dd>gates, one before every email after the first, each recording why a contact left</dd></div>
+      <div><dt>365</dt><dd>days, then the nurture stops for good. One re-entry allowed, 90 days after an exit</dd></div>
+      <div><dt>0</dt><dd>open rates on the scorecard. Mail scanners open email on their own</dd></div>
+    </dl>
 {{scene}}
     <div class="prose">
       <h2>What it is</h2>
       <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead's stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>
 
-      <h2>Salesforce decides, HubSpot follows</h2>
+      <h2>A gate before every email</h2>
+      <p>Before emails 2 to 5 the workflow checks three things in order: has the fleet grown, has the stage changed in Salesforce, has the person unsubscribed. The first match ends the run and records the reason, so the scorecard can say why people left, not only that they did.</p>
+    </div>
+    <div class="shots n1">
+      <a href="../img/roadwren/nurture-workflow-gate.webp"><img src="../img/roadwren/nurture-workflow-gate.webp" width="1568" height="718" loading="lazy" alt="The nurture workflow in HubSpot: email 1, a wait, then a gate with three exits, fleet grew, stage changed and unsubscribed, and a path on to email 2."></a>
+    </div>
+    <div class="prose">
+      <h2>The five emails</h2>
+      <p>Coded templates kept in the repo, checked by a test against the brand guide. Each image carries information: a route map, a dispatch board, a weekly report. The last email is a plain note from a named sender that asks one question.</p>
+    </div>
+    <div class="shots n5 tall">
+      <a href="../img/roadwren/nurture-email-1.webp"><img src="../img/roadwren/nurture-email-1.webp" width="1280" height="2440" loading="lazy" alt="Email 1, day 0: three places a small fleet loses money, with a route map showing idling, backtracking and a missed window."></a>
+      <a href="../img/roadwren/nurture-email-2.webp"><img src="../img/roadwren/nurture-email-2.webp" width="1280" height="2258" loading="lazy" alt="Email 2, day 7: the whiteboard broke at 20 vans, a labelled illustration with a dispatch map."></a>
+      <a href="../img/roadwren/nurture-email-3.webp"><img src="../img/roadwren/nurture-email-3.webp" width="1280" height="2440" loading="lazy" alt="Email 3, day 21: the five-minute Friday fleet check, a checklist that needs no software."></a>
+      <a href="../img/roadwren/nurture-email-4.webp"><img src="../img/roadwren/nurture-email-4.webp" width="1280" height="2392" loading="lazy" alt="Email 4, day 45: three signs you are near the 20-van wall, with a chart of jobs rising past 20 vans."></a>
+      <a href="../img/roadwren/nurture-email-5.webp"><img src="../img/roadwren/nurture-email-5.webp" width="1280" height="1600" loading="lazy" alt="Email 5, day 90: a plain note asking how many vans the shop runs now, with three fleet-size links."></a>
+    </div>
+    <div class="prose">
+      <h2>After day 90, and a way to stop</h2>
+      <p>A second workflow resends the fleet question each quarter, behind the same gate, then stops for good at day 365. A third stamps the date on every exit, which is what the one re-entry counts from.</p>
+    </div>
+    <div class="shots n2">
+      <a href="../img/roadwren/nurture-checkins-workflow.webp"><img src="../img/roadwren/nurture-checkins-workflow.webp" width="1568" height="661" loading="lazy" alt="The check-ins workflow: three quarterly waits, each followed by the gate and a resend of email 5, ending in the sunset status."></a>
+      <a href="../img/roadwren/nurture-exit-date-workflow.webp"><img src="../img/roadwren/nurture-exit-date-workflow.webp" width="1568" height="661" loading="lazy" alt="The exit date workflow: when Nurture Status changes to any exit, set Nurture exit date to the day it runs."></a>
+    </div>
+    <div class="prose">
+      <h2>One re-entry, through a segment</h2>
+      <p>A date inside a workflow trigger only re-enrolls when the date itself changes, so a lead back in Nurture before day 90 would never come back by time alone. A segment is rechecked as the days pass, so the nurture enrolls on membership of "Nurture re-entry due" instead. Same rule, different timing.</p>
+    </div>
+    <div class="shots n2">
+      <a href="../img/roadwren/nurture-reentry-segment-trigger.webp"><img src="../img/roadwren/nurture-reentry-segment-trigger.webp" width="1568" height="661" loading="lazy" alt="The nurture's trigger with two groups: first time in, or member of the segment Nurture re-entry due."></a>
+      <a href="../img/roadwren/nurture-reentry-segment.webp"><img src="../img/roadwren/nurture-reentry-segment.webp" width="1568" height="661" loading="lazy" alt="The Nurture re-entry due segment's filters, ending with Nurture exit date more than 90 days ago."></a>
+    </div>
+    <div class="prose">
+      <h2>The scorecard</h2>
+      <p>Outcomes by exit reason, how many enrolled, and how many small fleets came back qualified. Clicks, unsubscribes and spam reports per email. No opens.</p>
+    </div>
+    <div class="shots n1">
+      <a href="../img/roadwren/nurture-scorecard.webp"><img src="../img/roadwren/nurture-scorecard.webp" width="1568" height="661" loading="lazy" alt="The Small fleet nurture scorecard dashboard: nurture outcomes by status, contacts enrolled, and small fleets that came back qualified."></a>
+    </div>
+    <div class="prose">
+      <h2>Why it is built this way</h2>
       <div class="tw"><table>
-        <tr><th></th><th>Rule</th></tr>
-        <tr><td>Who gets the emails</td><td>A lead Salesforce put in Nurture because the fleet is under 20 vehicles</td></tr>
-        <tr><td>Who never does</td><td>Customers, anyone who unsubscribed, and the monitor's own test lead</td></tr>
-        <tr><td>When it stops</td><td>The fleet grows, a rep changes the stage, or the person unsubscribes. The reason is recorded each time</td></tr>
-        <tr><td>Which system wins</td><td>Salesforce, on every shared field. HubSpot cannot overwrite a stage, an owner or a consent choice</td></tr>
+        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
+        <tr><td>Salesforce decides the stage and HubSpot reads it</td><td>A fleet rule inside HubSpot too</td><td>Two copies of one rule drift apart</td></tr>
+        <tr><td>The day 90 answer ends in a form submit</td><td>Changing the lead on a link click</td><td>Mail scanners follow links, so a click alone cannot qualify anyone</td></tr>
+        <tr><td>Re-entry through a segment</td><td>A date filter in the trigger</td><td>The trigger never rechecks a date that does not change</td></tr>
+        <tr><td>The hand-built workflow moved to HubSpot's new builder</td><td>Leaving one workflow in the old builder</td><td>All three live in one place. Checked by comparing exports: same trigger, same 32 steps in the same order</td></tr>
       </table></div>
-
-      <h2 id="proof">How it will be tested</h2>
-      <p>Ten planted contacts, each with the result written down first: who should enter, how far each should get, and why each should leave. A script plays each one's part, including a fleet that grows and a lead a rep disqualifies in Salesforce, then grades what HubSpot did.</p>
+    </div>
+    <div class="shots n2">
+      <a href="../img/roadwren/nurture-legacy-builder.webp"><img src="../img/roadwren/nurture-legacy-builder.webp" width="1568" height="718" loading="lazy" alt="The nurture in HubSpot's legacy workflow builder, before the conversion."></a>
+      <a href="../img/roadwren/nurture-new-builder.webp"><img src="../img/roadwren/nurture-new-builder.webp" width="941" height="431" loading="lazy" alt="The same nurture in HubSpot's new workflow builder, after the conversion."></a>
+    </div>
+    <div class="prose">
+      <h2 id="proof">It was tested</h2>
+      <p>Ten planted contacts, then eleven, each with the result written down first. A script plays each one's part, including a fleet that grows, a lead a rep disqualifies in Salesforce, an unsubscribe and a re-entry, then grades what HubSpot recorded. The scripted runs found two bugs the hand test had missed, both fixed. The last run matched 11 of 11. The scripts, the answer key and every finding are in <a href="{{readme_url}}">the notes</a>.</p>
+      <p><b>What this proves:</b> who enters, who leaves and why, on every case I planted. <b>What it does not:</b> a test account only delivers to its own users, so nothing here measures replies or clicks from real people.</p>
     </div>
