@@ -1,0 +1,9 @@
+id,email,fleet_size,expect_match,expect_account,expect_owner,expect_stage,why
+M1,ann@customer-match.example.com,50-199,Customer,Match Test Customer,account owner,MQL,Account Type is Customer - Direct
+M2,bo@won-match.example.com,20-49,Customer,Match Test Won,account owner,MQL,Type is Prospect but the account has a won deal
+M3,cy@opendeal-match.example.com,1-19,Open deal,Match Test Open Deal,account owner,Nurture,An open deal outranks the fleet rule's queue; the stage stays Nurture
+M4,di@known-match.example.com,50-199,Known account,Match Test Known,Mid-market Queue,MQL,Linked but not a customer and no open deal: keeps its queue
+M5,ed@nomatch-match.example.com,50-199,No match,,Mid-market Queue,MQL,No account has this domain
+M6,fay.match@gmail.com,50-199,,,Needs Review Queue,New,Free email is never matched
+M7,gus@CUSTOMER-MATCH.example.com,20-49,Customer,Match Test Customer,account owner,MQL,Capitals in the email make no difference
+M8,hal@mail.customer-match.example.com,20-49,No match,,Small Business Queue,MQL,A subdomain is not the website's domain: a known limit

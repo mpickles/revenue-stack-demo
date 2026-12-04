@@ -356,6 +356,63 @@ on Flow, Step, Message and Lead for the System Administrator profile, plus a
 list view "All Flow Errors" with those four columns. Same lesson as Part R:
 set who sees a field when it is created.
 
+## Lead to account matching (Flow 4)
+
+The gap, found in Part M: a lead from a company that is already a customer came in as a new MQL in the Mid-market Queue, and a person had to move it by hand. A customer or a company in an open deal should go to the person who owns that account, not back into the new-business queue.
+
+**How it is usually done.** Matching tools (LeanData, the best known) compare a lead's email domain, company name, website, phone and address against every account, with fuzzy logic and tie-breakers for duplicates and parent companies. Built by hand, the common core is narrower: take the domain from the lead's email, skip free email, reduce each account's Website to its domain, match the two, and route a match to the account owner. Salesforce's own duplicate rules can compare a lead with records of one other object, but only to warn or block; they do not route.
+
+**The choice: exact domain match in a Flow, with a fixed order of tie-breaks.** Over a company name match, because names vary ("Harlow Freight" and "Harlow Freight LLC") and a fuzzy name match routes the wrong lead to the wrong rep, which is worse than no match. Over a paid matching tool, because the rules fit in one small Flow at this volume and every step can be read and tested here. Over editing Flows 1 and 2, because they are tested and live, and a separate Flow can be switched off alone.
+
+```mermaid
+flowchart TD
+  L[New lead, or its email changed] --> F{Free email?}
+  F -->|yes| X[Not matched]
+  F -->|no| A{Account whose Website Domain = email domain?}
+  A -->|none| N[No match. Keeps its queue]
+  A -->|yes, newest if several| C{Type starts with Customer, or a won deal?}
+  C -->|yes| CU[Customer]
+  C -->|no| O{Open deal?}
+  O -->|yes| OD[Open deal]
+  O -->|no| K[Known account. Linked, keeps its queue]
+  CU & OD --> Q{Owned by a queue?}
+  Q -->|yes| OW[Owner = account owner]
+  Q -->|no, a rep has it| KEEP[Owner kept]
+```
+
+| Rule | Value | Why |
+|---|---|---|
+| What is matched | The lead's email domain, lower case, against the account's **Website Domain** (formula: Website in lower case, no http or https, no www., nothing after the first slash) | One exact rule, no guessing |
+| Free email | Never matched. Same list as Flow 1 | A gmail address says nothing about a company |
+| Several accounts share a domain | The most recently changed one | A fixed rule, written down. See Limits |
+| Customer | Account Type starts with "Customer", or the account has a won deal | Type is often stale; a won deal is the evidence |
+| Open deal | Any deal on the account that is not closed | The deal owner is already talking to the company |
+| Owner | Customer or Open deal: the account owner, but only if a queue owns the lead | A lead a rep already took is never taken away |
+| Stage | Never changed | Changing it would send Flow 2 back to routing. Account Match says why the owner changed |
+| Known account | Linked through Matched Account, keeps its queue | The rep sees the company is known before calling |
+| When | After Flow 2 (trigger order 1500), on a new lead or a changed email | Flow 2 sets the queue first, then this decides whether the account owner takes it |
+| Failure | Writes a Flow Error (Lead Flow 4, step Account match). The lead keeps Flow 2's owner | Same pattern as the hardening |
+
+New: Account **Website Domain** (`Website_Domain__c`, formula), Lead **Matched Account** (`Matched_Account__c`, lookup) and **Account Match** (`Account_Match__c`: Customer, Open deal, Known account, No match), and the Flow `Lead_After_Save_Account_Match`. `test_account_match.py` checks the Flow file offline: it runs after Flow 2, every lookup and update logs its fault, nothing touches the stage, only Customer or Open deal on a queue-owned lead changes the owner, and the free email list matches Flow 1.
+
+Deploy, from `crm/salesforce`:
+
+```
+sf project deploy start -o roadwren-dev -d force-app/main/default/objects/Account/fields/Website_Domain__c.field-meta.xml -d force-app/main/default/objects/Lead/fields/Matched_Account__c.field-meta.xml -d force-app/main/default/objects/Lead/fields/Account_Match__c.field-meta.xml -d force-app/main/default/permissionsets/Lead_Manager.permissionset-meta.xml -d force-app/main/default/flows/Lead_After_Save_Account_Match.flow-meta.xml
+```
+
+Then by hand, the same lesson as the Flow Error fields: Visible and Read-Only on the three new fields for the System Administrator profile, and Account Match and Matched Account on the Lead page layout.
+
+Live test: `python account_match_test.py` makes four made-up accounts (customer by Type, customer by a won deal, an open deal, a known account), creates the eight leads in `account_match_key.csv`, and grades each one's Account Match, Matched Account, owner and stage. `--delete` removes everything it made. The key covers capitals in the email, a free email, and a subdomain, which is expected not to match.
+
+Result: not run yet. Built on Dec 3, 2026 in a session with no Salesforce sign-in, so the deploy and the live test are owed.
+
+Limits:
+- Exact domain only. mail.harlowfreight.com does not match harlowfreight.com, and a company on two domains needs both on accounts.
+- Several accounts on one domain: the newest wins, with no parent and child logic.
+- A small fleet from an open-deal company keeps the stage Nurture, so HubSpot's nurture would still email it. The fix is one more line in HubSpot's "Do not nurture" segment: Account Match is Customer or Open deal. Not built here.
+- No contact matching. A lead whose email is already a contact on the account is matched by domain, not as that person.
+
 ## Limits
 
 - A free Developer Edition account, a few dozen made-up leads and one person. Nothing here shows how it holds up at volume or with real data.
@@ -363,7 +420,7 @@ set who sees a field when it is created.
 - The response alert counts 24 hours by the clock, weekends included. The brief says one business day.
 - Leads go to queues only. No round robin. One rep, Dana, in one queue (Part V); the other queues have only the admin.
 - A repeat is matched on the exact email. The same person on a second address is a second lead.
-- Flow 2 and the alert Flow have no saved tests. The answer keys cover Flow 2, and the alert was tested live.
+- Flow 2, the alert Flow and Flow 4 have no saved Flow tests. The answer keys cover Flow 2, and the alert was tested live.
 - Some setup lives only in the account and is not in these files: the profile's field access, the integration user, the External Client App, the alert settings. A second account needs them set by hand.
 
 ## Results
