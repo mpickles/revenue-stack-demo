@@ -419,7 +419,13 @@
     .tldr{display:grid;gap:0 40px;margin:36px 0 0;border-top:2px solid var(--accent)}
     @media (min-width:860px){.tldr{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .tldr div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-    .tldr dt{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+    .tldr dt{font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+    /* One small line icon per column, in the accent colour: what was wrong, what got built, what changed. */
+    .tldr dt::before{content:"";flex:none;width:26px;height:26px;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+    .tldr div:nth-child(1) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E")}
+    .tldr div:nth-child(2) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 7.5l9 4.5 9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5'/%3E%3C/svg%3E")}
+    .tldr div:nth-child(3) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
+    @media (prefers-reduced-motion:no-preference){.tldr dt::before{animation:m-pop .9s var(--ease) both}.tldr div:nth-child(1) dt::before{animation-delay:.25s}.tldr div:nth-child(2) dt::before{animation-delay:.4s}.tldr div:nth-child(3) dt::before{animation-delay:.55s}}
     .tldr dd{margin:8px 0 0;font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
 
     .tldr + .own{margin-top:36px}
@@ -806,7 +812,7 @@
       <p class="status is-live">Live</p>
     </header>
     <p class="eyebrow">Case study. Made-up company, real site, real Tag Manager and GA4.</p>
-    <p class="lede">The site remembers which ad a visitor clicked only after they agree, then carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
+    <p class="lede">The site remembers which ad a visitor clicked only after they agree. Then it carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
     <dl class="tiles">
       <div><dt>0</dt><dd>cookies set and click IDs stored when a visitor rejects</dd></div>
       <div><dt>1</dt><dd>conversion event per form fill, counted once in GA4</dd></div>
@@ -852,7 +858,7 @@
     </div>
     <div class="prose">
       <h2>What it is</h2>
-      <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking, and still tell the business which ad produced a lead when the visitor says yes. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
+      <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking. When the visitor says yes, tell the business which ad produced the lead. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
 
       <h2>Nothing is stored until the visitor says yes</h2>
       <p>Every consent signal starts as denied, before any tag loads. The click ID from the ad waits in memory. It is written to a cookie only after Accept, and removed if the visitor changes their mind.</p>
@@ -865,10 +871,10 @@
       <p>A rejection never blocks the lead. The person still asked for a demo. They are just not followed.</p>
 
       <h2>The click rides the form into the CRM</h2>
-      <p>The form has hidden fields for the click ID and the campaign values. They are filled at the moment of sending, not when the page loads, because a visitor can change their consent while the form is open. A second form fill from the same person updates their record, and an empty value never wipes a click ID that is already stored.</p>
+      <p>The form has hidden fields for the click ID and the campaign values. The form fills them at the moment of sending, not when the page loads. A visitor can change their consent while the form is open. A second form fill from the same person updates their record. An empty value never wipes a stored click ID.</p>
 
       <h2>One event, counted once</h2>
-      <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own, which would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
+      <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own. That would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
 
       <h2>Why it is built this way</h2>
       <div class="tw"><table>
@@ -879,8 +885,7 @@
       </table></div>
 
       <h2 id="proof">It was tested</h2>
-      <p>Two live runs in a real browser: one accepting, one rejecting. On accept, the lead event showed in GA4 and the lead reached Salesforce with its click ID and consent. On reject, Google's requests were marked denied and the lead arrived with no click ID. More than 150 automated tests run on every change, including a browser test of the reject path. The files and results are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/README.md">the repo</a>.</p>
-      <p><b>What this proves:</b> the site respects a no, and the click still reaches the CRM on a yes. <b>What it does not:</b> Roadwren has no ad account and no real visitors, so no real ad click was ever matched. The test click IDs were typed into the address by hand.</p>
+      <p><b>A lead who accepts cookies reaches Salesforce with the ad click attached. A lead who rejects them arrives with no ad click and no cookies set.</b> I checked both in a real browser. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/README.md">the repo</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">

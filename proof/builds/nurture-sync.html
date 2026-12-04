@@ -419,7 +419,13 @@
     .tldr{display:grid;gap:0 40px;margin:36px 0 0;border-top:2px solid var(--accent)}
     @media (min-width:860px){.tldr{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .tldr div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-    .tldr dt{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+    .tldr dt{font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+    /* One small line icon per column, in the accent colour: what was wrong, what got built, what changed. */
+    .tldr dt::before{content:"";flex:none;width:26px;height:26px;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+    .tldr div:nth-child(1) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E")}
+    .tldr div:nth-child(2) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 7.5l9 4.5 9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5'/%3E%3C/svg%3E")}
+    .tldr div:nth-child(3) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
+    @media (prefers-reduced-motion:no-preference){.tldr dt::before{animation:m-pop .9s var(--ease) both}.tldr div:nth-child(1) dt::before{animation-delay:.25s}.tldr div:nth-child(2) dt::before{animation-delay:.4s}.tldr div:nth-child(3) dt::before{animation-delay:.55s}}
     .tldr dd{margin:8px 0 0;font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
 
     .tldr + .own{margin-top:36px}
@@ -806,7 +812,7 @@
       <p class="status is-live">Live</p>
     </header>
     <p class="eyebrow">Case study. Made-up company, real HubSpot and Salesforce accounts.</p>
-    <p class="lede">Most leads are not ready the day they ask. This part keeps a fleet too small for sales warm with five emails over 90 days, checks in each quarter for a year, and stops the day Salesforce says the lead has qualified.</p>
+    <p class="lede">Most leads are not ready the day they ask. Some fleets are too small for sales. This part keeps them warm with five emails over 90 days, then checks in each quarter for a year. It stops the day Salesforce says the lead has qualified.</p>
     <dl class="tiles">
       <div><dt>11 of 11</dt><dd>planted contacts matched the answer key in the last scripted run</dd></div>
       <div><dt>4</dt><dd>gates, one before every email after the first, each recording why a contact left</dd></div>
@@ -844,7 +850,7 @@
       <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead's stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>
 
       <h2>A gate before every email</h2>
-      <p>Before emails 2 to 5 the workflow checks three things in order: has the fleet grown, has the stage changed in Salesforce, has the person unsubscribed. The first match ends the run and records the reason, so the scorecard can say why people left, not only that they did.</p>
+      <p>Before emails 2 to 5, the workflow checks three things in order. Has the fleet grown? Has the stage changed in Salesforce? Has the person unsubscribed? The first match ends the run and records the reason. So the scorecard can say why people left, not only that they left.</p>
     </div>
     <div class="shots n1">
       <a href="../img/roadwren/nurture-workflow-gate.webp"><img src="../img/roadwren/nurture-workflow-gate.webp" width="1568" height="718" loading="lazy" alt="The nurture workflow in HubSpot: email 1, a wait, then a gate with three exits, fleet grew, stage changed and unsubscribed, and a path on to email 2."></a>
@@ -870,7 +876,7 @@
     </div>
     <div class="prose">
       <h2>One re-entry, through a segment</h2>
-      <p>A date inside a workflow trigger only re-enrolls when the date itself changes, so a lead back in Nurture before day 90 would never come back by time alone. A segment is rechecked as the days pass, so the nurture enrolls on membership of "Nurture re-entry due" instead. Same rule, different timing.</p>
+      <p>A date in a workflow trigger only re-enrolls a lead when the date itself changes. So a lead back in Nurture before day 90 would never return by time alone. A segment is rechecked as the days pass, so the nurture enrolls on membership of "Nurture re-entry due" instead. Same rule, different timing.</p>
     </div>
     <div class="shots n2">
       <a href="../img/roadwren/nurture-reentry-segment-trigger.webp"><img src="../img/roadwren/nurture-reentry-segment-trigger.webp" width="1568" height="661" loading="lazy" alt="The nurture's trigger with two groups: first time in, or member of the segment Nurture re-entry due."></a>
@@ -899,8 +905,7 @@
     </div>
     <div class="prose">
       <h2 id="proof">It was tested</h2>
-      <p>Ten planted contacts, then eleven, each with the result written down first. A script plays each one's part, including a fleet that grows, a lead a rep disqualifies in Salesforce, an unsubscribe and a re-entry, then grades what HubSpot recorded. The scripted runs found two bugs the hand test had missed, both fixed. The last run matched 11 of 11. The scripts, the answer key and every finding are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-nurture.md">the notes</a>.</p>
-      <p><b>What this proves:</b> who enters, who leaves and why, on every case I planted. <b>What it does not:</b> a test account only delivers to its own users, so nothing here measures replies or clicks from real people.</p>
+      <p><b>11 of 11 test contacts entered and left the nurture exactly as planned.</b> I wrote down what should happen to each contact first, and a script checked HubSpot against it. The script caught two bugs my hand check missed, and I fixed both. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-nurture.md">the notes</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">
