@@ -13,6 +13,8 @@ import run_nurture_test as r
 from hubspot_api import parse_env, setting
 
 INBOX = "me@example.org"
+# The "Nurture re-entry due" segment, created Dec 3 (its rules: docs/hubspot-nurture.md).
+RE_ENTRY_SEGMENT_ID = "67"
 
 
 class KeyFile(unittest.TestCase):
@@ -64,8 +66,9 @@ class KeyFile(unittest.TestCase):
         by_key = {x["key"]: x for x in self.rows}
         self.assertEqual(by_key["N03"]["expected_nurture_entries"], "2")
         self.assertEqual(by_key["N03"]["expected_nurture_status"], "exited_sunset")
-        self.assertEqual(by_key["N11"]["expected_nurture_entries"], "1")
-        self.assertEqual(by_key["N11"]["expected_nurture_status"], "exited_qualified")
+        # N11 comes back early, stays out, then re-enters once the 90 days are up.
+        self.assertEqual(by_key["N11"]["expected_nurture_entries"], "2")
+        self.assertEqual(by_key["N11"]["expected_nurture_status"], "exited_sunset")
         self.assertGreater(r.BACKDATE_DAYS, create_properties.RE_ENTRY_DAYS)
 
     def test_entries_and_exit_date_follow_enrollment(self):
@@ -220,12 +223,18 @@ class NurtureReEntry(unittest.TestCase):
         first = next(a for a in self.flow["actions"] if a["actionId"] == "1")
         self.assertEqual(first["connection"]["nextActionId"], counts[0]["actionId"])
 
-    def test_trigger_reads_entries_exit_date_and_re_entry_exits(self):
-        for name in ("nurture_entries", "nurture_exit_date"):
-            self.assertIn(f'"{name}"', self.trigger)
-        for status in create_properties.RE_ENTRY_STATUSES:
-            self.assertIn(f'"{status}"', self.trigger)
-        self.assertIn(f'"days": -{create_properties.RE_ENTRY_DAYS}', self.trigger)
+    def test_first_entry_needs_no_entries_yet(self):
+        first = self.flow["enrollmentCriteria"]["listFilterBranch"]["filterBranches"][0]
+        entries = [f for f in first["filters"] if f.get("property") == "nurture_entries"]
+        self.assertEqual([f["operation"]["operator"] for f in entries], ["IS_UNKNOWN"])
+
+    def test_re_entry_is_the_segment_so_time_alone_can_let_a_contact_in(self):
+        # A date filter in a trigger only re-enrolls when that property changes
+        # (HubSpot docs). A segment's membership is rechecked as days pass, and
+        # joining a segment re-enrolls. So the re-entry group is the segment alone.
+        second = self.flow["enrollmentCriteria"]["listFilterBranch"]["filterBranches"][1]
+        self.assertEqual([f["filterType"] for f in second["filters"]], ["IN_LIST"])
+        self.assertEqual(second["filters"][0]["listId"], RE_ENTRY_SEGMENT_ID)
 
     def test_never_lets_unsubscribed_or_sunset_back(self):
         self.assertNotIn("exited_unsubscribed", create_properties.RE_ENTRY_STATUSES)
@@ -346,6 +355,19 @@ class Cues(unittest.TestCase):
     def test_search_reads_the_opt_outs(self):
         self.assertIn("hs_email_optout", r.OPTOUT_PROPS)
         self.assertIn("hs_email_optout_4275270528", r.OPTOUT_PROPS)
+
+    def test_late_date_waits_for_the_hold(self):
+        rows = [{"key": "N11", "action": "disqualify_then_return_early"},
+                {"key": "N03", "action": "disqualify_then_return_late"}]
+        self.assertEqual(r.due_late_dates(rows, {"N11": 100.0}, set(), 100.0 + r.HOLD_SECONDS - 1), [])
+        due = r.due_late_dates(rows, {"N11": 100.0, "N03": 100.0}, set(), 100.0 + r.HOLD_SECONDS)
+        self.assertEqual([x["key"] for x in due], ["N11"])
+        self.assertEqual(r.due_late_dates(rows, {"N11": 100.0}, {"N11"}, 10_000.0), [])
+
+    def test_stayed_out_means_exited_and_entered_once(self):
+        self.assertTrue(r.stayed_out({"status": "exited_qualified", "entries": "1"}))
+        self.assertFalse(r.stayed_out({"status": "enrolled", "entries": "2"}))
+        self.assertFalse(r.stayed_out({}))
 
     def test_only_n03_is_backdated(self):
         self.assertTrue(r.RETURNS["disqualify_then_return_late"])
