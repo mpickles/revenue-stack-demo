@@ -853,6 +853,18 @@
     .did li:last-child{border-bottom:0;padding-bottom:0}
     .did.two{grid-template-columns:1fr}
     @media (min-width:700px){.did.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* Small drawn picture at the top of a card. Drawn, never a screenshot of a client account. */
+    .did .pic{display:block;width:calc(100% + 40px);height:auto;margin:-20px -20px 16px;background:var(--panel);border-bottom:1px solid var(--line);border-radius:11px 11px 0 0}
+    .pic .p-b{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+    .pic .p-s{fill:color-mix(in srgb,var(--ink) 20%,transparent)}
+    .pic .p-on{fill:var(--accent)}
+    .pic .p-hot{fill:color-mix(in srgb,var(--accent) 10%,var(--bg));stroke:var(--accent);stroke-width:1.5}
+    .pic .p-ln{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .pic .p-t{fill:var(--muted);font:500 10px var(--sans)}
+    .pic .p-ton{fill:var(--on-accent);font:600 9px var(--sans)}
+    .nums span[data-ic]{display:flex;align-items:center;gap:8px}
+    .nums span[data-ic]::before{width:18px;height:18px}
+    .nums span[data-ic]::before{margin-top:0}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
