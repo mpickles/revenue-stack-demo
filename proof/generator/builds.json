@@ -377,7 +377,7 @@
       {
         "slug": "web-app",
         "name": "The web app",
-        "line": "One app the whole team works in",
+        "line": "The whole account on one screen, not five apps",
         "tools": "Postgres, Cloud Run",
         "file": "platform-web-app.html",
         "screen": "02-clients-owner",
@@ -386,7 +386,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "Monthly reports drafted before the team starts",
+        "line": "A deck for every client, under 30 minutes each",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",
@@ -395,7 +395,7 @@
       {
         "slug": "audit",
         "name": "Tracking audit",
-        "line": "Found consent was blocking every tag",
+        "line": "Tracking problems caught early",
         "tools": "Tag Manager",
         "file": "platform-audit.html",
         "screen": "09-audit-is-it-working-menu",
@@ -404,7 +404,7 @@
       {
         "slug": "spend",
         "name": "Search terms and budgets",
-        "line": "Faster reviews, budgets that cannot overspend",
+        "line": "Budget recommendations that keep accounts on pace",
         "tools": "Google Ads",
         "file": "platform-spend.html",
         "screen": "06-client-pacing-edit-over-parent",
