@@ -14,7 +14,7 @@ It runs in a HubSpot developer test account. Marketing email from a test
 account only reaches users of that account, so planted contacts are graded on
 what the workflow recorded, and the owner's own address gets the real emails.
 
-Status: built and tested on Dec 1, 2026: four cases by hand, then the 10-contact scripted run, 10 of 10. Live with the real waits.
+Status: live. Built and tested on Dec 1, 2026: four cases by hand, then the 10-contact scripted run, 10 of 10. Live with the real waits.
 
 ## The flow
 

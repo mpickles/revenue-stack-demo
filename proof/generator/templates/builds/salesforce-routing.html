@@ -55,6 +55,16 @@
     <div class="prose">
       <p>Each report was compared with a count taken straight from the data. All five match.</p>
 
+      <h2>When routing fails, someone owns it</h2>
+      <p>If a Flow step fails, the lead is not lost and the error is not silent. The failure path writes an error record with the Flow, the step and the message, gives the lead to a Routing Failed queue with a named owner, and emails that queue. Tested live by renaming a queue: the lead landed in Routing Failed, still credited to its campaign.</p>
+    </div>
+    <div class="shots n3">
+      <a href="../img/roadwren/salesforce-flow2-routing-failed.webp"><img src="../img/roadwren/salesforce-flow2-routing-failed.webp" width="1568" height="660" loading="lazy" alt="The second Flow's failure path in Flow Builder: log the error, find the Routing Failed queue, give it the lead, send an email."></a>
+      <a href="../img/roadwren/salesforce-flow-error-log.webp"><img src="../img/roadwren/salesforce-flow-error-log.webp" width="1568" height="660" loading="lazy" alt="The All Flow Errors list in Salesforce with one record: Lead Flow 2, step Owner, message No queue named Nurture Queue was found."></a>
+      <a href="../img/roadwren/salesforce-routing-failed-lead.webp"><img src="../img/roadwren/salesforce-routing-failed-lead.webp" width="1568" height="660" loading="lazy" alt="The test lead Harden Test, owned by the Routing Failed queue, with its campaign history still showing one campaign."></a>
+    </div>
+    <div class="prose">
+
       <h2>Why it is built this way</h2>
       <div class="tw"><table>
         <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
