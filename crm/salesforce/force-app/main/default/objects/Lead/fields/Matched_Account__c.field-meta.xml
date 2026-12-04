@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Matched_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The account whose website domain matches this lead's email domain. Set by Lead Flow 4. Do not edit by hand.</description>
+    <inlineHelpText>The existing account this lead's company matched, if any.</inlineHelpText>
+    <label>Matched Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Matched Leads</relationshipLabel>
+    <relationshipName>Matched_Leads</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
