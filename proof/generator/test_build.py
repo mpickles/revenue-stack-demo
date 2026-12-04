@@ -417,6 +417,28 @@ class CommittedPages(unittest.TestCase):
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         self.assertEqual(hero.count('<a class="see" href="platform.html">See the platform</a>'), 1)
 
+    def test_every_page_has_the_search_basics(self):
+        """One title, one description that fits a search result, one h1, and one canonical address."""
+        site = self.config["site"].rstrip("/")
+        titles = set()
+        for path, page in self.pages.items():
+            head = page[: page.index("</head>")]
+            title = re.search(r"<title>(.*?)</title>", head, re.S).group(1)
+            self.assertTrue(20 <= len(html.unescape(title)) <= 90, f"{path}: title is {len(title)} long")
+            titles.add(title)
+            self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1, path)
+            line = head[head.index('<meta name="description" content="') + 34:]
+            line = html.unescape(line[: line.index('"')])
+            self.assertTrue(50 <= len(line) <= 160, f"{path}: description is {len(line)} long")
+            if path == "404.html":
+                continue
+            url = site + "/" + ("" if path == "index.html" else path)
+            self.assertEqual(head.count(f'<link rel="canonical" href="{url}">'), 1, path)
+            for img in re.findall(r"<img [^>]*>", page):
+                self.assertRegex(img, r'alt="[^"]+', f"{path}: an image has no description")
+        self.assertEqual(len(titles), len(self.pages), "every page has its own title")
+        self.assertIn('"@type": "Person"', self.pages["index.html"])
+
     def test_every_page_has_a_link_preview_and_a_tab_icon(self):
         self.assertTrue((build.PROOF / "favicon.svg").is_file())
         self.assertTrue((build.PROOF / "img" / "og.png").is_file())
