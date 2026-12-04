@@ -246,6 +246,22 @@ class CommittedPages(unittest.TestCase):
             self.assertNotIn("Part ", re.sub(r"<[^>]+>", " ", body), "no build-order letters on the page")
             self.assertNotIn("\u2014", body, "no em dashes")
 
+    def test_every_roadwren_screenshot_is_on_the_nurture_or_routing_page_small_and_uncaptioned(self):
+        # Owner's call, Dec 3: the 16 screenshots in proof/img/roadwren/ go on these two pages, small
+        # enough that a section fits on one screen, full size on a click, with no captions.
+        shots = sorted(f.name for f in (build.PROOF / "img" / "roadwren").glob("*.webp"))
+        self.assertEqual(len(shots), 16)
+        pages = {slug: self.pages[f"builds/{slug}.html"] for slug in ("nurture-sync", "salesforce-routing")}
+        for name in shots:
+            slug = "salesforce-routing" if name.startswith("salesforce-") else "nurture-sync"
+            self.assertEqual(pages[slug].count(f'<a href="../img/roadwren/{name}"><img src="../img/roadwren/{name}"'), 1, name)
+        for slug, page in pages.items():
+            for row in re.findall(r'<div class="shots[^"]*">(.*?)</div>', page, re.S):
+                self.assertNotIn("<figcaption", row, slug)
+        css = self.pages["builds/nurture-sync.html"]
+        self.assertIn(".shots a{display:block;height:clamp(150px,30svh,260px)", css, "a row of screenshots is never taller than a third of the screen")
+        self.assertIn('$$(".frame a, .shots a")', css, "a click opens the picture full size")
+
     def test_the_page_about_how_the_site_was_made_exists_and_is_linked(self):
         self.assertIn("colophon.html", self.pages)
         self.assertNotIn('href="colophon.html"', self.pages["index.html"], "it describes an older version of the site, so the home page does not send people there")

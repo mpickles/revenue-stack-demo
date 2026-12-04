@@ -46,7 +46,7 @@
   if (steps.length) pick(0);
 
   // A screenshot opens large over the page on a click. A click anywhere, or Escape, closes it.
-  $$(".frame a").forEach(function (link) {
+  $$(".frame a, .shots a").forEach(function (link) {
     link.addEventListener("click", function (event) {
       event.preventDefault();
       var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
