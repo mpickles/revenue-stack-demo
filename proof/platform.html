@@ -772,6 +772,11 @@
       .page-cover{margin-bottom:clamp(24px,5svh,56px)}
       .page-cover:has(.shot-frame){max-width:calc(44svh * 2.5)}
       .page-cover .art{max-height:30svh}
+      /* The same rule for every picture below the cover: none is taller than the screen it is on, and it keeps its shape. */
+      .figure .dia{max-height:72svh;width:auto;max-width:min(100%,780px)}
+      .frame img{max-height:72svh;width:auto;max-width:100%;margin:0 auto}
+      .frame:has(img){width:fit-content;max-width:100%}
+      .shots img,.rshot img,.cs-hero svg{max-height:72svh}
     }
     /* Styles for the platform pages only. Loaded after style.css. */
     "

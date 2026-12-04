@@ -163,6 +163,8 @@ class CommittedPages(unittest.TestCase):
         self.assertIn(".page-cover:has(.shot-frame){max-width:calc(44svh * 2.5)}", page)
         self.assertIn(".page-cover .art{max-height:30svh}", page)
         self.assertIn(".writeup{padding-top:clamp(84px,13svh,132px)}", page)
+        self.assertIn(".figure .dia{max-height:72svh", page, "no picture is taller than the screen")
+        self.assertIn(".frame img{max-height:72svh", page)
 
     def test_the_home_page_has_no_one_line_proof_section(self):
         home = self.pages["index.html"]
