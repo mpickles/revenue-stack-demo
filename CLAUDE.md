@@ -9,7 +9,7 @@ Everything in this repo is public. The company and all data are made up.
   - The portfolio home page (proof/generator/templates/home.html) may name me, my employer and my job history. The only work numbers allowed there are the platform's own headline numbers, the same ones the platform page states.
   - The platform pages (proof/generator/templates/platform/) may describe the operations platform I built at my employer: what it does, how it is built, what broke, and its own numbers.
   - Client case studies (proof/generator/templates/cases/) may describe work I did on a client account. The client is described by type only. Figures are percentages or ranges, never raw client numbers. No real screenshots.
-  - Published case studies: where my employer has published a case study that names the client, the home page and that client's case page may name the client, link to the published page, and quote the figures it publishes. Nothing beyond what is published: no other numbers, no screenshots, no account data.
+  - Published case studies: where my employer has published a case study that names the client, the home page and that client's case page may name the client, link to the published page, and quote the figures it publishes. That page may also say, in plain words, what I did on the account. Nothing else beyond what is published: no other numbers, no screenshots, no other company named, no client contact named.
   Outside the published case studies exception, no client names, colleague names or client data anywhere, on any page. Demos on the platform pages use made-up clients and say so.
 - Small diffs. One change per commit. Tell me what changed and how to test it.
 - Tests come from the spec. Never weaken or delete a test to make it pass.
