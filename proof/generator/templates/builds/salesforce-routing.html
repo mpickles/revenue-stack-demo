@@ -6,6 +6,7 @@
       <div><dt>11</dt><dd>saved Flow tests that re-run after every change</dd></div>
       <div><dt>5 of 5</dt><dd>dashboard reports match the raw data, cell by cell</dd></div>
     </dl>
+    <p class="own">What I own: the routing rules, the answer keys and test cases, and running them in my own Salesforce account. Claude wrote the Flow files and the scripts from my specs.</p>
 {{scene}}
     <div class="prose">
       <h2>What it is</h2>
@@ -54,6 +55,17 @@
     </figure>
     <div class="prose">
       <p>Each report was compared with a count taken straight from the data. All five match.</p>
+
+      <h2>A lead from a company we already know goes to its owner</h2>
+      <p>A new lead from an existing customer should not land in the new-business queue as if nobody knew them. A fourth Flow matches the lead's email domain to an account's website. Free email addresses are never matched.</p>
+      <div class="tw"><table>
+        <tr><th>The company is</th><th>What happens to the lead</th></tr>
+        <tr><td>Already a customer</td><td>Goes to the account owner</td></tr>
+        <tr><td>In an open deal</td><td>Goes to the account owner</td></tr>
+        <tr><td>Known, but not a customer and no open deal</td><td>Linked to the account, keeps its queue</td></tr>
+        <tr><td>Not known</td><td>Keeps its queue</td></tr>
+      </table></div>
+      <p>A lead a rep has already taken is never moved. Tested live with eight planted leads, including capitals in the email, a free address and a subdomain: 8 of 8 matched the answer key.</p>
 
       <h2>When routing fails, someone owns it</h2>
       <p>If a Flow step fails, the lead is not lost and the error is not silent. The failure path writes an error record with the Flow, the step and the message, gives the lead to a Routing Failed queue with a named owner, and emails that queue. Tested live by renaming a queue: the lead landed in Routing Failed, still credited to its campaign.</p>
