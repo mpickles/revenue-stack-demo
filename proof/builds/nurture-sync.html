@@ -419,7 +419,13 @@
     .tldr{display:grid;gap:0 40px;margin:36px 0 0;border-top:2px solid var(--accent)}
     @media (min-width:860px){.tldr{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .tldr div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-    .tldr dt{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+    .tldr dt{font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+    /* One small line icon per column, in the accent colour: what was wrong, what got built, what changed. */
+    .tldr dt::before{content:"";flex:none;width:26px;height:26px;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+    .tldr div:nth-child(1) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E")}
+    .tldr div:nth-child(2) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 7.5l9 4.5 9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5'/%3E%3C/svg%3E")}
+    .tldr div:nth-child(3) dt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
+    @media (prefers-reduced-motion:no-preference){.tldr dt::before{animation:m-pop .9s var(--ease) both}.tldr div:nth-child(1) dt::before{animation-delay:.25s}.tldr div:nth-child(2) dt::before{animation-delay:.4s}.tldr div:nth-child(3) dt::before{animation-delay:.55s}}
     .tldr dd{margin:8px 0 0;font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
 
     .tldr + .own{margin-top:36px}
@@ -899,8 +905,7 @@
     </div>
     <div class="prose">
       <h2 id="proof">It was tested</h2>
-      <p>Ten planted contacts, then eleven, each with the result written down first. A script plays each one's part, including a fleet that grows, a lead a rep disqualifies in Salesforce, an unsubscribe and a re-entry, then grades what HubSpot recorded. The scripted runs found two bugs the hand test had missed, both fixed. The last run matched 11 of 11. The scripts, the answer key and every finding are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-nurture.md">the notes</a>.</p>
-      <p><b>What this proves:</b> who enters, who leaves and why, on every case I planted. <b>What it does not:</b> a test account only delivers to its own users, so nothing here measures replies or clicks from real people.</p>
+      <p><b>11 of 11 test contacts entered and left the nurture exactly as planned.</b> I wrote down what should happen to each contact first, and a script checked HubSpot against it. The script caught two bugs my hand check missed, and I fixed both. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-nurture.md">the notes</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">
