@@ -159,7 +159,7 @@ checked by `test_email_templates.py` against `docs/brand.md`.
 | Marketing contact | Set before the first send | HubSpot only sends marketing email to marketing contacts, and contacts synced from Salesforce are not marked as one |
 | Gate before emails 2, 3, 4 and 5 | Checked in this order: Fleet Size is not 1-19, Salesforce stage is not Nurture, Unsubscribed from all email is true OR Opted out of email: Marketing Information is yes | The first match wins, so the recorded reason is the most specific one |
 | Remove when the enrollment rule stops matching | Off | With it on, a contact would leave before a gate could record why |
-| Waits | 7, 14, 24 and 45 days; check-ins 90, 90 and 95 days. 5 minutes each in the test run (15 before Dec 3) | Emails land on day 0, 7, 21, 45 and 90; check-ins on day 180, 270 and 365 |
+| Waits | 7, 14, 24 and 45 days; check-ins 90, 90 and 95 days. 1 minute each in the test run (15 before Dec 3) | Emails land on day 0, 7, 21, 45 and 90; check-ins on day 180, 270 and 365 |
 | The day 90 answer | A link to `/demo?fleet=<band>`, then a normal form submit | A click alone never changes a lead, so a mail scanner that follows links cannot qualify anyone |
 | HubSpot Lifecycle stage | Follows Salesforce through the workflow "Lifecycle stage from Salesforce": MQL is Marketing Qualified Lead, SQL is Sales Qualified Lead, everything else is Lead | HubSpot's own reports read HubSpot's field |
 | Lead scores | Inform, never qualify | Brief section 10: MQL is a rule, not a score |

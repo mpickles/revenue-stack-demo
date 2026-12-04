@@ -1,10 +1,10 @@
 """Run the nurture test end to end: plant 11 contacts, act on cue, grade.
 
-Build 0. Use it with every wait set to 5 minutes: the nurture's four and the
+Build 0. Use it with every wait set to 1 minute: the nurture's four and the
 check-ins' three (the test setting in docs/hubspot-nurture.md). The waits must
 be longer than the HubSpot and Salesforce sync takes, or an exit check runs
-before the change has arrived. A full run is about 50 minutes, mostly
-waiting: 20 to email 5, 15 more to the sunset, and the two second passes.
+before the change has arrived. A full run is about 15 minutes: 4 to email 5, 3 more to the sunset, the two
+second passes and N11's two-minute hold.
 
 What it does:
 
@@ -62,7 +62,7 @@ import time
 from grade_nurture import SF_FLEET, SF_STAGE, grade, load_key
 from hubspot_api import Client, setting
 
-POLL_SECONDS = 30
+POLL_SECONDS = 10
 TIMEOUT_SECONDS = 150 * 60
 SF_ORG = "roadwren-dev"
 # Marketing Information, as the workflow's gate reads it (hs_email_optout_4275270528 in workflows/).
