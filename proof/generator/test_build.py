@@ -546,13 +546,15 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(body.count(f'href="{case["published"]}"'), 2, f'{case["file"]}: the source is linked at the top and at the end')
             self.assertLess(body.index(f'href="{case["published"]}"'), body.index("<dt>Problem</dt>"))
             self.assertEqual(body.count('<figure class="resbars" data-reveal>'), 1, "the published result is drawn")
-            self.assertEqual(body.count('data-flow="chain"'), 1, "how the work ran is drawn")
+            # Owner's call, Dec 4: the chain diagram is replaced by a row of steps with icons, and "My part" by story cards under "What I did".
+            self.assertEqual(body.count('<ol data-reveal class="wk'), 1, "how the work ran is drawn")
             self.assertIn("published by Upgrow", body)
             self.assertIn(case["client"], body)
             self.assertIn("Published by Upgrow", body)
             for label in ("<dt>Problem</dt>", "<dt>What I did</dt>", "<dt>Result</dt>"):
                 self.assertEqual(body.count(label), 1, f'{case["file"]} {label}')
-            self.assertEqual(body.count("My part</h2>"), 1)
+            self.assertEqual(body.count('What I did</h2><div class="grp">'), 1)
+            self.assertGreaterEqual(body.count("<article><h3 data-ic="), 6, "at least six things I did, each with an icon")
             self.assertNotIn("<img", body, "no screenshots of a client's account")
             self.assertNotRegex(body, r"\$\d", "no client money figures")
         # A client is named on these pages and on the home page, and nowhere else.
