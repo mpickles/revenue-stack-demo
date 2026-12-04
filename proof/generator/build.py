@@ -106,7 +106,7 @@ def case_cards_html(cases):
         if case.get("card_figures") is False:  # the card shows the picture's shape, never its numbers
             svg = re.sub(r"<text[^>]*>[^<]*\d[^<]*</text>", "", svg)
         # An unnamed client gets no label: the card does not volunteer that a name is missing.
-        note = "Published" if case.get("published") else "Coming soon" if case.get("pending") else ""
+        note = "Published" if case.get("published") else ""
         note = f"<span>{note}</span>" if note else ""
         out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb" data-reveal>{svg}</span>'
                    f'<span class="body"><b>{html.escape(case["card"], quote=False)}</b>'

@@ -512,7 +512,7 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
-        self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine. The result is the team's.", body)
+        self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine.", body)
         self.assertIn("January low", body, "the diagram shows the January low")
         # Owner's call, Dec 4: the form swap case study is removed from the site. Nothing links to it.
         self.assertNotIn("case-form-swap.html", body)
@@ -612,7 +612,7 @@ class CommittedPages(unittest.TestCase):
             card = block[block.index(f'<a class="cover-card case-card" href="{case["file"]}"'):]
             card = card[:card.index("</a>")]
             self.assertEqual(card.count('<span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true">'), 1, "the page's own picture, drawn in as it comes on screen")
-            label = "Published" if case.get("published") else "Coming soon" if case.get("pending") else ""
+            label = "Published" if case.get("published") else ""
             self.assertIn(f'<span class="meta"><span>{case["kind"]}</span>{f"<span>{label}</span>" if label else ""}</span>', card)
             self.assertNotIn("Not named", card)
             self.assertNotIn("<img", card)
@@ -988,8 +988,9 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(69 + 61 + 73 + 9 + 3, 215)
         loads = self.pages["platform-data-in.html"]
         loads = loads[loads.index("What loads today</h2>"):loads.index("What I chose, and what I turned down</h2>")]
-        self.assertEqual(loads.count("<dt>"), 6)
-        self.assertEqual(loads.count("Built and paused") + loads.count("built and paused"), 2, "what is switched off is said")
+        self.assertEqual(loads.count("<dt>"), 5)
+        # Owner's call, Dec 4: the page lists what loads and stops there. It does not list what is switched off.
+        self.assertNotIn("paused", loads.lower())
         app = self.pages["platform-web-app.html"]
         door = app[app.index("comes in by the same door</h2>"):app.index("It also tracks its own use</h2>")]
         self.assertIn("<dt>58 tools</dt><dd>37 read, 20 write and 1 starts a run.</dd>", door)
