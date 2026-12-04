@@ -848,6 +848,12 @@
     .wk li{position:relative;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);font-weight:500;line-height:1.3;align-items:center}
     @media (min-width:900px){.wk{grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0 30px}.wk.many{gap:0 24px}.wk.many li{padding:12px;font-size:.875rem;flex-direction:column;align-items:flex-start;gap:8px}.wk.many li:not(:last-child)::after{right:-20px}.wk li:not(:last-child)::after{content:"\2192";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.125rem}}
     .wk-loop{margin:14px 0 0;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+    .did small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:10px}
+    .did ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+    .did li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .did li:last-child{border-bottom:0;padding-bottom:0}
+    .did.two{grid-template-columns:1fr}
+    @media (min-width:700px){.did.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
