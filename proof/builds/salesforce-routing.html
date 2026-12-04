@@ -894,6 +894,9 @@
     @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
     .flow .pts{max-width:17rem}
     @media (max-width:859px){.flow .pts{max-width:none}}
+    /* Four parts sit four across on a wide screen, and two by two below that. Never three and one. */
+    @media (min-width:1080px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+    @media (min-width:700px) and (max-width:1079px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
