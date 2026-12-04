@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Match__c</fullName>
+    <description>What Lead Flow 4 found for this lead's email domain. Customer and Open deal give the lead to the account owner. Known account links it and leaves the queue. No match means no account has that domain. Blank means it was not checked: free email, or no email.</description>
+    <inlineHelpText>Whether this lead's company is already a customer or has an open deal.</inlineHelpText>
+    <label>Account Match</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer</fullName>
+                <default>false</default>
+                <label>Customer</label>
+            </value>
+            <value>
+                <fullName>Open deal</fullName>
+                <default>false</default>
+                <label>Open deal</label>
+            </value>
+            <value>
+                <fullName>Known account</fullName>
+                <default>false</default>
+                <label>Known account</label>
+            </value>
+            <value>
+                <fullName>No match</fullName>
+                <default>false</default>
+                <label>No match</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

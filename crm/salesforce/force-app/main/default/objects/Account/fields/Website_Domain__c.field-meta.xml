@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Website_Domain__c</fullName>
+    <description>The account's Website reduced to its domain: lower case, no http or https, no www., nothing after the first slash. Lead Flow 4 matches a lead's email domain against it. Do not edit: it follows Website.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  BEGINS(
+    LEFT(
+      SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;),
+      IF(FIND(&quot;/&quot;, SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;)) &gt; 0,
+         FIND(&quot;/&quot;, SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;)) - 1,
+         255)
+    ),
+    &quot;www.&quot;
+  ),
+  MID(
+    LEFT(
+      SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;),
+      IF(FIND(&quot;/&quot;, SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;)) &gt; 0,
+         FIND(&quot;/&quot;, SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;)) - 1,
+         255)
+    ),
+    5, 255
+  ),
+  LEFT(
+    SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;),
+    IF(FIND(&quot;/&quot;, SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;)) &gt; 0,
+       FIND(&quot;/&quot;, SUBSTITUTE(SUBSTITUTE(LOWER(TRIM(Website)), &quot;https://&quot;, &quot;&quot;), &quot;http://&quot;, &quot;&quot;)) - 1,
+       255)
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText>Worked out from Website. Used to match new leads to this account.</inlineHelpText>
+    <label>Website Domain</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

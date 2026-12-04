@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>The matched account is a customer: its Type starts with Customer, or it has a won deal.</description>
+        <name>Set_customer</name>
+        <label>Set customer</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>MatchKind</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Customer</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>MatchAccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_account.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>MatchOwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_account.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Give_to_account_owner</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>The account exists but is not a customer and has no open deal. The lead is linked to it and keeps its queue.</description>
+        <name>Set_known_account</name>
+        <label>Set known account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>MatchKind</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Known account</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>MatchAccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_account.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_lead_match_only</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>No account has the lead's email domain as its website.</description>
+        <name>Set_no_match</name>
+        <label>Set no match</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>MatchKind</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>No match</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_lead_match_only</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>The matched account has an open deal and is not a customer.</description>
+        <name>Set_open_deal</name>
+        <label>Set open deal</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>MatchKind</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Open deal</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>MatchAccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_account.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>MatchOwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_account.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Give_to_account_owner</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Account_found</name>
+        <label>Account found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_no_match</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No account</defaultConnectorLabel>
+        <rules>
+            <name>Yes_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_account</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Customer_by_type</targetReference>
+            </connector>
+            <label>Yes, found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Bypass_on</name>
+        <label>Bypass on?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Match_this_lead</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, run</defaultConnectorLabel>
+        <rules>
+            <name>Yes_skip</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Bypass_Lead_Automation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Yes, skip</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Customer_by_type</name>
+        <label>Customer by type?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_won_deal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_customer_type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AccountIsCustomerType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_customer</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Only takes the lead from a queue. A lead a rep already owns stays with the rep.</description>
+        <name>Give_to_account_owner</name>
+        <label>Give to the account owner?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_lead_match_only</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, keep the owner</defaultConnectorLabel>
+        <rules>
+            <name>Yes_give</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OwnedByQueue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_lead_and_owner</targetReference>
+            </connector>
+            <label>Yes, owned by a queue</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Match_this_lead</name>
+        <label>Match this lead?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_match</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ShouldMatch</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_account</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Open_deal_found</name>
+        <label>Open deal found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_known_account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No open deal</defaultConnectorLabel>
+        <rules>
+            <name>Yes_open</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_open_deal</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_open_deal</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Won_deal_found</name>
+        <label>Won deal found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_open_deal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No won deal</defaultConnectorLabel>
+        <rules>
+            <name>Yes_won</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_won_deal</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_customer</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Runs after a lead is saved, after Flow 2. Matches a new lead, or a lead whose email changed, to an account whose website has the same domain as the lead's email. A customer or an account with an open deal takes the lead from its queue and gives it to the account owner. Never changes the stage. Free email is not matched. Rules are in crm/salesforce/README.md, Lead to account matching.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>True when the matched account's Type starts with Customer, such as Customer - Direct.</description>
+        <name>AccountIsCustomerType</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS(TEXT({!Get_account.Type}), "Customer")</expression>
+    </formulas>
+    <formulas>
+        <description>Same list as Flow 1: gmail, yahoo, hotmail, outlook. A free address says nothing about a company.</description>
+        <name>IsFreeEmail</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  RIGHT(LOWER({!$Record.Email}), 10) = "@gmail.com",
+  RIGHT(LOWER({!$Record.Email}), 10) = "@yahoo.com",
+  RIGHT(LOWER({!$Record.Email}), 12) = "@hotmail.com",
+  RIGHT(LOWER({!$Record.Email}), 12) = "@outlook.com"
+)</expression>
+    </formulas>
+    <formulas>
+        <description>The part of the lead's email after the @, in lower case.</description>
+        <name>LeadDomain</name>
+        <dataType>String</dataType>
+        <expression>LOWER(TRIM(MID({!$Record.Email}, FIND("@", {!$Record.Email}) + 1, 255)))</expression>
+    </formulas>
+    <formulas>
+        <description>The fault message, for the Flow Error log.</description>
+        <name>MatchErrorMessage</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Flow.FaultMessage}), "Account match failed with no message.", {!$Flow.FaultMessage})</expression>
+    </formulas>
+    <formulas>
+        <description>True when a queue owns the lead. Queue ids start with 00G.</description>
+        <name>OwnedByQueue</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!$Record.OwnerId}, "00G")</expression>
+    </formulas>
+    <formulas>
+        <description>True when the lead is new or its email changed, it has a work email, and it is not converted.</description>
+        <name>ShouldMatch</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+  OR(ISNEW(), ISCHANGED({!$Record.Email})),
+  NOT(ISBLANK({!$Record.Email})),
+  CONTAINS({!$Record.Email}, "@"),
+  NOT({!IsFreeEmail}),
+  NOT({!$Record.IsConverted})
+)</expression>
+    </formulas>
+    <interviewLabel>Lead - After Save - Account Match {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - After Save - Account Match</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Writes a Flow Error record when matching fails. The lead keeps the owner Flow 2 gave it.</description>
+        <name>Log_match_error</name>
+        <label>Log match error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Flow__c</field>
+            <value>
+                <stringValue>Lead Flow 4</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>MatchErrorMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Step__c</field>
+            <value>
+                <stringValue>Account match</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Flow_Error__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>The account whose Website Domain equals the lead's email domain. If more than one does, the most recently changed one.</description>
+        <name>Get_account</name>
+        <label>Get account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Account_found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log_match_error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Website_Domain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>LeadDomain</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <sortField>LastModifiedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Any deal on the account that is not closed.</description>
+        <name>Get_open_deal</name>
+        <label>Get open deal</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Open_deal_found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log_match_error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Any won deal on the account. One is enough to call it a customer.</description>
+        <name>Get_won_deal</name>
+        <label>Get won deal</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Won_deal_found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log_match_error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsWon</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Links the lead to the account, records why, and gives it to the account owner. The stage is not touched.</description>
+        <name>Update_lead_and_owner</name>
+        <label>Update lead and owner</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log_match_error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Account_Match__c</field>
+            <value>
+                <elementReference>MatchKind</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Matched_Account__c</field>
+            <value>
+                <elementReference>MatchAccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>MatchOwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Links the lead to the account, or clears the link, and records why. The owner is not touched.</description>
+        <name>Update_lead_match_only</name>
+        <label>Update lead, match only</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log_match_error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Account_Match__c</field>
+            <value>
+                <elementReference>MatchKind</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Matched_Account__c</field>
+            <value>
+                <elementReference>MatchAccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Bypass_on</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1500</triggerOrder>
+    <variables>
+        <description>The matched account's id. Empty when nothing matched, which clears the link.</description>
+        <name>MatchAccountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Customer, Open deal, Known account or No match.</description>
+        <name>MatchKind</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>The matched account's owner. Set only for a customer or an open deal.</description>
+        <name>MatchOwnerId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

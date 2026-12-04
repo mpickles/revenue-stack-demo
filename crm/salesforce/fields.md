@@ -108,3 +108,11 @@ Each is filled once, at lead conversion, through Map Lead Fields. Use this Descr
 | First MQL Date | Date/Time | First MQL Date | When the original lead first qualified. |
 
 Lifecycle Stage and Stage Reason are not copied. The deal has its own Stage.
+
+## Lead to account matching (Dec 3)
+
+| Object | Label | Type | Notes |
+|---|---|---|---|
+| Account | Website Domain | Formula (Text) | Website in lower case, without http or https, www. or anything after the first slash |
+| Lead | Matched Account | Lookup (Account) | Set by Lead Flow 4. Cleared when nothing matches |
+| Lead | Account Match | Picklist, restricted: Customer, Open deal, Known account, No match | Set by Lead Flow 4. Blank for free email |

@@ -32,6 +32,9 @@
         <members>Lead.Response_Overdue__c</members>
         <members>Lead.Form_Fill_Count__c</members>
         <members>Lead.Latest_Form_Fill_Date__c</members>
+        <members>Lead.Matched_Account__c</members>
+        <members>Lead.Account_Match__c</members>
+        <members>Account.Website_Domain__c</members>
         <members>Opportunity.UTM_Source__c</members>
         <members>Opportunity.UTM_Medium__c</members>
         <members>Opportunity.UTM_Campaign__c</members>
