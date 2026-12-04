@@ -487,19 +487,26 @@ class CommittedPages(unittest.TestCase):
             self.assertNotIn("<img", page[page.index("<main"):page.index("</main>")], "no real screenshots on a client page")
             self.assertNotRegex(page[page.index("<main"):page.index("</main>")], r"\$\d", "no raw client money figures")
 
-    def test_only_published_case_studies_name_a_client(self):
-        # Owner's call, Dec 3: no client names anywhere apart from the case studies my employer has published.
+    def test_one_client_is_named_ahead_of_its_published_case_study(self):
+        # Owner's call, Dec 4: Revver is named before my employer's case study is live. No other unpublished client is named.
+        ahead = [case for case in self.config["cases"] if case.get("pending")]
+        self.assertEqual([case.get("client") for case in ahead], ["Revver"])
         for case in self.config["cases"]:
-            self.assertNotIn("pending", case, case["file"])
-            if not case.get("published"):
+            if not case.get("published") and not case.get("pending"):
                 self.assertNotIn("client", case, case["file"])
-        # The unpublished client's name, ROT13-encoded so it is not in the repo in plain text either.
-        hidden = codecs.decode("Eriire", "rot13")
-        for path, page in self.pages.items():
-            self.assertNotIn(hidden, page, path)
+        page = self.pages["case-revver.html"]
+        self.assertIn("<h1>Revver: 5x the qualified leads at 73% lower cost</h1>", page)
+        body = page[page.index("<main"):page.index("</main>")]
+        self.assertNotIn("<img", body, "no screenshots of a client's account")
+        self.assertNotRegex(body, r"\$\d", "no client money figures")
+        self.assertNotIn("upgrow.io/case-study", body, "no link until the case study is live")
+        # The name appears on its own page and the home page, and nowhere else.
+        for path, other in self.pages.items():
+            if path not in ("index.html", "case-revver.html"):
+                self.assertNotIn("Revver", other, path)
 
     def test_the_5x_page_keeps_its_numbers_and_tells_the_three_part_story(self):
-        page = self.pages["case-software-leads.html"]
+        page = self.pages["case-revver.html"]
         body = page[page.index("<main"):page.index("</main>")]
         self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):

@@ -95,7 +95,8 @@ def render_readme(readme_text, readme_path, repo):
 
 def case_cards_html(cases):
     """The client work cards on the home page. Each shows, small, the picture its page opens on."""
-    order = sorted(cases, key=lambda c: 0 if c.get("published") else 1 if c.get("pending") else 2)
+    # The newest case leads: the one named ahead of its published study, then the published ones, then the unnamed ones.
+    order = sorted(cases, key=lambda c: 0 if c.get("pending") else 1 if c.get("published") else 2)
     out = ['<div class="case-cards" data-stagger>']
     for case in order:
         body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
