@@ -478,7 +478,8 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f'href="{case["file"]}"', home)
             if case.get("published") or case.get("pending"):
                 continue  # a client my employer has named in public, or is about to: see the tests below
-            self.assertIn("Client not named", page)
+            # Owner's call, Dec 4: the page does not volunteer that the client is unnamed. It simply names nobody.
+            self.assertNotIn("not named", page.lower())
             for label in ("<dt>Problem</dt>", "<dt>What I did</dt>", "<dt>Result</dt>"):
                 self.assertEqual(page.count(label), 1, f'{case["file"]} {label}')
             self.assertLess(page.index('<nav class="crumb"'), page.index("<h1"))
@@ -611,7 +612,9 @@ class CommittedPages(unittest.TestCase):
             card = block[block.index(f'<a class="cover-card case-card" href="{case["file"]}"'):]
             card = card[:card.index("</a>")]
             self.assertEqual(card.count('<span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true">'), 1, "the page's own picture, drawn in as it comes on screen")
-            self.assertIn(f'<span class="meta"><span>{case["kind"]}</span><span>{"Published" if case.get("published") else "Coming soon" if case.get("pending") else "Not named"}</span></span>', card)
+            label = "Published" if case.get("published") else "Coming soon" if case.get("pending") else ""
+            self.assertIn(f'<span class="meta"><span>{case["kind"]}</span>{f"<span>{label}</span>" if label else ""}</span>', card)
+            self.assertNotIn("Not named", card)
             self.assertNotIn("<img", card)
         self.assertNotIn('<p class="sub">', block, "no subheading: the cards speak for themselves")
         self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr))", home, "three across on a wide screen: six cards make two full rows")
