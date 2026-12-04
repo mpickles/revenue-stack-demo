@@ -622,6 +622,10 @@ div.hw.note a:hover{color:var(--accent)}
 .cs-hero.armed .h-btn{transform:translateY(-88px)}
 .cs-hero.armed .h-drop{transform:scaleY(2.5)}
 .cs-hero.armed .h-drop5{transform:scaleY(.2)}
+/* Bars grow up from the baseline, one after another. */
+.cs-hero .h-grow{transform-box:fill-box;transform-origin:bottom}
+.cs-hero.armed .h-grow{transform:scaleY(0)}
+.cs-hero.seen .h-grow{transform:none;transition:transform .6s var(--ease);transition-delay:calc(var(--i,0)*90ms + 150ms)}
 .cs-hero.seen .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease) .2s}
 .cs-hero.seen .h-area{opacity:1;transition:opacity .6s var(--ease) 1s}
 .cs-hero.seen .h-d1,.cs-hero.seen .h-n1{opacity:1;transition:opacity .4s var(--ease) 1.2s}
