@@ -709,6 +709,8 @@
     .lede{margin:14px 0 0;max-width:46rem;font-size:clamp(1.125rem,1rem + .6vw,1.5rem);line-height:1.35;letter-spacing:-.015em}
     .tiles{display:grid;gap:12px;margin:32px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
     @media (min-width:860px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    /* Three tiles fill the row as three, not as three of four with an empty quarter. */
+    @media (min-width:860px){.tiles:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
     .tiles div{padding:18px 18px 20px;border:1px solid var(--line);border-top:2px solid var(--accent);background:var(--panel)}
     .tiles dt{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
     .tiles dd{margin:10px 0 0;font-size:.9375rem;line-height:1.4;color:var(--muted)}
@@ -776,7 +778,17 @@
       .figure .dia{max-height:72svh;width:auto;max-width:min(100%,780px)}
       .frame img{max-height:72svh;width:auto;max-width:100%;margin:0 auto}
       .frame:has(img){width:fit-content;max-width:100%}
-      .shots img,.rshot img,.cs-hero svg{max-height:72svh}
+      .cs-hero svg{max-height:72svh}
+    }
+
+    /* Platform page, wide screens: the title and the app screenshot sit side by side, so the screenshot is shown whole,
+       the row fills the width, and both are on the first screen at any screen height. Stacked below 900px. */
+    @media (min-width:900px){
+      .hero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(32px,6svh,64px)}
+      .hero-split .writeup-head{order:1}
+      .hero-split .page-cover:has(.shot-frame){order:2;margin:0;max-width:none;box-shadow:var(--lift)}
+      .hero-split .page-cover .shot-frame img{aspect-ratio:auto;object-fit:contain}
+      .hero-split .writeup-head h1{font-size:clamp(2rem,.9rem + 2.5vw,3.25rem);text-wrap:balance}
     }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
@@ -1489,7 +1501,8 @@
 
     /* A screenshot never stands taller than the screen. Press it to see it large. */
     /* The frame is narrowed until a 16 by 10 screenshot fits, so the space is held before the picture loads. */
-    .rshot-frame{max-width:min(58rem,calc(min(68svh,42rem,100svh - 290px)*1.6))}
+    /* An app screenshot is as wide as the screen height allows while still fitting on one screen with its caption. */
+    .rshot-frame{max-width:min(58rem,calc(min(78svh,42rem)*1.6))}
     .rshot-pane,figure.rshot-frame{position:relative}
     .zoomable{cursor:zoom-in}
     .zoom-open{position:absolute;top:10px;right:10px;z-index:2;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px);color:var(--ink);padding:6px 12px 7px;font-size:.8125rem}
@@ -1628,11 +1641,13 @@
     <div><a href="index.html#work">Work</a><a href="platform.html">Platform</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Dark</button></div>
   </nav>
 <main class="writeup"><div class="wrap">
+    <div class="hero-split">
     <div class="page-cover"><span class="shot-frame" style="view-transition-name:cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span></div>
     <header class="writeup-head">
       <h1 style="view-transition-name:title-platform">I built the platform a paid media team runs its clients on</h1>
       <p class="status is-live">Live at Upgrow, 15 clients. As of December 2026, and still growing</p>
     </header>
+    </div>
     <dl class="tldr"><div><dt>Problem</dt><dd>To see how an account was doing, the team switched between five apps and pieced it together by hand. Reports, budgets and tracking checks were all manual, for every client, every month.</dd></div><div><dt>What I built</dt><dd>One platform the whole team works in: every client's data in one place, with reports, budget pacing, tracking checks and alerts built on top.</dd></div><div><dt>Result</dt><dd>The whole team runs its clients on it. Report decks for every client take under an hour, and tracking is checked every night.</dd></div></dl>
     <p class="own">I designed it and built <b>every part of it myself</b>: the warehouse, the web app, the workflows and the connections to Claude.</p>
     <p class="own2">Claude wrote the code. I wrote the specs, made every design decision and ran it in production. I also build the Claude skills the team uses, and I run the training.</p>
