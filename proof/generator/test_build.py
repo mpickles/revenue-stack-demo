@@ -1020,11 +1020,8 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('document.getElementById("fsb")', page)
         self.assertLess(page.index("Try it: fill in the form</h2>"), page.index("What I chose, and what I turned down</h2>"))
         self.assertEqual(page.count('<figure class="linefig" data-reveal>'), 1)
-        # Owner's call, Dec 4: the chart now shows the real weekly figures he had pulled, as an index only. No raw client number.
-        fig = page[page.index('<figure class="linefig" data-reveal>'):page.index("</figure>", page.index('<figure class="linefig" data-reveal>'))]
-        self.assertIn("The six weeks before the swap = 100", fig, "an index, never a raw client number")
-        for level in (">42<", ">49<", ">47<"):
-            self.assertEqual(fig.count(level), 1, level)
+        self.assertIn("not from client data", page)
+        # Owner's call, Dec 4: the page claims the cause and the fix, and makes no claim about recovery.
         self.assertNotIn("to come", page, "no placeholder left on the page")
 
     def test_the_animated_diagrams_have_their_controls_and_agree_with_the_pages(self):
