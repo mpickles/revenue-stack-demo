@@ -112,8 +112,10 @@ class CommittedPages(unittest.TestCase):
             written = (build.GENERATOR / "templates" / "builds" / item["page"]).read_text(encoding="utf-8")
             if 'class="tiles"' in written:
                 self.assertIn('<h2 id="proof">It was tested</h2>', page, item["slug"])
-                self.assertIn("What this proves:", page, item["slug"])
-                self.assertIn("What it does not:", page, item["slug"])
+                # Owner's call, Dec 4: same two statements, in plain words. "Proves / does not prove" is gone from the site.
+                self.assertIn("<b>Tested:</b>", page, item["slug"])
+                self.assertIn("<b>Not tested:</b>", page, item["slug"])
+                self.assertNotIn("What this proves", page, item["slug"])
             else:
                 self.assertIn('<h2 id="proof">How it will be tested</h2>', page, item["slug"])
                 self.assertNotIn("It was tested", page, item["slug"])
