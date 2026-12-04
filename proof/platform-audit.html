@@ -879,6 +879,13 @@
     .did.seen .pic :is(.p-on,.p-hot){opacity:1;transform:none;transition:opacity .4s var(--ease) .5s,transform .5s var(--ease) .5s}
     [data-ic="warn"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E")}
     .shows.learn dt b[data-ic]{display:flex}
+    /* Short points under a step, so a long step reads as a list. Spans, not list items, so step styles do not reach them. */
+    .pts{margin:12px 0 0;border-top:1px solid var(--line);font-size:.875rem;line-height:1.4;color:var(--muted);max-width:22rem}
+    .pts span{display:block;padding:8px 0 8px 16px;border-bottom:1px solid var(--line);position:relative}
+    .pts span::before{content:"";position:absolute;left:0;top:.95em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
+    .flow .pts{max-width:17rem}
+    @media (max-width:859px){.flow .pts{max-width:none}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
