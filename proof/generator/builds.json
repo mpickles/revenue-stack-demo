@@ -363,21 +363,21 @@
       {
         "slug": "data-in",
         "name": "Getting the data in",
-        "line": "Data from every tool, loaded on a schedule",
+        "line": "Every client's data in one place, every morning",
         "tools": "BigQuery",
         "file": "platform-data-in.html"
       },
       {
         "slug": "clean",
         "name": "Cleaning and testing it",
-        "line": "Tests that stop a bad number reaching anyone",
+        "line": "Numbers safe to put in front of a client",
         "tools": "dbt",
         "file": "platform-clean.html"
       },
       {
         "slug": "web-app",
         "name": "The web app",
-        "line": "Each person sees only their own clients",
+        "line": "One app the whole team works in",
         "tools": "Postgres, Cloud Run",
         "file": "platform-web-app.html",
         "screen": "02-clients-owner",
@@ -386,7 +386,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "Reports that check their own numbers",
+        "line": "Monthly reports drafted before the team starts",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",
@@ -404,7 +404,7 @@
       {
         "slug": "spend",
         "name": "Search terms and budgets",
-        "line": "Nothing is spent without a person's yes",
+        "line": "Faster reviews, budgets that cannot overspend",
         "tools": "Google Ads",
         "file": "platform-spend.html",
         "screen": "06-client-pacing-edit-over-parent",
