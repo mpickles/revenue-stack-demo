@@ -1741,7 +1741,8 @@
     @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
 
     /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
-    @media (max-width:700px){.amap-w,.map-hint{display:none}}
+    /* The map needs 900px to be readable. Below that the six tiles under it say the same thing, so it is hidden, not scrolled sideways. */
+    @media (max-width:1019px){.amap-w,.map-hint{display:none}}
     /* The ownership statement and the three facts sit side by side on a wide screen, so the right half is not empty. */
     .own-row{display:grid;gap:0 64px;align-items:start;margin-top:36px}
     .own-row .own{margin-top:0}
