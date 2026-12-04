@@ -501,15 +501,14 @@ class CommittedPages(unittest.TestCase):
     def test_the_5x_page_keeps_its_numbers_and_tells_the_three_part_story(self):
         page = self.pages["case-software-leads.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        self.assertIn('<div class="nums"><div><b>5x</b><span>more marketing qualified leads</span></div><div><b>73%</b><span>lower cost per qualified lead</span></div><div><b>4x</b><span>higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
+        self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
         self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine. The result is the team's.", body)
         self.assertIn("January low", body, "the diagram shows the January low")
-        # The 5x page and the form story are never tied together, in either direction.
+        # Owner's call, Dec 4: the form swap case study is removed from the site. Nothing links to it.
         self.assertNotIn("case-form-swap.html", body)
-        form = self.pages["case-form-swap.html"]
-        self.assertNotIn("case-software-leads.html", form[form.index("<main"):form.index("</main>")])
+        self.assertNotIn("case-form-swap.html", self.pages)
 
     def test_the_two_new_case_cards_carry_no_figures(self):
         home = self.pages["index.html"]
@@ -577,7 +576,7 @@ class CommittedPages(unittest.TestCase):
             self.assertNotIn("<figcaption", hero, "the picture carries no caption")
             self.assertNotIn("<img", hero)
             self.assertNotRegex(hero, r"\$\d")
-        self.assertIn(".cs-hero svg{display:block;width:100%;height:auto;max-height:min(46svh,19rem)}", self.pages["case-form-swap.html"], "never taller than the screen")
+        self.assertIn(".cs-hero svg{display:block;width:100%;height:auto;max-height:min(46svh,19rem)}", self.pages["case-three-bugs.html"], "never taller than the screen")
 
     def test_each_job_lists_what_i_did_with_an_icon_per_line(self):
         home = self.pages["index.html"]
@@ -838,7 +837,7 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("What is next</h2>", page)
         closing = page[page.index("What I learned</h2>"):page.index("</main>")]
         way_on = closing[closing.index('<nav class="pager"'):]
-        for href in ("index.html#work", "case-form-swap.html", "platform-data-in.html"):
+        for href in ("index.html#work", "case-conversion-stopped.html", "platform-data-in.html"):
             self.assertEqual(way_on.count(f'href="{href}"'), 1, href)
         self.assertIn('id="contact"', page[page.index("</main>"):])
 
@@ -1009,18 +1008,11 @@ class CommittedPages(unittest.TestCase):
                 self.assertEqual(page.count('<script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>'), 1, path)
                 self.assertEqual(len(re.findall(r"unpkg\.com/lenis@", page)), 1, path)
 
-    def test_the_form_swap_story_has_a_demo_a_visitor_can_work(self):
-        page = self.pages["case-form-swap.html"]
-        self.assertEqual(page.count("Try it: fill in the form</h2>"), 1)
-        demo = page[page.index("Try it: fill in the form</h2>"):page.index("How I found it</h2>")]
-        self.assertIn("made up", demo)
-        for part in ('id="fse" type="email"', 'id="fsg"', 'data-k="swap"', 'data-k="fix"', 'id="fst"', 'aria-live="polite"'):
-            self.assertEqual(demo.count(part), 1, part)
-        self.assertIn("Before the swap = 100", demo, "an index, never a raw client number")
-        self.assertIn('document.getElementById("fsb")', page)
-        self.assertLess(page.index("Try it: fill in the form</h2>"), page.index("What I chose, and what I turned down</h2>"))
-        self.assertEqual(page.count('<figure class="linefig" data-reveal>'), 1)
-        self.assertIn("not from client data", page)
+    def test_the_form_swap_case_study_is_gone(self):
+        """Owner's call, Dec 4: the case study and its demo are removed. No page and no link to it anywhere."""
+        for path, page in self.pages.items():
+            self.assertNotIn("case-form-swap.html", page, path)
+        self.assertNotIn("form swap", self.pages["index.html"].lower())
 
     def test_the_animated_diagrams_have_their_controls_and_agree_with_the_pages(self):
         page = self.pages["platform.html"]

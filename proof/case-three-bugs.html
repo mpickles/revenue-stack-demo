@@ -470,6 +470,9 @@
     .case-cards{display:grid;gap:24px;margin-top:36px}
     @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+    /* Five cards: three on the first row, two wider ones on the second, so no slot is left empty. */
+    @media (min-width:1100px){.case-cards:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.case-cards:has(>:nth-child(5):last-child)>*{grid-column:span 2}.case-cards:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}}
+    @media (min-width:600px) and (max-width:1099px){.case-cards:has(>:nth-child(5):last-child)>:last-child{grid-column:1 / -1}}
     .case-card{display:flex;flex-direction:column}
     .case-card .body{flex:1;display:flex;flex-direction:column}
     .case-card .meta{margin-top:auto;padding-top:16px}
@@ -836,25 +839,25 @@
     .whub-cap{font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin:0 0 8px}
     @media (min-width:860px){.whub{grid-template-columns:minmax(0,1fr) 40px minmax(0,1.05fr) 40px minmax(0,1.15fr);gap:0 14px}.whub-arrow::before{content:"\2192"}}
     /* What I did: short story cards. One icon, one title, what I did and why. Cards in a row are the same height. */
-    .did{display:grid;gap:16px;margin-top:28px}
-    @media (min-width:600px){.did{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:900px){.did{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    .did article{border:1px solid var(--line);border-radius:12px;padding:20px 20px 22px;background:var(--bg)}
-    .did h3{margin:0;font-size:1.125rem;font-weight:500;letter-spacing:-.02em;line-height:1.25}
-    .did p{margin:10px 0 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+    .cards{display:grid;gap:16px;margin-top:28px}
+    @media (min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .cards article{border:1px solid var(--line);border-radius:12px;padding:20px 20px 22px;background:var(--bg)}
+    .cards h3{margin:0;font-size:1.125rem;font-weight:500;letter-spacing:-.02em;line-height:1.25}
+    .cards p{margin:10px 0 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
     /* A week as a row of steps with arrows. Stacks on a phone. */
     .wk{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
     .wk li{position:relative;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);font-weight:500;line-height:1.3;align-items:center}
     @media (min-width:900px){.wk{grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0 30px}.wk.many{gap:0 24px}.wk.many li{padding:12px;font-size:.875rem;flex-direction:column;align-items:flex-start;gap:8px}.wk.many li:not(:last-child)::after{right:-20px}.wk li:not(:last-child)::after{content:"\2192";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.125rem}}
     .wk-loop{margin:14px 0 0;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-    .did small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:10px}
-    .did ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
-    .did li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.4}
-    .did li:last-child{border-bottom:0;padding-bottom:0}
-    .did.two{grid-template-columns:1fr}
-    @media (min-width:700px){.did.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cards small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:10px}
+    .cards ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+    .cards li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.4}
+    .cards li:last-child{border-bottom:0;padding-bottom:0}
+    .cards.two{grid-template-columns:1fr}
+    @media (min-width:700px){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
     /* Small drawn picture at the top of a card. Drawn, never a screenshot of a client account. */
-    .did .pic{display:block;width:calc(100% + 40px);height:auto;margin:-20px -20px 16px;background:var(--panel);border-bottom:1px solid var(--line);border-radius:11px 11px 0 0}
+    .cards .pic{display:block;width:calc(100% + 40px);height:auto;margin:-20px -20px 16px;background:var(--panel);border-bottom:1px solid var(--line);border-radius:11px 11px 0 0}
     .pic .p-b{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
     .pic .p-s{fill:color-mix(in srgb,var(--ink) 20%,transparent)}
     .pic .p-on{fill:var(--accent)}
@@ -868,15 +871,24 @@
     /* Groups inside "What I did": a small label with an icon over each row of cards. */
     .grp-h{margin:30px 0 0;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--accent);align-items:center}
     .grp-h::before{width:18px!important;height:18px!important;margin-top:0!important}
-    .grp-h + .did{margin-top:12px}
+    .grp-h + .cards{margin-top:12px}
     /* Cards and steps rise in, one after another, the first time they come on screen. Off with scripts off or reduced motion. */
-    .did.armed article,.wk.armed li{opacity:0;transform:translateY(14px)}
-    .did.seen article,.wk.seen li{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
-    .did.seen article:nth-child(2),.wk.seen li:nth-child(2){transition-delay:.1s}
-    .did.seen article:nth-child(3),.wk.seen li:nth-child(3){transition-delay:.2s}
+    .cards.armed article,.wk.armed li{opacity:0;transform:translateY(14px)}
+    .cards.seen article,.wk.seen li{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+    .cards.seen article:nth-child(2),.wk.seen li:nth-child(2){transition-delay:.1s}
+    .cards.seen article:nth-child(3),.wk.seen li:nth-child(3){transition-delay:.2s}
     .wk.seen li:nth-child(4){transition-delay:.3s}.wk.seen li:nth-child(5){transition-delay:.4s}.wk.seen li:nth-child(6){transition-delay:.5s}.wk.seen li:nth-child(7){transition-delay:.6s}
-    .did.armed .pic :is(.p-on,.p-hot){opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:center}
-    .did.seen .pic :is(.p-on,.p-hot){opacity:1;transform:none;transition:opacity .4s var(--ease) .5s,transform .5s var(--ease) .5s}
+    .cards.armed .pic :is(.p-on,.p-hot){opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:center}
+    .cards.seen .pic :is(.p-on,.p-hot){opacity:1;transform:none;transition:opacity .4s var(--ease) .5s,transform .5s var(--ease) .5s}
+    [data-ic="warn"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E")}
+    .shows.learn dt b[data-ic]{display:flex}
+    /* Short points under a step, so a long step reads as a list. Spans, not list items, so step styles do not reach them. */
+    .pts{margin:12px 0 0;border-top:1px solid var(--line);font-size:.875rem;line-height:1.4;color:var(--muted);max-width:22rem}
+    .pts span{display:block;padding:8px 0 8px 16px;border-bottom:1px solid var(--line);position:relative}
+    .pts span::before{content:"";position:absolute;left:0;top:.95em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
+    .flow .pts{max-width:17rem}
+    @media (max-width:859px){.flow .pts{max-width:none}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1740,7 +1752,7 @@
     <p class="cs-key">1. Phone number not swapped. 2. Form sent to the wrong page ID. 3. Consent stuck on denied.</p>
     <dl class="tldr"><div><dt>Problem</dt><dd>A landing page test had two versions. On version B the form, the tracked phone number and call tracking were all broken.</dd></div><div><dt>What I did</dt><dd>I found three separate causes and fixed the two that were ours to fix. The third is a privacy decision, so I put it to the client with a setup ready to switch on.</dd></div><div><dt>Result</dt><dd>The form bug would have rejected every submission. It was fixed before version B received a single visitor. Version B has since become the only version running.</dd></div></dl>
     <p class="own">I found all three causes and made the fixes. The privacy decision is the client’s.</p>
-    <div class="nums"><div><b>3</b><span>separate causes on one page</span></div><div><b>0</b><span>visitors to version B before the fix</span></div><div><b>1</b><span>live test lead to confirm the form</span></div></div>
+    <div class="nums"><div><b>3</b><span data-ic="warn">separate causes on one page</span></div><div><b>0</b><span data-ic="people">visitors to version B before the fix</span></div><div><b>1</b><span data-ic="shield">live test lead to confirm the form</span></div></div>
 
     <div class="cs-block"><h2 class="cs-h">The three causes</h2><div class="how-w"><p class="how-l">One page, three problems</p><ol class="flow n3"><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="21" cy="21" r="10"/><path class="i-k" d="M29 29l8 8"/><path class="i-l" d="M16 21h10"/></svg><b>The phone number</b><p>The phone swap only recognised standard phone links, and version B used another format, so the tracked number never appeared. Fixed and published.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><b>The form</b><p>Version B’s form pointed at the wrong page ID, so every submission would have been rejected. Corrected and confirmed with a live test lead.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-on" cx="24" cy="17" r="6"/><path class="i-l" d="M12 38c0-7 5-11 12-11s12 4 12 11"/></svg><b>Consent</b><p>Consent defaulted to denied, with no way to grant it on the landing pages, so call tracking could not run. A US consent setup is built and tested, and the decision is with the client.</p></li></ol></div></div>
 
@@ -1750,8 +1762,8 @@
     </div></div>
 
     <div class="cs-block"><h2 class="cs-h">What went wrong, and what I do now</h2><dl class="shows learn">
-      <div><dt><b>Version B was built without an end-to-end test.</b>Each part looked right on its own.</dt><dd><i>Next time</i>Every version of a test page gets a test lead, a call to the tracked number and a consent check before it gets traffic.</dd></div>
-      <div><dt><b>Call tracking is still off.</b>It waits on the consent decision.</dt><dd><i>So</i>This page makes no claim about calls until it runs.</dd></div>
+      <div><dt><b data-ic="warn">Version B was built without an end-to-end test.</b>Each part looked right on its own.</dt><dd><i>Next time</i>Every version of a test page gets a test lead, a call to the tracked number and a consent check before it gets traffic.</dd></div>
+      <div><dt><b data-ic="warn">Call tracking is still off.</b>It waits on the consent decision.</dt><dd><i>So</i>This page makes no claim about calls until it runs.</dd></div>
     </dl></div>
   </div></main>
 

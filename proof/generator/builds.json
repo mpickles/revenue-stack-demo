@@ -303,13 +303,6 @@
   "description": "Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.",
   "cases": [
     {
-      "file": "case-form-swap.html",
-      "kind": "Diagnosis",
-      "card": "A form swap cut paid leads in half. Finding the cause.",
-      "title": "A form swap cut paid leads in half",
-      "description": "A form swap cut a client's paid leads by about 60% overnight. Every tag fired. How I found the one cause by testing the form myself."
-    },
-    {
       "file": "case-eventmobi.html",
       "kind": "Paid search",
       "card": "EventMobi: paid search revenue up 80% in a year.",
