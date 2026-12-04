@@ -305,6 +305,6 @@ and a lead with no fleet size, none of which should enroll twice or at all.
 - The lifecycle workflow was built with HubSpot's AI builder. Workflows made there cannot be enrolled by hand, so contacts that already had a stage were not backfilled.
 - The sync signs in to Salesforce as the admin user, not a dedicated integration user.
 - The sync is not instant. A change in Salesforce can take minutes to reach HubSpot, so a gate can read a stale value. The real waits are days, so this only matters in a test.
-- A reply to the day 90 email lands in an inbox. Nothing reads it.
+- Replies go to the sender's own inbox (the reply-to is the owner's address), not into HubSpot, so a reply does not stop the nurture. Production design, not built here: the reply-to is a HubSpot team inbox, a reply is logged on the contact and sets Nurture Status to Exited: replied (added to the "Do not nurture" segment, which stops active runs), and a task goes to the owner. Tried Dec 3: the team inbox "Nurture replies" exists, but a test account cannot verify its address as a reply-to (the verification email is never delivered), and forwarding a personal Gmail into it was not worth it for a demo whose only possible replier is the owner.
 - Not checked in Outlook or on a phone's mail app. Checked in Chrome and in Gmail on the web.
 - Workflow export depends on HubSpot's workflows API, which can hide or refuse workflows that set properties. Both of these do. If the export cannot reach one, the JSON for it is missing and the screenshots stay the record.
