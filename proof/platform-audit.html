@@ -776,7 +776,7 @@
       .figure .dia{max-height:72svh;width:auto;max-width:min(100%,780px)}
       .frame img{max-height:72svh;width:auto;max-width:100%;margin:0 auto}
       .frame:has(img){width:fit-content;max-width:100%}
-      .shots img,.rshot img,.cs-hero svg{max-height:72svh}
+      .cs-hero svg{max-height:72svh}
     }
 
     /* Platform page, wide screens: the title and the app screenshot sit side by side, so the screenshot is shown whole,
@@ -1499,7 +1499,8 @@
 
     /* A screenshot never stands taller than the screen. Press it to see it large. */
     /* The frame is narrowed until a 16 by 10 screenshot fits, so the space is held before the picture loads. */
-    .rshot-frame{max-width:min(58rem,calc(min(68svh,42rem,100svh - 290px)*1.6))}
+    /* An app screenshot is as wide as the screen height allows while still fitting on one screen with its caption. */
+    .rshot-frame{max-width:min(58rem,calc(min(78svh,42rem)*1.6))}
     .rshot-pane,figure.rshot-frame{position:relative}
     .zoomable{cursor:zoom-in}
     .zoom-open{position:absolute;top:10px;right:10px;z-index:2;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px);color:var(--ink);padding:6px 12px 7px;font-size:.8125rem}

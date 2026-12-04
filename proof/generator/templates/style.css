@@ -741,7 +741,7 @@ div.hw.note a:hover{color:var(--accent)}
   .figure .dia{max-height:72svh;width:auto;max-width:min(100%,780px)}
   .frame img{max-height:72svh;width:auto;max-width:100%;margin:0 auto}
   .frame:has(img){width:fit-content;max-width:100%}
-  .shots img,.rshot img,.cs-hero svg{max-height:72svh}
+  .cs-hero svg{max-height:72svh}
 }
 
 /* Platform page, wide screens: the title and the app screenshot sit side by side, so the screenshot is shown whole,
