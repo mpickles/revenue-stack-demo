@@ -812,7 +812,7 @@
       <p class="status is-live">Live</p>
     </header>
     <p class="eyebrow">Case study. Made-up company, real site, real Tag Manager and GA4.</p>
-    <p class="lede">The site remembers which ad a visitor clicked only after they agree, then carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
+    <p class="lede">The site remembers which ad a visitor clicked only after they agree. Then it carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
     <dl class="tiles">
       <div><dt>0</dt><dd>cookies set and click IDs stored when a visitor rejects</dd></div>
       <div><dt>1</dt><dd>conversion event per form fill, counted once in GA4</dd></div>
@@ -858,7 +858,7 @@
     </div>
     <div class="prose">
       <h2>What it is</h2>
-      <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking, and still tell the business which ad produced a lead when the visitor says yes. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
+      <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking. When the visitor says yes, tell the business which ad produced the lead. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
 
       <h2>Nothing is stored until the visitor says yes</h2>
       <p>Every consent signal starts as denied, before any tag loads. The click ID from the ad waits in memory. It is written to a cookie only after Accept, and removed if the visitor changes their mind.</p>
@@ -871,10 +871,10 @@
       <p>A rejection never blocks the lead. The person still asked for a demo. They are just not followed.</p>
 
       <h2>The click rides the form into the CRM</h2>
-      <p>The form has hidden fields for the click ID and the campaign values. They are filled at the moment of sending, not when the page loads, because a visitor can change their consent while the form is open. A second form fill from the same person updates their record, and an empty value never wipes a click ID that is already stored.</p>
+      <p>The form has hidden fields for the click ID and the campaign values. The form fills them at the moment of sending, not when the page loads. A visitor can change their consent while the form is open. A second form fill from the same person updates their record. An empty value never wipes a stored click ID.</p>
 
       <h2>One event, counted once</h2>
-      <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own, which would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
+      <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own. That would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
 
       <h2>Why it is built this way</h2>
       <div class="tw"><table>
