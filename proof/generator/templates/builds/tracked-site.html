@@ -1,10 +1,15 @@
     <p class="eyebrow">Case study. Made-up company, real site, real Tag Manager and GA4.</p>
-    <p class="lede">The site remembers which ad a visitor clicked only after they agree. Then it carries that click through the form into the CRM. I ran it both ways in a real browser, accept and reject, and checked what landed.</p>
+    <p class="lede">The site remembers which ad a visitor clicked only after they agree.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>Ad platforms need the click ID to credit a lead. The site must not store it before the visitor agrees.</dd></div>
+      <div><dt>What I built</dt><dd>A consent banner, Tag Manager and GA4 on a real site. The form carries the click ID and the UTM values into the CRM.</dd></div>
+      <div><dt>Result</dt><dd>2 of 2 live runs landed as designed. A reject stored 0 cookies and 0 click IDs. An accept sent 1 conversion event to GA4.</dd></div>
+    </dl>
     <dl class="tiles">
-      <div><dt>0</dt><dd>cookies set and click IDs stored when a visitor rejects</dd></div>
-      <div><dt>1</dt><dd>conversion event per form fill, counted once in GA4</dd></div>
-      <div><dt>2 of 2</dt><dd>live runs landed as designed: accept and reject</dd></div>
-      <div><dt>150+</dt><dd>automated tests run on every change, the reject path included</dd></div>
+      <div><dt>0</dt><dd data-ic="shield">cookies set and click IDs stored when a visitor rejects</dd></div>
+      <div><dt>1</dt><dd data-ic="target">conversion event per form fill, counted once in GA4</dd></div>
+      <div><dt>2 of 2</dt><dd data-ic="flask">live runs landed as designed: accept and reject</dd></div>
+      <div><dt>150+</dt><dd data-ic="tasks">automated tests run on every change, the reject path included</dd></div>
     </dl>
 {{scene}}
     <div class="prose">
