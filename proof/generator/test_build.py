@@ -501,7 +501,7 @@ class CommittedPages(unittest.TestCase):
     def test_the_5x_page_keeps_its_numbers_and_tells_the_three_part_story(self):
         page = self.pages["case-software-leads.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        self.assertIn('<div class="nums"><div><b>5x</b><span>more marketing qualified leads</span></div><div><b>73%</b><span>lower cost per qualified lead</span></div><div><b>4x</b><span>higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
+        self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
         self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine. The result is the team's.", body)

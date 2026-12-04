@@ -877,6 +877,8 @@
     .wk.seen li:nth-child(4){transition-delay:.3s}.wk.seen li:nth-child(5){transition-delay:.4s}.wk.seen li:nth-child(6){transition-delay:.5s}.wk.seen li:nth-child(7){transition-delay:.6s}
     .did.armed .pic :is(.p-on,.p-hot){opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:center}
     .did.seen .pic :is(.p-on,.p-hot){opacity:1;transform:none;transition:opacity .4s var(--ease) .5s,transform .5s var(--ease) .5s}
+    [data-ic="warn"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E")}
+    .shows.learn dt b[data-ic]{display:flex}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1740,7 +1742,7 @@
     <p class="cs-key">Bars: conversions a day. Line: ad clicks, level throughout. Dashed box: the 9 days with none recorded, from the goal cleanup to the rebuild.</p>
     <dl class="tldr"><div><dt>Problem</dt><dd>After a cleanup of conversion goals, a client’s pricing calculator conversion fell to zero. The account’s bidding learns from conversion value.</dd></div><div><dt>What I did</dt><dd>I traced it through the network requests and Tag Manager’s preview to one setting in our own setup. I rebuilt the tags, and repaired two other things the cleanup had broken.</dd></div><div><dt>Result</dt><dd>About 50 conversions a week went to none for 9 days while ad clicks held level. After the rebuild they came back.</dd></div></dl>
     <p class="own">I ran the tracking on this account. I found the cause, rebuilt the setup and checked it. The broken setting was ours, not the client’s.</p>
-    <div class="nums"><div><b>about 50</b><span>conversions a week before the drop</span></div><div><b>9</b><span>days with none recorded</span></div><div><b>7%</b><span>more ad clicks that week than average. Demand was there</span></div></div>
+    <div class="nums"><div><b>about 50</b><span data-ic="bars">conversions a week before the drop</span></div><div><b>9</b><span data-ic="clock">days with none recorded</span></div><div><b>7%</b><span data-ic="search">more ad clicks that week than average. Demand was there</span></div></div>
 
     <div class="cs-block"><h2 class="cs-h">How I found it</h2><div class="how-w"><p class="how-l">In this order</p><ol class="flow n4"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="10" y="26" width="7" height="12" rx="1.5"/><rect class="i-b" x="20.5" y="19" width="7" height="19" rx="1.5"/><rect class="i-on" x="31" y="11" width="7" height="27" rx="1.5"/></svg><b>Check demand</b><p>Ad clicks held level that week, so a zero meant the tracking had stopped, not the buyers.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="21" cy="21" r="10"/><path class="i-k" d="M29 29l8 8"/><path class="i-l" d="M16 21h10"/></svg><b>Read the requests</b><p>In the browser’s network requests, the calculator conversion was never sent at all.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><b>Open the preview</b><p>Tag Manager’s preview showed the cause. The conversion had to wait for the tag that collects user details for enhanced conversions.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M24 15v9l6 4"/></svg><b>Find why</b><p>A calculator click has no email. The user-details tag never finished, so the conversion waiting on it never fired.</p></li></ol></div>
       <p class="sub" style="margin-top:32px">The fix: the user-details tag now fires on the same triggers as the form and sale tags. It has higher priority and no waiting chain, and it is off the calculators. While I was in there I found two more problems. A fix had sat unpublished for four days. And the cleanup had deleted a bidding goal by mistake. I published the one and rebuilt the other.</p></div>
@@ -1752,9 +1754,9 @@
     </div></div>
 
     <div class="cs-block"><h2 class="cs-h">What went wrong, and what I do now</h2><dl class="shows learn">
-      <div><dt><b>The broken setting was ours.</b>It came in with the cleanup of conversion goals.</dt><dd><i>Next time</i>After any change to conversion goals, I watch every conversion fire once in preview before calling the change done.</dd></div>
-      <div><dt><b>A fix sat unpublished for four days.</b>It was written and never pushed live.</dt><dd><i>Next time</i>A change is not done until it is published and seen firing.</dd></div>
-      <div><dt><b>A bidding goal was deleted by mistake.</b>The cleanup removed one the bidding still used.</dt><dd><i>Fix</i>Rebuilt. Before removing a goal I now list what it feeds.</dd></div>
+      <div><dt><b data-ic="warn">The broken setting was ours.</b>It came in with the cleanup of conversion goals.</dt><dd><i>Next time</i>After any change to conversion goals, I watch every conversion fire once in preview before calling the change done.</dd></div>
+      <div><dt><b data-ic="warn">A fix sat unpublished for four days.</b>It was written and never pushed live.</dt><dd><i>Next time</i>A change is not done until it is published and seen firing.</dd></div>
+      <div><dt><b data-ic="warn">A bidding goal was deleted by mistake.</b>The cleanup removed one the bidding still used.</dt><dd><i>Fix</i>Rebuilt. Before removing a goal I now list what it feeds.</dd></div>
     </dl></div>
   </div></main>
 
