@@ -386,7 +386,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "A deck for every client, under 30 minutes each",
+        "line": "Report decks for every client, in under an hour",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",

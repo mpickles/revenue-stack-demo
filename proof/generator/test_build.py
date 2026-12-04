@@ -249,7 +249,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_every_roadwren_screenshot_is_on_the_nurture_or_routing_page_small_and_uncaptioned(self):
         # Owner's call, Dec 3: the 16 screenshots in proof/img/roadwren/ go on these two pages, small
-        # enough that a section fits on one screen, full size on a click, with no captions.
+        # enough that a section fits on one screen, larger on a click, with no captions.
         shots = sorted(f.name for f in (build.PROOF / "img" / "roadwren").glob("*.webp"))
         self.assertEqual(len(shots), 16)
         pages = {slug: self.pages[f"builds/{slug}.html"] for slug in ("nurture-sync", "salesforce-routing")}
@@ -260,7 +260,10 @@ class CommittedPages(unittest.TestCase):
             for row in re.findall(r'<div class="shots[^"]*">(.*?)</div>', page, re.S):
                 self.assertNotIn("<figcaption", row, slug)
         css = self.pages["builds/nurture-sync.html"]
-        self.assertIn(".shots a{display:block;height:clamp(150px,30svh,260px)", css, "a row of screenshots is never taller than a third of the screen")
+        # Owner's call, Dec 3 (later): a thumbnail shows the whole picture, never a crop, and the large view leaves the page visible around it.
+        self.assertIn(".shots img{display:block;width:100%;height:auto}", css)
+        self.assertNotIn("object-fit:cover", css[css.index(".shots{"):css.index(".shots{") + 1500])
+        self.assertIn("max-height:calc(100svh - 80px)", css)
         self.assertIn('$$(".frame a, .shots a")', css, "a click opens the picture full size")
 
     def test_the_page_about_how_the_site_was_made_exists_and_is_linked(self):
@@ -415,10 +418,10 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(hero.index("</h1>"), hero.index('<p class="role-line">'))
         self.assertIn("<dt>Learning now</dt>", hero)
         self.assertNotIn('class="stats"', hero)
-        for number in ("15 clients", "9:50 am"):
+        for number in ("15 clients", "under an hour"):
             self.assertNotIn(number, hero, number)
         card = home[home.index('<a class="proj-cover shot" href="platform.html"'):home.index('<a class="proj-cover" href="project.html"')]
-        for number in ("15 clients", "9:50 am"):
+        for number in ("15 clients", "under an hour"):
             self.assertEqual(card.count(number), 1, number)
         # Owner's call, Dec 3: the cost is not the story, so it is not on the card.
         self.assertNotIn("a month", card)
