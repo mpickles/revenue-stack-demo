@@ -513,7 +513,11 @@ class CommittedPages(unittest.TestCase):
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
         self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine.", body)
-        self.assertIn("January low", body, "the diagram shows the January low")
+        # Owner's call, Dec 4: the opening picture is a growth graphic. No month names, no caption, just the bars and "5x".
+        hero = body[body.index('<figure class="cs-hero"'):body.index("</figure>")]
+        self.assertIn('text-anchor="middle">5x</text>', hero)
+        for word in ("Jan", "Aug", "not to scale"):
+            self.assertNotIn(word, hero)
         # Owner's call, Dec 4: the form swap case study is removed from the site. Nothing links to it.
         self.assertNotIn("case-form-swap.html", body)
         self.assertNotIn("case-form-swap.html", self.pages)
