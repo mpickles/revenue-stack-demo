@@ -60,6 +60,7 @@
         <name>CustomPermission</name>
     </types>
     <types>
+        <members>Account_Match_Admin</members>
         <members>Bypass_Lead_Automation</members>
         <members>Lead_Manager</members>
         <members>Roadwren_Integration</members>
