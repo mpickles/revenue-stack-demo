@@ -303,6 +303,15 @@
   "description": "Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.",
   "cases": [
     {
+      "file": "case-revver.html",
+      "kind": "Paid search",
+      "card": "Revver: more qualified leads at a lower cost each.",
+      "title": "Revver: 5x the qualified leads at 73% lower cost",
+      "description": "Paid search for Revver: making it measurable, the worst month, then rebuilding the ads and landing pages.",
+      "client": "Revver",
+      "pending": true
+    },
+    {
       "file": "case-eventmobi.html",
       "kind": "Paid search",
       "card": "EventMobi: paid search revenue up 80% in a year.",
@@ -319,13 +328,6 @@
       "description": "My part in an SEO program Upgrow has published: keyword research, briefs, writing, building the pages and conversion testing.",
       "client": "Huddle Men's Health",
       "published": "https://www.upgrow.io/case-study/huddle-mens-health-seo/"
-    },
-    {
-      "file": "case-software-leads.html",
-      "kind": "Paid search",
-      "card": "A software client: more qualified leads at a lower cost each.",
-      "title": "A software client: 5x the qualified leads at 73% lower cost",
-      "description": "Paid search for a software client: making it measurable, the worst month, then rebuilding the ads and landing pages."
     },
     {
       "file": "case-conversion-stopped.html",
