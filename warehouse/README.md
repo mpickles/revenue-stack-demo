@@ -1,6 +1,6 @@
 # Funnel in SQL, and a reporting agent that cannot misquote
 
-Status: planned. Nothing in this folder is built yet. This page says what it will do and how it will be graded.
+Status: planned. Nothing in this folder is built yet. The plan below is replaced by [docs/spec-warehouse.md](../docs/spec-warehouse.md): BigQuery and dbt, SQL written by hand, and no reporting agent.
 
 Roadwren's leads, opportunities and ad spend modeled in SQL, plus a weekly summary written by Claude where code checks every number before anything is published. It is for a marketing lead who needs to trust a report they did not write.
 
