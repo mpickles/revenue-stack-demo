@@ -743,3 +743,13 @@ div.hw.note a:hover{color:var(--accent)}
   .frame:has(img){width:fit-content;max-width:100%}
   .shots img,.rshot img,.cs-hero svg{max-height:72svh}
 }
+
+/* Platform page, wide screens: the title and the app screenshot sit side by side, so the screenshot is shown whole,
+   the row fills the width, and both are on the first screen at any screen height. Stacked below 900px. */
+@media (min-width:900px){
+  .hero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(32px,6svh,64px)}
+  .hero-split .writeup-head{order:1}
+  .hero-split .page-cover:has(.shot-frame){order:2;margin:0;max-width:none;box-shadow:var(--lift)}
+  .hero-split .page-cover .shot-frame img{aspect-ratio:auto;object-fit:contain}
+  .hero-split .writeup-head h1{font-size:clamp(2rem,.9rem + 2.5vw,3.25rem);text-wrap:balance}
+}
