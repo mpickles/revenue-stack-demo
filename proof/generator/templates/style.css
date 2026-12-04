@@ -830,4 +830,16 @@ div.hw.note a:hover{color:var(--accent)}
 .nums span[data-ic]{display:flex;align-items:center;gap:8px}
 .nums span[data-ic]::before{width:18px;height:18px}
 .nums span[data-ic]::before{margin-top:0}
+/* Groups inside "What I did": a small label with an icon over each row of cards. */
+.grp-h{margin:30px 0 0;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--accent);align-items:center}
+.grp-h::before{width:18px!important;height:18px!important;margin-top:0!important}
+.grp-h + .did{margin-top:12px}
+/* Cards and steps rise in, one after another, the first time they come on screen. Off with scripts off or reduced motion. */
+.did.armed article,.wk.armed li{opacity:0;transform:translateY(14px)}
+.did.seen article,.wk.seen li{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.did.seen article:nth-child(2),.wk.seen li:nth-child(2){transition-delay:.1s}
+.did.seen article:nth-child(3),.wk.seen li:nth-child(3){transition-delay:.2s}
+.wk.seen li:nth-child(4){transition-delay:.3s}.wk.seen li:nth-child(5){transition-delay:.4s}.wk.seen li:nth-child(6){transition-delay:.5s}.wk.seen li:nth-child(7){transition-delay:.6s}
+.did.armed .pic :is(.p-on,.p-hot){opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:center}
+.did.seen .pic :is(.p-on,.p-hot){opacity:1;transform:none;transition:opacity .4s var(--ease) .5s,transform .5s var(--ease) .5s}
 
