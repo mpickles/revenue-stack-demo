@@ -417,6 +417,28 @@ class CommittedPages(unittest.TestCase):
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         self.assertEqual(hero.count('<a class="see" href="platform.html">See the platform</a>'), 1)
 
+    def test_every_page_has_the_search_basics(self):
+        """One title, one description that fits a search result, one h1, and one canonical address."""
+        site = self.config["site"].rstrip("/")
+        titles = set()
+        for path, page in self.pages.items():
+            head = page[: page.index("</head>")]
+            title = re.search(r"<title>(.*?)</title>", head, re.S).group(1)
+            self.assertTrue(20 <= len(html.unescape(title)) <= 90, f"{path}: title is {len(title)} long")
+            titles.add(title)
+            self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1, path)
+            line = head[head.index('<meta name="description" content="') + 34:]
+            line = html.unescape(line[: line.index('"')])
+            self.assertTrue(50 <= len(line) <= 160, f"{path}: description is {len(line)} long")
+            if path == "404.html":
+                continue
+            url = site + "/" + ("" if path == "index.html" else path)
+            self.assertEqual(head.count(f'<link rel="canonical" href="{url}">'), 1, path)
+            for img in re.findall(r"<img [^>]*>", page):
+                self.assertRegex(img, r'alt="[^"]+', f"{path}: an image has no description")
+        self.assertEqual(len(titles), len(self.pages), "every page has its own title")
+        self.assertIn('"@type": "Person"', self.pages["index.html"])
+
     def test_every_page_has_a_link_preview_and_a_tab_icon(self):
         self.assertTrue((build.PROOF / "favicon.svg").is_file())
         self.assertTrue((build.PROOF / "img" / "og.png").is_file())
@@ -478,7 +500,8 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f'href="{case["file"]}"', home)
             if case.get("published") or case.get("pending"):
                 continue  # a client my employer has named in public, or is about to: see the tests below
-            self.assertIn("Client not named", page)
+            # Owner's call, Dec 4: the page does not volunteer that the client is unnamed. It simply names nobody.
+            self.assertNotIn("not named", page.lower())
             for label in ("<dt>Problem</dt>", "<dt>What I did</dt>", "<dt>Result</dt>"):
                 self.assertEqual(page.count(label), 1, f'{case["file"]} {label}')
             self.assertLess(page.index('<nav class="crumb"'), page.index("<h1"))
@@ -511,8 +534,12 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
-        self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine. The result is the team's.", body)
-        self.assertIn("January low", body, "the diagram shows the January low")
+        self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine.", body)
+        # Owner's call, Dec 4: the opening picture is a growth graphic. No month names, no caption, just the bars and "5x".
+        hero = body[body.index('<figure class="cs-hero"'):body.index("</figure>")]
+        self.assertIn('text-anchor="middle">5x</text>', hero)
+        for word in ("Jan", "Aug", "not to scale"):
+            self.assertNotIn(word, hero)
         # Owner's call, Dec 4: the form swap case study is removed from the site. Nothing links to it.
         self.assertNotIn("case-form-swap.html", body)
         self.assertNotIn("case-form-swap.html", self.pages)
@@ -611,7 +638,9 @@ class CommittedPages(unittest.TestCase):
             card = block[block.index(f'<a class="cover-card case-card" href="{case["file"]}"'):]
             card = card[:card.index("</a>")]
             self.assertEqual(card.count('<span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true">'), 1, "the page's own picture, drawn in as it comes on screen")
-            self.assertIn(f'<span class="meta"><span>{case["kind"]}</span><span>{"Published" if case.get("published") else "Coming soon" if case.get("pending") else "Not named"}</span></span>', card)
+            label = "Published" if case.get("published") else ""
+            self.assertIn(f'<span class="meta"><span>{case["kind"]}</span>{f"<span>{label}</span>" if label else ""}</span>', card)
+            self.assertNotIn("Not named", card)
             self.assertNotIn("<img", card)
         self.assertNotIn('<p class="sub">', block, "no subheading: the cards speak for themselves")
         self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr))", home, "three across on a wide screen: six cards make two full rows")
@@ -985,8 +1014,9 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(69 + 61 + 73 + 9 + 3, 215)
         loads = self.pages["platform-data-in.html"]
         loads = loads[loads.index("What loads today</h2>"):loads.index("What I chose, and what I turned down</h2>")]
-        self.assertEqual(loads.count("<dt>"), 6)
-        self.assertEqual(loads.count("Built and paused") + loads.count("built and paused"), 2, "what is switched off is said")
+        self.assertEqual(loads.count("<dt>"), 5)
+        # Owner's call, Dec 4: the page lists what loads and stops there. It does not list what is switched off.
+        self.assertNotIn("paused", loads.lower())
         app = self.pages["platform-web-app.html"]
         door = app[app.index("comes in by the same door</h2>"):app.index("It also tracks its own use</h2>")]
         self.assertIn("<dt>58 tools</dt><dd>37 read, 20 write and 1 starts a run.</dd>", door)

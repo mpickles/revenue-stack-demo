@@ -105,10 +105,12 @@ def case_cards_html(cases):
         svg = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true"', svg, count=1)
         if case.get("card_figures") is False:  # the card shows the picture's shape, never its numbers
             svg = re.sub(r"<text[^>]*>[^<]*\d[^<]*</text>", "", svg)
-        note = "Published" if case.get("published") else "Coming soon" if case.get("pending") else "Not named"
+        # An unnamed client gets no label: the card does not volunteer that a name is missing.
+        note = "Published" if case.get("published") else ""
+        note = f"<span>{note}</span>" if note else ""
         out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb" data-reveal>{svg}</span>'
                    f'<span class="body"><b>{html.escape(case["card"], quote=False)}</b>'
-                   f'<span class="meta"><span>{html.escape(case["kind"])}</span><span>{note}</span></span></span></a>')
+                   f'<span class="meta"><span>{html.escape(case["kind"])}</span>{note}</span></span></a>')
     out.append("</div>")
     return "\n".join(out)
 
@@ -350,9 +352,9 @@ def with_preview(path, text, config):
     elif path == "platform.html":
         line = config["platform"]["description"]
     elif path == "project.html":
-        line = config["project"]["sentence"].split(". ")[0].rstrip(".") + "."  # the first sentence fits a preview
+        line = " ".join(config["project"]["tldr"][1].split(". ")[:2]).rstrip(".") + "."  # what was built, short enough for a search result
     elif path in builds:
-        line = builds[path].get("card_title") or builds[path]["tile"]
+        line = (builds[path].get("card_title") or builds[path]["tile"]).rstrip(".") + ". Part of a GTM system I built end to end, from ad click to nurtured lead."
     elif path == "colophon.html":
         line = "How this site was made: the type, the colour, the drawings and the build."
     elif path in {c["file"]: c for c in config.get("cases", [])}:
@@ -373,6 +375,14 @@ def with_preview(path, text, config):
         '  <meta name="twitter:card" content="summary_large_image">',
         '  <link rel="icon" href="/favicon.svg" type="image/svg+xml">',
     ])
+    if path != "404.html":  # one address per page, so search engines do not split a page across two
+        tags += f'\n  <link rel="canonical" href="{e(url)}">'
+    if path == "index.html":  # who this site is about, in the form search engines read
+        person = {"@context": "https://schema.org", "@type": "Person", "name": "Max Pickard", "jobTitle": "Marketing Operations Specialist",
+                  "url": site + "/", "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL"},
+                  "sameAs": ["https://www.linkedin.com/in/maxwellapickard/"],
+                  "knowsAbout": ["Marketing operations", "GTM engineering", "AI workflows", "Conversion tracking", "Paid search", "BigQuery", "Salesforce", "HubSpot"]}
+        tags += '\n  <script type="application/ld+json">' + json.dumps(person) + "</script>"
     head, sep, rest = text.partition("</title>\n")
     assert sep, path
     return head + sep + tags + "\n" + rest
