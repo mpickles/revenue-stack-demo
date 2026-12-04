@@ -415,11 +415,13 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(hero.index("</h1>"), hero.index('<p class="role-line">'))
         self.assertIn("<dt>Learning now</dt>", hero)
         self.assertNotIn('class="stats"', hero)
-        for number in ("15 clients", "9:50 am", "$0 a month"):
+        for number in ("15 clients", "9:50 am"):
             self.assertNotIn(number, hero, number)
         card = home[home.index('<a class="proj-cover shot" href="platform.html"'):home.index('<a class="proj-cover" href="project.html"')]
-        for number in ("15 clients", "9:50 am", "$0 a month"):
+        for number in ("15 clients", "9:50 am"):
             self.assertEqual(card.count(number), 1, number)
+        # Owner's call, Dec 3: the cost is not the story, so it is not on the card.
+        self.assertNotIn("a month", card)
 
     def test_the_platform_card_and_its_page_banner_are_the_same_real_screen(self):
         home = self.pages["index.html"]
