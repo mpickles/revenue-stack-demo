@@ -401,7 +401,14 @@ Deploy, from `crm/salesforce`:
 sf project deploy start -o roadwren-dev -d force-app/main/default/objects/Account/fields/Website_Domain__c.field-meta.xml -d force-app/main/default/objects/Lead/fields/Matched_Account__c.field-meta.xml -d force-app/main/default/objects/Lead/fields/Account_Match__c.field-meta.xml -d force-app/main/default/permissionsets/Lead_Manager.permissionset-meta.xml -d force-app/main/default/flows/Lead_After_Save_Account_Match.flow-meta.xml
 ```
 
-Then by hand, the same lesson as the Flow Error fields: Visible and Read-Only on the three new fields for the System Administrator profile, and Account Match and Matched Account on the Lead page layout.
+Then give the admin read access to the three fields, the same lesson as the Flow Error fields. It is a permission set in this repo, so no clicking:
+
+```
+sf project deploy start -o roadwren-dev -d force-app/main/default/permissionsets/Account_Match_Admin.permissionset-meta.xml
+sf org assign permset -n Account_Match_Admin -o roadwren-dev
+```
+
+Account Match and Matched Account still go on the Lead page layout by hand if a person should see them on the record.
 
 Live test: `python account_match_test.py` makes four made-up accounts (customer by Type, customer by a won deal, an open deal, a known account), creates the eight leads in `account_match_key.csv`, and grades each one's Account Match, Matched Account, owner and stage. `--delete` removes everything it made. The key covers capitals in the email, a free email, and a subdomain, which is expected not to match.
 
