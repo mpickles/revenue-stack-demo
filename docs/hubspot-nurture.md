@@ -253,6 +253,17 @@ setup, not the workflows:
 Not re-run for these two: the unsubscribe exit passed on Dec 1, and N01's path
 (stay to the sunset) is the one N03 took after its re-entry.
 
+## Late re-entry run, Dec 3, 2026, evening
+
+Same 11 contacts, every wait at 1 minute, the script checking every 10
+seconds, about 15 minutes end to end. Re-entry now through the "Nurture
+re-entry due" segment. Final grade: **11 of 11**, and the separate check
+passed: N11, sent back to Nurture on the day it exited, stayed out (still
+Exited: stage changed, entries 1) for the two-minute hold. Its exit date was
+then set back 100 days, the segment took it in, and it re-entered and ran to
+the sunset with Nurture entries 2. N03 did the same through the segment with
+its date set back before the return. Waits restored to the real ones after.
+
 ## Tracking, as observed
 
 The templates tag every link with `utm_source=hubspot`, `utm_medium=email`,
