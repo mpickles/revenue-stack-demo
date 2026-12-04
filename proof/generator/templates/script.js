@@ -52,7 +52,9 @@
       var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
       shade.className = "lightbox"; shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", "Picture, enlarged. Click or press Escape to close.");
       big.src = link.getAttribute("href"); big.alt = small ? small.alt : "";
-      shade.appendChild(big); document.body.appendChild(shade);
+      if (small && small.naturalHeight > small.naturalWidth * 1.3) big.className = "tall";  // a long page scrolls at a readable width
+      var shut = document.createElement("button"); shut.type = "button"; shut.textContent = "Close";
+      shade.appendChild(big); shade.appendChild(shut); document.body.appendChild(shade); shut.focus();
       function close() { shade.remove(); document.removeEventListener("keydown", onKey); link.focus(); }
       function onKey(e) { if (e.key === "Escape") close(); }
       shade.addEventListener("click", close); document.addEventListener("keydown", onKey);
