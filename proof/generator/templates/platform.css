@@ -836,3 +836,6 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .ba p:nth-of-type(1){color:var(--muted)}
 .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
 @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+
+/* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
+@media (max-width:700px){.amap-w,.map-hint{display:none}}

@@ -729,9 +729,8 @@
     .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:minmax(0,1fr);align-items:start;max-width:52rem}
     @media (min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .shots.n1{grid-template-columns:minmax(0,1fr);max-width:40rem}
-    .shots.n5{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;max-width:none}
-    .shots.n5 a{flex:0 0 min(44vw,11rem);scroll-snap-align:start}
-    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.shots.n5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;max-width:60rem}}
+    .shots.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}}
     .shots a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
     .shots a:hover,.shots a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
     .shots img{display:block;width:100%;height:auto}
@@ -747,6 +746,24 @@
     .covers.rest .cover-card .line{font-size:.8125rem}
     .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
     .covers.rest .cover-card .meta span:last-child{display:none}
+
+    /* Phone: nothing scrolls sideways. A table becomes one block per row, each cell under its column name.
+       A diagram is fitted to its drawing by the script. Code wraps. */
+    @media (max-width:700px){
+      .tw{overflow-x:visible}
+      table.stack{min-width:0;border:0;font-size:.875rem}
+      table.stack tr:first-child:has(th){display:none}
+      table.stack tr{display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+      table.stack td{display:block;border:0;border-bottom:1px solid var(--line);padding:10px 14px}
+      table.stack td:last-child{border-bottom:0}
+      table.stack td::before{content:attr(data-label);display:block;font-size:.6875rem;color:var(--muted);margin-bottom:3px}
+      table.stack td[data-label=""]{background:var(--panel);font-weight:500}
+      table.stack td[data-label=""]::before{display:none}
+      .figure{overflow-x:visible;padding:16px 10px}
+      .figure .dia{min-width:0}
+      .dia-say{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+      pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
   </style>
 </head>
 <body>
@@ -946,6 +963,20 @@
         });
       });
 
+      // Phone: each table cell carries its column name, so the table can stack with no sideways scroll.
+      $$("table").forEach(function (table) {
+        var heads = $$("tr:first-child th", table).map(function (th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        $$("tr", table).forEach(function (row) { $$("td", row).forEach(function (td, i) { td.setAttribute("data-label", heads[i] || ""); }); });
+        table.classList.add("stack");
+      });
+      // Phone: a diagram is cropped to its drawing, so it fills the width and its labels stay readable.
+      if (window.innerWidth <= 700) $$(".figure .dia").forEach(function (svg) {
+        try { var b = svg.getBBox(); if (b.width > 0) svg.setAttribute("viewBox", [b.x - 8, b.y - 8, b.width + 16, b.height + 16].join(" ")); } catch (e) {}
+        // A wide drawing is still too small to read on a phone, so what it shows is also said in words under it.
+        var desc = svg.querySelector("desc");
+        if (desc && svg.viewBox.baseVal.width > 500) { var say = document.createElement("p"); say.className = "dia-say"; say.textContent = desc.textContent; svg.parentNode.appendChild(say); }
+      });
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
         var keep = Number(list.dataset.fold), more = list.children.length - keep;

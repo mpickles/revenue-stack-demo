@@ -148,10 +148,19 @@ class CommittedPages(unittest.TestCase):
         for item in self.config["builds"]:
             self.assertIn(f'href="builds/{item["slug"]}.html"', project)
 
-    def test_no_proof_section_until_a_build_has_a_result(self):
+    def test_nothing_scrolls_sideways_on_a_phone(self):
+        # Owner's call, Dec 3: on a phone a table stacks into rows of label and value, a diagram is fitted to its
+        # drawing, and the screenshots sit in a grid. Nothing has to be dragged sideways to be read.
+        page = self.pages["builds/nurture-sync.html"]
+        self.assertIn("table.stack td::before{content:attr(data-label)", page)
+        self.assertIn('table.classList.add("stack")', page)
+        self.assertIn(".figure .dia{min-width:0}", page)
+        self.assertNotIn("overflow-x:auto;scroll-snap-type", page)
+
+    def test_the_home_page_has_no_one_line_proof_section(self):
         home = self.pages["index.html"]
-        has_result = any(item.get("headline") for item in self.config["builds"])
-        self.assertEqual("Proof, in one line each" in home, has_result)
+        # Owner's call, Dec 3: the section is cut. A build's result is on its own page and its project card.
+        self.assertNotIn("Proof, in one line each", home)
 
     def test_gsap_is_loaded_at_one_pinned_version(self):
         for path, text in self.pages.items():

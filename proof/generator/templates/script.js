@@ -61,6 +61,20 @@
     });
   });
 
+  // Phone: each table cell carries its column name, so the table can stack with no sideways scroll.
+  $$("table").forEach(function (table) {
+    var heads = $$("tr:first-child th", table).map(function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    $$("tr", table).forEach(function (row) { $$("td", row).forEach(function (td, i) { td.setAttribute("data-label", heads[i] || ""); }); });
+    table.classList.add("stack");
+  });
+  // Phone: a diagram is cropped to its drawing, so it fills the width and its labels stay readable.
+  if (window.innerWidth <= 700) $$(".figure .dia").forEach(function (svg) {
+    try { var b = svg.getBBox(); if (b.width > 0) svg.setAttribute("viewBox", [b.x - 8, b.y - 8, b.width + 16, b.height + 16].join(" ")); } catch (e) {}
+    // A wide drawing is still too small to read on a phone, so what it shows is also said in words under it.
+    var desc = svg.querySelector("desc");
+    if (desc && svg.viewBox.baseVal.width > 500) { var say = document.createElement("p"); say.className = "dia-say"; say.textContent = desc.textContent; svg.parentNode.appendChild(say); }
+  });
   // A long list shows its first rows and opens on request. Without this script every row shows.
   $$("[data-fold]").forEach(function (list) {
     var keep = Number(list.dataset.fold), more = list.children.length - keep;
