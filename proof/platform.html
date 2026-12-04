@@ -463,7 +463,7 @@
     .proj-cover.shot small{display:block;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.8125rem}
     .case-cards{display:grid;gap:24px;margin-top:36px}
     @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
     .case-card{display:flex;flex-direction:column}
     .case-card .body{flex:1;display:flex;flex-direction:column}
     .case-card .meta{margin-top:auto;padding-top:16px}
@@ -639,6 +639,10 @@
     .cs-hero .h-lead{fill:none;stroke:var(--coral);stroke-width:1.25;stroke-dasharray:3 4}
     .cs-hero .h-dot{fill:var(--coral)}
     .cs-hero .h-tag2{fill:var(--bg);font:600 9px var(--sans)}
+    /* On a phone the labels inside a drawing are too small to read, so they are hidden and said in a line under it. Never shown in a card. */
+    .cs-key{display:none;margin:-22px 0 30px;font-size:.9375rem;line-height:1.45;color:var(--muted);max-width:40rem}
+    @media (max-width:700px){.cs-hero .h-t{display:none}.cs-key{display:block}}
+    .cs-hero.thumb .h-t{display:none}
     .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
     .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
     .cs-hero.armed .h-btn{transform:translateY(-88px)}
@@ -717,16 +721,19 @@
     .wrap:has(.tiles) .frame{max-width:none}
     .frame a{display:block;background:none}
     .frame a{cursor:zoom-in}
-    .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
-    .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
-    /* screenshot rows: small enough that a section fits on one screen, full size on a click, no captions */
-    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shots.n1{grid-template-columns:minmax(0,1fr)}
-    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
-    .shots a{display:block;height:clamp(150px,30svh,260px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
-    .shots.tall a{height:clamp(220px,40svh,340px)}
+    .lightbox{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:56px 16px 24px;background:rgb(0 0 0/.8);cursor:zoom-out}
+    .lightbox img{display:block;margin:auto;width:auto;height:auto;max-width:min(100%,68rem);max-height:calc(100svh - 80px);border-radius:8px;box-shadow:0 12px 48px rgb(0 0 0/.5)}
+    .lightbox img.tall{max-height:none;max-width:min(100%,40rem)}
+    .lightbox button{position:fixed;top:12px;right:16px;min-height:44px;padding:8px 16px;border:1px solid rgb(255 255 255/.5);border-radius:8px;background:rgb(0 0 0/.6);color:#fff;font-size:.9375rem}
+    /* screenshot rows: the whole picture, never cropped, small enough that a section fits on one screen. A click opens it larger. No captions. */
+    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:minmax(0,1fr);align-items:start;max-width:52rem}
+    @media (min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .shots.n1{grid-template-columns:minmax(0,1fr);max-width:40rem}
+    .shots.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}}
+    .shots a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
     .shots a:hover,.shots a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
-    .shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+    .shots img{display:block;width:100%;height:auto}
     @media (prefers-reduced-motion:reduce){.shots a{transition:none}.shots a:hover{transform:none}}
     /* project page: three parts lead with their result, the other five sit in one smaller row */
     .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
@@ -739,6 +746,24 @@
     .covers.rest .cover-card .line{font-size:.8125rem}
     .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
     .covers.rest .cover-card .meta span:last-child{display:none}
+
+    /* Phone: nothing scrolls sideways. A table becomes one block per row, each cell under its column name.
+       A diagram is fitted to its drawing by the script. Code wraps. */
+    @media (max-width:700px){
+      .tw{overflow-x:visible}
+      table.stack{min-width:0;border:0;font-size:.875rem}
+      table.stack tr:first-child:has(th){display:none}
+      table.stack tr{display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+      table.stack td{display:block;border:0;border-bottom:1px solid var(--line);padding:10px 14px}
+      table.stack td:last-child{border-bottom:0}
+      table.stack td::before{content:attr(data-label);display:block;font-size:.6875rem;color:var(--muted);margin-bottom:3px}
+      table.stack td[data-label=""]{background:var(--panel);font-weight:500}
+      table.stack td[data-label=""]::before{display:none}
+      .figure{overflow-x:visible;padding:16px 10px}
+      .figure .dia{min-width:0}
+      .dia-say{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+      pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1567,6 +1592,19 @@
     @media (max-width:600px){.resbars>div{grid-template-columns:minmax(0,1fr) 3.5rem}.resbars>div>span{grid-column:1 / -1}}
     .flowfig svg>g>text.sub{fill:var(--muted);font:13px var(--sans)}
     .nums b.soon{color:var(--muted)}
+
+    /* Before, and now: one row per job, the job, then before and now side by side. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+
+    /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
+    @media (max-width:700px){.amap-w,.map-hint{display:none}}
   </style>
 </head>
 <body>
@@ -1578,21 +1616,37 @@
 <main class="writeup"><div class="wrap">
     <div class="page-cover"><span class="shot-frame" style="view-transition-name:cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span></div>
     <header class="writeup-head">
-      <h1 style="view-transition-name:title-platform">I built the operations platform a paid media team works in</h1>
-      <p class="status is-live">Live at Upgrow</p>
+      <h1 style="view-transition-name:title-platform">I built the platform a paid media team runs its clients on</h1>
+      <p class="status is-live">Live at Upgrow, 15 clients. As of December 2026, and still growing</p>
     </header>
-    <dl class="tldr"><div><dt>Problem</dt><dd>A paid media team rebuilt the same reports, budgets and checks by hand, for every client, every month.</dd></div><div><dt>What I built</dt><dd>One internal web app on a tested warehouse, with the workflows, alerts and a timeline for every client on top. A person approves everything.</dd></div><div><dt>Result</dt><dd>On report day, 8 client reports were drafted and with their account leads by 9:50 am. It costs $0 a month to host.</dd></div></dl>
+    <dl class="tldr"><div><dt>Problem</dt><dd>To see how an account was doing, the team switched between five apps and pieced it together by hand. Reports, budgets and tracking checks were all manual, for every client, every month.</dd></div><div><dt>What I built</dt><dd>One platform the whole team works in: every client's data in one place, with reports, budget pacing, tracking checks and alerts built on top.</dd></div><div><dt>Result</dt><dd>The whole team runs its clients on it. Report decks for every client take under an hour, and tracking is checked every night.</dd></div></dl>
     <p class="own">I designed it and built <b>every part of it myself</b>: the warehouse, the web app, the workflows and the connections to Claude.</p>
-    <p class="own2">Claude wrote the code. I wrote the specs, made every design decision and ran it in production.</p>
+    <p class="own2">Claude wrote the code. I wrote the specs, made every design decision and ran it in production. I also build the Claude skills the team uses, and I run the training.</p>
 
     <dl class="cs-strip">
       <div><dt>Built with</dt><dd>BigQuery, dbt, Postgres, Cloud Run, the Claude API</dd></div>
       <div><dt>Team</dt><dd>One. Me</dd></div>
+      <div><dt>Running cost</dt><dd>Under $20 a month</dd></div>
     </dl>
 
     <div class="cs-block">
       <h2 class="cs-h">Measured</h2>
-      <div class="nums" style="margin-top:0"><div><b>8</b><span>client reports drafted and with their account leads by 9:50 am on report day</span></div><div><b>$0</b><span>a month to host</span></div><div><b class="soon">Dec 5</b><span>time per report, before and after. The first measured cycle. To come</span></div></div>
+      <div class="nums" style="margin-top:0"><div><b>15</b><span>clients run on it</span></div><div><b>Under an hour</b><span>to draft report decks for every client</span></div><div><b>Every night</b><span>every client's tracking is checked</span></div></div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h">Before, and now</h2>
+      <div class="ba">
+        <div class="ba-h"><span>The job</span><span>Before</span><span>Now</span></div>
+        <div><b>Seeing how an account is doing</b><p>Switching between Google Ads, Microsoft Ads, Google Analytics, Tag Manager and HubSpot, downloading and piecing it together.</p><p>One page per client with the whole account in one place.</p></div>
+        <div><b>Monthly reports</b><p>Built by hand in slides, client by client.</p><p>Decks for every client drafted in under an hour, then approved by the account lead.</p></div>
+        <div><b>What happened on an account</b><p>Spread across the task tool, the ad platforms, the CRM and call notes.</p><p>One timeline per client, so a change in the numbers can be read against what the team did.</p></div>
+        <div><b>Catching tracking problems</b><p>Found when a client asked why leads dropped.</p><p>Checked every night, so we catch it early.</p></div>
+        <div><b>Search term reviews</b><p>By hand, in a spreadsheet.</p><p>Exclusions suggested for the lead to approve.</p></div>
+        <div><b>Budget pacing</b><p>Worked out by hand, platform by platform.</p><p>Month-end spend projected for every client, with a recommended daily budget.</p></div>
+        <div><b>Finding why tracking broke</b><p>2 to 3 hours digging through the pipeline.</p><p>About 15 minutes with the platform's conversion and tracking map.</p></div>
+        <div><b>Landing pages</b><p>Sent to a contractor. Weeks.</p><p>A couple of hours, with the landing page skill I built for the team.</p></div>
+      </div>
     </div>
 
 
@@ -1603,12 +1657,12 @@
         <div class="amap-w"><svg class="amap" viewBox="0 0 1120 356" role="group" aria-label="Map of the platform"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M1 1L7 4L1 7"/></marker></defs><text class="cap" x="0" y="52">Sources</text><g class="nd src"><rect x="0" y="70" width="138" height="36" rx="7"/><text x="69.0" y="93" text-anchor="middle">Ad platforms</text></g><path class="pp" d="M138 88H160"/><g class="nd src"><rect x="0" y="118" width="138" height="36" rx="7"/><text x="69.0" y="141" text-anchor="middle">Tag manager</text></g><path class="pp" d="M138 136H160"/><g class="nd src"><rect x="0" y="166" width="138" height="36" rx="7"/><text x="69.0" y="189" text-anchor="middle">CRM</text></g><path class="pp" d="M138 184H160"/><g class="nd src"><rect x="0" y="214" width="138" height="36" rx="7"/><text x="69.0" y="237" text-anchor="middle">Task tool</text></g><path class="pp" d="M138 232H160"/><g class="nd src"><rect x="0" y="262" width="138" height="36" rx="7"/><text x="69.0" y="285" text-anchor="middle">Meeting recordings</text></g><path class="pp" d="M138 280H160"/><path class="pp" d="M160 88V280"/><path class="pp" d="M160 184H182" marker-end="url(#ah)"/><a class="rg" href="platform-data-in.html" aria-label="1. Getting the data in"><rect class="rg-b" x="186" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="200" y="108">1</text><text class="rg-n" x="216" y="109">Getting the data in</text><g class="nd "><rect x="200" y="130" width="168" height="36" rx="7"/><text x="284.0" y="153" text-anchor="middle">Scheduled loads</text></g><g class="nd "><rect x="200" y="182" width="168" height="36" rx="7"/><text x="284.0" y="205" text-anchor="middle">Scripts</text></g><g class="nd "><rect x="200" y="234" width="168" height="36" rx="7"/><text x="284.0" y="257" text-anchor="middle">Raw copies</text></g><path class="pp" d="M284.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M284.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="368" y="108" text-anchor="end">Open</text></a><path class="pp" d="M386 184H404" marker-end="url(#ah)"/><a class="rg" href="platform-clean.html" aria-label="2. Cleaning and testing it"><rect class="rg-b" x="408" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="422" y="108">2</text><text class="rg-n" x="438" y="109">Cleaning and testing it</text><g class="nd "><rect x="422" y="130" width="168" height="36" rx="7"/><text x="506.0" y="153" text-anchor="middle">Models</text></g><g class="nd "><rect x="422" y="182" width="168" height="36" rx="7"/><text x="506.0" y="205" text-anchor="middle">Tests</text></g><g class="nd "><rect x="422" y="234" width="168" height="36" rx="7"/><text x="506.0" y="257" text-anchor="middle">Tested tables</text></g><path class="pp" d="M506.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M506.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="590" y="108" text-anchor="end">Open</text></a><path class="pp" d="M608 184H626" marker-end="url(#ah)"/><a class="rg" href="platform-web-app.html" aria-label="3. The web app"><rect class="rg-b" x="630" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="644" y="108">3</text><text class="rg-n" x="660" y="109">The web app</text><g class="nd "><rect x="644" y="130" width="168" height="36" rx="7"/><text x="728.0" y="153" text-anchor="middle">Sign-in and roles</text></g><g class="nd "><rect x="644" y="182" width="168" height="36" rx="7"/><text x="728.0" y="205" text-anchor="middle">Saved copies</text></g><g class="nd "><rect x="644" y="234" width="168" height="36" rx="7"/><text x="728.0" y="257" text-anchor="middle">Rules and checks</text></g><path class="pp" d="M728.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M728.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="812" y="108" text-anchor="end">Open</text></a><path class="pp" d="M826 184H846"/><path class="pp" d="M846 72V296"/><path class="pp" d="M846 72H864" marker-end="url(#ah)"/><path class="pp" d="M846 184H864" marker-end="url(#ah)"/><path class="pp" d="M846 296H864" marker-end="url(#ah)"/><a class="rg" href="platform-reports.html" aria-label="4. Reports and notes"><rect class="rg-b" x="868" y="22" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="46">4</text><text class="rg-n" x="898" y="47">Reports and notes</text><g class="nd "><rect x="882" y="66" width="224" height="36" rx="7"/><text x="994.0" y="89" text-anchor="middle">Deck drafts and client notes</text></g><text class="rg-go" x="1106" y="46" text-anchor="end">Open</text></a><a class="rg" href="platform-audit.html" aria-label="5. Tracking audit"><rect class="rg-b" x="868" y="134" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="158">5</text><text class="rg-n" x="898" y="159">Tracking audit</text><g class="nd "><rect x="882" y="178" width="224" height="36" rx="7"/><text x="994.0" y="201" text-anchor="middle">An audit page per client</text></g><text class="rg-go" x="1106" y="158" text-anchor="end">Open</text></a><a class="rg" href="platform-spend.html" aria-label="6. Search terms and budgets"><rect class="rg-b" x="868" y="246" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="270">6</text><text class="rg-n" x="898" y="271">Search terms and budgets</text><g class="nd "><rect x="882" y="290" width="224" height="36" rx="7"/><text x="994.0" y="313" text-anchor="middle">A review doc and a pacing sheet</text></g><text class="rg-go" x="1106" y="270" text-anchor="end">Open</text></a></svg></div>
         <p class="archnote"><span>Nothing goes out without a person's yes.</span><span><b>Nothing writes to an ad account.</b></span></p>
         <div class="covers ptiles" data-stagger>
-          <a class="wf-card cover-card" href="platform-data-in.html"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg><span class="body"><b><i>1</i>Getting the data in</b><span class="line">Data from every tool, loaded on a schedule</span><span class="meta"><span class="status is-live">Live</span><span>BigQuery</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-clean.html"><svg class="art" style="view-transition-name:cover-pf-clean" viewBox="0 0 400 250" role="img" aria-label="Uneven bars reach a gate. Four come out aligned and in colour. One is stopped" xmlns="http://www.w3.org/2000/svg"><rect class="c-bar" x="58" y="60" width="96" height="12" rx="4"/><rect class="c-bar" x="74" y="92" width="70" height="12" rx="4"/><rect class="c-bar" x="50" y="124" width="110" height="12" rx="4"/><rect class="c-bar" x="82" y="156" width="84" height="12" rx="4"/><rect class="c-bar" x="62" y="188" width="100" height="12" rx="4"/><rect class="c-gate" x="196" y="44" width="4" height="170" rx="2"/><rect class="c-on m-pass" style="--i:0;--d:70" x="240" y="60" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:3;--d:70" x="240" y="92" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:6;--d:70" x="240" y="124" width="96" height="12" rx="4"/><rect class="c-hollow m-pop" style="--i:9" x="212" y="156" width="26" height="12" rx="4"/><rect class="c-on m-pass" style="--i:12;--d:70" x="240" y="188" width="96" height="12" rx="4"/></svg><span class="body"><b><i>2</i>Cleaning and testing it</b><span class="line">Tests that stop a bad number reaching anyone</span><span class="meta"><span class="status is-live">Live</span><span>dbt</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-web-app.html"><svg class="art" style="view-transition-name:cover-pf-web-app" viewBox="0 0 400 250" role="img" aria-label="An app window with a list. One row is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="70" y="46" width="260" height="160" rx="10"/><path class="c-line" d="M70 76H330"/><circle class="c-dot" cx="88" cy="61" r="4"/><circle class="c-dot" cx="102" cy="61" r="4"/><circle class="c-dot" cx="116" cy="61" r="4"/><rect class="c-bar" x="86" y="92" width="52" height="98" rx="6"/><rect class="c-bar m-blink" style="--i:0" x="154" y="92" width="150" height="14" rx="4"/><rect class="c-on m-mark" style="--i:4" x="154" y="118" width="160" height="14" rx="4"/><rect class="c-bar m-blink" style="--i:6" x="154" y="144" width="120" height="14" rx="4"/><rect class="c-bar m-blink" style="--i:9" x="154" y="170" width="140" height="14" rx="4"/></svg><span class="body"><b><i>3</i>The web app</b><span class="line">Each person sees only their own clients</span><span class="meta"><span class="status is-live">Live</span><span>Postgres, Cloud Run</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-reports.html"><svg class="art" style="view-transition-name:cover-pf-reports" viewBox="0 0 400 250" role="img" aria-label="Three stacked slides with a tick" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="96" y="62" width="150" height="100" rx="6"/><rect class="c-box" x="120" y="78" width="150" height="100" rx="6"/><rect class="c-box" x="144" y="94" width="150" height="100" rx="6"/><rect class="c-bar m-grow" style="--i:0" x="162" y="116" width="92" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:1" x="162" y="134" width="70" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:2" x="162" y="152" width="104" height="8" rx="4"/><circle class="c-on m-pop" style="--i:5" cx="294" cy="94" r="16"/><path class="c-tick m-draw" style="--i:7" pathLength="1" d="M286 94l6 6 10-12"/></svg><span class="body"><b><i>4</i>Reports and notes</b><span class="line">Reports that check their own numbers</span><span class="meta"><span class="status is-live">Live</span><span>Claude API</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-audit.html"><svg class="art" style="view-transition-name:cover-pf-audit" viewBox="0 0 400 250" role="img" aria-label="A map of connected points with one path in colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line m-draw" style="--i:0" pathLength="1" d="M90 80L200 60"/><path class="c-line m-draw" style="--i:1" pathLength="1" d="M90 80L200 125"/><path class="c-line m-draw" style="--i:2" pathLength="1" d="M90 170L200 125"/><path class="c-line m-draw" style="--i:3" pathLength="1" d="M90 170L200 190"/><path class="c-line m-draw" style="--i:4" pathLength="1" d="M200 60L310 100"/><path class="c-line m-draw" style="--i:5" pathLength="1" d="M200 125L310 100"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M200 125L310 160"/><path class="c-line m-draw" style="--i:7" pathLength="1" d="M200 190L310 160"/><circle class="c-node" style="--i:6" cx="90" cy="80" r="11"/><circle class="c-node" style="--i:7" cx="90" cy="170" r="11"/><circle class="c-node" style="--i:8" cx="200" cy="60" r="11"/><circle class="c-on m-pop" style="--i:9" cx="200" cy="125" r="11"/><circle class="c-node" style="--i:10" cx="200" cy="190" r="11"/><circle class="c-node" style="--i:11" cx="310" cy="100" r="11"/><circle class="c-on m-pop" style="--i:12" cx="310" cy="160" r="11"/></svg><span class="body"><b><i>5</i>Tracking audit</b><span class="line">Found consent was blocking every tag</span><span class="meta"><span class="status is-live">Live</span><span>Tag Manager</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-spend.html"><svg class="art" style="view-transition-name:cover-pf-spend" viewBox="0 0 400 250" role="img" aria-label="A budget meter with a limit line and daily bars" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="70" y="112" width="260" height="26" rx="13"/><rect class="c-on m-grow" style="--i:0" x="74" y="116" width="170" height="18" rx="9"/><rect class="c-gate" x="262" y="96" width="4" height="58" rx="2"/><rect class="c-bar m-pop" style="--i:2" x="84" y="196" width="18" height="18" rx="3"/><rect class="c-bar m-pop" style="--i:3" x="118" y="188" width="18" height="26" rx="3"/><rect class="c-bar m-pop" style="--i:4" x="152" y="192" width="18" height="22" rx="3"/><rect class="c-bar m-pop" style="--i:5" x="186" y="180" width="18" height="34" rx="3"/><rect class="c-bar m-pop" style="--i:6" x="220" y="184" width="18" height="30" rx="3"/><rect class="c-bar m-pop" style="--i:7" x="254" y="174" width="18" height="40" rx="3"/><rect class="c-bar m-pop" style="--i:8" x="288" y="178" width="18" height="36" rx="3"/></svg><span class="body"><b><i>6</i>Search terms and budgets</b><span class="line">Nothing is spent without a person&#x27;s yes</span><span class="meta"><span class="status is-live">Live</span><span>Google Ads</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-data-in.html"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg><span class="body"><b><i>1</i>Getting the data in</b><span class="line">Every client&#x27;s data in one place, every morning</span><span class="meta"><span class="status is-live">Live</span><span>BigQuery</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-clean.html"><svg class="art" style="view-transition-name:cover-pf-clean" viewBox="0 0 400 250" role="img" aria-label="Uneven bars reach a gate. Four come out aligned and in colour. One is stopped" xmlns="http://www.w3.org/2000/svg"><rect class="c-bar" x="58" y="60" width="96" height="12" rx="4"/><rect class="c-bar" x="74" y="92" width="70" height="12" rx="4"/><rect class="c-bar" x="50" y="124" width="110" height="12" rx="4"/><rect class="c-bar" x="82" y="156" width="84" height="12" rx="4"/><rect class="c-bar" x="62" y="188" width="100" height="12" rx="4"/><rect class="c-gate" x="196" y="44" width="4" height="170" rx="2"/><rect class="c-on m-pass" style="--i:0;--d:70" x="240" y="60" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:3;--d:70" x="240" y="92" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:6;--d:70" x="240" y="124" width="96" height="12" rx="4"/><rect class="c-hollow m-pop" style="--i:9" x="212" y="156" width="26" height="12" rx="4"/><rect class="c-on m-pass" style="--i:12;--d:70" x="240" y="188" width="96" height="12" rx="4"/></svg><span class="body"><b><i>2</i>Cleaning and testing it</b><span class="line">Numbers safe to put in front of a client</span><span class="meta"><span class="status is-live">Live</span><span>dbt</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-web-app.html"><svg class="art" style="view-transition-name:cover-pf-web-app" viewBox="0 0 400 250" role="img" aria-label="An app window with a list. One row is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="70" y="46" width="260" height="160" rx="10"/><path class="c-line" d="M70 76H330"/><circle class="c-dot" cx="88" cy="61" r="4"/><circle class="c-dot" cx="102" cy="61" r="4"/><circle class="c-dot" cx="116" cy="61" r="4"/><rect class="c-bar" x="86" y="92" width="52" height="98" rx="6"/><rect class="c-bar m-blink" style="--i:0" x="154" y="92" width="150" height="14" rx="4"/><rect class="c-on m-mark" style="--i:4" x="154" y="118" width="160" height="14" rx="4"/><rect class="c-bar m-blink" style="--i:6" x="154" y="144" width="120" height="14" rx="4"/><rect class="c-bar m-blink" style="--i:9" x="154" y="170" width="140" height="14" rx="4"/></svg><span class="body"><b><i>3</i>The web app</b><span class="line">The whole account on one screen, not five apps</span><span class="meta"><span class="status is-live">Live</span><span>Postgres, Cloud Run</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-reports.html"><svg class="art" style="view-transition-name:cover-pf-reports" viewBox="0 0 400 250" role="img" aria-label="Three stacked slides with a tick" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="96" y="62" width="150" height="100" rx="6"/><rect class="c-box" x="120" y="78" width="150" height="100" rx="6"/><rect class="c-box" x="144" y="94" width="150" height="100" rx="6"/><rect class="c-bar m-grow" style="--i:0" x="162" y="116" width="92" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:1" x="162" y="134" width="70" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:2" x="162" y="152" width="104" height="8" rx="4"/><circle class="c-on m-pop" style="--i:5" cx="294" cy="94" r="16"/><path class="c-tick m-draw" style="--i:7" pathLength="1" d="M286 94l6 6 10-12"/></svg><span class="body"><b><i>4</i>Reports and notes</b><span class="line">Report decks for every client, in under an hour</span><span class="meta"><span class="status is-live">Live</span><span>Claude API</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-audit.html"><svg class="art" style="view-transition-name:cover-pf-audit" viewBox="0 0 400 250" role="img" aria-label="A map of connected points with one path in colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line m-draw" style="--i:0" pathLength="1" d="M90 80L200 60"/><path class="c-line m-draw" style="--i:1" pathLength="1" d="M90 80L200 125"/><path class="c-line m-draw" style="--i:2" pathLength="1" d="M90 170L200 125"/><path class="c-line m-draw" style="--i:3" pathLength="1" d="M90 170L200 190"/><path class="c-line m-draw" style="--i:4" pathLength="1" d="M200 60L310 100"/><path class="c-line m-draw" style="--i:5" pathLength="1" d="M200 125L310 100"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M200 125L310 160"/><path class="c-line m-draw" style="--i:7" pathLength="1" d="M200 190L310 160"/><circle class="c-node" style="--i:6" cx="90" cy="80" r="11"/><circle class="c-node" style="--i:7" cx="90" cy="170" r="11"/><circle class="c-node" style="--i:8" cx="200" cy="60" r="11"/><circle class="c-on m-pop" style="--i:9" cx="200" cy="125" r="11"/><circle class="c-node" style="--i:10" cx="200" cy="190" r="11"/><circle class="c-node" style="--i:11" cx="310" cy="100" r="11"/><circle class="c-on m-pop" style="--i:12" cx="310" cy="160" r="11"/></svg><span class="body"><b><i>5</i>Tracking audit</b><span class="line">Tracking problems caught early</span><span class="meta"><span class="status is-live">Live</span><span>Tag Manager</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-spend.html"><svg class="art" style="view-transition-name:cover-pf-spend" viewBox="0 0 400 250" role="img" aria-label="A budget meter with a limit line and daily bars" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="70" y="112" width="260" height="26" rx="13"/><rect class="c-on m-grow" style="--i:0" x="74" y="116" width="170" height="18" rx="9"/><rect class="c-gate" x="262" y="96" width="4" height="58" rx="2"/><rect class="c-bar m-pop" style="--i:2" x="84" y="196" width="18" height="18" rx="3"/><rect class="c-bar m-pop" style="--i:3" x="118" y="188" width="18" height="26" rx="3"/><rect class="c-bar m-pop" style="--i:4" x="152" y="192" width="18" height="22" rx="3"/><rect class="c-bar m-pop" style="--i:5" x="186" y="180" width="18" height="34" rx="3"/><rect class="c-bar m-pop" style="--i:6" x="220" y="184" width="18" height="30" rx="3"/><rect class="c-bar m-pop" style="--i:7" x="254" y="174" width="18" height="40" rx="3"/><rect class="c-bar m-pop" style="--i:8" x="288" y="178" width="18" height="36" rx="3"/></svg><span class="body"><b><i>6</i>Search terms and budgets</b><span class="line">Budget recommendations that keep accounts on pace</span><span class="meta"><span class="status is-live">Live</span><span>Google Ads</span></span></span></a>
         </div>
       </div>
     </div>
@@ -1650,7 +1704,7 @@
 
     <div class="cs-block">
       <h2 class="cs-h">What this proves, and what it does not</h2>
-      <dl class="shows"><div><dt>It proves</dt><dd>I can design a system a real team works in every day, run its go-live, and keep it running alone: a tested warehouse, a web app with per-person access, and reports whose numbers are checked by code.</dd></div><div><dt>It does not prove</dt><dd>That I write production code unaided. Claude wrote the code. I wrote the specs, made the design decisions and ran it.</dd></div><div><dt>Not measured yet</dt><dd>Time saved per report. The first measured cycle is December 5, and the number goes here when it exists.</dd></div><div><dt>Scale</dt><dd>One agency and its client accounts. Not a large company's data volume.</dd></div></dl>
+      <dl class="shows"><div><dt>It proves</dt><dd>I can design a system a real team works in every day, run its go-live, and keep it running alone: a tested warehouse, a web app with per-person access, and reports whose numbers are checked by code.</dd></div><div><dt>It does not prove</dt><dd>That I write production code unaided. Claude wrote the code. I wrote the specs, made the design decisions and ran it.</dd></div><div><dt>Not measured yet</dt><dd>Time saved per report. The first measured run is at the team training on December 8, and the number goes here when it exists.</dd></div><div><dt>Scale</dt><dd>One agency and its client accounts. Not a large company's data volume.</dd></div></dl>
     </div>
 
     <div class="cs-block">
@@ -1852,13 +1906,29 @@
           var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
           shade.className = "lightbox"; shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", "Picture, enlarged. Click or press Escape to close.");
           big.src = link.getAttribute("href"); big.alt = small ? small.alt : "";
-          shade.appendChild(big); document.body.appendChild(shade);
+          if (small && small.naturalHeight > small.naturalWidth * 1.3) big.className = "tall";  // a long page scrolls at a readable width
+          var shut = document.createElement("button"); shut.type = "button"; shut.textContent = "Close";
+          shade.appendChild(big); shade.appendChild(shut); document.body.appendChild(shade); shut.focus();
           function close() { shade.remove(); document.removeEventListener("keydown", onKey); link.focus(); }
           function onKey(e) { if (e.key === "Escape") close(); }
           shade.addEventListener("click", close); document.addEventListener("keydown", onKey);
         });
       });
 
+      // Phone: each table cell carries its column name, so the table can stack with no sideways scroll.
+      $$("table").forEach(function (table) {
+        var heads = $$("tr:first-child th", table).map(function (th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        $$("tr", table).forEach(function (row) { $$("td", row).forEach(function (td, i) { td.setAttribute("data-label", heads[i] || ""); }); });
+        table.classList.add("stack");
+      });
+      // Phone: a diagram is cropped to its drawing, so it fills the width and its labels stay readable.
+      if (window.innerWidth <= 700) $$(".figure .dia").forEach(function (svg) {
+        try { var b = svg.getBBox(); if (b.width > 0) svg.setAttribute("viewBox", [b.x - 8, b.y - 8, b.width + 16, b.height + 16].join(" ")); } catch (e) {}
+        // A wide drawing is still too small to read on a phone, so what it shows is also said in words under it.
+        var desc = svg.querySelector("desc");
+        if (desc && svg.viewBox.baseVal.width > 500) { var say = document.createElement("p"); say.className = "dia-say"; say.textContent = desc.textContent; svg.parentNode.appendChild(say); }
+      });
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
         var keep = Number(list.dataset.fold), more = list.children.length - keep;

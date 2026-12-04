@@ -463,7 +463,7 @@
     .proj-cover.shot small{display:block;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.8125rem}
     .case-cards{display:grid;gap:24px;margin-top:36px}
     @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
     .case-card{display:flex;flex-direction:column}
     .case-card .body{flex:1;display:flex;flex-direction:column}
     .case-card .meta{margin-top:auto;padding-top:16px}
@@ -639,6 +639,10 @@
     .cs-hero .h-lead{fill:none;stroke:var(--coral);stroke-width:1.25;stroke-dasharray:3 4}
     .cs-hero .h-dot{fill:var(--coral)}
     .cs-hero .h-tag2{fill:var(--bg);font:600 9px var(--sans)}
+    /* On a phone the labels inside a drawing are too small to read, so they are hidden and said in a line under it. Never shown in a card. */
+    .cs-key{display:none;margin:-22px 0 30px;font-size:.9375rem;line-height:1.45;color:var(--muted);max-width:40rem}
+    @media (max-width:700px){.cs-hero .h-t{display:none}.cs-key{display:block}}
+    .cs-hero.thumb .h-t{display:none}
     .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
     .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
     .cs-hero.armed .h-btn{transform:translateY(-88px)}
@@ -717,16 +721,19 @@
     .wrap:has(.tiles) .frame{max-width:none}
     .frame a{display:block;background:none}
     .frame a{cursor:zoom-in}
-    .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
-    .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
-    /* screenshot rows: small enough that a section fits on one screen, full size on a click, no captions */
-    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shots.n1{grid-template-columns:minmax(0,1fr)}
-    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
-    .shots a{display:block;height:clamp(150px,30svh,260px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
-    .shots.tall a{height:clamp(220px,40svh,340px)}
+    .lightbox{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:56px 16px 24px;background:rgb(0 0 0/.8);cursor:zoom-out}
+    .lightbox img{display:block;margin:auto;width:auto;height:auto;max-width:min(100%,68rem);max-height:calc(100svh - 80px);border-radius:8px;box-shadow:0 12px 48px rgb(0 0 0/.5)}
+    .lightbox img.tall{max-height:none;max-width:min(100%,40rem)}
+    .lightbox button{position:fixed;top:12px;right:16px;min-height:44px;padding:8px 16px;border:1px solid rgb(255 255 255/.5);border-radius:8px;background:rgb(0 0 0/.6);color:#fff;font-size:.9375rem}
+    /* screenshot rows: the whole picture, never cropped, small enough that a section fits on one screen. A click opens it larger. No captions. */
+    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:minmax(0,1fr);align-items:start;max-width:52rem}
+    @media (min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .shots.n1{grid-template-columns:minmax(0,1fr);max-width:40rem}
+    .shots.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}}
+    .shots a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
     .shots a:hover,.shots a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
-    .shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+    .shots img{display:block;width:100%;height:auto}
     @media (prefers-reduced-motion:reduce){.shots a{transition:none}.shots a:hover{transform:none}}
     /* project page: three parts lead with their result, the other five sit in one smaller row */
     .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
@@ -739,6 +746,24 @@
     .covers.rest .cover-card .line{font-size:.8125rem}
     .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
     .covers.rest .cover-card .meta span:last-child{display:none}
+
+    /* Phone: nothing scrolls sideways. A table becomes one block per row, each cell under its column name.
+       A diagram is fitted to its drawing by the script. Code wraps. */
+    @media (max-width:700px){
+      .tw{overflow-x:visible}
+      table.stack{min-width:0;border:0;font-size:.875rem}
+      table.stack tr:first-child:has(th){display:none}
+      table.stack tr{display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+      table.stack td{display:block;border:0;border-bottom:1px solid var(--line);padding:10px 14px}
+      table.stack td:last-child{border-bottom:0}
+      table.stack td::before{content:attr(data-label);display:block;font-size:.6875rem;color:var(--muted);margin-bottom:3px}
+      table.stack td[data-label=""]{background:var(--panel);font-weight:500}
+      table.stack td[data-label=""]::before{display:none}
+      .figure{overflow-x:visible;padding:16px 10px}
+      .figure .dia{min-width:0}
+      .dia-say{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+      pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
   </style>
 </head>
 <body>
@@ -753,7 +778,7 @@
       <h1 data-rise style="view-transition-name:title-project">GTM system: from a target account to a revenue report</h1>
       <p class="status is-active">4 of 8 parts under way</p>
     </header>
-    <dl class="tldr"><div><dt>Problem</dt><dd>Leads get lost between the tools. The list, the outreach, the form, the CRM and the report rarely line up.</dd></div><div><dt>What I built</dt><dd>One system that finds the accounts, reaches out and follows the lead to the report, on a made-up company, in eight parts.</dd></div><div><dt>Result</dt><dd><span class="slot">To come once graded</span></dd></div></dl>
+    <dl class="tldr"><div><dt>Problem</dt><dd>Leads get lost between the tools. The list, the outreach, the form, the CRM and the report rarely line up.</dd></div><div><dt>What I built</dt><dd>One system that finds the accounts, reaches out and follows the lead to the report, on a made-up company, in eight parts.</dd></div><div><dt>Result</dt><dd>Three parts are built and graded: 35 of 35 test leads routed right, 11 of 11 nurture contacts matched the key, and 5 of 5 planted failures raised an alert.</dd></div></dl>
     <p class="own">I designed the whole system and I am building every part of it myself: the account list, the outbound, the tracked site, the lead routing, the nurture, the speed-to-lead flow, the monitoring and the reporting. The company, Roadwren, is made up, so every file is public.</p>
     <dl class="plat">
       <div><dt>Built with</dt><dd>Clay, n8n, Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, Playwright, Claude, Python, SQL, dbt</dd></div>
@@ -763,7 +788,7 @@
     <div class="cs-block">
       <h2 class="cs-h">Start with these three</h2>
       <div class="covers ptiles feat" data-stagger>
-        <a class="cover-card" href="builds/salesforce-routing.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="A dot in colour follows one of three routes to a box, which fills with colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line" d="M78 125H150M150 125C190 125 190 62 230 62H300M150 125H300M150 125C190 125 190 188 230 188H300"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M78 125H150C190 125 190 62 230 62H300"/><circle class="c-on m-lead" style="--i:0" cx="70" cy="125" r="8"/><rect class="c-on-box m-fill" style="--i:15" x="300" y="44" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="107" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="170" width="52" height="36" rx="6"/></svg><span class="body"><b><i>4</i>Lead routing</b><span class="line">The lead gets an owner</span><span class="proof-line">35 of 35 test leads landed in the right stage, campaign and queue</span><span class="meta"><span class="status is-active">In progress</span><span>Salesforce Flow, Python</span></span></span></a>
+        <a class="cover-card" href="builds/salesforce-routing.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="A dot in colour follows one of three routes to a box, which fills with colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line" d="M78 125H150M150 125C190 125 190 62 230 62H300M150 125H300M150 125C190 125 190 188 230 188H300"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M78 125H150C190 125 190 62 230 62H300"/><circle class="c-on m-lead" style="--i:0" cx="70" cy="125" r="8"/><rect class="c-on-box m-fill" style="--i:15" x="300" y="44" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="107" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="170" width="52" height="36" rx="6"/></svg><span class="body"><b><i>4</i>Lead routing</b><span class="line">The lead gets an owner</span><span class="proof-line">35 of 35 test leads landed in the right stage, campaign and queue</span><span class="meta"><span class="status is-live">Live</span><span>Salesforce Flow, Python</span></span></span></a>
         <a class="cover-card" href="builds/monitoring.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="A steady line of checks; one drops, and a mark in colour appears above it" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="170" x2="360" y2="170"/><circle class="c-dot" cx="70" cy="170" r="7"/><circle class="c-dot" cx="114" cy="170" r="7"/><circle class="c-dot" cx="158" cy="170" r="7"/><circle class="c-dot" cx="202" cy="170" r="7"/><circle class="c-hollow m-pop" style="--i:4" cx="246" cy="170" r="7"/><circle class="c-dot" cx="290" cy="170" r="7"/><circle class="c-dot" cx="334" cy="170" r="7"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M246 152V96"/><rect class="c-on-box m-fill" style="--i:11" x="214" y="52" width="64" height="40" rx="6"/></svg><span class="body"><b><i>7</i>Monitoring</b><span class="line">The system checks itself</span><span class="proof-line">5 planted failures, 5 alerts. A clean run stays silent</span><span class="meta"><span class="status is-live">Live</span><span>GitHub Actions, Playwright, n8n</span></span></span></a>
         <a class="cover-card" href="builds/nurture-sync.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Two boxes pass a dot back and forth; three envelopes follow, then one turns to colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="48" y="46" width="64" height="44" rx="6"/><rect class="c-box" x="288" y="46" width="64" height="44" rx="6"/><path class="c-line" d="M112 60H288M288 76H112"/><path class="c-on-line m-draw" style="--i:0" pathLength="1" d="M112 60H280m-8-6 8 6-8 6"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M288 76H120m8-6-8 6 8 6"/><path class="c-line" d="M80 90V170H320"/><rect class="c-box" x="112" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M112 152l24 18 24-18"/><rect class="c-box" x="184" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M184 152l24 18 24-18"/><rect class="c-on-box m-fill" style="--i:12" x="256" y="150" width="48" height="36" rx="4"/><circle class="c-on m-pop" style="--i:14" cx="336" cy="168" r="7"/></svg><span class="body"><b><i>5</i>Nurture and sync</b><span class="line">The lead that is not ready is kept warm</span><span class="proof-line">11 of 11 planted contacts matched the answer key</span><span class="meta"><span class="status is-live">Live</span><span>HubSpot, Salesforce</span></span></span></a>
       </div>
@@ -806,7 +831,7 @@
           <div><dt>Hands on</dt><dd id="s-out">A scored list of accounts and the people to reach</dd></div>
         </dl>
       </section>
-      <script type="application/json" id="journey">[{"slug": "account-list", "name": "The right accounts get found", "why": "Outbound is only as good as the list. A wrong list wastes every step after it, however good the email is.", "gets": "A written definition of who Roadwren sells to", "out": "A scored list of accounts and the people to reach", "status": "Planned", "css": "is-planned"}, {"slug": "signal-outbound", "name": "A signal starts a conversation", "why": "A reason to write beats a bigger list. Nothing is sent until every claim in the draft checks out and a person approves it.", "gets": "A top-tier account with a new hiring signal", "out": "An approved email, sent and logged in the CRM", "status": "Planned", "css": "is-planned"}, {"slug": "tracked-site", "name": "The visit is tracked, if the visitor agrees", "why": "Without the click ID, nobody later on can say which ad this lead came from.", "gets": "A visitor who clicked an ad", "out": "The form fill, the click ID and consent", "status": "Live", "css": "is-live"}, {"slug": "salesforce-routing", "name": "The lead gets an owner", "why": "A lead nobody owns is a lead nobody calls. And the ad platform only learns if it hears which clicks became real leads.", "gets": "The form fill, with the click ID still attached", "out": "A lead with a stage, a campaign and an owner", "status": "In progress", "css": "is-active"}, {"slug": "nurture-sync", "name": "The lead that is not ready is kept warm", "why": "Most leads are not ready the day they ask. Salesforce decides the stage, HubSpot sees it within minutes, and nobody who became a real lead keeps getting beginner emails.", "gets": "A lead too small for a sales call", "out": "Five emails over 90 days, stopped the day the lead qualifies", "status": "Live", "css": "is-live"}, {"slug": "lead-qualifier", "name": "The lead is qualified, booked and briefed", "why": "The first reply decides most deals. Claude scores the lead, a person approves the unsure ones, the lead books itself and the rep walks in prepared.", "gets": "A lead sales should talk to", "out": "A held meeting, with a brief for the rep", "status": "Planned", "css": "is-planned"}, {"slug": "monitoring", "name": "The system checks itself", "why": "A form that breaks quietly is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID.", "gets": "Every lead, every hour", "out": "An alert before anyone notices a gap", "status": "Live", "css": "is-live"}, {"slug": "funnel-and-reporting", "name": "It all gets added up", "why": "This is where a mistake anywhere earlier shows up. So the report refuses to publish a number it cannot prove.", "gets": "Clean CRM data", "out": "The funnel, ad credit and a checked report", "status": "Planned", "css": "is-planned"}]</script>
+      <script type="application/json" id="journey">[{"slug": "account-list", "name": "The right accounts get found", "why": "Outbound is only as good as the list. A wrong list wastes every step after it, however good the email is.", "gets": "A written definition of who Roadwren sells to", "out": "A scored list of accounts and the people to reach", "status": "Planned", "css": "is-planned"}, {"slug": "signal-outbound", "name": "A signal starts a conversation", "why": "A reason to write beats a bigger list. Nothing is sent until every claim in the draft checks out and a person approves it.", "gets": "A top-tier account with a new hiring signal", "out": "An approved email, sent and logged in the CRM", "status": "Planned", "css": "is-planned"}, {"slug": "tracked-site", "name": "The visit is tracked, if the visitor agrees", "why": "Without the click ID, nobody later on can say which ad this lead came from.", "gets": "A visitor who clicked an ad", "out": "The form fill, the click ID and consent", "status": "Live", "css": "is-live"}, {"slug": "salesforce-routing", "name": "The lead gets an owner", "why": "A lead nobody owns is a lead nobody calls. And the ad platform only learns if it hears which clicks became real leads.", "gets": "The form fill, with the click ID still attached", "out": "A lead with a stage, a campaign and an owner", "status": "Live", "css": "is-live"}, {"slug": "nurture-sync", "name": "The lead that is not ready is kept warm", "why": "Most leads are not ready the day they ask. Salesforce decides the stage, HubSpot sees it within minutes, and nobody who became a real lead keeps getting beginner emails.", "gets": "A lead too small for a sales call", "out": "Five emails over 90 days, stopped the day the lead qualifies", "status": "Live", "css": "is-live"}, {"slug": "lead-qualifier", "name": "The lead is qualified, booked and briefed", "why": "The first reply decides most deals. Claude scores the lead, a person approves the unsure ones, the lead books itself and the rep walks in prepared.", "gets": "A lead sales should talk to", "out": "A held meeting, with a brief for the rep", "status": "Planned", "css": "is-planned"}, {"slug": "monitoring", "name": "The system checks itself", "why": "A form that breaks quietly is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID.", "gets": "Every lead, every hour", "out": "An alert before anyone notices a gap", "status": "Live", "css": "is-live"}, {"slug": "funnel-and-reporting", "name": "It all gets added up", "why": "This is where a mistake anywhere earlier shows up. So the report refuses to publish a number it cannot prove.", "gets": "Clean CRM data", "out": "The funnel, ad credit and a checked report", "status": "Planned", "css": "is-planned"}]</script>
     </div>
 
     <div class="cs-block">
@@ -886,13 +911,29 @@
           var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
           shade.className = "lightbox"; shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", "Picture, enlarged. Click or press Escape to close.");
           big.src = link.getAttribute("href"); big.alt = small ? small.alt : "";
-          shade.appendChild(big); document.body.appendChild(shade);
+          if (small && small.naturalHeight > small.naturalWidth * 1.3) big.className = "tall";  // a long page scrolls at a readable width
+          var shut = document.createElement("button"); shut.type = "button"; shut.textContent = "Close";
+          shade.appendChild(big); shade.appendChild(shut); document.body.appendChild(shade); shut.focus();
           function close() { shade.remove(); document.removeEventListener("keydown", onKey); link.focus(); }
           function onKey(e) { if (e.key === "Escape") close(); }
           shade.addEventListener("click", close); document.addEventListener("keydown", onKey);
         });
       });
 
+      // Phone: each table cell carries its column name, so the table can stack with no sideways scroll.
+      $$("table").forEach(function (table) {
+        var heads = $$("tr:first-child th", table).map(function (th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        $$("tr", table).forEach(function (row) { $$("td", row).forEach(function (td, i) { td.setAttribute("data-label", heads[i] || ""); }); });
+        table.classList.add("stack");
+      });
+      // Phone: a diagram is cropped to its drawing, so it fills the width and its labels stay readable.
+      if (window.innerWidth <= 700) $$(".figure .dia").forEach(function (svg) {
+        try { var b = svg.getBBox(); if (b.width > 0) svg.setAttribute("viewBox", [b.x - 8, b.y - 8, b.width + 16, b.height + 16].join(" ")); } catch (e) {}
+        // A wide drawing is still too small to read on a phone, so what it shows is also said in words under it.
+        var desc = svg.querySelector("desc");
+        if (desc && svg.viewBox.baseVal.width > 500) { var say = document.createElement("p"); say.className = "dia-say"; say.textContent = desc.textContent; svg.parentNode.appendChild(say); }
+      });
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
         var keep = Number(list.dataset.fold), more = list.children.length - keep;

@@ -826,3 +826,16 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 @media (max-width:600px){.resbars>div{grid-template-columns:minmax(0,1fr) 3.5rem}.resbars>div>span{grid-column:1 / -1}}
 .flowfig svg>g>text.sub{fill:var(--muted);font:13px var(--sans)}
 .nums b.soon{color:var(--muted)}
+
+/* Before, and now: one row per job, the job, then before and now side by side. */
+.ba{margin-top:28px;border-top:2px solid var(--accent)}
+.ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+.ba b{font-weight:500}
+.ba p{margin:0;font-size:.9375rem;line-height:1.45}
+.ba p:nth-of-type(1){color:var(--muted)}
+.ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+@media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+
+/* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
+@media (max-width:700px){.amap-w,.map-hint{display:none}}

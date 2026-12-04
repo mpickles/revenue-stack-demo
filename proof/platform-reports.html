@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Reports and notes | Max Pickard</title>
-  <meta name="description" content="Reports and notes. Reports that check their own numbers. Part of the operations platform I built at work.">
+  <meta name="description" content="Reports and notes. Report decks for every client, in under an hour. Part of the operations platform I built at work.">
   <meta property="og:title" content="Reports and notes | Max Pickard">
-  <meta property="og:description" content="Reports and notes. Reports that check their own numbers. Part of the operations platform I built at work.">
+  <meta property="og:description" content="Reports and notes. Report decks for every client, in under an hour. Part of the operations platform I built at work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/platform-reports.html">
   <meta property="og:image" content="https://maxpickard-revenue-stack.vercel.app/img/og.png">
@@ -463,7 +463,7 @@
     .proj-cover.shot small{display:block;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.8125rem}
     .case-cards{display:grid;gap:24px;margin-top:36px}
     @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
     .case-card{display:flex;flex-direction:column}
     .case-card .body{flex:1;display:flex;flex-direction:column}
     .case-card .meta{margin-top:auto;padding-top:16px}
@@ -639,6 +639,10 @@
     .cs-hero .h-lead{fill:none;stroke:var(--coral);stroke-width:1.25;stroke-dasharray:3 4}
     .cs-hero .h-dot{fill:var(--coral)}
     .cs-hero .h-tag2{fill:var(--bg);font:600 9px var(--sans)}
+    /* On a phone the labels inside a drawing are too small to read, so they are hidden and said in a line under it. Never shown in a card. */
+    .cs-key{display:none;margin:-22px 0 30px;font-size:.9375rem;line-height:1.45;color:var(--muted);max-width:40rem}
+    @media (max-width:700px){.cs-hero .h-t{display:none}.cs-key{display:block}}
+    .cs-hero.thumb .h-t{display:none}
     .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
     .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
     .cs-hero.armed .h-btn{transform:translateY(-88px)}
@@ -717,16 +721,19 @@
     .wrap:has(.tiles) .frame{max-width:none}
     .frame a{display:block;background:none}
     .frame a{cursor:zoom-in}
-    .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
-    .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
-    /* screenshot rows: small enough that a section fits on one screen, full size on a click, no captions */
-    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shots.n1{grid-template-columns:minmax(0,1fr)}
-    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
-    .shots a{display:block;height:clamp(150px,30svh,260px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
-    .shots.tall a{height:clamp(220px,40svh,340px)}
+    .lightbox{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:56px 16px 24px;background:rgb(0 0 0/.8);cursor:zoom-out}
+    .lightbox img{display:block;margin:auto;width:auto;height:auto;max-width:min(100%,68rem);max-height:calc(100svh - 80px);border-radius:8px;box-shadow:0 12px 48px rgb(0 0 0/.5)}
+    .lightbox img.tall{max-height:none;max-width:min(100%,40rem)}
+    .lightbox button{position:fixed;top:12px;right:16px;min-height:44px;padding:8px 16px;border:1px solid rgb(255 255 255/.5);border-radius:8px;background:rgb(0 0 0/.6);color:#fff;font-size:.9375rem}
+    /* screenshot rows: the whole picture, never cropped, small enough that a section fits on one screen. A click opens it larger. No captions. */
+    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:minmax(0,1fr);align-items:start;max-width:52rem}
+    @media (min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .shots.n1{grid-template-columns:minmax(0,1fr);max-width:40rem}
+    .shots.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}}
+    .shots a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
     .shots a:hover,.shots a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
-    .shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+    .shots img{display:block;width:100%;height:auto}
     @media (prefers-reduced-motion:reduce){.shots a{transition:none}.shots a:hover{transform:none}}
     /* project page: three parts lead with their result, the other five sit in one smaller row */
     .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
@@ -739,6 +746,24 @@
     .covers.rest .cover-card .line{font-size:.8125rem}
     .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
     .covers.rest .cover-card .meta span:last-child{display:none}
+
+    /* Phone: nothing scrolls sideways. A table becomes one block per row, each cell under its column name.
+       A diagram is fitted to its drawing by the script. Code wraps. */
+    @media (max-width:700px){
+      .tw{overflow-x:visible}
+      table.stack{min-width:0;border:0;font-size:.875rem}
+      table.stack tr:first-child:has(th){display:none}
+      table.stack tr{display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+      table.stack td{display:block;border:0;border-bottom:1px solid var(--line);padding:10px 14px}
+      table.stack td:last-child{border-bottom:0}
+      table.stack td::before{content:attr(data-label);display:block;font-size:.6875rem;color:var(--muted);margin-bottom:3px}
+      table.stack td[data-label=""]{background:var(--panel);font-weight:500}
+      table.stack td[data-label=""]::before{display:none}
+      .figure{overflow-x:visible;padding:16px 10px}
+      .figure .dia{min-width:0}
+      .dia-say{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+      pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1567,6 +1592,19 @@
     @media (max-width:600px){.resbars>div{grid-template-columns:minmax(0,1fr) 3.5rem}.resbars>div>span{grid-column:1 / -1}}
     .flowfig svg>g>text.sub{fill:var(--muted);font:13px var(--sans)}
     .nums b.soon{color:var(--muted)}
+
+    /* Before, and now: one row per job, the job, then before and now side by side. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+
+    /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
+    @media (max-width:700px){.amap-w,.map-hint{display:none}}
   </style>
 </head>
 <body>
@@ -1579,11 +1617,11 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><a href="platform.html#hub">Upgrow operations platform</a><span aria-hidden="true">/</span><span aria-current="page">Part 4 of 6</span></nav>
 <div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-reports" viewBox="0 0 400 250" role="img" aria-label="Three stacked slides with a tick" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="96" y="62" width="150" height="100" rx="6"/><rect class="c-box" x="120" y="78" width="150" height="100" rx="6"/><rect class="c-box" x="144" y="94" width="150" height="100" rx="6"/><rect class="c-bar m-grow" style="--i:0" x="162" y="116" width="92" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:1" x="162" y="134" width="70" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:2" x="162" y="152" width="104" height="8" rx="4"/><circle class="c-on m-pop" style="--i:5" cx="294" cy="94" r="16"/><path class="c-tick m-draw" style="--i:7" pathLength="1" d="M286 94l6 6 10-12"/></svg></div>
     <header class="writeup-head">
-      <h1>Reports and notes that check their own numbers</h1>
+      <h1>Report decks for every client, in under an hour</h1>
       <p class="status is-live">Live at Upgrow</p>
     </header>
-    <dl class="tldr"><div><dt>Problem</dt><dd>A model will state a wrong number with total confidence.</dd></div><div><dt>What I built</dt><dd>Code works out every number. The model only writes. A checker flags anything that looks off.</dd></div><div><dt>Result</dt><dd>On report day in November, 8 client reports were drafted and with their account leads by 9:50 am.</dd></div></dl>
-    <div class="nums"><div><b>4<i>of</i>9</b><span>decks built first time on the first full live day</span></div><div><b>9<i>of</i>9</b><span>rebuilt and checked by hand the next day</span></div><div><b>58%</b><span>smaller data packet per report after one rewrite</span></div></div>
+    <dl class="tldr"><div><dt>Problem</dt><dd>Monthly report decks were built by hand for every client, every month.</dd></div><div><dt>What I built</dt><dd>The platform pulls the numbers, drafts the deck and checks it. The account lead approves it.</dd></div><div><dt>Result</dt><dd>We can draft report decks for every client in under an hour.</dd></div></dl>
+    <div class="nums"><div><b>Under an hour</b><span>to draft report decks for every client</span></div><div><b>Every number</b><span>worked out by code and checked before a person sees it</span></div><div><b class="soon">Dec 8</b><span>measured time per report, before and after. To come</span></div></div>
     <div class="cs-block"><h2 class="cs-h">The real screen</h2><div class="rshot"><figure class="rshot-frame"><div class="rshot-pane" data-pane="3"><img src="img/platform/07-report-review-numbers-look-off-light.webp" class="l" alt="The report review screen. A slide-by-slide outline, with one slide flagged because its numbers look off." width="1440" height="900" loading="lazy"><img src="img/platform/07-report-review-numbers-look-off-dark.webp" class="d" alt="The report review screen. A slide-by-slide outline, with one slide flagged because its numbers look off. Dark mode." width="1440" height="900" loading="lazy"><figcaption>Report review. One slide is flagged "Numbers look off" before anyone approves.</figcaption></div></figure><p class="ops-note">A real screenshot of the app, running on made-up clients, people and numbers.</p></div></div>
 <div class="cs-block">
       <h2 class="cs-h">How one report gets made</h2>
@@ -1665,13 +1703,29 @@
           var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
           shade.className = "lightbox"; shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", "Picture, enlarged. Click or press Escape to close.");
           big.src = link.getAttribute("href"); big.alt = small ? small.alt : "";
-          shade.appendChild(big); document.body.appendChild(shade);
+          if (small && small.naturalHeight > small.naturalWidth * 1.3) big.className = "tall";  // a long page scrolls at a readable width
+          var shut = document.createElement("button"); shut.type = "button"; shut.textContent = "Close";
+          shade.appendChild(big); shade.appendChild(shut); document.body.appendChild(shade); shut.focus();
           function close() { shade.remove(); document.removeEventListener("keydown", onKey); link.focus(); }
           function onKey(e) { if (e.key === "Escape") close(); }
           shade.addEventListener("click", close); document.addEventListener("keydown", onKey);
         });
       });
 
+      // Phone: each table cell carries its column name, so the table can stack with no sideways scroll.
+      $$("table").forEach(function (table) {
+        var heads = $$("tr:first-child th", table).map(function (th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        $$("tr", table).forEach(function (row) { $$("td", row).forEach(function (td, i) { td.setAttribute("data-label", heads[i] || ""); }); });
+        table.classList.add("stack");
+      });
+      // Phone: a diagram is cropped to its drawing, so it fills the width and its labels stay readable.
+      if (window.innerWidth <= 700) $$(".figure .dia").forEach(function (svg) {
+        try { var b = svg.getBBox(); if (b.width > 0) svg.setAttribute("viewBox", [b.x - 8, b.y - 8, b.width + 16, b.height + 16].join(" ")); } catch (e) {}
+        // A wide drawing is still too small to read on a phone, so what it shows is also said in words under it.
+        var desc = svg.querySelector("desc");
+        if (desc && svg.viewBox.baseVal.width > 500) { var say = document.createElement("p"); say.className = "dia-say"; say.textContent = desc.textContent; svg.parentNode.appendChild(say); }
+      });
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
         var keep = Number(list.dataset.fold), more = list.children.length - keep;

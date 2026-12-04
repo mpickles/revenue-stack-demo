@@ -99,7 +99,7 @@
     "tldr": [
       "Leads get lost between the tools. The list, the outreach, the form, the CRM and the report rarely line up.",
       "One system that finds the accounts, reaches out and follows the lead to the report, on a made-up company, in eight parts.",
-      null
+      "Three parts are built and graded: 35 of 35 test leads routed right, 11 of 11 nurture contacts matched the key, and 5 of 5 planted failures raised an alert."
     ],
     "featured": [
       "salesforce-routing",
@@ -363,21 +363,21 @@
       {
         "slug": "data-in",
         "name": "Getting the data in",
-        "line": "Data from every tool, loaded on a schedule",
+        "line": "Every client's data in one place, every morning",
         "tools": "BigQuery",
         "file": "platform-data-in.html"
       },
       {
         "slug": "clean",
         "name": "Cleaning and testing it",
-        "line": "Tests that stop a bad number reaching anyone",
+        "line": "Numbers safe to put in front of a client",
         "tools": "dbt",
         "file": "platform-clean.html"
       },
       {
         "slug": "web-app",
         "name": "The web app",
-        "line": "Each person sees only their own clients",
+        "line": "The whole account on one screen, not five apps",
         "tools": "Postgres, Cloud Run",
         "file": "platform-web-app.html",
         "screen": "02-clients-owner",
@@ -386,7 +386,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "Reports that check their own numbers",
+        "line": "Report decks for every client, in under an hour",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",
@@ -395,7 +395,7 @@
       {
         "slug": "audit",
         "name": "Tracking audit",
-        "line": "Found consent was blocking every tag",
+        "line": "Tracking problems caught early",
         "tools": "Tag Manager",
         "file": "platform-audit.html",
         "screen": "09-audit-is-it-working-menu",
@@ -404,7 +404,7 @@
       {
         "slug": "spend",
         "name": "Search terms and budgets",
-        "line": "Nothing is spent without a person's yes",
+        "line": "Budget recommendations that keep accounts on pace",
         "tools": "Google Ads",
         "file": "platform-spend.html",
         "screen": "06-client-pacing-edit-over-parent",

@@ -463,7 +463,7 @@
     .proj-cover.shot small{display:block;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.8125rem}
     .case-cards{display:grid;gap:24px;margin-top:36px}
     @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+    @media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
     .case-card{display:flex;flex-direction:column}
     .case-card .body{flex:1;display:flex;flex-direction:column}
     .case-card .meta{margin-top:auto;padding-top:16px}
@@ -639,6 +639,10 @@
     .cs-hero .h-lead{fill:none;stroke:var(--coral);stroke-width:1.25;stroke-dasharray:3 4}
     .cs-hero .h-dot{fill:var(--coral)}
     .cs-hero .h-tag2{fill:var(--bg);font:600 9px var(--sans)}
+    /* On a phone the labels inside a drawing are too small to read, so they are hidden and said in a line under it. Never shown in a card. */
+    .cs-key{display:none;margin:-22px 0 30px;font-size:.9375rem;line-height:1.45;color:var(--muted);max-width:40rem}
+    @media (max-width:700px){.cs-hero .h-t{display:none}.cs-key{display:block}}
+    .cs-hero.thumb .h-t{display:none}
     .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
     .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
     .cs-hero.armed .h-btn{transform:translateY(-88px)}
@@ -717,16 +721,19 @@
     .wrap:has(.tiles) .frame{max-width:none}
     .frame a{display:block;background:none}
     .frame a{cursor:zoom-in}
-    .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgb(0 0 0/.88);cursor:zoom-out}
-    .lightbox img{display:block;width:96vw;max-height:96vh;object-fit:contain}
-    /* screenshot rows: small enough that a section fits on one screen, full size on a click, no captions */
-    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shots.n1{grid-template-columns:minmax(0,1fr)}
-    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
-    .shots a{display:block;height:clamp(150px,30svh,260px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
-    .shots.tall a{height:clamp(220px,40svh,340px)}
+    .lightbox{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:56px 16px 24px;background:rgb(0 0 0/.8);cursor:zoom-out}
+    .lightbox img{display:block;margin:auto;width:auto;height:auto;max-width:min(100%,68rem);max-height:calc(100svh - 80px);border-radius:8px;box-shadow:0 12px 48px rgb(0 0 0/.5)}
+    .lightbox img.tall{max-height:none;max-width:min(100%,40rem)}
+    .lightbox button{position:fixed;top:12px;right:16px;min-height:44px;padding:8px 16px;border:1px solid rgb(255 255 255/.5);border-radius:8px;background:rgb(0 0 0/.6);color:#fff;font-size:.9375rem}
+    /* screenshot rows: the whole picture, never cropped, small enough that a section fits on one screen. A click opens it larger. No captions. */
+    .shots{display:grid;gap:12px;margin:28px 0 0;grid-template-columns:minmax(0,1fr);align-items:start;max-width:52rem}
+    @media (min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .shots.n1{grid-template-columns:minmax(0,1fr);max-width:40rem}
+    .shots.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (min-width:760px){.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.shots.n5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}}
+    .shots a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);cursor:zoom-in;transition:border-color .2s,transform .2s}
     .shots a:hover,.shots a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
-    .shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+    .shots img{display:block;width:100%;height:auto}
     @media (prefers-reduced-motion:reduce){.shots a{transition:none}.shots a:hover{transform:none}}
     /* project page: three parts lead with their result, the other five sit in one smaller row */
     .cover-card .proof-line{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4}
@@ -739,6 +746,24 @@
     .covers.rest .cover-card .line{font-size:.8125rem}
     .covers.rest .cover-card .meta{margin-top:10px;font-size:.6875rem}
     .covers.rest .cover-card .meta span:last-child{display:none}
+
+    /* Phone: nothing scrolls sideways. A table becomes one block per row, each cell under its column name.
+       A diagram is fitted to its drawing by the script. Code wraps. */
+    @media (max-width:700px){
+      .tw{overflow-x:visible}
+      table.stack{min-width:0;border:0;font-size:.875rem}
+      table.stack tr:first-child:has(th){display:none}
+      table.stack tr{display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+      table.stack td{display:block;border:0;border-bottom:1px solid var(--line);padding:10px 14px}
+      table.stack td:last-child{border-bottom:0}
+      table.stack td::before{content:attr(data-label);display:block;font-size:.6875rem;color:var(--muted);margin-bottom:3px}
+      table.stack td[data-label=""]{background:var(--panel);font-weight:500}
+      table.stack td[data-label=""]::before{display:none}
+      .figure{overflow-x:visible;padding:16px 10px}
+      .figure .dia{min-width:0}
+      .dia-say{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+      pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
   </style>
 </head>
 <body>
@@ -879,13 +904,29 @@
           var shade = document.createElement("div"), big = document.createElement("img"), small = link.querySelector("img");
           shade.className = "lightbox"; shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", "Picture, enlarged. Click or press Escape to close.");
           big.src = link.getAttribute("href"); big.alt = small ? small.alt : "";
-          shade.appendChild(big); document.body.appendChild(shade);
+          if (small && small.naturalHeight > small.naturalWidth * 1.3) big.className = "tall";  // a long page scrolls at a readable width
+          var shut = document.createElement("button"); shut.type = "button"; shut.textContent = "Close";
+          shade.appendChild(big); shade.appendChild(shut); document.body.appendChild(shade); shut.focus();
           function close() { shade.remove(); document.removeEventListener("keydown", onKey); link.focus(); }
           function onKey(e) { if (e.key === "Escape") close(); }
           shade.addEventListener("click", close); document.addEventListener("keydown", onKey);
         });
       });
 
+      // Phone: each table cell carries its column name, so the table can stack with no sideways scroll.
+      $$("table").forEach(function (table) {
+        var heads = $$("tr:first-child th", table).map(function (th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        $$("tr", table).forEach(function (row) { $$("td", row).forEach(function (td, i) { td.setAttribute("data-label", heads[i] || ""); }); });
+        table.classList.add("stack");
+      });
+      // Phone: a diagram is cropped to its drawing, so it fills the width and its labels stay readable.
+      if (window.innerWidth <= 700) $$(".figure .dia").forEach(function (svg) {
+        try { var b = svg.getBBox(); if (b.width > 0) svg.setAttribute("viewBox", [b.x - 8, b.y - 8, b.width + 16, b.height + 16].join(" ")); } catch (e) {}
+        // A wide drawing is still too small to read on a phone, so what it shows is also said in words under it.
+        var desc = svg.querySelector("desc");
+        if (desc && svg.viewBox.baseVal.width > 500) { var say = document.createElement("p"); say.className = "dia-say"; say.textContent = desc.textContent; svg.parentNode.appendChild(say); }
+      });
       // A long list shows its first rows and opens on request. Without this script every row shows.
       $$("[data-fold]").forEach(function (list) {
         var keep = Number(list.dataset.fold), more = list.children.length - keep;

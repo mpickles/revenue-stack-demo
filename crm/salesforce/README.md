@@ -1,6 +1,6 @@
 # Salesforce: lead to campaign, routing and the path back to ads
 
-Status: in progress. The Salesforce account is a free Developer Edition. Every lead in it is made up.
+Status: live. The Salesforce account is a free Developer Edition. Every lead in it is made up.
 
 ## What this part does
 

@@ -406,7 +406,7 @@ def build_pages():
         script=script,
         repo=repo,
         demo=config["demo"],
-        proof=proof_html(builds),
+        proof="",  # owner's call, Dec 3: no one-line proof section on the home page. Results live on their own pages.
         project_title=e(project["title"]),
         project_sentence=e(project["sentence"]),
         project_facts=indent(project_facts_html(project, [r["status"] for r in rendered]), 10),
