@@ -157,6 +157,15 @@ class CommittedPages(unittest.TestCase):
         self.assertIn(".figure .dia{min-width:0}", page)
         self.assertNotIn("overflow-x:auto;scroll-snap-type", page)
 
+    def test_the_cover_is_sized_from_the_screen_height_so_the_title_is_on_the_first_screen(self):
+        # Owner's call, Dec 4: on a laptop the cover filled the screen and pushed the title below it.
+        page = self.pages["platform.html"]
+        self.assertIn(".page-cover:has(.shot-frame){max-width:calc(44svh * 2.5)}", page)
+        self.assertIn(".page-cover .art{max-height:30svh}", page)
+        self.assertIn(".writeup{padding-top:clamp(84px,13svh,132px)}", page)
+        self.assertIn(".figure .dia{max-height:72svh", page, "no picture is taller than the screen")
+        self.assertIn(".frame img{max-height:72svh", page)
+
     def test_the_home_page_has_no_one_line_proof_section(self):
         home = self.pages["index.html"]
         # Owner's call, Dec 3: the section is cut. A build's result is on its own page and its project card.

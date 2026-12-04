@@ -765,6 +765,20 @@
       .dia-say{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
       pre{white-space:pre-wrap;overflow-wrap:anywhere}
     }
+
+    /* The page title is on the first screen at every screen height. The cover above it is sized from the height of the
+       screen as well as its width: a screenshot shrinks in proportion, a drawing gets a shorter band. Spacing follows. */
+    @media (min-width:701px){
+      .writeup{padding-top:clamp(84px,13svh,132px)}
+      .page-cover{margin-bottom:clamp(24px,5svh,56px)}
+      .page-cover:has(.shot-frame){max-width:calc(44svh * 2.5)}
+      .page-cover .art{max-height:30svh}
+      /* The same rule for every picture below the cover: none is taller than the screen it is on, and it keeps its shape. */
+      .figure .dia{max-height:72svh;width:auto;max-width:min(100%,780px)}
+      .frame img{max-height:72svh;width:auto;max-width:100%;margin:0 auto}
+      .frame:has(img){width:fit-content;max-width:100%}
+      .shots img,.rshot img,.cs-hero svg{max-height:72svh}
+    }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
