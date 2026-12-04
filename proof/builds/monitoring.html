@@ -845,7 +845,7 @@
       <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day's new leads and flags any that lost their tracking on the way in.</p>
 
       <h2>It checks the destination, not the page</h2>
-      <p>The site says thanks as long as one CRM took the lead, so a page that looks fine can still be losing leads. Each check reads where the lead should have ended up.</p>
+      <p>The site says thanks when at least one CRM took the lead. So a page can look fine and still lose leads. Each check reads where the lead should have ended up.</p>
       <div class="tw"><table>
         <tr><th>What breaks</th><th>What catches it</th></tr>
         <tr><td>The page loads but the form cannot be sent</td><td>The hourly browser check, which fills in the real form</td></tr>
@@ -863,7 +863,7 @@
       </table></div>
 
       <h2 id="proof">It was tested</h2>
-      <p><b>5 of 5 planted failures set off the right alert. A clean run set off none.</b> I broke the system on purpose each time: a wrong page, a missing lead, a stale lead and two leads with lost tracking. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/automation/monitors/README.md">the repo</a>.</p>
+      <p><b>5 of 5 planted failures set off the right alert. A clean run set off none.</b> I broke the system on purpose each time. The five were a wrong page, a missing lead, a stale lead and two leads with lost tracking. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/automation/monitors/README.md">the repo</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">

@@ -1,5 +1,5 @@
     <p class="eyebrow">Case study. Made-up company, real Salesforce org.</p>
-    <p class="lede">Every demo request gets a stage, a campaign and an owner, and the ad click stays attached all the way to the deal. I wrote down the right answer for each test lead before I built anything, then graded Salesforce against it.</p>
+    <p class="lede">Every demo request gets a stage, a campaign and an owner. The ad click stays attached all the way to the deal. I wrote down the right answer for each test lead before I built anything, then graded Salesforce against it.</p>
     <dl class="tiles">
       <div><dt>35 of 35</dt><dd>test leads landed in the stage, campaign and queue the answer key says</dd></div>
       <div><dt>3 of 3</dt><dd>converted deals kept their click ID, UTM values and consent</dd></div>
@@ -9,10 +9,10 @@
 {{scene}}
     <div class="prose">
       <h2>What it is</h2>
-      <p>The part of a CRM that decides what happens after someone asks for a demo: who owns the lead, which campaign gets the credit, and whether the ad click is still attached when it becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
+      <p>This is the part of a CRM that decides what happens after someone asks for a demo. It decides who owns the lead and which campaign gets the credit. It also keeps the ad click attached until the lead becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
 
       <h2>One question decides where a lead goes</h2>
-      <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle, so that one answer sets the stage, the sales queue and what the deal is likely worth.</p>
+      <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle. So that one answer sets the stage, the sales queue and the likely deal size.</p>
       <div class="tw"><table>
         <tr><th>Vehicles</th><th>Stage</th><th>Queue</th><th>Expected yearly value</th></tr>
         <tr><td>1 to 19</td><td>Nurture, reason "Below fleet threshold"</td><td>Nurture</td><td>none</td></tr>
@@ -24,7 +24,7 @@
         <tr><td>not given</td><td>New</td><td>Needs Review</td><td>none</td></tr>
       </table></div>
       <p>These numbers are not typed into the Flow. They sit in a lookup table the Flow reads, so moving a threshold means editing one record.</p>
-      <p>Nothing is ever rejected. A gmail address on a 50-vehicle fleet is saved and held in the review queue for a person to look at. If the same person fills in the form again, their lead is updated and the repeat is counted.</p>
+      <p>Nothing is ever rejected. A gmail address on a 50-vehicle fleet is saved. Then it waits in the review queue for a person to check. If the same person fills in the form again, their lead is updated and the repeat is counted.</p>
 
       <h2>Inside the Flow</h2>
 
@@ -64,10 +64,10 @@
         <tr><td>Known, but not a customer and no open deal</td><td>Linked to the account, keeps its queue</td></tr>
         <tr><td>Not known</td><td>Keeps its queue</td></tr>
       </table></div>
-      <p>A lead a rep has already taken is never moved. Tested live with eight planted leads, including capitals in the email, a free address and a subdomain: 8 of 8 matched the answer key.</p>
+      <p>A lead a rep has already taken is never moved. 8 of 8 planted leads matched the answer key in a live test. The eight included capitals in the email, a free address and a subdomain.</p>
 
       <h2>When routing fails, someone owns it</h2>
-      <p>If a Flow step fails, the lead is not lost and the error is not silent. The failure path writes an error record with the Flow, the step and the message, gives the lead to a Routing Failed queue with a named owner, and emails that queue. Tested live by renaming a queue: the lead landed in Routing Failed, still credited to its campaign.</p>
+      <p>If a Flow step fails, the lead is not lost and the error is not silent. The failure path writes an error record with the Flow, the step and the message. It gives the lead to a Routing Failed queue with a named owner, and emails that queue. Tested live by renaming a queue: the lead landed in Routing Failed, still credited to its campaign.</p>
     </div>
     <div class="shots n3">
       <a href="../img/roadwren/salesforce-flow2-routing-failed.webp"><img src="../img/roadwren/salesforce-flow2-routing-failed.webp" width="1568" height="660" loading="lazy" alt="The second Flow's failure path in Flow Builder: log the error, find the Routing Failed queue, give it the lead, send an email."></a>
