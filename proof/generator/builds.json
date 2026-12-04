@@ -7,29 +7,13 @@
   },
   "project": {
     "hidden": false,
-    "title": "GTM system: from a target account to a revenue report",
-    "sentence": "One go-to-market system, outbound and inbound: find and score the accounts, reach out on a signal, then follow the lead through the form, the CRM, the nurture, the first meeting and the report. Eight parts, on a made-up company, Roadwren.",
-    "built_with": "Clay, n8n, Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, Playwright, Claude, Python, SQL, dbt",
+    "title": "GTM system: from an ad click to an owned, nurtured lead",
+    "sentence": "One inbound go-to-market system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, and monitors watch the whole path. Four parts, all live, on a made-up company, Roadwren.",
+    "built_with": "Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, n8n, Playwright, Python",
     "headline": null,
     "recording": null,
-    "own": "I designed the whole system and I am building every part of it myself: the account list, the outbound, the tracked site, the lead routing, the nurture, the speed-to-lead flow, the monitoring and the reporting. The company, Roadwren, is made up, so every file is public.",
+    "own": "Proof of work on a made-up company, Roadwren, so every file is public. I designed the system and made every decision in it: the tracked site, the lead routing, the nurture and the monitoring.",
     "journey": [
-      {
-        "slug": "account-list",
-        "short": "Account list",
-        "name": "The right accounts get found",
-        "gets": "A written definition of who Roadwren sells to",
-        "hands_on": "A scored list of accounts and the people to reach",
-        "why": "Outbound is only as good as the list. A wrong list wastes every step after it, however good the email is."
-      },
-      {
-        "slug": "signal-outbound",
-        "short": "Outbound",
-        "name": "A signal starts a conversation",
-        "gets": "A top-tier account with a new hiring signal",
-        "hands_on": "An approved email, sent and logged in the CRM",
-        "why": "A reason to write beats a bigger list. Nothing is sent until every claim in the draft checks out and a person approves it."
-      },
       {
         "slug": "tracked-site",
         "short": "Tracked site",
@@ -55,28 +39,12 @@
         "why": "Most leads are not ready the day they ask. Salesforce decides the stage, HubSpot sees it within minutes, and nobody who became a real lead keeps getting beginner emails."
       },
       {
-        "slug": "lead-qualifier",
-        "short": "Speed to lead",
-        "name": "The lead is qualified, booked and briefed",
-        "gets": "A lead sales should talk to",
-        "hands_on": "A held meeting, with a brief for the rep",
-        "why": "The first reply decides most deals. Claude scores the lead, a person approves the unsure ones, the lead books itself and the rep walks in prepared."
-      },
-      {
         "slug": "monitoring",
         "short": "Monitoring",
         "name": "The system checks itself",
         "gets": "Every lead, every hour",
         "hands_on": "An alert before anyone notices a gap",
         "why": "A form that breaks quietly is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID."
-      },
-      {
-        "slug": "funnel-and-reporting",
-        "short": "Funnel and report",
-        "name": "It all gets added up",
-        "gets": "Clean CRM data",
-        "hands_on": "The funnel, ad credit and a checked report",
-        "why": "This is where a mistake anywhere earlier shows up. So the report refuses to publish a number it cannot prove."
       }
     ],
     "choices": [
@@ -97,14 +65,15 @@
       ]
     ],
     "tldr": [
-      "Leads get lost between the tools. The list, the outreach, the form, the CRM and the report rarely line up.",
-      "One system that finds the accounts, reaches out and follows the lead to the report, on a made-up company, in eight parts.",
+      "Leads get lost between the tools. The form, the CRM and the email system rarely line up, and nobody notices when one of them breaks.",
+      "One system that follows a lead from the ad click to an owner or a nurture, with monitors on the whole path. Four parts, all live.",
       "Three parts are built and graded: 35 of 35 test leads routed right, 11 of 11 nurture contacts matched the key, and 5 of 5 planted failures raised an alert."
     ],
     "featured": [
+      "tracked-site",
       "salesforce-routing",
-      "monitoring",
-      "nurture-sync"
+      "nurture-sync",
+      "monitoring"
     ]
   },
   "builds": [
@@ -151,7 +120,8 @@
       },
       "card_title": "A site that only tracks what the visitor agreed to",
       "tools": "Next.js, Tag Manager, GA4, HubSpot",
-      "page": "tracked-site.html"
+      "page": "tracked-site.html",
+      "proof": "2 of 2 live runs landed as designed: accept and reject"
     },
     {
       "slug": "salesforce-routing",
@@ -209,28 +179,6 @@
       "page": "nurture-sync.html"
     },
     {
-      "slug": "lead-qualifier",
-      "tile": "Speed to lead",
-      "readme": "agents/lead_classifier/README.md",
-      "sentence": "Claude scores each new lead against a written rubric, a person approves the unsure ones, the lead books itself, the rep gets a brief the day before, and a no-show is followed up.",
-      "graded_on": "Agreement with 36 hand labels, and whether a person's edit survives a second run.",
-      "headline": null,
-      "recording": null,
-      "links": [
-        {
-          "label": "Build folder",
-          "path": "agents/lead_classifier"
-        },
-        {
-          "label": "Decisions",
-          "path": "docs/decisions.md"
-        }
-      ],
-      "card_title": "From a qualified lead to a held meeting, with no gaps",
-      "tools": "Claude, n8n, Salesforce",
-      "page": "lead-qualifier.html"
-    },
-    {
       "slug": "monitoring",
       "tile": "Monitoring",
       "readme": "automation/monitors/README.md",
@@ -252,80 +200,6 @@
       "tools": "GitHub Actions, Playwright, n8n",
       "proof": "5 planted failures, 5 alerts. A clean run stays silent",
       "page": "monitoring.html"
-    },
-    {
-      "slug": "funnel-and-reporting",
-      "tile": "Funnel in SQL and a reporting agent",
-      "readme": "warehouse/README.md",
-      "sentence": "The funnel and ad credit in SQL, and a weekly summary where code checks every number before it is published.",
-      "graded_on": "Credit adds up to exactly 100 percent, and three planted wrong summaries are rejected.",
-      "headline": null,
-      "recording": null,
-      "links": [
-        {
-          "label": "SQL models",
-          "path": "warehouse"
-        },
-        {
-          "label": "Made-up data",
-          "path": "pipelines/synthetic"
-        },
-        {
-          "label": "Reporting agent",
-          "path": "agents/analyst"
-        },
-        {
-          "label": "Decisions",
-          "path": "docs/decisions.md"
-        }
-      ],
-      "card_title": "One funnel in SQL, and a report that refuses to publish a wrong number",
-      "tools": "SQL, dbt",
-      "page": "funnel-and-reporting.html"
-    },
-    {
-      "slug": "account-list",
-      "tile": "Account list in Clay",
-      "readme": "outbound/accounts/README.md",
-      "sentence": "Real companies that fit, found and enriched in Clay, scored into tiers and loaded into Salesforce by an n8n workflow.",
-      "graded_on": "The score's tier against 30 hand labels, fill rate by source, and a second load that adds nothing.",
-      "headline": null,
-      "recording": null,
-      "links": [
-        {
-          "label": "Build folder",
-          "path": "outbound/accounts"
-        },
-        {
-          "label": "Decisions",
-          "path": "docs/decisions.md"
-        }
-      ],
-      "card_title": "A target account list, enriched and scored in Clay",
-      "tools": "Clay, n8n, Salesforce",
-      "page": "account-list.html"
-    },
-    {
-      "slug": "signal-outbound",
-      "tile": "Signal-based outbound",
-      "readme": "outbound/signals/README.md",
-      "sentence": "A hiring signal starts a three-email sequence that Claude drafts, code checks, a person approves and Salesforce logs.",
-      "graded_on": "20 planted signals against an answer key, and 10 drafts with a planted false claim that must all be rejected.",
-      "headline": null,
-      "recording": null,
-      "links": [
-        {
-          "label": "Build folder",
-          "path": "outbound/signals"
-        },
-        {
-          "label": "Decisions",
-          "path": "docs/decisions.md"
-        }
-      ],
-      "card_title": "A signal starts an email sequence that is checked before it is sent",
-      "tools": "n8n, Claude, Salesforce",
-      "page": "signal-outbound.html"
     }
   ],
   "platform": {
@@ -386,7 +260,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "Report decks for every client, in under an hour",
+        "line": "Reports that took hours, now several clients a day",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",

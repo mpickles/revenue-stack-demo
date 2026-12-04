@@ -169,6 +169,13 @@ class CommittedPages(unittest.TestCase):
         self.assertIn(".figure .dia{max-height:72svh", page, "no picture is taller than the screen")
         self.assertIn(".frame img{max-height:72svh", page)
 
+    def test_no_part_is_shown_as_planned(self):
+        for item in self.config["builds"]:
+            status = build.read_status((build.REPO_ROOT / item["readme"]).read_text(encoding="utf-8"))
+            self.assertEqual(status, "live", item["slug"])
+        for path, page in self.pages.items():
+            self.assertNotIn("Planned. Not built yet.", page, path)
+
     def test_the_home_page_has_no_one_line_proof_section(self):
         home = self.pages["index.html"]
         # Owner's call, Dec 3: the section is cut. A build's result is on its own page and its project card.
@@ -318,16 +325,18 @@ class CommittedPages(unittest.TestCase):
     def test_the_project_page_mirrors_the_platform_page(self):
         page = self.pages["project.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        order = ["Start with these three</h2>", "The rest of the system</h2>", "Follow one lead</h2>", "Why it is built the way it is</h2>", '<nav class="pager"']
+        # Owner's call, Dec 4: the four planned parts are cut. Every part shown is live, in one section, in the order a lead moves.
+        order = ["The four parts</h2>", "Follow one lead</h2>", "Why it is built the way it is</h2>", '<nav class="pager"']
         marks = [body.index(mark) for mark in order]
         self.assertEqual(marks, sorted(marks), "the same sections in the same order as the platform page")
-        first = body[body.index('<div class="covers ptiles feat" data-stagger>'):body.index("The rest of the system</h2>")]
-        rest = body[body.index('<div class="covers ptiles rest" data-stagger>'):body.index("Follow one lead</h2>")]
+        self.assertNotIn("The rest of the system", body)
+        first = body[body.index('<div class="covers ptiles feat" data-stagger>'):body.index("Follow one lead</h2>")]
+        rest = ""
         journey = self.config["project"]["journey"]
         featured = self.config["project"]["featured"]
-        self.assertEqual(len(featured), 3)
-        self.assertEqual(first.count('<a class="cover-card'), 3)
-        self.assertEqual(rest.count('<a class="cover-card'), len(journey) - 3)
+        self.assertEqual(featured, [step["slug"] for step in journey])
+        self.assertEqual(len(featured), 4)
+        self.assertEqual(first.count('<a class="cover-card'), 4)
         by_slug = {item["slug"]: item for item in self.config["builds"]}
         for n, step in enumerate(journey, 1):
             where = first if step["slug"] in featured else rest
@@ -439,10 +448,10 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(hero.index("</h1>"), hero.index('<p class="role-line">'))
         self.assertIn("<dt>Learning now</dt>", hero)
         self.assertNotIn('class="stats"', hero)
-        for number in ("15 clients", "under an hour"):
+        for number in ("15 clients", "several clients in a day"):
             self.assertNotIn(number, hero, number)
         card = home[home.index('<a class="proj-cover shot" href="platform.html"'):home.index('<a class="proj-cover" href="project.html"')]
-        for number in ("15 clients", "under an hour"):
+        for number in ("15 clients", "several clients in a day"):
             self.assertEqual(card.count(number), 1, number)
         # Owner's call, Dec 3: the cost is not the story, so it is not on the card.
         self.assertNotIn("a month", card)
