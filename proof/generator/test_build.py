@@ -3,6 +3,7 @@
     python -m unittest discover -s proof/generator -p "test_*.py"
 """
 
+import codecs
 import html
 import re
 import sys
@@ -450,32 +451,53 @@ class CommittedPages(unittest.TestCase):
             self.assertNotIn("<img", page[page.index("<main"):page.index("</main>")], "no real screenshots on a client page")
             self.assertNotRegex(page[page.index("<main"):page.index("</main>")], r"\$\d", "no raw client money figures")
 
-    def test_a_case_study_named_ahead_of_my_employer_publishing_it_links_nowhere_yet(self):
-        # One client is named before its case study is out, on my say-so (CLAUDE.md, Nov 27).
-        waiting = [case for case in self.config["cases"] if case.get("pending")]
-        self.assertEqual([case.get("client") for case in waiting], ["Revver"])
-        for case in waiting:
-            self.assertNotIn("published", case)
-            page = self.pages[case["file"]]
-            body = page[page.index("<main"):page.index("</main>")]
-            self.assertIn(case["client"], body)
-            self.assertIn("Case study coming from Upgrow", body)
-            self.assertNotIn("href=\"https://www.upgrow.io", body, "nothing to link to until it is published")
-            self.assertNotIn("case-form-swap.html", body, "this page and the unnamed form story are never tied together")
-            self.assertNotRegex(body, r"CRM (switch|change|migration)")
-            for label in ("<dt>Problem</dt>", "<dt>What I did</dt>", "<dt>Result</dt>"):
-                self.assertEqual(body.count(label), 1)
-            self.assertEqual(body.count("My part</h2>"), 1)
-            self.assertEqual(body.count('<figure class="resbars" data-reveal>'), 1)
-            self.assertEqual(body.count('data-flow="chain"'), 1)
-            self.assertNotIn("<img", body)
-            self.assertNotRegex(body, r"\$\d")
-        # A client is named in the config only if published or on that short list.
+    def test_only_published_case_studies_name_a_client(self):
+        # Owner's call, Dec 3: no client names anywhere apart from the case studies my employer has published.
         for case in self.config["cases"]:
-            if not case.get("published") and not case.get("pending"):
+            self.assertNotIn("pending", case, case["file"])
+            if not case.get("published"):
                 self.assertNotIn("client", case, case["file"])
-        # The unnamed form story never carries this client's name.
-        self.assertNotIn("Revver", self.pages["case-form-swap.html"])
+        # The unpublished client's name, ROT13-encoded so it is not in the repo in plain text either.
+        hidden = codecs.decode("Eriire", "rot13")
+        for path, page in self.pages.items():
+            self.assertNotIn(hidden, page, path)
+
+    def test_the_5x_page_keeps_its_numbers_and_tells_the_three_part_story(self):
+        page = self.pages["case-software-leads.html"]
+        body = page[page.index("<main"):page.index("</main>")]
+        self.assertIn('<div class="nums"><div><b>5x</b><span>more marketing qualified leads</span></div><div><b>73%</b><span>lower cost per qualified lead</span></div><div><b>4x</b><span>higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
+        for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
+            self.assertEqual(body.count(part), 1, part)
+        self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine. The result is the team's.", body)
+        self.assertIn("January low", body, "the diagram shows the January low")
+        # The 5x page and the form story are never tied together, in either direction.
+        self.assertNotIn("case-form-swap.html", body)
+        form = self.pages["case-form-swap.html"]
+        self.assertNotIn("case-software-leads.html", form[form.index("<main"):form.index("</main>")])
+
+    def test_the_two_new_case_cards_carry_no_figures(self):
+        home = self.pages["index.html"]
+        for case in self.config["cases"]:
+            if case["file"] not in ("case-conversion-stopped.html", "case-three-bugs.html"):
+                continue
+            self.assertIs(case.get("card_figures"), False)
+            self.assertNotRegex(case["card"], r"\d", case["file"])
+            card = home[home.index(f'<a class="cover-card case-card" href="{case["file"]}"'):]
+            card = card[:card.index("</a>")]
+            self.assertNotRegex(re.sub(r"<[^>]+>", " ", card), r"\d", case["file"])
+
+    def test_the_two_new_tracking_pages_say_only_what_the_record_supports(self):
+        conv = self.pages["case-conversion-stopped.html"]
+        conv = conv[conv.index("<main"):conv.index("</main>")]
+        self.assertIn("About 50 conversions a week went to none for 9 days while ad clicks held level. After the rebuild they came back.", conv)
+        self.assertIn("9 days", conv[conv.index('<figure class="cs-hero"'):conv.index("</figure>")], "the diagram marks the nine empty days")
+        self.assertNotRegex(conv, r"\d+ (lost|missed) conversions", "no count of lost conversions")
+        bugs = self.pages["case-three-bugs.html"]
+        bugs = bugs[bugs.index("<main"):bugs.index("</main>")]
+        self.assertIn("It was fixed before version B received a single visitor", bugs)
+        hero = bugs[bugs.index('<figure class="cs-hero"'):bugs.index("</figure>")]
+        self.assertEqual(hero.count('class="h-ring"'), 3, "three broken spots marked")
+        self.assertNotRegex(bugs, r"(more|fewer|\d+%?) calls", "no claim about calls")
 
     def test_a_published_case_study_names_the_client_links_the_source_and_says_my_part(self):
         named = [case for case in self.config["cases"] if case.get("published")]

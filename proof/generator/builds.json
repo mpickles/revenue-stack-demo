@@ -433,7 +433,7 @@
       "kind": "Diagnosis",
       "card": "A form swap cut paid leads in half. Finding the cause.",
       "title": "A form swap cut paid leads in half",
-      "description": "A form swap cut a client's paid leads by about 60% overnight. How I found the one cause."
+      "description": "A form swap cut a client's paid leads by about 60% overnight. Every tag fired. How I found the one cause by testing the form myself."
     },
     {
       "file": "case-eventmobi.html",
@@ -454,13 +454,27 @@
       "published": "https://www.upgrow.io/case-study/huddle-mens-health-seo/"
     },
     {
-      "file": "case-revver.html",
+      "file": "case-software-leads.html",
       "kind": "Paid search",
-      "card": "Revver: more qualified leads at a lower cost each.",
-      "title": "Revver: 5x the qualified leads at 73% lower cost",
-      "client": "Revver",
-      "description": "My part in a paid search program for Revver: lead analysis, tracking, landing pages and experiments.",
-      "pending": true
+      "card": "A software client: more qualified leads at a lower cost each.",
+      "title": "A software client: 5x the qualified leads at 73% lower cost",
+      "description": "Paid search for a software client: making it measurable, the worst month, then rebuilding the ads and landing pages."
+    },
+    {
+      "file": "case-conversion-stopped.html",
+      "kind": "Tracking",
+      "card": "A conversion stopped counting. Proving it was tracking, not demand.",
+      "title": "A conversion stopped counting for 9 days",
+      "description": "A pricing calculator conversion went to zero after a goal cleanup. Tracing it to one tag setting, and proving demand had not moved.",
+      "card_figures": false
+    },
+    {
+      "file": "case-three-bugs.html",
+      "kind": "Landing pages",
+      "card": "Three bugs on one landing page, fixed before launch.",
+      "title": "Three bugs on one landing page",
+      "description": "A landing page test's second version had a broken form, phone number and consent. All three found before it got a visitor.",
+      "card_figures": false
     }
   ]
 }
