@@ -428,7 +428,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
 .proj-cover.shot small{display:block;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.8125rem}
 .case-cards{display:grid;gap:24px;margin-top:36px}
 @media (min-width:600px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
+@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.case-card .body{padding:18px 18px 20px}}
 .case-card{display:flex;flex-direction:column}
 .case-card .body{flex:1;display:flex;flex-direction:column}
 .case-card .meta{margin-top:auto;padding-top:16px}
@@ -604,6 +604,10 @@ div.hw.note a:hover{color:var(--accent)}
 .cs-hero .h-lead{fill:none;stroke:var(--coral);stroke-width:1.25;stroke-dasharray:3 4}
 .cs-hero .h-dot{fill:var(--coral)}
 .cs-hero .h-tag2{fill:var(--bg);font:600 9px var(--sans)}
+/* On a phone the labels inside a drawing are too small to read, so they are hidden and said in a line under it. Never shown in a card. */
+.cs-key{display:none;margin:-22px 0 30px;font-size:.9375rem;line-height:1.45;color:var(--muted);max-width:40rem}
+@media (max-width:700px){.cs-hero .h-t{display:none}.cs-key{display:block}}
+.cs-hero.thumb .h-t{display:none}
 .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
 .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
 .cs-hero.armed .h-btn{transform:translateY(-88px)}

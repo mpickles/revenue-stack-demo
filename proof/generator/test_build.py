@@ -575,7 +575,7 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f'<span class="meta"><span>{case["kind"]}</span><span>{"Published" if case.get("published") else "Coming soon" if case.get("pending") else "Not named"}</span></span>', card)
             self.assertNotIn("<img", card)
         self.assertNotIn('<p class="sub">', block, "no subheading: the cards speak for themselves")
-        self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(4,minmax(0,1fr))", home, "four across on a wide screen, the same card as the platform parts")
+        self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr))", home, "three across on a wide screen: six cards make two full rows")
         self.assertIn('card.addEventListener("pointerenter"', home, "the picture plays again on hover")
 
     def test_the_first_screen_is_the_name_the_pitch_and_the_self_portrait(self):
