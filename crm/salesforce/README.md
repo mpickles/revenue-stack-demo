@@ -412,7 +412,7 @@ Account Match and Matched Account still go on the Lead page layout by hand if a 
 
 Live test: `python account_match_test.py` makes four made-up accounts (customer by Type, customer by a won deal, an open deal, a known account), creates the eight leads in `account_match_key.csv`, and grades each one's Account Match, Matched Account, owner and stage. `--delete` removes everything it made. The key covers capitals in the email, a free email, and a subdomain, which is expected not to match.
 
-Result: not run yet. Built on Dec 3, 2026 in a session with no Salesforce sign-in, so the deploy and the live test are owed.
+Result, Dec 3, 2026: **8 of 8** leads matched the key on the first run. Deployed from the laptop (5 components), then the test made the four accounts and eight leads. The first grade could not read Account Match: the new fields had no field access, the same as the Flow Error fields. Fixed with the Account Match Admin permission set (deployed and assigned), then `--grade` gave 8 of 8: two customers (by Type and by a won deal) and the capitals case went to the account owner, the open-deal small fleet went to the account owner and stayed Nurture, the known account and the no-match kept their queues, the free email was not matched, and the subdomain did not match, as the key expected.
 
 Limits:
 - Exact domain only. mail.harlowfreight.com does not match harlowfreight.com, and a company on two domains needs both on accounts.
