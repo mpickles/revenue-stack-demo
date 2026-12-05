@@ -1,0 +1,118 @@
+"""Tests for the answer key and the grader.
+
+    python -m unittest discover -s warehouse/grader -p "test_*.py"
+"""
+
+import csv
+import io
+import os
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import answer_key  # noqa: E402
+import grade  # noqa: E402
+
+
+class TestCompare(unittest.TestCase):
+    exp = {"columns": [("name", "str"), ("n", "int"), ("amt", "num")],
+           "rows": [["a", 1, 10.5], ["b", 2, 20.0], ["", 3, 0]], "ordered": False}
+
+    def test_any_order_passes(self):
+        ok, _ = grade.compare(self.exp, [["b", "2", "20"], ["a", "1.0", "10.50"], [None, "3", "0.00"]])
+        self.assertTrue(ok)
+
+    def test_null_and_blank_match(self):
+        ok, _ = grade.compare(self.exp, [["a", 1, 10.5], ["b", 2, 20], ["NULL", 3, 0]])
+        self.assertTrue(ok)
+
+    def test_wrong_number_fails_without_showing_answer(self):
+        ok, notes = grade.compare(self.exp, [["a", 1, 10.5], ["b", 2, 25], ["", 3, 0]])
+        self.assertFalse(ok)
+        text = " ".join(notes)
+        self.assertIn("too high", text)
+        self.assertNotIn("20.00", text)
+
+    def test_row_count(self):
+        ok, notes = grade.compare(self.exp, [["a", 1, 10.5]])
+        self.assertFalse(ok)
+        self.assertIn("Expected 3 rows, you have 1.", notes)
+
+    def test_column_count(self):
+        ok, notes = grade.compare(self.exp, [["a", 1]])
+        self.assertFalse(ok)
+        self.assertIn("3 columns", notes[0])
+
+    def test_order_counts_when_asked(self):
+        exp = dict(self.exp, ordered=True)
+        ok, notes = grade.compare(exp, [["b", 2, 20], ["a", 1, 10.5], ["", 3, 0]])
+        self.assertFalse(ok)
+        self.assertIn("The right rows, in the wrong order.", notes)
+
+    def test_month_forms(self):
+        exp = {"columns": [("m", "month"), ("n", "int")], "rows": [["2026-01", 5]], "ordered": False}
+        for form in ("2026-01", "2026-01-01", "2026-01-01 00:00:00 UTC", "2026-01-01T00:00:00"):
+            self.assertTrue(grade.compare(exp, [[form, 5]])[0], form)
+
+
+class TestAnswerKey(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.key = answer_key.build()
+
+    def test_every_planted_problem_has_a_count(self):
+        ids = set(self.key["planted"])
+        for n in range(1, 13):
+            self.assertTrue(any(i.startswith(f"p{n:02d}") for i in ids), n)
+        for item in self.key["planted"].values():
+            self.assertGreater(item["value"], 0, item["what"])
+
+    def test_known_counts(self):
+        self.assertEqual(self.key["planted"]["p05b"]["value"], 24)
+        self.assertEqual(self.key["stage1"]["q08"]["rows"], [[24]])
+        self.assertEqual(self.key["stage1"]["q10"]["rows"][0][0], self.key["planted"]["p08a"]["value"])
+        self.assertGreater(self.key["planted"]["p12a"]["value"], self.key["planted"]["p12b"]["value"])
+
+    def test_ten_drills(self):
+        self.assertEqual(sorted(self.key["stage1"]), [f"q{n:02d}" for n in range(1, 11)])
+        for q in self.key["stage1"].values():
+            self.assertTrue(q["rows"])
+
+    def test_q01_is_ten_rows_in_order(self):
+        q = self.key["stage1"]["q01"]
+        self.assertEqual(len(q["rows"]), 10)
+        self.assertTrue(q["ordered"])
+
+    def test_csv_of_the_answer_passes_and_a_changed_one_fails(self):
+        q = self.key["stage1"]["q06"]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "q06.csv")
+            with open(path, "w", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow([c for c, _ in q["columns"]])
+                w.writerows(q["rows"])
+            self.assertEqual(grade.compare(q, grade.read_csv(path))[0], True)
+            rows = [list(r) for r in q["rows"]]
+            rows[0][2] = rows[0][2] * 2
+            self.assertFalse(grade.compare(q, rows)[0])
+
+    def test_planted_grading(self):
+        old = grade.answer_key.load
+        try:
+            grade.answer_key.load = lambda *a, **k: self.key
+            right = str(self.key["planted"]["p04"]["value"])
+            with redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(grade.main(["p04", right]), 0)
+            self.assertIn("PASS", out.getvalue())
+            with redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(grade.main(["p04", "1"]), 1)
+            self.assertNotIn(right, out.getvalue().replace("p04", ""))
+        finally:
+            grade.answer_key.load = old
+
+
+if __name__ == "__main__":
+    unittest.main()
