@@ -419,7 +419,7 @@ def build_pages():
     pages["index.html"] = template("home.html").substitute(
         style=style,
         script=script,
-        hairline=hairline("stack"),
+        hairline=hairline("desk"),
         repo=repo,
         demo=config["demo"],
         proof="",  # owner's call, Dec 3: no one-line proof section on the home page. Results live on their own pages.

@@ -650,19 +650,19 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr))", home, "three across on a wide screen: six cards make two full rows")
         self.assertIn('card.addEventListener("pointerenter"', home, "the picture plays again on hover")
 
-    def test_the_first_screen_is_the_name_the_pitch_and_the_system_figure(self):
-        # Owner's call, Dec 5 (Console direction, replaces Nov 27): the first screen shows the system he built,
-        # drawn as stacked layers, and his sketch of himself moves to About.
+    def test_the_first_screen_is_the_name_the_pitch_and_the_desk(self):
+        # Owner's call, Dec 5 (replaces Nov 27): the first screen shows his desk, drawn in Hairline lines,
+        # and his sketch of himself moves to About.
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work"')]
-        self.assertEqual(split.count('<figure class="hero-sys"><div data-hl-stage="stack" tabindex="0"></div><figcaption class="hero-read hl-read" aria-live="polite">Point at a layer</figcaption></figure>'), 1)
+        self.assertEqual(split.count('<figure class="hero-sys"><div data-hl-stage="desk" tabindex="0"></div><figcaption class="hero-read hl-read" aria-live="polite">Point at something on my desk</figcaption></figure>'), 1)
         # Drawn by the Hairline kernel, vendored unchanged and pinned, then the host, then the figure.
         kernel = (build.GENERATOR / "vendor" / "hairline" / "kernel.js").read_text(encoding="utf-8")
         self.assertEqual(hashlib.sha256(kernel.encode("utf-8")).hexdigest(), "47ebec7647174e04e4f59c0305277c2a1dab83a763676946b17fa1694e7952fe", "the kernel is never edited")
         self.assertTrue((build.GENERATOR / "vendor" / "hairline" / "LICENSE").is_file())
         self.assertLess(home.index("var HL = (() =>"), home.index("window.hairline = function (figure)"))
-        self.assertLess(home.index("window.hairline = function (figure)"), home.index('name: "stack"'))
+        self.assertLess(home.index("window.hairline = function (figure)"), home.index('name: "desk"'))
         # Each other figure sits on its own page, with the kernel and host in front of it.
         for page, name in (("platform.html", "keys"), ("project.html", "parts"), ("404.html", "empty")):
             other = self.pages[page]
@@ -670,8 +670,12 @@ class CommittedPages(unittest.TestCase):
             self.assertLess(other.index("var HL = (() =>"), other.index(f'name: "{name}"'), page)
         for page in ("case-revver.html", "colophon.html"):
             self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
-        for label in ("ads", "tags", "crm", "work", "warehouse"):
-            self.assertIn(f'"{label}"', home, label)
+        # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
+        for name in ("laptop", "notebook", "phone", "alpaca", "camera", "window", "lamp"):
+            self.assertIn(f'name: "{name}"', home, name)
+        self.assertIn('var GO = { laptop: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
+        for target in ("work", "experience", "contact", "about"):
+            self.assertIn(f'id="{target}"', home, target)
         # One lap of the tour, then it stops: nothing on the site loops.
         self.assertIn("if (figure.tour[i] === null) lap.stop();", home)
         self.assertNotIn('class="hero-me"', split, "the sketch is not on the first screen")

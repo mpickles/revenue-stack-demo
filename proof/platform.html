@@ -691,7 +691,7 @@
        The self-portrait lives in About. */
     .hero-split{position:relative}
     .hero-sys{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-    .hero-sys [data-hl-stage]{width:100%;max-width:38rem;outline:none}
+    .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
     :root{--hairline-plate:var(--bg);--hairline-hi:var(--accent);--hairline-edge:color-mix(in srgb,var(--ink) 55%,var(--bg));--hairline-mid:color-mix(in srgb,var(--ink) 30%,var(--bg));--hairline-lo:color-mix(in srgb,var(--ink) 14%,var(--bg))}
     .hero-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em}
@@ -2673,7 +2673,7 @@
     // tour once, one lap, when the stage first comes into view. The tour gives way the moment a real pointer arrives.
     (function () {
       var LONG = {
-        stack: { rest: "Point at a layer", ads: "Ads: Google, Microsoft", tags: "Tags: Tag Manager, GA4", crm: "CRM: HubSpot, Salesforce", work: "Work: tasks, calls, notes", warehouse: "Warehouse: BigQuery" },
+        desk: { rest: "Point at something on my desk", laptop: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I take photos", window: "Chicago: where I live", lamp: "Lamp: lights on, lights off" },
         parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
         keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
         empty: { rest: "Nothing filed here" }
@@ -2696,9 +2696,19 @@
               text = v == null ? "" : String(v);
               if (out) out.textContent = words[text] || text;
               items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
+              stage.style.cursor = figure.name === "desk" && /^(laptop|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
             },
           };
           figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
+          // The desk's objects are links: the one under the pointer opens its part of the page.
+          var GO = { laptop: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
+          if (figure.name === "desk") {
+            stage.addEventListener("click", function () {
+              if (text === "lamp") { var t = document.querySelector("[data-theme-toggle]"); if (t) t.click(); return; }
+              var to = GO[text] && document.querySelector(GO[text]);
+              if (to) to.scrollIntoView({ behavior: HL.reducedMotion() ? "auto" : "smooth" });
+            });
+          }
           if (text === null) read.textContent = "rest";
           if (HL.reducedMotion() || !figure.tour || !("IntersectionObserver" in window)) return;
           var io = new IntersectionObserver(function (es) {
