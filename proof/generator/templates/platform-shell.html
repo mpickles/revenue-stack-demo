@@ -7,11 +7,11 @@
   <title>$title | Max Pickard</title>
   <!-- Made by proof/generator/build.py from templates/platform/$file. Do not edit by hand. -->
   <script>
-    // Runs before the page paints. Dark unless the visitor picked light.
+    // Runs before the page paints. Light unless the visitor picked dark.
     (function () {
       var el = document.documentElement, theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
-      el.dataset.theme = theme || "dark";
+      el.dataset.theme = theme || "light";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
