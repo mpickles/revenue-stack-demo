@@ -18,32 +18,26 @@
   <link rel="canonical" href="https://maxpickard-revenue-stack.vercel.app/case-eventmobi.html">
   <!-- Made by proof/generator/build.py from templates/platform/cases/case-eventmobi.html. Do not edit by hand. -->
   <script>
-    // Runs before the page paints. Applies the saved light or dark choice, and picks one accent
-    // colour per visit: teal, cobalt, red, orange or plum. Each pair is [light mode, dark mode].
+    // Runs before the page paints. Dark unless the visitor picked light.
     (function () {
-      var el = document.documentElement, pairs = [["#0F7B6C", "#3CC8B4"], ["#2348E8", "#7C93FF"], ["#C4261D", "#FF6B5E"], ["#C2500C", "#FF8A3D"], ["#8A2A6B", "#E58FCA"]];
-      var pick = Math.floor(Math.random() * pairs.length);
-      try {
-        var theme = localStorage.getItem("theme"); if (theme) el.dataset.theme = theme;
-        var saved = sessionStorage.getItem("accent");
-        if (saved !== null && pairs[saved]) pick = Number(saved); else sessionStorage.setItem("accent", pick);
-      } catch (e) {}
-      el.style.setProperty("--a-l", pairs[pick][0]); el.style.setProperty("--a-d", pairs[pick][1]);
+      var el = document.documentElement, theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      el.dataset.theme = theme || "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Technical direction. Named tokens, light and dark. IBM Plex Sans for reading,
-       IBM Plex Mono only where something is data: tables, statuses, diagram notes. */
+    /* Console direction. Dark first, light on request. Inter Tight for reading,
+       JetBrains Mono for data and labels: tables, statuses, eyebrows, diagram notes. One accent: lime. */
     :root{
-      --bg:#FAFAF9;--ink:#111417;--muted:#60666D;--line:rgb(17 20 23/.14);--panel:#F0F1F0;--a-l:#0F7B6C;--a-d:#3CC8B4;--accent:var(--a-l);--on-accent:#FAFAF9;
-      --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+      --bg:#F5F5F0;--ink:#0D0F0C;--muted:#5B5E58;--line:rgb(13 15 12/.14);--panel:#EAEAE3;--a-l:#41690C;--a-d:#C6F24E;--accent:var(--a-l);--on-accent:#F6F6F4;
+      --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
       --ease:cubic-bezier(.23,1,.32,1);--t-fast:.2s;--t-med:.35s;--t-slow:.5s;
       --lift:0 1px 1px rgb(17 20 23/.04),0 3px 6px rgb(17 20 23/.04),0 12px 24px rgb(17 20 23/.06);
     }
-    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101214;--ink:#ECEDEE;--muted:#979DA4;--line:rgb(236 237 238/.13);--panel:#171A1D;--accent:var(--a-d);--on-accent:#101214;--lift:0 1px 1px rgb(0 0 0/.3),0 4px 8px rgb(0 0 0/.25),0 16px 32px rgb(0 0 0/.3);color-scheme:dark}}
-    :root[data-theme="dark"]{--bg:#101214;--ink:#ECEDEE;--muted:#979DA4;--line:rgb(236 237 238/.13);--panel:#171A1D;--accent:var(--a-d);--on-accent:#101214;--lift:0 1px 1px rgb(0 0 0/.3),0 4px 8px rgb(0 0 0/.25),0 16px 32px rgb(0 0 0/.3);color-scheme:dark}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0F0C;--ink:#E9EAE4;--muted:#8F928A;--line:rgb(233 234 228/.12);--panel:#161814;--accent:var(--a-d);--on-accent:#0D0F0C;--lift:0 0 0 1px rgb(233 234 228/.06);color-scheme:dark}}
+    :root[data-theme="dark"]{--bg:#0D0F0C;--ink:#E9EAE4;--muted:#8F928A;--line:rgb(233 234 228/.12);--panel:#161814;--accent:var(--a-d);--on-accent:#0D0F0C;--lift:0 0 0 1px rgb(233 234 228/.06);color-scheme:dark}
     *,*::before,*::after{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.5;overflow-x:hidden}
@@ -64,7 +58,7 @@
 
     /* Nav: floats, stops short of the screen edges */
     .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(calc(100% - 32px),42rem);display:flex;gap:8px 20px;align-items:center;justify-content:space-between;padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);font-size:.9375rem}
-    .nav .nav-name{font-weight:600;background:none}
+    .nav .nav-name{font-weight:500;font-family:var(--mono);font-size:.875rem;background:none}
     .nav div{display:flex;gap:6px 18px;align-items:center}
     .nav div a{background:none;color:var(--muted)}
     .nav div a:hover{color:var(--ink)}
@@ -220,12 +214,11 @@
     .pager span{display:block;font-family:var(--mono);font-size:.8125rem;font-weight:400;letter-spacing:0;color:var(--muted)}
     .pager .next{text-align:right;margin-left:auto}
 
-    /* Cursor: the normal pointer stays. A small coral dot trails it and grows into a soft ring over links.
-       Fine pointers only, added by the script. Coral is fixed, whatever the accent colour is. */
+    /* Cursor: the normal pointer stays. A small lime dot trails it and grows into a soft ring over links.
+       Fine pointers only, added by the script. Coral stays only as the colour of a fault in the case drawings. */
     :root{--coral:#FF6F61}
-    .grid{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-    .cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--coral);pointer-events:none;z-index:40;opacity:0;transition:background-color .2s var(--ease)}
-    .cursor.on-link{background:color-mix(in srgb,var(--coral) 24%,transparent);box-shadow:inset 0 0 0 .5px var(--coral)}
+    .cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:40;opacity:0;transition:background-color .2s var(--ease)}
+    .cursor.on-link{background:color-mix(in srgb,var(--accent) 24%,transparent);box-shadow:inset 0 0 0 .5px var(--accent)}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}.cursor{display:none}}
     /* Covers, notes, case study summary, colophon */
     .art{display:block;width:100%;aspect-ratio:16/10;background:var(--panel)}
@@ -276,11 +269,10 @@
     details.full summary::after{content:"Open";font-family:var(--mono);font-size:.75rem;color:var(--muted)}
     details.full[open] summary::after{content:"Close"}
     details.full .prose{padding:0 22px 22px;margin-top:0}
-    .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
-    .swatches button{border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:var(--bg);text-align:left}
+    .swatches{display:grid;grid-template-columns:repeat(2,minmax(0,12rem));gap:12px;margin-top:24px}
+    .swatches>span{display:block;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:var(--bg)}
     .swatches i{display:block;height:72px}
     .swatches span{display:block;padding:10px 12px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-    .swatches button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
     .specimen{display:grid;gap:24px 56px;margin-top:24px;align-items:end}
     @media (min-width:860px){.specimen{grid-template-columns:1fr 1fr}}
     .specimen .big{font-size:clamp(4rem,12vw,8rem);line-height:.9;letter-spacing:-.05em;font-weight:500}
@@ -511,9 +503,11 @@
     .hw-row i{font-style:normal;font-size:.875rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     @media (max-width:520px){.hw-row{grid-template-columns:1fr auto}.hw-row small{grid-column:1 / -1}}
     .hero.v2 h1.role{font-size:clamp(2.75rem,1rem + 5.2vw,5.25rem)}
-    .hero.v2 h1.name{font-size:clamp(3.25rem,1rem + 7.6vw,7.25rem);line-height:.88;letter-spacing:-.055em;max-width:none;white-space:nowrap}
-    .role-line{margin:26px 0 0;font-size:1rem;font-weight:500;color:var(--muted);line-height:1.3}
-    .role-line span{margin-left:12px;font-weight:400}
+    .hero.v2 h1.name{font-size:clamp(3.25rem,1rem + 7.6vw,7.25rem);line-height:.88;letter-spacing:-.04em;max-width:none;white-space:nowrap}
+    .role-line{margin:26px 0 0;font-family:var(--mono);font-size:.8125rem;font-weight:400;color:var(--accent);line-height:1.3;display:flex;align-items:center;gap:10px}
+    .role-line::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    .role-line span{margin-left:2px;color:var(--muted)}
+    .role-line span::before{content:"/ "}
     .hero.v2 .pitch{margin-top:10px;color:var(--ink);font-size:clamp(1.5rem,1.1rem + 1.5vw,2.125rem);font-weight:500;letter-spacing:-.025em;line-height:1.18;max-width:32rem;text-wrap:balance}
     /* Colour is the lead: a card on the first screen is grey until the pointer (or the keyboard) reaches it. */
     @media (hover:hover) and (pointer:fine){
@@ -541,8 +535,10 @@
     .hw.note i{margin-top:auto;padding-top:18px;font-style:normal;font-size:.875rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
     /* Projects: the one dark band on the page. The two projects sit large inside it, on alternate sides. */
-    .band{--bg:#0E1012;--ink:#ECEDEE;--muted:#9BA1A8;--line:rgb(236 237 238/.14);--panel:#171A1D;--accent:var(--a-d);--on-accent:#101214;--ok:#56D38B;--warn:#F0B44C;
-      background:var(--bg);color:var(--ink);margin-top:clamp(64px,7.5vw,104px);padding:clamp(72px,8vw,112px) 0 clamp(72px,8vw,112px);color-scheme:dark}
+    /* Projects band: one step off the page in either theme, so it still reads as a band. */
+    .band{--bg:#EBEBE4;--panel:#E1E1D9;background:var(--bg);color:var(--ink);margin-top:clamp(64px,7.5vw,104px);padding:clamp(72px,8vw,112px) 0 clamp(72px,8vw,112px)}
+    :root[data-theme="dark"] .band{--bg:#141612;--panel:#1C1F1A}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{--bg:#141612;--panel:#1C1F1A}}
     .band .sys:first-of-type{border-top:0;margin-top:40px;padding-top:0}
     .band .sys.second{border-top:1px solid var(--line);margin-top:72px;padding-top:72px}
     .band .proj-cover.shot small{background:var(--panel)}
@@ -570,7 +566,7 @@
     /* About: the line people remember, large, with the rest beside it. */
     .about.two{max-width:none;display:grid;gap:32px 72px;align-items:start}
     @media (min-width:900px){.about.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-    .about.two p.big{margin:0;font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem);line-height:1.08;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+    .about.two p.big,.about.two .about-left p.big{margin:0;font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem);line-height:1.08;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
     .about.two div p:first-of-type{font-size:1.125rem;line-height:1.5;letter-spacing:-.005em}
     .about.two img.portrait{margin-bottom:24px}
 
@@ -600,9 +596,6 @@
     /* Headings arrive a letter at a time, each word behind its own mask. */
     h2 .w-mask{padding-bottom:.14em;margin-bottom:-.14em}
 
-    /* A dark band always shows the dark screenshot, whatever the page's own theme. */
-    .band .rshot-frame .l,.band .proj-cover.shot .l,.band .shot-frame .l{display:none}
-    .band .rshot-frame .d,.band .proj-cover.shot .d,.band .shot-frame .d{display:block}
 
     /* The client work note on the first screen lists each story as its own link. */
     div.hw.note{gap:0}
@@ -694,15 +687,22 @@
     /* Part tiles: on a short window the picture gives up height so both rows of tiles fit one screen. */
     @media (min-width:1080px) and (max-height:820px){.ptiles{gap:16px}.ptiles .cover-card .art{aspect-ratio:auto;width:100%;height:clamp(96px,19svh,200px)}.ptiles .cover-card .body{padding:14px 18px 16px}.ptiles .cover-card .meta{margin-top:10px}}
     @media (min-width:1080px){.covers.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.covers.n4 .cover-card .body{padding:16px 16px 18px}.covers.n4 .cover-card b{font-size:1rem}.covers.n4 .cover-card .line{font-size:.875rem}}
-    /* First screen: the name and pitch on the left, the self-portrait on the right. The work cards sit in a row under it.
-       On a phone the same drawing sits small beside the name. */
+    /* First screen: the name and pitch on the left, the system figure on the right. The work cards sit in a row under it.
+       The self-portrait lives in About. */
     .hero-split{position:relative}
-    .hero-me{position:absolute;top:-10px;right:0;margin:0;pointer-events:none}
-    .hero-me .me{display:block;height:clamp(6.5rem,31vw,12rem);width:auto;aspect-ratio:883/1000}
+    .hero-sys{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
+    @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
+    /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    :root{--hairline-plate:var(--bg);--hairline-hi:var(--accent);--hairline-edge:color-mix(in srgb,var(--ink) 55%,var(--bg));--hairline-mid:color-mix(in srgb,var(--ink) 30%,var(--bg));--hairline-lo:color-mix(in srgb,var(--ink) 14%,var(--bg))}
+    .hero-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em}
+    .hero-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    @media (max-width:999px){.hero-sys [data-hl-stage]{max-width:24rem}}
     .hero-work{margin-top:clamp(36px,5vw,56px)}
+    .about-left .hero-me{margin:36px 0 0}
+    .about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}
+    .about-left .hero-me .me{display:block;height:clamp(14rem,28vw,22rem);width:auto;aspect-ratio:883/1000}
     @media (min-width:1000px){
-      .hero-me{position:static;display:flex;justify-content:center;align-items:flex-start}
-      .hero-me .me{height:min(74svh,35rem);max-width:100%;margin-top:-10px}
       .hero-work{grid-template-columns:repeat(3,minmax(0,1fr))}
       .hw.big{grid-column:auto}.hw.big .hw-pic{aspect-ratio:16/10}.hw.big b{font-size:1rem;padding-top:13px}
     }
@@ -937,6 +937,48 @@
     .more-sec > summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
     .more-sec > .prose:first-of-type{margin-top:0}
     .more-sec[open]{padding-bottom:48px}
+
+    /* The motif in motion: a lime edge waits as a hairline until it is reached; result digits roll into place. */
+    .edge{transition:border-top-color .7s var(--ease)}
+    .edge-wait{border-top-color:var(--line)!important}
+    .rolls{font-variant-numeric:tabular-nums;line-height:1.1}
+    roll-d{display:inline-block;height:1.1em;line-height:1.1em;overflow:hidden;vertical-align:top;font:inherit;color:inherit}
+    roll-n{display:block;height:1.1em;line-height:1.1em}
+    roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bezier(.23,1,.32,1) calc(var(--k) * 70ms)}
+    .rolled roll-c{transform:translateY(calc(var(--d) * -1.1em))}
+
+    /* The data line on platform pages, in the left margin on wide screens only. */
+    .dline{display:none}
+    @media (min-width:1240px){
+      .dline-host{position:relative}
+      .dline{display:block;position:absolute;left:-40px;width:1px;background:var(--line);pointer-events:none}
+      .dline::before{content:"";position:absolute;left:0;top:0;width:1px;height:var(--fill,0);background:var(--accent)}
+      .dline b{position:absolute;left:-3px;width:7px;height:1px;background:var(--muted);transition:background-color .4s var(--ease),width .4s var(--ease)}
+      .dline b.on{background:var(--accent);width:11px}
+      .dline-dot{position:absolute;left:-3.5px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+    }
+
+    /* Hairline figures away from the hero: covers, the platform's six parts, the 404 tray. */
+    .hl-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em;margin:6px 0 0}
+    .hl-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    .hero-read.hl-read{margin:0}
+    .hl-pic{display:flex;align-items:center;justify-content:center}
+    .hl-pic [data-hl-stage]{width:min(100%,15rem)}
+    .hl-cover{margin:0;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;background:var(--bg)}
+    .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
+    .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
+    .hl-side [data-hl-stage]{width:100%;outline:none}
+    .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
+    @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
+    .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
+    .hl-legend{list-style:none;margin:0;padding:0;counter-reset:hl;border-top:1px solid var(--line)}
+    .hl-legend li{counter-increment:hl;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .3s var(--ease)}
+    .hl-legend li::before{content:counter(hl);font-family:var(--mono);font-size:.8125rem;width:1.5em;color:var(--muted);transition:color .3s var(--ease)}
+    .hl-legend li.on{color:var(--ink)}
+    .hl-legend li.on::before{color:var(--accent)}
+    .nf-grid{display:grid;gap:24px 56px;align-items:center}
+    @media (min-width:900px){.nf-grid{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}}
+    .nf-grid .hl-side{margin:0}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1839,9 +1881,9 @@
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-      // Light and dark. Follows the device until the visitor picks one.
+      // Light and dark. Dark until the visitor picks light.
       var toggle = document.querySelector("[data-theme-toggle]");
-      function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; }
+      function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : true; }
       function paint() { toggle.textContent = isDark() ? "Light" : "Dark"; }
       paint();
       toggle.addEventListener("click", function () {
@@ -2083,46 +2125,6 @@
           gsap.fromTo(frame, { scale: 0.86, borderRadius: 22 }, { scale: 1, borderRadius: 10, ease: "none", scrollTrigger: { trigger: frame, start: "top 95%", end: "top 30%", scrub: true } });
         });
 
-        // Section headings rise out of a mask as they arrive.
-        $$("main h2").forEach(function (h) {
-          if (h.closest(".prose")) return;
-          if (window.SplitText) {
-            var cut = SplitText.create(h, { type: "words,chars", mask: "words", wordsClass: "w", charsClass: "c", aria: "auto" });
-            gsap.from(cut.chars, { yPercent: 112, duration: SLOW, stagger: 0.014, ease: EASE, scrollTrigger: { trigger: h, start: "top 96%" } });
-            return;
-          }
-          var text = h.textContent; h.setAttribute("aria-label", text); h.textContent = "";
-          var mask = document.createElement("span"); mask.className = "mask"; mask.setAttribute("aria-hidden", "true");
-          var inner = document.createElement("span"); inner.textContent = text; mask.appendChild(inner); h.appendChild(mask);
-          gsap.from(inner, { yPercent: 112, duration: MED, ease: EASE, scrollTrigger: { trigger: h, start: "top 98%" } });
-        });
-
-        // Lists and cards arrive one after another.
-        [".sys", ".proof li", "[data-stagger] > *", ".tldr > div", ".nums > div", ".flow > li", ".chose > div", ".shows > div", ".more-rows > div"].forEach(function (group) {
-          if (!document.querySelector(group)) return;
-          ScrollTrigger.batch(group, { start: "top 98%", once: true, onEnter: function (batch) {
-            gsap.from(batch, { opacity: 0, y: 10, duration: FAST, stagger: 0.02, ease: EASE, clearProps: "opacity,transform" });
-          } });
-        });
-
-        // A plain number counts up to its value as it arrives. Ranges, ratios and money are left alone.
-        $$(".nums b").forEach(function (b) {
-          var text = b.textContent.trim();
-          if (!/^[0-9][0-9,]*%?$/.test(text) || b.children.length) return;
-          var end = parseInt(text.replace(/[^0-9]/g, ""), 10), unit = text.slice(-1) === "%" ? "%" : "", box = { n: 0 };
-          if (end < 10) return;
-          b.setAttribute("aria-label", text);
-          b.style.fontVariantNumeric = "tabular-nums";
-          gsap.to(box, { n: end, duration: SLOW * 2, ease: EASE, scrollTrigger: { trigger: b, start: "top 92%", once: true },
-            onUpdate: function () { b.textContent = Math.round(box.n).toLocaleString("en-US") + unit; },
-            onComplete: function () { b.textContent = text; } });
-        });
-
-        // Table rows wipe in from the left.
-        $$("table[data-wipe]").forEach(function (table) {
-          gsap.from(table.querySelectorAll("tr"), { clipPath: "inset(0 100% 0 0)", duration: FAST, stagger: 0.02, ease: EASE, scrollTrigger: { trigger: table, start: "top 98%" } });
-        });
-
         // Write-up diagrams draw their arrows once, when they come into view.
         $$("svg.dia").forEach(function (svg) {
           var lines = $$(".dia-line:not(.dia-dash)", svg);
@@ -2136,7 +2138,7 @@
         // The big email draws in at the end.
         if (document.querySelector(".mail")) gsap.from(".mail", { yPercent: 60, opacity: 0, duration: SLOW, ease: EASE, scrollTrigger: { trigger: ".mail", start: "top 94%" } });
 
-        // Cursor: a coral dot trails the normal pointer and grows over anything clickable.
+        // Cursor: a lime dot trails the normal pointer and grows over anything clickable.
         if (window.matchMedia("(pointer: fine)").matches) {
           var dot = document.createElement("div"); dot.className = "cursor"; dot.setAttribute("aria-hidden", "true"); document.body.appendChild(dot);
           var x = gsap.quickTo(dot, "x", { duration: 0.45, ease: "power3" }), y = gsap.quickTo(dot, "y", { duration: 0.45, ease: "power3" });
@@ -2181,50 +2183,6 @@
         }
         boxes.forEach(function (el) { mark(el); el.addEventListener("scroll", function () { mark(el); }, { passive: true }); });
         window.addEventListener("resize", function () { boxes.forEach(mark); });
-      })();
-
-      // Background: a faint dot grid. Dots near the pointer swell and take the accent colour,
-      // and one ripple crosses the page on load, done in under five seconds. Nothing else moves on its own. With "reduce motion" the grid is drawn once and stays still.
-      (function () {
-        var c = document.createElement("canvas"); c.className = "grid"; c.setAttribute("aria-hidden", "true");
-        document.body.insertBefore(c, document.body.firstChild);
-        var g = c.getContext("2d"); if (!g) return;
-        var gap = 28, w = 0, h = 0, px = -999, py = -999, tx = -999, ty = -999, base = "", accent = "", read = 0;
-        var blocks = $$("h1, h2, h3, p, dl, table, figure, .rows, .xp, .nav, .under, .slot-box, .prose ul, .prose ol, .prose pre, .pager");
-        var born = performance.now();
-        function colours() { var s = getComputedStyle(root); base = s.getPropertyValue("--muted").trim(); accent = s.getPropertyValue("--accent").trim(); }
-        function size() {
-          var d = Math.min(window.devicePixelRatio || 1, 2); w = window.innerWidth; h = window.innerHeight;
-          c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
-        }
-        function draw(now) {
-          if (now - read > 500) { colours(); read = now; }
-          px += (tx - px) * 0.12; py += (ty - py) * 0.12;
-          var reach = Math.hypot(w, h), ring = still ? -999 : (now - born) / 1000 * 420 - 80;
-          g.clearRect(0, 0, w, h);
-          // No dots behind words: skip any dot that falls inside a block of text on screen.
-          var boxes = [];
-          for (var i = 0; i < blocks.length; i++) {
-            var r = blocks[i].getBoundingClientRect();
-            if (r.bottom > 0 && r.top < h && r.width) boxes.push(r);
-          }
-          for (var x = gap / 2; x < w; x += gap) dots: for (var y = gap / 2; y < h; y += gap) {
-            for (var j = 0; j < boxes.length; j++) { var b = boxes[j]; if (x > b.left - 10 && x < b.right + 10 && y > b.top - 8 && y < b.bottom + 8) continue dots; }
-            var near = Math.max(0, 1 - Math.hypot(x - px, y - py) / 150);
-            var wave = Math.max(0, 1 - Math.abs(Math.hypot(x, y) - ring) / 70) * 0.55;
-            var a = Math.max(near, wave);
-            if (a < 0.02) { g.globalAlpha = 0.2; g.fillStyle = base; g.fillRect(x - 0.5, y - 0.5, 1, 1); continue; }
-            g.globalAlpha = 0.2 + a * 0.7; g.fillStyle = accent;
-            g.beginPath(); g.arc(x, y, 0.6 + a * 1.5, 0, 6.2832); g.fill();
-          }
-          if (!still && !document.hidden) requestAnimationFrame(draw);
-        }
-        size(); requestAnimationFrame(draw);
-        window.addEventListener("resize", function () { size(); if (still) requestAnimationFrame(draw); });
-        if (still) { toggle.addEventListener("click", function () { read = 0; requestAnimationFrame(draw); }); return; }
-        document.addEventListener("visibilitychange", function () { if (!document.hidden) requestAnimationFrame(draw); });
-        window.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") { tx = e.clientX; ty = e.clientY; } });
-        document.addEventListener("pointerleave", function () { tx = ty = -999; });
       })();
 
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
@@ -2478,6 +2436,96 @@
         }, 90);
       }, { passive: true });
       mark(0);
+    })();
+
+    // The self-portrait in About draws itself when it scrolls into view, not on load.
+    (function () {
+      var me = document.querySelector(".about-left .hero-me");
+      if (!me) return;
+      if (!("IntersectionObserver" in window)) { me.classList.add("go"); return; }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { me.classList.add("go"); io.disconnect(); } }); }, { threshold: 0.3 });
+      io.observe(me);
+    })();
+
+    // The motif: layers of data with checks between them. Lime means "passed" or "the thing that matters".
+    // Two small motions say that, and only once each, when the thing reaches the screen.
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+      function once(els, fn, margin) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }); }, { rootMargin: margin || "0px 0px -12% 0px" });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      // Section edges: a lime top line starts as a plain hairline and turns lime when it reaches the screen,
+      // like a layer passing its check.
+      var accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+      var probe = document.createElement("i"); probe.style.color = accent; document.body.appendChild(probe);
+      var lime = getComputedStyle(probe).color; probe.remove();
+      var edges = $$("main *").filter(function (el) {
+        var st = getComputedStyle(el);
+        return parseFloat(st.borderTopWidth) >= 2 && st.borderTopColor === lime && el.getBoundingClientRect().top > window.innerHeight * 0.8;
+      });
+      edges.forEach(function (el) { el.classList.add("edge", "edge-wait"); });
+      once(edges, function (el) { el.classList.remove("edge-wait"); });
+
+      // Rolling numbers: each digit of a result rolls into place, in the mono face, like a refreshed feed.
+      var nums = $$(".nums b, .tiles dt").filter(function (b) { return /[0-9]/.test(b.textContent); });
+      nums.forEach(function (b) {
+        var node = null;
+        for (var n = b.lastChild; n; n = n.previousSibling) if (n.nodeType === 3 && /[0-9]/.test(n.nodeValue)) { node = n; break; }
+        if (!node) return;
+        b.setAttribute("aria-label", b.textContent.trim());
+        var frag = document.createDocumentFragment(), k = 0;
+        node.nodeValue.split("").forEach(function (ch) {
+          if (!/[0-9]/.test(ch)) { frag.appendChild(document.createTextNode(ch)); return; }
+          var col = document.createElement("roll-d"); col.setAttribute("aria-hidden", "true");
+          col.style.setProperty("--d", ch); col.style.setProperty("--k", k++);
+          col.innerHTML = "<roll-c>" + "0123456789".split("").map(function (d) { return "<roll-n>" + d + "</roll-n>"; }).join("") + "</roll-c>";
+          frag.appendChild(col);
+        });
+        node.parentNode.replaceChild(frag, node);
+        b.classList.add("rolls");
+      });
+      once(nums, function (b) { b.classList.add("rolled"); });
+    })();
+
+    // Platform pages: a thin data line runs down the left margin. A lime dot travels it as you scroll, and each
+    // section's tick turns lime once the dot has passed it: the page reads like data moving through the stages.
+    (function () {
+      if (!/platform/.test(location.pathname)) return;
+      var blocks = Array.prototype.slice.call(document.querySelectorAll(".cs-block"));
+      if (blocks.length < 5) return;
+      var host = blocks[0].parentNode;
+      host.classList.add("dline-host");
+      var line = document.createElement("div"); line.className = "dline"; line.setAttribute("aria-hidden", "true");
+      var dot = document.createElement("i"); dot.className = "dline-dot"; line.appendChild(dot);
+      host.appendChild(line);
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticks = [], top0 = 0, h = 0;
+      function measure() {
+        var hr = host.getBoundingClientRect(), y = window.scrollY;
+        top0 = blocks[0].getBoundingClientRect().top - hr.top;
+        var last = blocks[blocks.length - 1];
+        h = last.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 24;
+        line.style.top = top0 + "px"; line.style.height = h + "px";
+        ticks.forEach(function (t) { t.el.remove(); }); ticks = [];
+        blocks.forEach(function (b) {
+          var head = b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
+          var t = document.createElement("b"); t.style.top = off + "px"; line.appendChild(t); ticks.push({ el: t, y: off });
+        });
+        paint();
+      }
+      function paint() {
+        var start = blocks[0].getBoundingClientRect().top, at = still ? h : Math.max(0, Math.min(h, window.innerHeight * 0.45 - start));
+        dot.style.transform = "translateY(" + at.toFixed(1) + "px)";
+        line.style.setProperty("--fill", at.toFixed(1) + "px");
+        ticks.forEach(function (t) { t.el.classList.toggle("on", at >= t.y); });
+      }
+      var ask = false;
+      window.addEventListener("scroll", function () { if (ask) return; ask = true; requestAnimationFrame(function () { ask = false; paint(); }); }, { passive: true });
+      window.addEventListener("resize", measure);
+      window.addEventListener("load", measure);
+      measure();
     })();
   </script>
 </body>

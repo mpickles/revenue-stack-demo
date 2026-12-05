@@ -395,6 +395,10 @@ def build_pages():
     builds = config["builds"]
     style = indent((GENERATOR / "templates" / "style.css").read_text(encoding="utf-8").strip(), 4)
     script = indent((GENERATOR / "templates" / "script.js").read_text(encoding="utf-8").strip(), 4)
+    # Hairline figures: the kernel (vendored, unchanged), the host that mounts them, then the figures a page uses.
+    def hairline(*figures):
+        files = ["vendor/hairline/kernel.js", "templates/hairline-host.js"] + [f"templates/figures/{n}.js" for n in figures]
+        return "  <script>\n" + indent("\n".join((GENERATOR / f).read_text(encoding="utf-8").strip() for f in files), 4) + "\n  </script>\n"
     e = html.escape
 
     rendered = []
@@ -415,6 +419,7 @@ def build_pages():
     pages["index.html"] = template("home.html").substitute(
         style=style,
         script=script,
+        hairline=hairline("desk"),
         repo=repo,
         demo=config["demo"],
         proof="",  # owner's call, Dec 3: no one-line proof section on the home page. Results live on their own pages.
@@ -552,12 +557,13 @@ def build_pages():
         pages[item["file"]] = template("platform-shell.html").substitute(
             style=style, platform_style=platform_style, script=script, title=e(item["title"]), file=item["file"], body=body, contact=inner_contact, contact_nav=inner_nav,
             app_script=app_script if 'id="app"' in body or 'id="shots"' in body else "",
+            hairline=hairline("keys") if 'data-hl-stage="keys"' in body else "",
         )
 
     for case in config.get("cases", []):  # client work, with no client named
         body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
         pages[case["file"]] = template("platform-shell.html").substitute(
-            style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav,
+            style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline="",
         )
 
     stops, journey = journey_html(project, builds, status_of)
@@ -580,6 +586,7 @@ def build_pages():
     first = project["journey"][0]
     first_text, first_class = STATUSES[status_of[first["slug"]]]
     pages["project.html"] = template("project.html").substitute(
+        hairline=hairline("parts"),
         tiles=indent(tiles, 8),
         rest=indent(rest, 8),
         contact=inner_contact,
@@ -622,7 +629,7 @@ def build_pages():
     missing = template("platform-shell.html").substitute(
         style=style, platform_style=platform_style, script=script, title="Page not found", file="notfound.html",
         body=(GENERATOR / "templates" / "notfound.html").read_text(encoding="utf-8").rstrip(),
-        app_script="", contact=inner_contact, contact_nav=inner_nav,
+        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=hairline("empty"),
     )
     pages["404.html"] = missing.replace("<head>", '<head>\n  <base href="/">', 1)
 

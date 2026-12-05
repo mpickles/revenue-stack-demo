@@ -5,9 +5,9 @@
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  // Light and dark. Follows the device until the visitor picks one.
+  // Light and dark. Dark until the visitor picks light.
   var toggle = document.querySelector("[data-theme-toggle]");
-  function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : true; }
   function paint() { toggle.textContent = isDark() ? "Light" : "Dark"; }
   paint();
   toggle.addEventListener("click", function () {
@@ -249,46 +249,6 @@
       gsap.fromTo(frame, { scale: 0.86, borderRadius: 22 }, { scale: 1, borderRadius: 10, ease: "none", scrollTrigger: { trigger: frame, start: "top 95%", end: "top 30%", scrub: true } });
     });
 
-    // Section headings rise out of a mask as they arrive.
-    $$("main h2").forEach(function (h) {
-      if (h.closest(".prose")) return;
-      if (window.SplitText) {
-        var cut = SplitText.create(h, { type: "words,chars", mask: "words", wordsClass: "w", charsClass: "c", aria: "auto" });
-        gsap.from(cut.chars, { yPercent: 112, duration: SLOW, stagger: 0.014, ease: EASE, scrollTrigger: { trigger: h, start: "top 96%" } });
-        return;
-      }
-      var text = h.textContent; h.setAttribute("aria-label", text); h.textContent = "";
-      var mask = document.createElement("span"); mask.className = "mask"; mask.setAttribute("aria-hidden", "true");
-      var inner = document.createElement("span"); inner.textContent = text; mask.appendChild(inner); h.appendChild(mask);
-      gsap.from(inner, { yPercent: 112, duration: MED, ease: EASE, scrollTrigger: { trigger: h, start: "top 98%" } });
-    });
-
-    // Lists and cards arrive one after another.
-    [".sys", ".proof li", "[data-stagger] > *", ".tldr > div", ".nums > div", ".flow > li", ".chose > div", ".shows > div", ".more-rows > div"].forEach(function (group) {
-      if (!document.querySelector(group)) return;
-      ScrollTrigger.batch(group, { start: "top 98%", once: true, onEnter: function (batch) {
-        gsap.from(batch, { opacity: 0, y: 10, duration: FAST, stagger: 0.02, ease: EASE, clearProps: "opacity,transform" });
-      } });
-    });
-
-    // A plain number counts up to its value as it arrives. Ranges, ratios and money are left alone.
-    $$(".nums b").forEach(function (b) {
-      var text = b.textContent.trim();
-      if (!/^[0-9][0-9,]*%?$/.test(text) || b.children.length) return;
-      var end = parseInt(text.replace(/[^0-9]/g, ""), 10), unit = text.slice(-1) === "%" ? "%" : "", box = { n: 0 };
-      if (end < 10) return;
-      b.setAttribute("aria-label", text);
-      b.style.fontVariantNumeric = "tabular-nums";
-      gsap.to(box, { n: end, duration: SLOW * 2, ease: EASE, scrollTrigger: { trigger: b, start: "top 92%", once: true },
-        onUpdate: function () { b.textContent = Math.round(box.n).toLocaleString("en-US") + unit; },
-        onComplete: function () { b.textContent = text; } });
-    });
-
-    // Table rows wipe in from the left.
-    $$("table[data-wipe]").forEach(function (table) {
-      gsap.from(table.querySelectorAll("tr"), { clipPath: "inset(0 100% 0 0)", duration: FAST, stagger: 0.02, ease: EASE, scrollTrigger: { trigger: table, start: "top 98%" } });
-    });
-
     // Write-up diagrams draw their arrows once, when they come into view.
     $$("svg.dia").forEach(function (svg) {
       var lines = $$(".dia-line:not(.dia-dash)", svg);
@@ -302,7 +262,7 @@
     // The big email draws in at the end.
     if (document.querySelector(".mail")) gsap.from(".mail", { yPercent: 60, opacity: 0, duration: SLOW, ease: EASE, scrollTrigger: { trigger: ".mail", start: "top 94%" } });
 
-    // Cursor: a coral dot trails the normal pointer and grows over anything clickable.
+    // Cursor: a lime dot trails the normal pointer and grows over anything clickable.
     if (window.matchMedia("(pointer: fine)").matches) {
       var dot = document.createElement("div"); dot.className = "cursor"; dot.setAttribute("aria-hidden", "true"); document.body.appendChild(dot);
       var x = gsap.quickTo(dot, "x", { duration: 0.45, ease: "power3" }), y = gsap.quickTo(dot, "y", { duration: 0.45, ease: "power3" });
@@ -347,50 +307,6 @@
     }
     boxes.forEach(function (el) { mark(el); el.addEventListener("scroll", function () { mark(el); }, { passive: true }); });
     window.addEventListener("resize", function () { boxes.forEach(mark); });
-  })();
-
-  // Background: a faint dot grid. Dots near the pointer swell and take the accent colour,
-  // and one ripple crosses the page on load, done in under five seconds. Nothing else moves on its own. With "reduce motion" the grid is drawn once and stays still.
-  (function () {
-    var c = document.createElement("canvas"); c.className = "grid"; c.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(c, document.body.firstChild);
-    var g = c.getContext("2d"); if (!g) return;
-    var gap = 28, w = 0, h = 0, px = -999, py = -999, tx = -999, ty = -999, base = "", accent = "", read = 0;
-    var blocks = $$("h1, h2, h3, p, dl, table, figure, .rows, .xp, .nav, .under, .slot-box, .prose ul, .prose ol, .prose pre, .pager");
-    var born = performance.now();
-    function colours() { var s = getComputedStyle(root); base = s.getPropertyValue("--muted").trim(); accent = s.getPropertyValue("--accent").trim(); }
-    function size() {
-      var d = Math.min(window.devicePixelRatio || 1, 2); w = window.innerWidth; h = window.innerHeight;
-      c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
-    }
-    function draw(now) {
-      if (now - read > 500) { colours(); read = now; }
-      px += (tx - px) * 0.12; py += (ty - py) * 0.12;
-      var reach = Math.hypot(w, h), ring = still ? -999 : (now - born) / 1000 * 420 - 80;
-      g.clearRect(0, 0, w, h);
-      // No dots behind words: skip any dot that falls inside a block of text on screen.
-      var boxes = [];
-      for (var i = 0; i < blocks.length; i++) {
-        var r = blocks[i].getBoundingClientRect();
-        if (r.bottom > 0 && r.top < h && r.width) boxes.push(r);
-      }
-      for (var x = gap / 2; x < w; x += gap) dots: for (var y = gap / 2; y < h; y += gap) {
-        for (var j = 0; j < boxes.length; j++) { var b = boxes[j]; if (x > b.left - 10 && x < b.right + 10 && y > b.top - 8 && y < b.bottom + 8) continue dots; }
-        var near = Math.max(0, 1 - Math.hypot(x - px, y - py) / 150);
-        var wave = Math.max(0, 1 - Math.abs(Math.hypot(x, y) - ring) / 70) * 0.55;
-        var a = Math.max(near, wave);
-        if (a < 0.02) { g.globalAlpha = 0.2; g.fillStyle = base; g.fillRect(x - 0.5, y - 0.5, 1, 1); continue; }
-        g.globalAlpha = 0.2 + a * 0.7; g.fillStyle = accent;
-        g.beginPath(); g.arc(x, y, 0.6 + a * 1.5, 0, 6.2832); g.fill();
-      }
-      if (!still && !document.hidden) requestAnimationFrame(draw);
-    }
-    size(); requestAnimationFrame(draw);
-    window.addEventListener("resize", function () { size(); if (still) requestAnimationFrame(draw); });
-    if (still) { toggle.addEventListener("click", function () { read = 0; requestAnimationFrame(draw); }); return; }
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) requestAnimationFrame(draw); });
-    window.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") { tx = e.clientX; ty = e.clientY; } });
-    document.addEventListener("pointerleave", function () { tx = ty = -999; });
   })();
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
@@ -644,4 +560,94 @@
     }, 90);
   }, { passive: true });
   mark(0);
+})();
+
+// The self-portrait in About draws itself when it scrolls into view, not on load.
+(function () {
+  var me = document.querySelector(".about-left .hero-me");
+  if (!me) return;
+  if (!("IntersectionObserver" in window)) { me.classList.add("go"); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { me.classList.add("go"); io.disconnect(); } }); }, { threshold: 0.3 });
+  io.observe(me);
+})();
+
+// The motif: layers of data with checks between them. Lime means "passed" or "the thing that matters".
+// Two small motions say that, and only once each, when the thing reaches the screen.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function once(els, fn, margin) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }); }, { rootMargin: margin || "0px 0px -12% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // Section edges: a lime top line starts as a plain hairline and turns lime when it reaches the screen,
+  // like a layer passing its check.
+  var accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  var probe = document.createElement("i"); probe.style.color = accent; document.body.appendChild(probe);
+  var lime = getComputedStyle(probe).color; probe.remove();
+  var edges = $$("main *").filter(function (el) {
+    var st = getComputedStyle(el);
+    return parseFloat(st.borderTopWidth) >= 2 && st.borderTopColor === lime && el.getBoundingClientRect().top > window.innerHeight * 0.8;
+  });
+  edges.forEach(function (el) { el.classList.add("edge", "edge-wait"); });
+  once(edges, function (el) { el.classList.remove("edge-wait"); });
+
+  // Rolling numbers: each digit of a result rolls into place, in the mono face, like a refreshed feed.
+  var nums = $$(".nums b, .tiles dt").filter(function (b) { return /[0-9]/.test(b.textContent); });
+  nums.forEach(function (b) {
+    var node = null;
+    for (var n = b.lastChild; n; n = n.previousSibling) if (n.nodeType === 3 && /[0-9]/.test(n.nodeValue)) { node = n; break; }
+    if (!node) return;
+    b.setAttribute("aria-label", b.textContent.trim());
+    var frag = document.createDocumentFragment(), k = 0;
+    node.nodeValue.split("").forEach(function (ch) {
+      if (!/[0-9]/.test(ch)) { frag.appendChild(document.createTextNode(ch)); return; }
+      var col = document.createElement("roll-d"); col.setAttribute("aria-hidden", "true");
+      col.style.setProperty("--d", ch); col.style.setProperty("--k", k++);
+      col.innerHTML = "<roll-c>" + "0123456789".split("").map(function (d) { return "<roll-n>" + d + "</roll-n>"; }).join("") + "</roll-c>";
+      frag.appendChild(col);
+    });
+    node.parentNode.replaceChild(frag, node);
+    b.classList.add("rolls");
+  });
+  once(nums, function (b) { b.classList.add("rolled"); });
+})();
+
+// Platform pages: a thin data line runs down the left margin. A lime dot travels it as you scroll, and each
+// section's tick turns lime once the dot has passed it: the page reads like data moving through the stages.
+(function () {
+  if (!/platform/.test(location.pathname)) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll(".cs-block"));
+  if (blocks.length < 5) return;
+  var host = blocks[0].parentNode;
+  host.classList.add("dline-host");
+  var line = document.createElement("div"); line.className = "dline"; line.setAttribute("aria-hidden", "true");
+  var dot = document.createElement("i"); dot.className = "dline-dot"; line.appendChild(dot);
+  host.appendChild(line);
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticks = [], top0 = 0, h = 0;
+  function measure() {
+    var hr = host.getBoundingClientRect(), y = window.scrollY;
+    top0 = blocks[0].getBoundingClientRect().top - hr.top;
+    var last = blocks[blocks.length - 1];
+    h = last.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 24;
+    line.style.top = top0 + "px"; line.style.height = h + "px";
+    ticks.forEach(function (t) { t.el.remove(); }); ticks = [];
+    blocks.forEach(function (b) {
+      var head = b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
+      var t = document.createElement("b"); t.style.top = off + "px"; line.appendChild(t); ticks.push({ el: t, y: off });
+    });
+    paint();
+  }
+  function paint() {
+    var start = blocks[0].getBoundingClientRect().top, at = still ? h : Math.max(0, Math.min(h, window.innerHeight * 0.45 - start));
+    dot.style.transform = "translateY(" + at.toFixed(1) + "px)";
+    line.style.setProperty("--fill", at.toFixed(1) + "px");
+    ticks.forEach(function (t) { t.el.classList.toggle("on", at >= t.y); });
+  }
+  var ask = false;
+  window.addEventListener("scroll", function () { if (ask) return; ask = true; requestAnimationFrame(function () { ask = false; paint(); }); }, { passive: true });
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  measure();
 })();

@@ -7,21 +7,15 @@
   <title>Max Pickard | Marketing Operations Specialist, Chicago</title>
   <!-- Made by proof/generator/build.py. Do not edit by hand. Edit proof/generator/templates/home.html. -->
   <script>
-    // Runs before the page paints. Applies the saved light or dark choice, and picks one accent
-    // colour per visit: teal, cobalt, red, orange or plum. Each pair is [light mode, dark mode].
+    // Runs before the page paints. Dark unless the visitor picked light.
     (function () {
-      var el = document.documentElement, pairs = [["#0F7B6C", "#3CC8B4"], ["#2348E8", "#7C93FF"], ["#C4261D", "#FF6B5E"], ["#C2500C", "#FF8A3D"], ["#8A2A6B", "#E58FCA"]];
-      var pick = Math.floor(Math.random() * pairs.length);
-      try {
-        var theme = localStorage.getItem("theme"); if (theme) el.dataset.theme = theme;
-        var saved = sessionStorage.getItem("accent");
-        if (saved !== null && pairs[saved]) pick = Number(saved); else sessionStorage.setItem("accent", pick);
-      } catch (e) {}
-      el.style.setProperty("--a-l", pairs[pick][0]); el.style.setProperty("--a-d", pairs[pick][1]);
+      var el = document.documentElement, theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      el.dataset.theme = theme || "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
 $style
   </style>
@@ -44,7 +38,7 @@ $style
           <p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>
         <p class="hero-acts"><a class="see" href="platform.html">See the platform</a><a href="#work">All work</a>$resume_link$contact_links</p>
         </div>
-        <figure class="hero-me">$me</figure>
+        <figure class="hero-sys"><div data-hl-stage="desk" tabindex="0"></div><figcaption class="hero-read hl-read" aria-live="polite">Point at something on my desk</figcaption></figure>
       </div>
       <div class="hero-work" aria-label="Work">
           <a class="hw big" href="platform.html"><span class="hw-pic shot-frame" data-vt-name="cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span><b data-vt-name="title-platform">Operations platform</b><span class="hw-s"><span class="status is-live">Live at work</span></span></a>
@@ -156,7 +150,10 @@ $case_cards
 $notes    <section class="sec" id="about"><div class="wrap">
       <h2>About</h2>
       <div class="about two">
+        <div class="about-left">
         <p class="big">Before any of this I worked on an alpaca ranch and cooked for a sorority house.</p>
+        <figure class="hero-me">$me</figure>
+        </div>
         <div>
 $portrait          <p>I studied applied mathematics and economics at UC San Diego. I focused on data science, optimization and machine learning.</p>
           <p>I started at Upgrow as an SEO intern with no marketing experience. I moved to paid search and SEO for clients. Now I do conversion tracking and the team's AI work.</p>
@@ -171,7 +168,7 @@ $contact
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-  <script>
+$hairline  <script>
 $script
   </script>
 </body>
