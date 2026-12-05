@@ -2,8 +2,8 @@
 {
 /**
  * Desk: Max's desk, drawn from a photo and kept sparse. On the back wall, a window onto the Chicago skyline. Behind the desk,
- * a big monitor (skills) with a clamp lamp reaching over it (light and dark) and headphones hanging on the lamp (music).
- * On the desk: the laptop (projects), keyboard and mouse, a game controller, a camera (photography), a football (fantasy
+ * a big monitor (skills) with a clamp lamp reaching over it (light and dark) and headphones hanging over the lamp's bar (music).
+ * On the desk: the laptop (projects), keyboard and mouse, a camera (photography), a football (fantasy
  * football), a toy alpaca (the story), a phone (contact) and a notebook (work history). The object under the pointer lifts
  * and takes the bright edge; the read-out names it. At rest the laptop is bright: the work comes first. In dark mode the
  * lamp's bar glows and the city's windows light up.
@@ -52,33 +52,11 @@ function dome(cx, cy, a, b, hgt, z0, pointed) {
   let P0;
   return { custom: (P) => { P0 = P; return { sil: poly(hull(p.map((q) => P(...q)))), crease: pointed ? open([-0.45, -0.2, 0, 0.2, 0.45].map((t) => lace(t, 0))) + [-0.24, -0.08, 0.08, 0.24].map((t) => seg(lace(t, -1.4), lace(t, 1.4))).join("") : "" }; }, z0, z1: z0 + hgt, k: K(cx, cy), cx, cy };
 }
-/** A capsule between two footprint points, standing from z0 to z1 (a controller grip). */
-function pill(x0, y0, x1, y1, r, z0, z1) {
-  const c = [];
-  for (const [x, y] of [[x0, y0], [x1, y1]]) for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; for (const z of [z0, z1]) c.push([x + r * Math.cos(a), y + r * Math.sin(a), z]); }
-  return pts(c);
-}
 /** The toy alpaca, at scale s, its back left foot at (ox, oy). */
 function alpaca(ox, oy, s) {
   const R = (x0, y0, x1, y1, r, b, z0, z1) => rect(ox + (x0 - 17) * s, oy + (y0 - 29) * s, ox + (x1 - 17) * s, oy + (y1 - 29) * s, r * s, b * s, z0 * s, z1 * s);
   return [R(20, 31, 24, 35, 1.2, 0.5, 0, 13), R(20, 42, 24, 46, 1.2, 0.5, 0, 13), R(46, 31, 50, 35, 1.2, 0.5, 0, 13), R(46, 42, 50, 46, 1.2, 0.5, 0, 13),
     R(17, 29, 53, 48, 6, 1.6, 12, 26), R(44, 34, 53, 43, 3, 1, 26, 46), R(44, 34, 62, 43, 3.5, 1.2, 43, 51), R(45, 35, 48, 38, 1, 0.4, 51, 56), R(45, 39, 48, 42, 1, 0.4, 51, 56)];
-}
-/** The game controller, facing the viewer: width across, grips toward you. Plain lines for the sticks' rims and buttons. */
-function pad(cx, cy) {
-  const at = (u, w) => [cx + u, cy + w];
-  const body = [];
-  for (const [cu, cw, a0] of [[12, 1, 0], [-12, 1, 90], [-12, -3, 180], [12, -3, 270]]) for (let i = 0; i <= 6; i++) {
-    const a = ((a0 + 15 * i) * Math.PI) / 180; const [x, y] = at(cu + 6 * Math.cos(a), cw + 6 * Math.sin(a)); body.push([x, y, 0], [x, y, 6]);
-  }
-  const grip = (side) => { const [x0, y0] = at(side * 12, 3), [x1, y1] = at(side * 14.5, 11); return pill(x0, y0, x1, y1, 5.2, 0, 5.5); };
-  const stick = (u, w) => { const [x, y] = at(u, w); return disc(x, y, 2.8, 0.8, 6, 8.5); };
-  const parts = [grip(-1), grip(1), { ...pts(body), k: K(cx, cy) + 0.5 }, stick(-8, -2), stick(5, 3)];
-  const lines = (P, h) => {
-    const z = 6.1 + h, Q = (u, w) => P(...at(u, w), z), ring = (u, w, r) => open(Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return Q(u + r * Math.cos(a), w + r * Math.sin(a)); }));
-    return seg(Q(-6, 3.5), Q(-1.5, 3.5)) + seg(Q(-3.75, 1.25), Q(-3.75, 5.75)) + ring(0, -5, 1.5) + [[9, -4], [11.5, -1.5], [9, 1], [6.5, -1.5]].map(([u, w]) => ring(u, w, 1)).join("");
-  };
-  return { parts, lines };
 }
 
 // Where things stand. x runs left to right, y from the back of the desk toward you, z up.
@@ -92,15 +70,14 @@ const LIT = TOWERS.flatMap(([x0, x1, top]) => {
   for (let z = 58; z < top - 2; z += 4) for (let x = x0 + 0.6; x + 1.6 <= x1 - 0.4; x += 2.8) if (Math.round(x * 7 + z * 13) % 5 < 3) out.push([x, z]);
   return out;
 });
-const PAD = pad(34, 96);
 
 const OBJECTS = [
   { name: "window", parts: [rect(WIN[0], -6, WIN[1], -2, 2, 1, WIN[2], WIN[3])], lines: (P, h) => open(SKY.map(([x, z]) => P(x, -2, z + h))) },
   { name: "skills", parts: [rect(140, 14, 176, 38, 9, 1.4, 0, 2.5), rect(155, 15, 161, 20, 1.5, 0.6, 2.5, 38), rect(106, 10, 210, 14, 2, 0.9, 36, 102)],
     lines: (P, h) => [[118, 14], [130, 26], [142, 20], [154, 36], [166, 28], [178, 44], [190, 38], [200, 50]].map(([x, t]) => seg(P(x, 10, 44 + h), P(x, 10, 44 + t + h))).join("") },
   { name: "lamp", at: [180, 12, 128], parts: [rect(226, -4, 238, 8, 1.5, 0.6, -6, 6), rod([232, 2, 6], TOP, 2.6), rod(TOP, TIP, 5)] },
-  { name: "headphones", parts: [rect(226, -10, 238, -5, 2.5, 0.9, 72, 90), rect(226, 9, 238, 14, 2.5, 0.9, 72, 90)], lines: (P, h) => {
-      const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(232, 2 - r * Math.cos(a), 90 + (r + 1) * Math.sin(a) + h); }));
+  { name: "headphones", depth: 1e3, parts: [rect(202, -6, 214, 0, 3, 1, 104, 122), rect(202, 14, 214, 20, 3, 1, 104, 122)], lines: (P, h) => {
+      const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(208, 7 - r * Math.cos(a), 122 + (r + 6) * Math.sin(a) + h); }));
       return arc(9.5) + arc(8);
     } },
   { name: "projects", parts: [rect(14, HINGE, 82, 70, 3, 1.2, 0, 2.5), pts([[14, HINGE - 1.5, 2.5], [82, HINGE - 1.5, 2.5], [14, HINGE, 2.5], [82, HINGE, 2.5], [14, HINGE - LEAN - 1.5, 2.5 + LID], [82, HINGE - LEAN - 1.5, 2.5 + LID], [14, HINGE - LEAN, 2.5 + LID], [82, HINGE - LEAN, 2.5 + LID]], [[17, HINGE - 0.4, 5], [79, HINGE - 0.4, 5], [79, HINGE - LEAN + 0.4, LID], [17, HINGE - LEAN + 0.4, LID]], K(48, HINGE) - 0.5)],
@@ -110,8 +87,7 @@ const OBJECTS = [
     } },
   { name: "keyboard", at: [143, 70, 3], parts: [rect(104, 60, 182, 86, 3, 1.2, 0, 4.5), { ...dome(198, 74, 6, 9, 4, 0), k: K(143, 73) }],
     lines: (P, h) => [66, 71, 76, 81].map((y) => seg(P(108, y, 4.6 + h), P(178, y, 4.6 + h))).join("") },
-  { name: "controller", parts: PAD.parts, lines: PAD.lines },
-  { name: "camera", parts: [rect(82, 100, 108, 110, 2.5, 1, 0, 14), rect(90, 101, 100, 109, 1.5, 0.6, 14, 18), disc(104, 105, 2, 0.6, 14, 16), lens(95, 7, 5.5, 110, 115)] },
+  { name: "camera", parts: [rect(34, 100, 60, 110, 2.5, 1, 0, 14), rect(42, 101, 52, 109, 1.5, 0.6, 14, 18), disc(56, 105, 2, 0.6, 14, 16), lens(47, 7, 5.5, 110, 115)] },
   { name: "football", parts: [dome(162, 108, 10, 5.5, 11, 0, true)] },
   { name: "alpaca", parts: alpaca(198, 18, 0.55) },
   { name: "phone", parts: [rect(214, 54, 226, 78, 2.5, 1, 0, 2)] },
@@ -128,7 +104,7 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let lift = value;
   const C = Cam(AZ, 0.5, 1.12);
-  fit(C, [[-8, -8, -62], [DX + 8, DY + 8, -62], [DX + 8, -8, -62], [-8, DY + 8, -62], [WIN[0], -6, WIN[3] + LIFT], [WIN[1], -6, WIN[3] + LIFT], [238, 2, 130 + LIFT], [TIP[0], TIP[1], 130 + LIFT]], 200, 160);
+  fit(C, [[-8, -8, -62], [DX + 8, DY + 8, -62], [DX + 8, -8, -62], [-8, DY + 8, -62], [WIN[0], -6, WIN[3] + LIFT], [WIN[1], -6, WIN[3] + LIFT], [238, 2, 130 + LIFT], [208, 7, 138 + LIFT], [TIP[0], TIP[1], 130 + LIFT]], 200, 160);
   const P = proj(C), front = facing(C);
 
   const back = mk("g", {}, svg);
@@ -144,7 +120,7 @@ function mount({ stage, svg, read }, value) {
   const objs = OBJECTS.map((o) => {
     const parts = o.parts.slice().sort((a, b) => a.z0 - b.z0 || a.k - b.k);
     const cx = parts.reduce((s, p) => s + p.k, 0) / parts.length;
-    return { ...o, parts, depth: cx, sp: spring(0), drawn: NaN };
+    return { ...o, parts, depth: o.depth ?? cx, sp: spring(0), drawn: NaN };  // depth set by hand where an object hangs over another
   }).sort((a, b) => a.depth - b.depth);
   objs.forEach((o) => {
     o.g = mk("g", {}, o.name === "window" ? back : g);
@@ -195,7 +171,7 @@ function mount({ stage, svg, read }, value) {
 
 window.hairline({
   name: "desk",
-  means: "My desk in Chicago, drawn from a photo of it: a laptop, a big monitor with a clamp lamp over it and headphones hanging on the lamp, a keyboard and mouse, a game controller, a camera, a football, a toy alpaca, a phone and a notebook, with a window onto the skyline. Point at one and it lifts.",
+  means: "My desk in Chicago, drawn from a photo of it: a laptop, a big monitor with a clamp lamp over it and headphones hanging on the lamp, a keyboard and mouse, a camera, a football, a toy alpaca, a phone and a notebook, with a window onto the skyline. Point at one and it lifts.",
   rules: [1, 4, 5, 9],
   range: [7, 13, 18],
   tour: [[215, 150], [130, 150], [175, 215], null],
