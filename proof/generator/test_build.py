@@ -850,7 +850,10 @@ class CommittedPages(unittest.TestCase):
             page = self.pages[part["file"]]
             self.assertEqual(page.count("view-transition-name:"), 1, part["file"])
             self.assertLess(page.index(name), page.index("<h1"), part["file"])
-            self.assertIn('<div class="page-cover">', page[:page.index("<h1")], part["file"])
+            # Owner's call, Dec 5: a part page's drawing may be a Hairline figure (page-fig) instead of
+            # the flat cover; either way it sits above the title and carries the tile's name.
+            top = page[:page.index("<h1")]
+            self.assertTrue('<div class="page-cover">' in top or '<figure class="page-fig">' in top, part["file"])
 
     def test_every_platform_page_says_what_went_wrong_and_what_i_do_now(self):
         for item in self.config["platform"]["pages"]:

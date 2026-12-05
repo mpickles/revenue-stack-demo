@@ -6,7 +6,8 @@
     desk: { rest: "Point at something on my desk", projects: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music, always on", window: "Chicago: I live here, in the Loop", lamp: "Lamp: lights on, lights off" },
     parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
     keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
-    empty: { rest: "Nothing filed here" }
+    empty: { rest: "Nothing filed here" },
+    "pf-data-in": { rest: "Point at a part", "google ads": "Google Ads", "microsoft ads": "Microsoft Ads", crm: "CRM leads", tags: "Tag containers", tasks: "Tasks and call summaries", warehouse: "The warehouse: every client's data, cleaned and tested", "web app": "The web app: the whole account on one page", reports: "Reports and alerts: built overnight", claude: "The team's Claude: asks get the real numbers" }
   };
   window.hairline = function (figure) {
     var stages = Array.prototype.slice.call(document.querySelectorAll('[data-hl-stage="' + figure.name + '"]'));

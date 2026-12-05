@@ -158,6 +158,18 @@ def self_portrait():
     )
 
 
+# Part pages whose drawing is a Hairline figure, in templates/figures/<name>.js. The read-out under it names what the
+# pointer is on (the labels live in hairline-host.js).
+FIGURES = {"pf-data-in"}
+
+
+def figure_html(name):
+    """A Hairline figure on top of a part page, with its read-out under it. The drawing carries the tile's name, so the
+    tile on the platform page still grows into it."""
+    return (f'<figure class="page-fig"><div data-hl-stage="{name}" tabindex="0" style="view-transition-name:cover-{name}"></div>'
+            '<figcaption class="hl-read" aria-live="polite"></figcaption></figure>')
+
+
 def cover(name, grows=False):
     """A drawn cover, kept as an SVG file in covers/. With grows, it carries a name the browser uses to
     grow it from a card into the top of the page it opens (same name on both pages)."""
@@ -538,7 +550,9 @@ def build_pages():
             parts = config["platform"]["parts"]
             at = parts.index(part)
             crumb = crumb_html("index.html#work", "platform.html#hub", "Upgrow operations platform", at + 1, len(parts))
-            body = head + crumb + f'\n<div class="page-cover">{cover("pf-" + part["slug"], grows=True)}</div>\n' + body[len(head):]
+            fig = "pf-" + part["slug"]
+            top = figure_html(fig) if fig in FIGURES else f'<div class="page-cover">{cover(fig, grows=True)}</div>'
+            body = head + crumb + "\n" + top + "\n" + body[len(head):]
             links = []
             if at > 0:
                 links.append(f'<a class="prev" href="{e(parts[at - 1]["file"])}"><span>Previous</span>{at}. {e(parts[at - 1]["name"])}</a>')
@@ -557,7 +571,7 @@ def build_pages():
         pages[item["file"]] = template("platform-shell.html").substitute(
             style=style, platform_style=platform_style, script=script, title=e(item["title"]), file=item["file"], body=body, contact=inner_contact, contact_nav=inner_nav,
             app_script=app_script if 'id="app"' in body or 'id="shots"' in body else "",
-            hairline=hairline("keys") if 'data-hl-stage="keys"' in body else "",
+            hairline=hairline(*re.findall(r'data-hl-stage="([\w-]+)"', body)) if "data-hl-stage" in body else "",
         )
 
     for case in config.get("cases", []):  # client work, with no client named
