@@ -694,6 +694,15 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .fault .sil,[data-hairline] .fault path{stroke:var(--coral)}
+    .cs-hero [data-hl-stage]{width:min(100%,44rem);margin:-9% auto -11%;outline:none}
+    .cs-hero .hl-read{margin:0 0 10px}
+    .cs-hero{position:relative;overflow:hidden}
+    .cs-big{position:absolute;right:4%;top:8%;font-size:clamp(2.5rem,1.5rem + 3vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+    .cs-hero.thumb.hl-card{aspect-ratio:720/250;padding:0;margin:0;border:0;border-radius:0}
+    .cs-hero.thumb.hl-card [data-hl-stage]{left:4%;right:4%;width:auto;margin:0}
+    .ic-fig{display:block;width:100%;max-width:17rem;outline:none;margin:-6% 0 -10%}
+    [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
     :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
@@ -974,6 +983,21 @@
     .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
+    .flow-fig .hl-legend li{display:grid;grid-template-columns:1.5em minmax(0,1fr);column-gap:14px;cursor:default}
+    .flow-fig .hl-legend b{grid-column:2;font-weight:500}
+    .flow-fig .hl-legend span{grid-column:2;color:var(--muted);font-size:.875rem;line-height:1.4;margin-top:2px}
+    .flow-fig{margin-top:32px}
+    @media (min-width:860px){.flow-fig.hl-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+    .flow-fig.hl-row [data-hl-stage]{max-width:none}
+    .flow-fig .hl-side{max-width:none;width:100%}
+    .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig.plain .hl-legend li{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+    .flow-fig.plain .hl-legend li::before{content:none}
+    .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
+    .hl-card{display:block;overflow:hidden;position:relative}
+    .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
+    .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-4% 0 -6%;outline:none}
     .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
     @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
     .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
@@ -994,7 +1018,7 @@
     <div><a href="index.html#work">Work</a><a href="https://github.com/mpickles/revenue-stack-demo">GitHub</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Dark</button></div>
   </nav>
   <main class="writeup"><div class="wrap">
-    <div class="page-cover"><svg class="art" style="view-transition-name:cover-project" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></div>
+    <figure class="page-fig"><div data-hl-stage="project" tabindex="0" style="view-transition-name:cover-project"></div><figcaption class="hl-read" aria-live="polite"></figcaption></figure>
     <header class="writeup-head">
       <h1 data-rise style="view-transition-name:title-project">GTM system: from an ad click to an owned, nurtured lead</h1>
       <p class="status is-live">4 parts, all live. Proof of work on a made-up company</p>
@@ -1010,10 +1034,10 @@
       <h2 class="cs-h">The four parts</h2>
       <figure class="hl-row"><ol class="hl-legend"><li data-k="site">Tracked site</li><li data-k="routing">Lead routing</li><li data-k="nurture">Nurture and sync</li><li data-k="monitors">Monitoring</li></ol><div data-hl-stage="parts" tabindex="0"></div></figure>
       <div class="covers ptiles feat" data-stagger>
-        <a class="cover-card" href="builds/tracked-site.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg><span class="body"><b><i>1</i>Tracked site</b><span class="line">The visit is tracked, if the visitor agrees</span><span class="proof-line">2 of 2 live runs landed as designed: accept and reject</span><span class="meta"><span class="status is-live">Live</span><span>Next.js, Tag Manager, GA4, HubSpot</span></span></span></a>
-        <a class="cover-card" href="builds/salesforce-routing.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="A dot in colour follows one of three routes to a box, which fills with colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line" d="M78 125H150M150 125C190 125 190 62 230 62H300M150 125H300M150 125C190 125 190 188 230 188H300"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M78 125H150C190 125 190 62 230 62H300"/><circle class="c-on m-lead" style="--i:0" cx="70" cy="125" r="8"/><rect class="c-on-box m-fill" style="--i:15" x="300" y="44" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="107" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="170" width="52" height="36" rx="6"/></svg><span class="body"><b><i>2</i>Lead routing</b><span class="line">The lead gets an owner</span><span class="proof-line">35 of 35 test leads landed in the right stage, campaign and queue</span><span class="meta"><span class="status is-live">Live</span><span>Salesforce Flow, Python</span></span></span></a>
-        <a class="cover-card" href="builds/nurture-sync.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Two boxes pass a dot back and forth; three envelopes follow, then one turns to colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="48" y="46" width="64" height="44" rx="6"/><rect class="c-box" x="288" y="46" width="64" height="44" rx="6"/><path class="c-line" d="M112 60H288M288 76H112"/><path class="c-on-line m-draw" style="--i:0" pathLength="1" d="M112 60H280m-8-6 8 6-8 6"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M288 76H120m8-6-8 6 8 6"/><path class="c-line" d="M80 90V170H320"/><rect class="c-box" x="112" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M112 152l24 18 24-18"/><rect class="c-box" x="184" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M184 152l24 18 24-18"/><rect class="c-on-box m-fill" style="--i:12" x="256" y="150" width="48" height="36" rx="4"/><circle class="c-on m-pop" style="--i:14" cx="336" cy="168" r="7"/></svg><span class="body"><b><i>3</i>Nurture and sync</b><span class="line">The lead that is not ready is kept warm</span><span class="proof-line">11 of 11 planted contacts matched the answer key</span><span class="meta"><span class="status is-live">Live</span><span>HubSpot, Salesforce</span></span></span></a>
-        <a class="cover-card" href="builds/monitoring.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="A steady line of checks; one drops, and a mark in colour appears above it" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="170" x2="360" y2="170"/><circle class="c-dot" cx="70" cy="170" r="7"/><circle class="c-dot" cx="114" cy="170" r="7"/><circle class="c-dot" cx="158" cy="170" r="7"/><circle class="c-dot" cx="202" cy="170" r="7"/><circle class="c-hollow m-pop" style="--i:4" cx="246" cy="170" r="7"/><circle class="c-dot" cx="290" cy="170" r="7"/><circle class="c-dot" cx="334" cy="170" r="7"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M246 152V96"/><rect class="c-on-box m-fill" style="--i:11" x="214" y="52" width="64" height="40" rx="6"/></svg><span class="body"><b><i>4</i>Monitoring</b><span class="line">The system checks itself</span><span class="proof-line">5 planted failures, 5 alerts. A clean run stays silent</span><span class="meta"><span class="status is-live">Live</span><span>GitHub Actions, Playwright, n8n</span></span></span></a>
+        <a class="cover-card" href="builds/tracked-site.html"><span class="art hl-card"><span data-hl-stage="tracked-site" data-hl-still></span></span><span class="body"><b><i>1</i>Tracked site</b><span class="line">The visit is tracked, if the visitor agrees</span><span class="proof-line">2 of 2 live runs landed as designed: accept and reject</span><span class="meta"><span class="status is-live">Live</span><span>Next.js, Tag Manager, GA4, HubSpot</span></span></span></a>
+        <a class="cover-card" href="builds/salesforce-routing.html"><span class="art hl-card"><span data-hl-stage="salesforce-routing" data-hl-still></span></span><span class="body"><b><i>2</i>Lead routing</b><span class="line">The lead gets an owner</span><span class="proof-line">35 of 35 test leads landed in the right stage, campaign and queue</span><span class="meta"><span class="status is-live">Live</span><span>Salesforce Flow, Python</span></span></span></a>
+        <a class="cover-card" href="builds/nurture-sync.html"><span class="art hl-card"><span data-hl-stage="nurture-sync" data-hl-still></span></span><span class="body"><b><i>3</i>Nurture and sync</b><span class="line">The lead that is not ready is kept warm</span><span class="proof-line">11 of 11 planted contacts matched the answer key</span><span class="meta"><span class="status is-live">Live</span><span>HubSpot, Salesforce</span></span></span></a>
+        <a class="cover-card" href="builds/monitoring.html"><span class="art hl-card"><span data-hl-stage="monitoring" data-hl-still></span></span><span class="body"><b><i>4</i>Monitoring</b><span class="line">The system checks itself</span><span class="proof-line">5 planted failures, 5 alerts. A clean run stays silent</span><span class="meta"><span class="status is-live">Live</span><span>GitHub Actions, Playwright, n8n</span></span></span></a>
       </div>
     </div>
 
@@ -1021,10 +1045,10 @@
       <h2 class="cs-h">Follow one lead</h2>
       <div class="ctl"><button type="button" id="play">Follow the lead</button></div>
       <div class="map" id="map">
-        <button type="button" class="stop" data-step="0"><svg class="art" style="view-transition-name:cover-tracked-site" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg><span class="stop-cap"><b><i>1</i>Tracked site</b></span></button><div class="link"><i class="ln"></i></div>
-        <button type="button" class="stop" data-step="1"><svg class="art" style="view-transition-name:cover-salesforce-routing" viewBox="0 0 400 250" role="img" aria-label="A dot in colour follows one of three routes to a box, which fills with colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line" d="M78 125H150M150 125C190 125 190 62 230 62H300M150 125H300M150 125C190 125 190 188 230 188H300"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M78 125H150C190 125 190 62 230 62H300"/><circle class="c-on m-lead" style="--i:0" cx="70" cy="125" r="8"/><rect class="c-on-box m-fill" style="--i:15" x="300" y="44" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="107" width="52" height="36" rx="6"/><rect class="c-box" x="300" y="170" width="52" height="36" rx="6"/></svg><span class="stop-cap"><b><i>2</i>Lead routing</b></span></button><div class="link"><i class="ln"></i></div>
-        <button type="button" class="stop" data-step="2"><svg class="art" style="view-transition-name:cover-nurture-sync" viewBox="0 0 400 250" role="img" aria-label="Two boxes pass a dot back and forth; three envelopes follow, then one turns to colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="48" y="46" width="64" height="44" rx="6"/><rect class="c-box" x="288" y="46" width="64" height="44" rx="6"/><path class="c-line" d="M112 60H288M288 76H112"/><path class="c-on-line m-draw" style="--i:0" pathLength="1" d="M112 60H280m-8-6 8 6-8 6"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M288 76H120m8-6-8 6 8 6"/><path class="c-line" d="M80 90V170H320"/><rect class="c-box" x="112" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M112 152l24 18 24-18"/><rect class="c-box" x="184" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M184 152l24 18 24-18"/><rect class="c-on-box m-fill" style="--i:12" x="256" y="150" width="48" height="36" rx="4"/><circle class="c-on m-pop" style="--i:14" cx="336" cy="168" r="7"/></svg><span class="stop-cap"><b><i>3</i>Nurture and sync</b></span></button><div class="link"><i class="ln"></i></div>
-        <button type="button" class="stop" data-step="3"><svg class="art" style="view-transition-name:cover-monitoring" viewBox="0 0 400 250" role="img" aria-label="A steady line of checks; one drops, and a mark in colour appears above it" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="170" x2="360" y2="170"/><circle class="c-dot" cx="70" cy="170" r="7"/><circle class="c-dot" cx="114" cy="170" r="7"/><circle class="c-dot" cx="158" cy="170" r="7"/><circle class="c-dot" cx="202" cy="170" r="7"/><circle class="c-hollow m-pop" style="--i:4" cx="246" cy="170" r="7"/><circle class="c-dot" cx="290" cy="170" r="7"/><circle class="c-dot" cx="334" cy="170" r="7"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M246 152V96"/><rect class="c-on-box m-fill" style="--i:11" x="214" y="52" width="64" height="40" rx="6"/></svg><span class="stop-cap"><b><i>4</i>Monitoring</b></span></button>
+        <button type="button" class="stop" data-step="0"><span class="art hl-card"><span data-hl-stage="tracked-site" data-hl-still style="view-transition-name:cover-tracked-site"></span></span><span class="stop-cap"><b><i>1</i>Tracked site</b></span></button><div class="link"><i class="ln"></i></div>
+        <button type="button" class="stop" data-step="1"><span class="art hl-card"><span data-hl-stage="salesforce-routing" data-hl-still style="view-transition-name:cover-salesforce-routing"></span></span><span class="stop-cap"><b><i>2</i>Lead routing</b></span></button><div class="link"><i class="ln"></i></div>
+        <button type="button" class="stop" data-step="2"><span class="art hl-card"><span data-hl-stage="nurture-sync" data-hl-still style="view-transition-name:cover-nurture-sync"></span></span><span class="stop-cap"><b><i>3</i>Nurture and sync</b></span></button><div class="link"><i class="ln"></i></div>
+        <button type="button" class="stop" data-step="3"><span class="art hl-card"><span data-hl-stage="monitoring" data-hl-still style="view-transition-name:cover-monitoring"></span></span><span class="stop-cap"><b><i>4</i>Monitoring</b></span></button>
         <span class="lead" aria-hidden="true"></span>
       </div>
       <section class="one" aria-live="polite">
@@ -1794,7 +1818,7 @@
         if (!stages.length) return;
         HL.inject(document);
         stages.forEach(function (stage) {
-          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = LONG[figure.name] || {};
+          var box = stage.closest("figure") || stage.parentElement, out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
           var items = box ? Array.prototype.slice.call(box.querySelectorAll(".hl-legend li")) : [];
           stage.setAttribute("data-hairline", figure.name);
           stage.setAttribute("role", "img");
@@ -1805,12 +1829,19 @@
             get textContent() { return text; },
             set textContent(v) {
               text = v == null ? "" : String(v);
-              if (out) out.textContent = words[text] || text;
+              var said = words[text], row = items.filter(function (li) { return li.getAttribute("data-k") === text; })[0];
+              if (!said && row) { var b = row.querySelector("b"), sp = row.querySelector("span"); said = b && sp ? b.textContent + ": " + sp.textContent : row.textContent; }
+              if (out) out.textContent = said || (text === "rest" ? "Point at a part" : text);
               items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
               stage.style.cursor = figure.name === "desk" && /^(projects|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
             },
           };
           figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
+          // The list drives the drawing too: pointing at a row picks its part.
+          items.forEach(function (li) {
+            li.addEventListener("mouseenter", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: li.getAttribute("data-k") })); });
+            li.addEventListener("mouseleave", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: null })); });
+          });
           // The desk's objects are links: the one under the pointer opens its part of the page.
           var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
           if (figure.name === "desk") {
@@ -1821,7 +1852,7 @@
             });
           }
           if (text === null) read.textContent = "rest";
-          if (HL.reducedMotion() || !figure.tour || !("IntersectionObserver" in window)) return;
+          if (HL.reducedMotion() || !figure.tour || stage.hasAttribute("data-hl-still") || !("IntersectionObserver" in window)) return;
           var io = new IntersectionObserver(function (es) {
             if (!es[0].isIntersecting) return;
             io.disconnect();
@@ -1831,6 +1862,205 @@
         });
       };
     })();
+
+    // The scene kit: most figures on the sub-pages are a few solids on a plinth, joined by wires. A figure file gives the
+    // parts and the wires as data and gets a Hairline mount back. The part under the pointer lifts and takes the bright
+    // edge, and its wires light. When the figure first comes into view, a lime dot runs the wires once, in order, to show
+    // the way things move. Nothing loops, and with "reduce motion" the dot does not run.
+    (function () {
+      var H = window.HL;
+      var rings = H.rings, circ = H.circ;
+      var depthOf = function (az) { var a = az * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return function (x, y) { return x * s + y * c; }; };
+      var K = depthOf(45);
+      /** A rounded box from (x0, y0) to (x1, y1), standing from z0 to z1. r is the corner radius, b the crease inset. */
+      function box(x0, y0, x1, y1, z0, z1, r, b) {
+        r = r == null ? 2.5 : r; b = b == null ? 1 : b;
+        return { ring: rings(x0, y0, x1, y1, r, b), z0: z0, z1: z1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      }
+      /** A cylinder at (cx, cy) of radius R, standing from z0 to z1. */
+      function cyl(cx, cy, R, z0, z1, b) {
+        b = b == null ? 1.2 : b;
+        var sh = function (ring) { return ring.map(function (q) { return { u: q.u + cx, v: q.v + cy, nu: q.nu, nv: q.nv }; }); };
+        return { ring: [sh(circ(R, 44)), sh(circ(Math.max(0.4, R - b), 44))], z0: z0, z1: z1, cx: cx, cy: cy };
+      }
+      /** Any solid given by its corners: drawn as the hull of their projections. */
+      function hullOf(points) {
+        var xs = points.map(function (q) { return q[0]; }), ys = points.map(function (q) { return q[1]; }), zs = points.map(function (q) { return q[2]; });
+        var cx = (Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, cy = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+        return { custom: function (P) { return { sil: H.poly(H.hull(points.map(function (q) { return P(q[0], q[1], q[2]); }))), crease: "" }; }, z0: Math.min.apply(0, zs), z1: Math.max.apply(0, zs), cx: cx, cy: cy };
+      }
+      /** A thin panel standing up along x at depth y (a screen, a slide, a gate), from z0 to z1. */
+      function panel(x0, x1, y, z0, z1, t) {
+        return box(x0, y - (t || 1.6), x1, y, z0, z1, 1.6, 0.6);
+      }
+
+      /** The point a fraction f of the way along a screen polyline of length L. */
+      function along(pts, L, f) {
+        var want = L * f;
+        for (var i = 1; i < pts.length; i++) {
+          var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+          want -= s;
+        }
+        return pts[pts.length - 1];
+      }
+
+      function scene(cfg) {
+        var az = cfg.az == null ? 45 : cfg.az, k = cfg.k || 0.5, LIFT = cfg.lift || 10, Kd = depthOf(az);
+        return function mount(ctx, value) {
+          var stage = ctx.stage, svg = ctx.svg, read = ctx.read, bag = H.disposer(), lift = value;
+          var C = H.Cam(az, k, cfg.scale || 1.4);
+          H.fit(C, cfg.fit, 200, cfg.cy || 160);
+          var P = H.proj(C), front = H.facing(C);
+          var base = H.mk("g", {}, svg), wiresG = H.mk("g", {}, svg), g = H.mk("g", {}, svg), top = H.mk("g", {}, svg);
+          if (cfg.plinth) { var q = cfg.plinth, pr = rings(q[0], q[1], q[2], q[3], q[4] || 8, 2); H.put(H.solid(base), H.prism(P, front, pr[0], pr[1], -5, 0)); }
+          var wires = (cfg.wires || []).map(function (w) {
+            var el = H.mk("path", { class: "nf lo" + (w.dash ? " dash" : "") }, wiresG);
+            var pts = w.pts.map(function (p) { return P(p[0], p[1], p[2] || 0.4); });
+            el.setAttribute("d", H.open(pts));
+            return { el: el, on: w.on || [], tag: w.tag, pts: pts };
+          });
+          var objs = cfg.objects.map(function (o) {
+            var p0 = o.parts[0];
+            return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
+          }).sort(function (a, b) { return a.depth - b.depth; });
+          objs.forEach(function (o) {
+            o.g = H.mk("g", o.ghost || o.cls ? { class: [o.ghost ? "ghost" : "", o.cls || ""].join(" ").trim() } : {}, g);
+            o.els = o.parts.map(function () { return H.solid(o.g); });
+            if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
+            if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);
+            var zt = -1e9, zb = 1e9, sx = 0, sy = 0;
+            o.parts.forEach(function (p) { zt = Math.max(zt, p.z1); zb = Math.min(zb, p.z0); sx += p.cx; sy += p.cy; });
+            o.rest = o.at ? P(o.at[0], o.at[1], o.at[2]) : P(sx / o.parts.length, sy / o.parts.length, (zt + zb) / 2);
+          });
+          function draw(o) {
+            var h = o.sp.x;
+            if (h === o.drawn) return;
+            o.drawn = h;
+            var Ph = function (x, y, z) { return P(x, y, z + h); };
+            o.parts.forEach(function (p, i) { H.put(o.els[i], p.custom ? p.custom(Ph) : H.prism(P, front, p.ring[0], p.ring[1], p.z0 + h, p.z1 + h)); });
+            if (o.lines) o.path.setAttribute("d", o.lines(Ph));
+            if (o.marks) o.mark.setAttribute("d", o.marks(Ph));
+          }
+          var B = H.register(stage, function (dt) { var m = false; objs.forEach(function (o) { if (H.stepS(o.sp, dt)) m = true; draw(o); }); return m; });
+          bag.add(B.unregister);
+          var act = "", setOn = null, setFlow = null;
+          function choose(name, force) {
+            if (name === act && !force) return;
+            act = name;
+            var lit = name ? [name] : setOn || [cfg.rest];
+            objs.forEach(function (o) {
+              o.sp.t = o.name === name ? lift : 0;
+              o.els.forEach(function (e) { e.sil.classList.toggle("hi", lit.indexOf(o.name) >= 0); });
+            });
+            wires.forEach(function (w) {
+              var on = name ? name === cfg.hub || w.on.indexOf(name) >= 0 : setFlow ? setFlow.indexOf(w.tag) >= 0 : cfg.rest === cfg.hub || w.on.indexOf(cfg.rest) >= 0;
+              w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on);
+            });
+            read.textContent = name || "rest";
+            if (cfg.go) stage.style.cursor = name && cfg.go[name] ? "pointer" : "";
+            B.wake();
+          }
+          function hit(p) {
+            var best = null, d0 = cfg.reach || 34;
+            objs.forEach(function (o) { var d = Math.hypot(p[0] - o.rest[0], p[1] - o.rest[1]); if (d < d0) { d0 = d; best = o.name; } });
+            return best;
+          }
+          bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          // A part with a page (cfg.go) opens it on a click.
+          if (cfg.go) {
+            var open = function () { var to = act && cfg.go[act]; if (to) location.href = to; };
+            stage.addEventListener("click", open);
+            bag.add(function () { stage.removeEventListener("click", open); });
+          }
+          var pick = function (e) { choose(e.detail); };
+          stage.addEventListener("hl-pick", pick);
+          bag.add(function () { stage.removeEventListener("hl-pick", pick); });
+          // A stepper outside the drawing can light a set of parts and wires (hl-set). Dots then run the lit wires once.
+          var dots = [];
+          function race(ws) {
+            dots.forEach(function (d) { d.remove(); }); dots = [];
+            if (H.reducedMotion() || !ws.length) return;
+            var t0 = null, per = cfg.legMs || 900;
+            var legs = ws.map(function (w) { var L = 0; for (var i = 1; i < w.pts.length; i++) L += Math.hypot(w.pts[i][0] - w.pts[i - 1][0], w.pts[i][1] - w.pts[i - 1][1]); return { pts: w.pts, L: L, dot: H.mk("circle", { class: "dot", r: 3, cx: -20, cy: -20 }, top) }; });
+            dots = legs.map(function (l) { return l.dot; });
+            function frame(now) {
+              if (t0 === null) t0 = now;
+              var f = Math.min(1, (now - t0) / per), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+              legs.forEach(function (l) { var q = along(l.pts, l.L, e); l.dot.setAttribute("cx", q[0]); l.dot.setAttribute("cy", q[1]); });
+              if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { dots.forEach(function (d) { d.remove(); }); }, 250);
+            }
+            requestAnimationFrame(frame);
+          }
+          var setter = function (e) { setOn = e.detail.on; setFlow = e.detail.flow; choose(null, true); race(wires.filter(function (w) { return setFlow.indexOf(w.tag) >= 0; })); };
+          stage.addEventListener("hl-set", setter);
+          bag.add(function () { stage.removeEventListener("hl-set", setter); });
+          // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
+          if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
+            var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
+              if (!es[0].isIntersecting) return;
+              io.disconnect();
+              var legs = cfg.run.filter(function (i) { return wires[i]; }).map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
+              function at(pts, L, f) {
+                var want = L * f;
+                for (var i = 1; i < pts.length; i++) {
+                  var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+                  if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+                  want -= s;
+                }
+                return pts[pts.length - 1];
+              }
+              function frame(now) {
+                if (t0 === null) t0 = now;
+                var e = (now - t0) / per, i = Math.floor(e);
+                if (i >= legs.length) { dot.remove(); return; }
+                var f = e - i, ease = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, q = at(legs[i], lens[i], ease);
+                dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]);
+                requestAnimationFrame(frame);
+              }
+              setTimeout(function () { requestAnimationFrame(frame); }, 300);
+            }, { threshold: 0.4 });
+            io.observe(stage);
+            bag.add(function () { io.disconnect(); });
+          }
+          bag.add(function () { svg.replaceChildren(); });
+          return { set: function (v) { lift = v; }, destroy: bag.dispose };
+        };
+      }
+      window.HLKit = { box: box, cyl: cyl, hullOf: hullOf, panel: panel, scene: scene, K: K };
+    })();
+    // The GTM system as one path: leads from the ads reach the tracked site, the routing gives each one an owner or a
+    // nurture, the nurture keeps the rest warm, and the monitors watch all of it.
+    {
+    const { box, cyl, scene } = HLKit;
+    const D = [[10, 26], [20, 40], [8, 52], [22, 64], [12, 76]];
+    const Q = [26, 50, 74];
+    const objects = [
+      { name: "ads", at: [15, 50, 5], parts: D.map(([x, y]) => cyl(x, y, 4, 0, 8)) },
+      { name: "site", at: [48, 50, 22], parts: [box(44, 14, 52, 20, 0, 30, 1.5, 0.6), box(44, 80, 52, 86, 0, 30, 1.5, 0.6), box(44, 14, 52, 86, 30, 36, 1.5, 0.6)] },
+      { name: "routing", parts: [cyl(90, 50, 12, 0, 6), cyl(90, 50, 8, 6, 15)] },
+      { name: "owners", at: [132, 40, 6], parts: Q.slice(0, 2).map((y) => box(122, y - 6, 146, y + 4, 0, 9, 2.5, 1)) },
+      { name: "nurture", at: [170, 76, 4], parts: [0, 1, 2].map((i) => box(126 + i * 26, 70, 144 + i * 26, 82, 0, 3, 1.5, 0.6)) },
+      { name: "monitoring", parts: [cyl(196, 22, 9, 0, 4), cyl(196, 22, 3, 4, 20), cyl(196, 22, 8, 20, 26)] },
+    ];
+    const wires = [
+      ...D.map(([x, y]) => ({ on: ["ads"], pts: [[x + 4, y], [44, y]] })),
+      { on: ["site", "routing"], pts: [[52, 50], [78, 50]] },
+      ...Q.slice(0, 2).map((y) => ({ on: ["owners"], pts: [[102, 50], [110, 50], [110, y - 1], [122, y - 1]] })),
+      { on: ["nurture"], pts: [[102, 50], [110, 50], [110, 76], [126, 76]] },
+      { on: ["monitoring"], dash: true, pts: [[188, 22], [48, 22], [48, 14]] },
+      { on: ["monitoring"], dash: true, pts: [[196, 31], [196, 50], [146, 50]] },
+    ];
+    window.hairline({
+      name: "project",
+      means: "Leads from the ads reach the tracked site; the routing gives each one an owner or a nurture; the monitors watch the whole path.",
+      labels: { rest: "Point at a part", ads: "Leads from an ad, each with a click ID", site: "1. The tracked site: nothing stored until the visitor agrees", routing: "2. The routing: a stage, a campaign and an owner", owners: "Owned leads: a sales queue by fleet size", nurture: "3. The nurture: five emails, stopped the day the lead qualifies", monitoring: "4. The monitors: a test lead every hour, the tracking every day" },
+      range: [5, 8, 10],
+      tour: [[110, 160], [190, 160], [300, 200], [340, 110], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 100, -5], [216, -6, -5], [-6, 100, -5], [48, 14, 46], [196, 22, 36]], plinth: [-6, -6, 216, 100, 9], objects, wires, rest: "routing", run: [2, 5, 6, 8] }),
+    });
+    }
     // The parts figure, in Hairline's figure format. A block, so its names stay out of the page's global scope.
     {
     /**
@@ -1999,6 +2229,110 @@
       range: [0, 40, 90],
       tour: [[150, 170], [210, 135], [250, 115], null],
       mount,
+    });
+    }
+    // The tracked site: visitors from an ad reach the consent banner. Past it, only with consent, Tag Manager fires,
+    // GA4 counts one conversion and the form carries the click ID into the CRM.
+    {
+    const { box, cyl, scene } = HLKit;
+    const V = [[14, 18], [26, 34], [12, 50], [28, 66], [16, 80]];
+    const objects = [
+      { name: "visitors", at: [20, 50, 6], parts: V.map(([x, y]) => cyl(x, y, 5, 0, 10)) },
+      { name: "banner", at: [64, 48, 26], parts: [box(60, 8, 68, 14, 0, 34, 1.5, 0.6), box(60, 82, 68, 88, 0, 34, 1.5, 0.6), box(60, 8, 68, 88, 34, 40, 1.5, 0.6)] },
+      { name: "tag manager", parts: [box(100, 14, 134, 38, 0, 12, 3, 1.2)] },
+      { name: "ga4", parts: [cyl(178, 26, 12, 0, 8), cyl(178, 26, 12, 10, 18)] },
+      { name: "crm", parts: [box(156, 58, 200, 84, 0, 14, 3, 1.2)] },
+    ];
+    const wires = [
+      ...V.map(([x, y], i) => ({ on: ["visitors"], pts: [[x + 5, y], [60, y]] })),
+      { on: ["tag manager"], pts: [[68, 26], [100, 26]] },
+      { on: ["ga4", "tag manager"], pts: [[134, 26], [166, 26]] },
+      { on: ["crm"], pts: [[68, 70], [156, 70]] },
+    ];
+    window.hairline({
+      name: "tracked-site",
+      means: "Visitors from an ad reach the consent banner. Past it, only with consent, tags fire, GA4 counts one conversion and the form carries the click ID into the CRM.",
+      labels: { rest: "Point at a part", visitors: "Visitors from an ad: the click ID waits in memory", banner: "The consent banner: nothing is stored until Accept", "tag manager": "Tag Manager: tags fire only after consent", ga4: "GA4: one conversion event per form fill", crm: "The CRM: the form carries the click ID and UTM values" },
+      range: [5, 8, 10],
+      tour: [[80, 150], [170, 130], [290, 200], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 100, -5], [216, -6, -5], [-6, 100, -5], [64, 8, 50], [64, 88, 50]], plinth: [-6, -6, 216, 100, 9], objects, wires, rest: "banner", hub: "banner", run: [1, 5, 6] }),
+    });
+    }
+    // Lead routing: the demo form, the Flow that judges each lead by fleet size, the queues it can land in, and the deal
+    // that keeps the ad click.
+    {
+    const { box, cyl, scene } = HLKit;
+    const Q = [["nurture", "Nurture: under 20 vehicles", 12], ["small business", "Small Business: 20 to 49 vehicles", 32], ["mid-market", "Mid-market: 50 to 499 vehicles", 52], ["enterprise", "Enterprise: 500 vehicles or more", 72], ["review", "Needs Review: no fleet size, or a free email", 92]];
+    const objects = [
+      { name: "form", parts: [box(8, 38, 40, 66, 0, 12, 3, 1.2)], lines: (P) => [46, 52, 58].map((y) => HL.seg(P(14, y, 12.2), P(34, y, 12.2))).join("") },
+      { name: "flow", parts: [cyl(78, 52, 13, 0, 6), cyl(78, 52, 9, 6, 16)] },
+      ...Q.map(([name, , y]) => ({ name, parts: [box(122, y - 6, 156, y + 4, 0, 8, 2.5, 1)] })),
+      { name: "deal", parts: [box(180, 44, 210, 62, 0, 16, 3, 1.2)] },
+    ];
+    const wires = [
+      { on: ["form", "flow"], pts: [[40, 52], [65, 52]] },
+      ...Q.map(([name, , y]) => ({ on: [name], pts: [[91, 52], [106, 52], [106, y - 1], [122, y - 1]] })),
+      { on: ["deal", "mid-market"], pts: [[156, 51], [180, 51]] },
+    ];
+    window.hairline({
+      name: "salesforce-routing",
+      means: "A demo request reaches the Flow, which sends it to one of five queues by fleet size; a qualified lead becomes a deal and keeps its ad click.",
+      labels: Object.assign({ rest: "Point at a part", form: "The demo form: asks how many vehicles", flow: "The Flow: sets the stage, the campaign and the owner", deal: "The deal: the click ID, UTMs and consent survive the conversion" }, Object.fromEntries(Q.map((q) => [q[0], q[1]]))),
+      range: [5, 8, 10],
+      tour: [[90, 170], [160, 160], [260, 160], [330, 170], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 102, -5], [216, -6, -5], [-6, 102, -5], [78, 52, 26]], plinth: [-6, -6, 216, 102, 9], objects, wires, rest: "flow", hub: "flow", run: [0, 3, 6] }),
+    });
+    }
+    // The nurture: Salesforce decides the stage and HubSpot hears it within minutes. Five emails over 90 days, with a gate
+    // before every email after the first that ends the run when the lead qualifies.
+    {
+    const { box, scene } = HLKit;
+    const E = [0, 1, 2, 3, 4].map((i) => 40 + i * 36);
+    const objects = [
+      { name: "salesforce", parts: [box(10, 8, 46, 30, 0, 14, 3, 1.2)] },
+      { name: "hubspot", parts: [box(10, 56, 46, 78, 0, 14, 3, 1.2)] },
+      ...E.map((x, i) => ({ name: "email " + (i + 1), parts: [box(x + 26, 58, x + 48, 74, 0, 3, 1.5, 0.6)], lines: (P) => HL.open([P(x + 26, 58, 3.2), P(x + 37, 66, 3.2), P(x + 48, 58, 3.2)]) })),
+      { name: "gates", at: [120, 66, 18], parts: E.slice(1).map((x) => box(x + 18, 54, x + 22, 80, 0, 22, 1, 0.4)) },
+    ];
+    const wires = [
+      { on: ["salesforce", "hubspot"], pts: [[24, 30], [24, 56]] },
+      { on: ["salesforce", "hubspot"], dash: true, pts: [[32, 56], [32, 30]] },
+      { on: ["hubspot", "email 1"], pts: [[46, 66], [66, 66]] },
+      ...E.slice(1).map((x, i) => ({ on: ["gates", "email " + (i + 2)], pts: [[x + 12, 66], [x + 26, 66]] })),
+    ];
+    window.hairline({
+      name: "nurture-sync",
+      means: "Salesforce decides each lead's stage and HubSpot hears it within minutes. Five emails follow, with a gate before every email after the first.",
+      labels: { rest: "Point at a part", salesforce: "Salesforce: decides each lead's stage", hubspot: "HubSpot: sees the stage within minutes and acts on it", gates: "A gate before emails 2 to 5: has the fleet grown, has the stage changed, has the person unsubscribed?", "email 1": "Email 1: the day they ask", "email 2": "Email 2 of 5", "email 3": "Email 3 of 5", "email 4": "Email 4 of 5", "email 5": "Email 5: day 90, then one a quarter for a year" },
+      range: [5, 8, 10],
+      tour: [[90, 120], [90, 200], [250, 200], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.3, fit: [[-6, -6, -5], [216, 90, -5], [216, -6, -5], [-6, 90, -5], [24, 8, 24]], plinth: [-6, -6, 216, 90, 9], objects, wires, rest: "gates", run: [0, 2, 3, 4, 5, 6] }),
+    });
+    }
+    // Monitoring: every hour a test lead goes through the real form to Salesforce; every day the tracking on new leads is
+    // read. Both stay quiet unless something breaks, and then the alert goes up.
+    {
+    const { box, cyl, scene } = HLKit;
+    const objects = [
+      { name: "hourly", parts: [cyl(20, 30, 9, 0, 4), cyl(20, 30, 3, 4, 18), cyl(20, 30, 8, 18, 24)] },
+      { name: "form", parts: [box(56, 18, 92, 44, 0, 14, 3, 1.2)], lines: (P) => [25, 31, 37].map((y) => HL.seg(P(62, y, 14.2), P(86, y, 14.2))).join("") },
+      { name: "salesforce", parts: [box(130, 18, 166, 44, 0, 14, 3, 1.2)] },
+      { name: "daily", parts: [cyl(148, 74, 9, 0, 4), cyl(148, 74, 3, 4, 18), cyl(148, 74, 8, 18, 24)] },
+      { name: "alert", parts: [box(186, 22, 210, 46, 0, 18, 3, 1.2)], marks: (P) => HL.seg(P(198, 30, 18.2), P(198, 37, 18.2)) + HL.seg(P(198, 40, 18.2), P(198, 40.6, 18.2)) },
+    ];
+    const wires = [
+      { on: ["hourly", "form"], pts: [[29, 30], [56, 30]] },
+      { on: ["form", "salesforce"], pts: [[92, 31], [130, 31]] },
+      { on: ["daily", "salesforce"], dash: true, pts: [[148, 65], [148, 44]] },
+      { on: ["alert"], pts: [[166, 34], [186, 34]] },
+    ];
+    window.hairline({
+      name: "monitoring",
+      means: "Every hour a test lead goes through the real form to Salesforce; every day the tracking on new leads is read. An alert goes up only when something breaks.",
+      labels: { rest: "Point at a part", hourly: "The hourly check: a test lead through the real form", form: "The real form, filled in the way a visitor would", salesforce: "Salesforce: where the test lead must land", daily: "The daily check: new leads that lost their tracking", alert: "The alert: silent on a clean run, 5 of 5 planted failures caught" },
+      range: [5, 8, 10],
+      tour: [[90, 170], [220, 160], [250, 220], [330, 160], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.45, fit: [[-6, -6, -5], [216, 90, -5], [216, -6, -5], [-6, 90, -5], [20, 30, 34]], plinth: [-6, -6, 216, 90, 9], objects, wires, rest: "alert", run: [0, 1, 3] }),
     });
     }
   </script>
@@ -2360,7 +2694,10 @@
         var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, cur = 0, playing = false, timer = null, seen = false;
         var q = function (s) { return fig.querySelector(s); };
         var dots = q(".flow-dots"); dots.innerHTML = STEPS.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ": " + esc(s.t) + '">' + (i + 1) + "</button>"; }).join("");
+        var hl = fig.querySelector("[data-hl-stage]");
         function draw() {
+          // The drawing is a Hairline figure: light this step's parts and wires in it.
+          if (hl) { hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: STEPS[cur].on, flow: STEPS[cur].flow } })); return; }
           var W = box.clientWidth, v = W < 560, H = v ? Math.max(360, Math.min(640, window.innerHeight - 400)) : Math.max(280, Math.min(420, window.innerHeight - 200)); box.style.height = H + "px";
           var st = STEPS[cur], on = st.on, fl = st.flow, lanes = [], nodes = [], m = 14;
           var cls = function (k) { return on.indexOf(k) >= 0 ? "on" : "off"; };
@@ -2440,7 +2777,15 @@
       };
       function paths(fig) {
         var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, pick = "claude", tabs = fig.querySelector(".flow-tabs");
+        var hl = fig.querySelector("[data-hl-stage]");
         function draw() {
+          if (hl) {
+            var rq = PATHS[pick];
+            hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: rq.n, flow: rq.e } }));
+            fig.querySelector(".flow-t").textContent = rq.t; fig.querySelector(".flow-b").textContent = rq.b;
+            Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.r === pick)); });
+            return;
+          }
           var W = box.clientWidth, H = Math.max(250, Math.min(W < 560 ? 300 : 330, window.innerHeight - 220)), m = 14; box.style.height = H + "px";
           var colW = (W - 2 * m) / 3, bw = Math.min(200, colW - 30), short = bw < 132;
           var cx = function (i) { return m + colW * (i + 0.5); }, L = function (i) { return cx(i) - bw / 2; }, R = function (i) { return cx(i) + bw / 2; };

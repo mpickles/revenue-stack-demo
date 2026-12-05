@@ -694,6 +694,15 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .fault .sil,[data-hairline] .fault path{stroke:var(--coral)}
+    .cs-hero [data-hl-stage]{width:min(100%,44rem);margin:-9% auto -11%;outline:none}
+    .cs-hero .hl-read{margin:0 0 10px}
+    .cs-hero{position:relative;overflow:hidden}
+    .cs-big{position:absolute;right:4%;top:8%;font-size:clamp(2.5rem,1.5rem + 3vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+    .cs-hero.thumb.hl-card{aspect-ratio:720/250;padding:0;margin:0;border:0;border-radius:0}
+    .cs-hero.thumb.hl-card [data-hl-stage]{left:4%;right:4%;width:auto;margin:0}
+    .ic-fig{display:block;width:100%;max-width:17rem;outline:none;margin:-6% 0 -10%}
+    [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
     :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
@@ -974,6 +983,21 @@
     .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
+    .flow-fig .hl-legend li{display:grid;grid-template-columns:1.5em minmax(0,1fr);column-gap:14px;cursor:default}
+    .flow-fig .hl-legend b{grid-column:2;font-weight:500}
+    .flow-fig .hl-legend span{grid-column:2;color:var(--muted);font-size:.875rem;line-height:1.4;margin-top:2px}
+    .flow-fig{margin-top:32px}
+    @media (min-width:860px){.flow-fig.hl-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+    .flow-fig.hl-row [data-hl-stage]{max-width:none}
+    .flow-fig .hl-side{max-width:none;width:100%}
+    .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig.plain .hl-legend li{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+    .flow-fig.plain .hl-legend li::before{content:none}
+    .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
+    .hl-card{display:block;overflow:hidden;position:relative}
+    .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
+    .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-4% 0 -6%;outline:none}
     .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
     @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
     .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
@@ -1835,6 +1859,12 @@
     .own-row{display:grid;gap:0 64px;align-items:start;margin-top:36px}
     .own-row .own{margin-top:0}
     @media (min-width:900px){.own-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.own-row .cs-strip{grid-template-columns:1fr;margin-top:0}.own-row .cs-strip div{border-bottom:1px solid var(--line);display:grid;grid-template-columns:8rem 1fr;gap:12px}.own-row .cs-strip dd{margin:0}}
+
+
+    /* The two stepper figures are Hairline drawings: the stage sizes itself. */
+    .flow-stage.hl-flow{height:auto;padding:8px 12px 14px;display:flex;flex-direction:column;justify-content:center}
+    .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
+    .hl-flow .hl-read{margin:0 0 0 6px}
   </style>
 </head>
 <body>
@@ -1887,16 +1917,16 @@
       <h2 class="cs-h">How it is put together</h2>
       <figure class="hl-row"><ol class="hl-legend"><li data-k="data in">Getting the data in</li><li data-k="cleaning">Cleaning and testing</li><li data-k="web app">The web app</li><li data-k="reports">Reports and notes</li><li data-k="audit">Tracking audit</li><li data-k="budgets">Search terms and budgets</li></ol><div data-hl-stage="keys" tabindex="0"></div></figure>
       <div class="hub" id="hub">
-        <p class="map-hint">Six parts. Each box is something I built. Click one to open it.</p>
-        <div class="amap-w"><svg class="amap" viewBox="0 0 1120 356" role="group" aria-label="Map of the platform"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M1 1L7 4L1 7"/></marker></defs><text class="cap" x="0" y="52">Sources</text><g class="nd src"><rect x="0" y="70" width="138" height="36" rx="7"/><text x="69.0" y="93" text-anchor="middle">Ad platforms</text></g><path class="pp" d="M138 88H160"/><g class="nd src"><rect x="0" y="118" width="138" height="36" rx="7"/><text x="69.0" y="141" text-anchor="middle">Tag manager</text></g><path class="pp" d="M138 136H160"/><g class="nd src"><rect x="0" y="166" width="138" height="36" rx="7"/><text x="69.0" y="189" text-anchor="middle">CRM</text></g><path class="pp" d="M138 184H160"/><g class="nd src"><rect x="0" y="214" width="138" height="36" rx="7"/><text x="69.0" y="237" text-anchor="middle">Task tool</text></g><path class="pp" d="M138 232H160"/><g class="nd src"><rect x="0" y="262" width="138" height="36" rx="7"/><text x="69.0" y="285" text-anchor="middle">Meeting recordings</text></g><path class="pp" d="M138 280H160"/><path class="pp" d="M160 88V280"/><path class="pp" d="M160 184H182" marker-end="url(#ah)"/><a class="rg" href="platform-data-in.html" aria-label="1. Getting the data in"><rect class="rg-b" x="186" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="200" y="108">1</text><text class="rg-n" x="216" y="109">Getting the data in</text><g class="nd "><rect x="200" y="130" width="168" height="36" rx="7"/><text x="284.0" y="153" text-anchor="middle">Scheduled loads</text></g><g class="nd "><rect x="200" y="182" width="168" height="36" rx="7"/><text x="284.0" y="205" text-anchor="middle">Scripts</text></g><g class="nd "><rect x="200" y="234" width="168" height="36" rx="7"/><text x="284.0" y="257" text-anchor="middle">Raw copies</text></g><path class="pp" d="M284.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M284.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="368" y="108" text-anchor="end">Open</text></a><path class="pp" d="M386 184H404" marker-end="url(#ah)"/><a class="rg" href="platform-clean.html" aria-label="2. Cleaning and testing it"><rect class="rg-b" x="408" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="422" y="108">2</text><text class="rg-n" x="438" y="109">Cleaning and testing it</text><g class="nd "><rect x="422" y="130" width="168" height="36" rx="7"/><text x="506.0" y="153" text-anchor="middle">Models</text></g><g class="nd "><rect x="422" y="182" width="168" height="36" rx="7"/><text x="506.0" y="205" text-anchor="middle">Tests</text></g><g class="nd "><rect x="422" y="234" width="168" height="36" rx="7"/><text x="506.0" y="257" text-anchor="middle">Tested tables</text></g><path class="pp" d="M506.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M506.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="590" y="108" text-anchor="end">Open</text></a><path class="pp" d="M608 184H626" marker-end="url(#ah)"/><a class="rg" href="platform-web-app.html" aria-label="3. The web app"><rect class="rg-b" x="630" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="644" y="108">3</text><text class="rg-n" x="660" y="109">The web app</text><g class="nd "><rect x="644" y="130" width="168" height="36" rx="7"/><text x="728.0" y="153" text-anchor="middle">Sign-in and roles</text></g><g class="nd "><rect x="644" y="182" width="168" height="36" rx="7"/><text x="728.0" y="205" text-anchor="middle">Saved copies</text></g><g class="nd "><rect x="644" y="234" width="168" height="36" rx="7"/><text x="728.0" y="257" text-anchor="middle">Rules and checks</text></g><path class="pp" d="M728.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M728.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="812" y="108" text-anchor="end">Open</text></a><path class="pp" d="M826 184H846"/><path class="pp" d="M846 72V296"/><path class="pp" d="M846 72H864" marker-end="url(#ah)"/><path class="pp" d="M846 184H864" marker-end="url(#ah)"/><path class="pp" d="M846 296H864" marker-end="url(#ah)"/><a class="rg" href="platform-reports.html" aria-label="4. Reports and notes"><rect class="rg-b" x="868" y="22" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="46">4</text><text class="rg-n" x="898" y="47">Reports and notes</text><g class="nd "><rect x="882" y="66" width="224" height="36" rx="7"/><text x="994.0" y="89" text-anchor="middle">Deck drafts and client notes</text></g><text class="rg-go" x="1106" y="46" text-anchor="end">Open</text></a><a class="rg" href="platform-audit.html" aria-label="5. Tracking audit"><rect class="rg-b" x="868" y="134" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="158">5</text><text class="rg-n" x="898" y="159">Tracking audit</text><g class="nd "><rect x="882" y="178" width="224" height="36" rx="7"/><text x="994.0" y="201" text-anchor="middle">An audit page per client</text></g><text class="rg-go" x="1106" y="158" text-anchor="end">Open</text></a><a class="rg" href="platform-spend.html" aria-label="6. Search terms and budgets"><rect class="rg-b" x="868" y="246" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="270">6</text><text class="rg-n" x="898" y="271">Search terms and budgets</text><g class="nd "><rect x="882" y="290" width="224" height="36" rx="7"/><text x="994.0" y="313" text-anchor="middle">A review doc and a pacing sheet</text></g><text class="rg-go" x="1106" y="270" text-anchor="end">Open</text></a></svg></div>
+        <p class="map-hint">Six parts, each something I built. Point at one, on the list or the drawing; click to open it.</p>
+        <figure class="hl-row flow-fig plain"><ol class="hl-legend"><li data-k="sources"><b>Sources</b><span>ad platforms, Tag Manager, the CRM, the task tool, meeting recordings</span></li><li data-k="data in"><b><a href="platform-data-in.html">1. Getting the data in</a></b><span>scheduled loads, scripts, raw copies</span></li><li data-k="cleaning"><b><a href="platform-clean.html">2. Cleaning and testing it</a></b><span>models, tests, tested tables</span></li><li data-k="web app"><b><a href="platform-web-app.html">3. The web app</a></b><span>sign-in and roles, saved copies, rules and checks</span></li><li data-k="reports"><b><a href="platform-reports.html">4. Reports and notes</a></b><span>deck drafts and client notes</span></li><li data-k="audit"><b><a href="platform-audit.html">5. Tracking audit</a></b><span>an audit page per client</span></li><li data-k="budgets"><b><a href="platform-spend.html">6. Search terms and budgets</a></b><span>a review doc and a pacing sheet</span></li></ol><div class="hl-side"><div data-hl-stage="map" tabindex="0"></div><p class="hl-read" aria-live="polite"></p></div></figure>
         <p class="archnote"><span>Nothing goes out without a person's yes.</span><span><b>Nothing writes to an ad account.</b></span></p>
         <div class="covers ptiles" data-stagger>
-          <a class="wf-card cover-card" href="platform-data-in.html"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg><span class="body"><b><i>1</i>Getting the data in</b><span class="line">Every client&#x27;s data in one place, every morning</span><span class="meta"><span class="status is-live">Live</span><span>BigQuery</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-clean.html"><svg class="art" style="view-transition-name:cover-pf-clean" viewBox="0 0 400 250" role="img" aria-label="Uneven bars reach a gate. Four come out aligned and in colour. One is stopped" xmlns="http://www.w3.org/2000/svg"><rect class="c-bar" x="58" y="60" width="96" height="12" rx="4"/><rect class="c-bar" x="74" y="92" width="70" height="12" rx="4"/><rect class="c-bar" x="50" y="124" width="110" height="12" rx="4"/><rect class="c-bar" x="82" y="156" width="84" height="12" rx="4"/><rect class="c-bar" x="62" y="188" width="100" height="12" rx="4"/><rect class="c-gate" x="196" y="44" width="4" height="170" rx="2"/><rect class="c-on m-pass" style="--i:0;--d:70" x="240" y="60" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:3;--d:70" x="240" y="92" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:6;--d:70" x="240" y="124" width="96" height="12" rx="4"/><rect class="c-hollow m-pop" style="--i:9" x="212" y="156" width="26" height="12" rx="4"/><rect class="c-on m-pass" style="--i:12;--d:70" x="240" y="188" width="96" height="12" rx="4"/></svg><span class="body"><b><i>2</i>Cleaning and testing it</b><span class="line">Numbers safe to put in front of a client</span><span class="meta"><span class="status is-live">Live</span><span>dbt</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-web-app.html"><svg class="art" style="view-transition-name:cover-pf-web-app" viewBox="0 0 400 250" role="img" aria-label="An app window with a list. One row is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="70" y="46" width="260" height="160" rx="10"/><path class="c-line" d="M70 76H330"/><circle class="c-dot" cx="88" cy="61" r="4"/><circle class="c-dot" cx="102" cy="61" r="4"/><circle class="c-dot" cx="116" cy="61" r="4"/><rect class="c-bar" x="86" y="92" width="52" height="98" rx="6"/><rect class="c-bar m-blink" style="--i:0" x="154" y="92" width="150" height="14" rx="4"/><rect class="c-on m-mark" style="--i:4" x="154" y="118" width="160" height="14" rx="4"/><rect class="c-bar m-blink" style="--i:6" x="154" y="144" width="120" height="14" rx="4"/><rect class="c-bar m-blink" style="--i:9" x="154" y="170" width="140" height="14" rx="4"/></svg><span class="body"><b><i>3</i>The web app</b><span class="line">The whole account on one screen, not five apps</span><span class="meta"><span class="status is-live">Live</span><span>Postgres, Cloud Run</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-reports.html"><svg class="art" style="view-transition-name:cover-pf-reports" viewBox="0 0 400 250" role="img" aria-label="Three stacked slides with a tick" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="96" y="62" width="150" height="100" rx="6"/><rect class="c-box" x="120" y="78" width="150" height="100" rx="6"/><rect class="c-box" x="144" y="94" width="150" height="100" rx="6"/><rect class="c-bar m-grow" style="--i:0" x="162" y="116" width="92" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:1" x="162" y="134" width="70" height="8" rx="4"/><rect class="c-bar m-grow" style="--i:2" x="162" y="152" width="104" height="8" rx="4"/><circle class="c-on m-pop" style="--i:5" cx="294" cy="94" r="16"/><path class="c-tick m-draw" style="--i:7" pathLength="1" d="M286 94l6 6 10-12"/></svg><span class="body"><b><i>4</i>Reports and notes</b><span class="line">Reports that took hours, now several clients a day</span><span class="meta"><span class="status is-live">Live</span><span>Claude API</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-audit.html"><svg class="art" style="view-transition-name:cover-pf-audit" viewBox="0 0 400 250" role="img" aria-label="A map of connected points with one path in colour" xmlns="http://www.w3.org/2000/svg"><path class="c-line m-draw" style="--i:0" pathLength="1" d="M90 80L200 60"/><path class="c-line m-draw" style="--i:1" pathLength="1" d="M90 80L200 125"/><path class="c-line m-draw" style="--i:2" pathLength="1" d="M90 170L200 125"/><path class="c-line m-draw" style="--i:3" pathLength="1" d="M90 170L200 190"/><path class="c-line m-draw" style="--i:4" pathLength="1" d="M200 60L310 100"/><path class="c-line m-draw" style="--i:5" pathLength="1" d="M200 125L310 100"/><path class="c-on-line m-draw" style="--i:6" pathLength="1" d="M200 125L310 160"/><path class="c-line m-draw" style="--i:7" pathLength="1" d="M200 190L310 160"/><circle class="c-node" style="--i:6" cx="90" cy="80" r="11"/><circle class="c-node" style="--i:7" cx="90" cy="170" r="11"/><circle class="c-node" style="--i:8" cx="200" cy="60" r="11"/><circle class="c-on m-pop" style="--i:9" cx="200" cy="125" r="11"/><circle class="c-node" style="--i:10" cx="200" cy="190" r="11"/><circle class="c-node" style="--i:11" cx="310" cy="100" r="11"/><circle class="c-on m-pop" style="--i:12" cx="310" cy="160" r="11"/></svg><span class="body"><b><i>5</i>Tracking audit</b><span class="line">Tracking problems caught early</span><span class="meta"><span class="status is-live">Live</span><span>Tag Manager</span></span></span></a>
-          <a class="wf-card cover-card" href="platform-spend.html"><svg class="art" style="view-transition-name:cover-pf-spend" viewBox="0 0 400 250" role="img" aria-label="A budget meter with a limit line and daily bars" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="70" y="112" width="260" height="26" rx="13"/><rect class="c-on m-grow" style="--i:0" x="74" y="116" width="170" height="18" rx="9"/><rect class="c-gate" x="262" y="96" width="4" height="58" rx="2"/><rect class="c-bar m-pop" style="--i:2" x="84" y="196" width="18" height="18" rx="3"/><rect class="c-bar m-pop" style="--i:3" x="118" y="188" width="18" height="26" rx="3"/><rect class="c-bar m-pop" style="--i:4" x="152" y="192" width="18" height="22" rx="3"/><rect class="c-bar m-pop" style="--i:5" x="186" y="180" width="18" height="34" rx="3"/><rect class="c-bar m-pop" style="--i:6" x="220" y="184" width="18" height="30" rx="3"/><rect class="c-bar m-pop" style="--i:7" x="254" y="174" width="18" height="40" rx="3"/><rect class="c-bar m-pop" style="--i:8" x="288" y="178" width="18" height="36" rx="3"/></svg><span class="body"><b><i>6</i>Search terms and budgets</b><span class="line">Budget recommendations that keep accounts on pace</span><span class="meta"><span class="status is-live">Live</span><span>Google Ads</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-data-in.html"><span class="art hl-card"><span data-hl-stage="pf-data-in" data-hl-still style="view-transition-name:cover-pf-data-in"></span></span><span class="body"><b><i>1</i>Getting the data in</b><span class="line">Every client&#x27;s data in one place, every morning</span><span class="meta"><span class="status is-live">Live</span><span>BigQuery</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-clean.html"><span class="art hl-card"><span data-hl-stage="pf-clean" data-hl-still style="view-transition-name:cover-pf-clean"></span></span><span class="body"><b><i>2</i>Cleaning and testing it</b><span class="line">Numbers safe to put in front of a client</span><span class="meta"><span class="status is-live">Live</span><span>dbt</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-web-app.html"><span class="art hl-card"><span data-hl-stage="pf-web-app" data-hl-still style="view-transition-name:cover-pf-web-app"></span></span><span class="body"><b><i>3</i>The web app</b><span class="line">The whole account on one screen, not five apps</span><span class="meta"><span class="status is-live">Live</span><span>Postgres, Cloud Run</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-reports.html"><span class="art hl-card"><span data-hl-stage="pf-reports" data-hl-still style="view-transition-name:cover-pf-reports"></span></span><span class="body"><b><i>4</i>Reports and notes</b><span class="line">Reports that took hours, now several clients a day</span><span class="meta"><span class="status is-live">Live</span><span>Claude API</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-audit.html"><span class="art hl-card"><span data-hl-stage="pf-audit" data-hl-still style="view-transition-name:cover-pf-audit"></span></span><span class="body"><b><i>5</i>Tracking audit</b><span class="line">Tracking problems caught early</span><span class="meta"><span class="status is-live">Live</span><span>Tag Manager</span></span></span></a>
+          <a class="wf-card cover-card" href="platform-spend.html"><span class="art hl-card"><span data-hl-stage="pf-spend" data-hl-still style="view-transition-name:cover-pf-spend"></span></span><span class="body"><b><i>6</i>Search terms and budgets</b><span class="line">Budget recommendations that keep accounts on pace</span><span class="meta"><span class="status is-live">Live</span><span>Google Ads</span></span></span></a>
         </div>
       </div>
     </div>
@@ -1904,7 +1934,7 @@
     <div class="cs-block">
       <h2 class="cs-h">Follow one night of data</h2>
       <div class="flowfig" data-flow="route">
-        <div class="flow-stage"><svg role="img" aria-label="A diagram of the data moving from four sources, through raw, staging and marts, to the web app, the team's Claude, the report decks and the alerts"></svg></div>
+        <div class="flow-stage hl-flow"><div data-hl-stage="night" tabindex="0" role="img" aria-label="A diagram of the data moving from four sources, through raw, staging and marts, to the web app, the team's Claude, the report decks and the alerts"></div><p class="hl-read"></p></div>
         <div class="flow-panel">
           <div aria-live="polite"><p class="flow-n"></p><p class="flow-t"></p><p class="flow-b"></p></div>
           <div><div class="flow-ctl"><button type="button" class="flow-prev" aria-label="Previous step">Back</button><button type="button" class="flow-play" aria-pressed="false">Play</button><button type="button" class="flow-next" aria-label="Next step">Next</button></div><div class="flow-dots"></div></div>
@@ -2690,7 +2720,7 @@
         if (!stages.length) return;
         HL.inject(document);
         stages.forEach(function (stage) {
-          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = LONG[figure.name] || {};
+          var box = stage.closest("figure") || stage.parentElement, out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
           var items = box ? Array.prototype.slice.call(box.querySelectorAll(".hl-legend li")) : [];
           stage.setAttribute("data-hairline", figure.name);
           stage.setAttribute("role", "img");
@@ -2701,12 +2731,19 @@
             get textContent() { return text; },
             set textContent(v) {
               text = v == null ? "" : String(v);
-              if (out) out.textContent = words[text] || text;
+              var said = words[text], row = items.filter(function (li) { return li.getAttribute("data-k") === text; })[0];
+              if (!said && row) { var b = row.querySelector("b"), sp = row.querySelector("span"); said = b && sp ? b.textContent + ": " + sp.textContent : row.textContent; }
+              if (out) out.textContent = said || (text === "rest" ? "Point at a part" : text);
               items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
               stage.style.cursor = figure.name === "desk" && /^(projects|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
             },
           };
           figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
+          // The list drives the drawing too: pointing at a row picks its part.
+          items.forEach(function (li) {
+            li.addEventListener("mouseenter", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: li.getAttribute("data-k") })); });
+            li.addEventListener("mouseleave", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: null })); });
+          });
           // The desk's objects are links: the one under the pointer opens its part of the page.
           var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
           if (figure.name === "desk") {
@@ -2717,7 +2754,7 @@
             });
           }
           if (text === null) read.textContent = "rest";
-          if (HL.reducedMotion() || !figure.tour || !("IntersectionObserver" in window)) return;
+          if (HL.reducedMotion() || !figure.tour || stage.hasAttribute("data-hl-still") || !("IntersectionObserver" in window)) return;
           var io = new IntersectionObserver(function (es) {
             if (!es[0].isIntersecting) return;
             io.disconnect();
@@ -2726,6 +2763,174 @@
           io.observe(stage);
         });
       };
+    })();
+
+    // The scene kit: most figures on the sub-pages are a few solids on a plinth, joined by wires. A figure file gives the
+    // parts and the wires as data and gets a Hairline mount back. The part under the pointer lifts and takes the bright
+    // edge, and its wires light. When the figure first comes into view, a lime dot runs the wires once, in order, to show
+    // the way things move. Nothing loops, and with "reduce motion" the dot does not run.
+    (function () {
+      var H = window.HL;
+      var rings = H.rings, circ = H.circ;
+      var depthOf = function (az) { var a = az * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return function (x, y) { return x * s + y * c; }; };
+      var K = depthOf(45);
+      /** A rounded box from (x0, y0) to (x1, y1), standing from z0 to z1. r is the corner radius, b the crease inset. */
+      function box(x0, y0, x1, y1, z0, z1, r, b) {
+        r = r == null ? 2.5 : r; b = b == null ? 1 : b;
+        return { ring: rings(x0, y0, x1, y1, r, b), z0: z0, z1: z1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      }
+      /** A cylinder at (cx, cy) of radius R, standing from z0 to z1. */
+      function cyl(cx, cy, R, z0, z1, b) {
+        b = b == null ? 1.2 : b;
+        var sh = function (ring) { return ring.map(function (q) { return { u: q.u + cx, v: q.v + cy, nu: q.nu, nv: q.nv }; }); };
+        return { ring: [sh(circ(R, 44)), sh(circ(Math.max(0.4, R - b), 44))], z0: z0, z1: z1, cx: cx, cy: cy };
+      }
+      /** Any solid given by its corners: drawn as the hull of their projections. */
+      function hullOf(points) {
+        var xs = points.map(function (q) { return q[0]; }), ys = points.map(function (q) { return q[1]; }), zs = points.map(function (q) { return q[2]; });
+        var cx = (Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, cy = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+        return { custom: function (P) { return { sil: H.poly(H.hull(points.map(function (q) { return P(q[0], q[1], q[2]); }))), crease: "" }; }, z0: Math.min.apply(0, zs), z1: Math.max.apply(0, zs), cx: cx, cy: cy };
+      }
+      /** A thin panel standing up along x at depth y (a screen, a slide, a gate), from z0 to z1. */
+      function panel(x0, x1, y, z0, z1, t) {
+        return box(x0, y - (t || 1.6), x1, y, z0, z1, 1.6, 0.6);
+      }
+
+      /** The point a fraction f of the way along a screen polyline of length L. */
+      function along(pts, L, f) {
+        var want = L * f;
+        for (var i = 1; i < pts.length; i++) {
+          var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+          want -= s;
+        }
+        return pts[pts.length - 1];
+      }
+
+      function scene(cfg) {
+        var az = cfg.az == null ? 45 : cfg.az, k = cfg.k || 0.5, LIFT = cfg.lift || 10, Kd = depthOf(az);
+        return function mount(ctx, value) {
+          var stage = ctx.stage, svg = ctx.svg, read = ctx.read, bag = H.disposer(), lift = value;
+          var C = H.Cam(az, k, cfg.scale || 1.4);
+          H.fit(C, cfg.fit, 200, cfg.cy || 160);
+          var P = H.proj(C), front = H.facing(C);
+          var base = H.mk("g", {}, svg), wiresG = H.mk("g", {}, svg), g = H.mk("g", {}, svg), top = H.mk("g", {}, svg);
+          if (cfg.plinth) { var q = cfg.plinth, pr = rings(q[0], q[1], q[2], q[3], q[4] || 8, 2); H.put(H.solid(base), H.prism(P, front, pr[0], pr[1], -5, 0)); }
+          var wires = (cfg.wires || []).map(function (w) {
+            var el = H.mk("path", { class: "nf lo" + (w.dash ? " dash" : "") }, wiresG);
+            var pts = w.pts.map(function (p) { return P(p[0], p[1], p[2] || 0.4); });
+            el.setAttribute("d", H.open(pts));
+            return { el: el, on: w.on || [], tag: w.tag, pts: pts };
+          });
+          var objs = cfg.objects.map(function (o) {
+            var p0 = o.parts[0];
+            return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
+          }).sort(function (a, b) { return a.depth - b.depth; });
+          objs.forEach(function (o) {
+            o.g = H.mk("g", o.ghost || o.cls ? { class: [o.ghost ? "ghost" : "", o.cls || ""].join(" ").trim() } : {}, g);
+            o.els = o.parts.map(function () { return H.solid(o.g); });
+            if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
+            if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);
+            var zt = -1e9, zb = 1e9, sx = 0, sy = 0;
+            o.parts.forEach(function (p) { zt = Math.max(zt, p.z1); zb = Math.min(zb, p.z0); sx += p.cx; sy += p.cy; });
+            o.rest = o.at ? P(o.at[0], o.at[1], o.at[2]) : P(sx / o.parts.length, sy / o.parts.length, (zt + zb) / 2);
+          });
+          function draw(o) {
+            var h = o.sp.x;
+            if (h === o.drawn) return;
+            o.drawn = h;
+            var Ph = function (x, y, z) { return P(x, y, z + h); };
+            o.parts.forEach(function (p, i) { H.put(o.els[i], p.custom ? p.custom(Ph) : H.prism(P, front, p.ring[0], p.ring[1], p.z0 + h, p.z1 + h)); });
+            if (o.lines) o.path.setAttribute("d", o.lines(Ph));
+            if (o.marks) o.mark.setAttribute("d", o.marks(Ph));
+          }
+          var B = H.register(stage, function (dt) { var m = false; objs.forEach(function (o) { if (H.stepS(o.sp, dt)) m = true; draw(o); }); return m; });
+          bag.add(B.unregister);
+          var act = "", setOn = null, setFlow = null;
+          function choose(name, force) {
+            if (name === act && !force) return;
+            act = name;
+            var lit = name ? [name] : setOn || [cfg.rest];
+            objs.forEach(function (o) {
+              o.sp.t = o.name === name ? lift : 0;
+              o.els.forEach(function (e) { e.sil.classList.toggle("hi", lit.indexOf(o.name) >= 0); });
+            });
+            wires.forEach(function (w) {
+              var on = name ? name === cfg.hub || w.on.indexOf(name) >= 0 : setFlow ? setFlow.indexOf(w.tag) >= 0 : cfg.rest === cfg.hub || w.on.indexOf(cfg.rest) >= 0;
+              w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on);
+            });
+            read.textContent = name || "rest";
+            if (cfg.go) stage.style.cursor = name && cfg.go[name] ? "pointer" : "";
+            B.wake();
+          }
+          function hit(p) {
+            var best = null, d0 = cfg.reach || 34;
+            objs.forEach(function (o) { var d = Math.hypot(p[0] - o.rest[0], p[1] - o.rest[1]); if (d < d0) { d0 = d; best = o.name; } });
+            return best;
+          }
+          bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          // A part with a page (cfg.go) opens it on a click.
+          if (cfg.go) {
+            var open = function () { var to = act && cfg.go[act]; if (to) location.href = to; };
+            stage.addEventListener("click", open);
+            bag.add(function () { stage.removeEventListener("click", open); });
+          }
+          var pick = function (e) { choose(e.detail); };
+          stage.addEventListener("hl-pick", pick);
+          bag.add(function () { stage.removeEventListener("hl-pick", pick); });
+          // A stepper outside the drawing can light a set of parts and wires (hl-set). Dots then run the lit wires once.
+          var dots = [];
+          function race(ws) {
+            dots.forEach(function (d) { d.remove(); }); dots = [];
+            if (H.reducedMotion() || !ws.length) return;
+            var t0 = null, per = cfg.legMs || 900;
+            var legs = ws.map(function (w) { var L = 0; for (var i = 1; i < w.pts.length; i++) L += Math.hypot(w.pts[i][0] - w.pts[i - 1][0], w.pts[i][1] - w.pts[i - 1][1]); return { pts: w.pts, L: L, dot: H.mk("circle", { class: "dot", r: 3, cx: -20, cy: -20 }, top) }; });
+            dots = legs.map(function (l) { return l.dot; });
+            function frame(now) {
+              if (t0 === null) t0 = now;
+              var f = Math.min(1, (now - t0) / per), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+              legs.forEach(function (l) { var q = along(l.pts, l.L, e); l.dot.setAttribute("cx", q[0]); l.dot.setAttribute("cy", q[1]); });
+              if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { dots.forEach(function (d) { d.remove(); }); }, 250);
+            }
+            requestAnimationFrame(frame);
+          }
+          var setter = function (e) { setOn = e.detail.on; setFlow = e.detail.flow; choose(null, true); race(wires.filter(function (w) { return setFlow.indexOf(w.tag) >= 0; })); };
+          stage.addEventListener("hl-set", setter);
+          bag.add(function () { stage.removeEventListener("hl-set", setter); });
+          // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
+          if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
+            var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
+              if (!es[0].isIntersecting) return;
+              io.disconnect();
+              var legs = cfg.run.filter(function (i) { return wires[i]; }).map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
+              function at(pts, L, f) {
+                var want = L * f;
+                for (var i = 1; i < pts.length; i++) {
+                  var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+                  if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+                  want -= s;
+                }
+                return pts[pts.length - 1];
+              }
+              function frame(now) {
+                if (t0 === null) t0 = now;
+                var e = (now - t0) / per, i = Math.floor(e);
+                if (i >= legs.length) { dot.remove(); return; }
+                var f = e - i, ease = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, q = at(legs[i], lens[i], ease);
+                dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]);
+                requestAnimationFrame(frame);
+              }
+              setTimeout(function () { requestAnimationFrame(frame); }, 300);
+            }, { threshold: 0.4 });
+            io.observe(stage);
+            bag.add(function () { io.disconnect(); });
+          }
+          bag.add(function () { svg.replaceChildren(); });
+          return { set: function (v) { lift = v; }, destroy: bag.dispose };
+        };
+      }
+      window.HLKit = { box: box, cyl: cyl, hullOf: hullOf, panel: panel, scene: scene, K: K };
     })();
     // The keys figure, in Hairline's figure format. A block, so its names stay out of the page's global scope.
     {
@@ -2841,6 +3046,203 @@
       range: [0.8, 1.2, 1.8],
       tour: [[150, 150], [250, 150], [200, 200], null],
       mount,
+    });
+    }
+    // The map of the platform: the sources feed part 1, which feeds 2, which feeds the web app; reports, the tracking audit
+    // and the budgets read from it. Every part opens its own page on a click.
+    {
+    const { box, cyl, scene } = HLKit;
+    const SRC = [8, 24, 40, 56, 72];
+    const objects = [
+      { name: "sources", at: [12, 44, 4], parts: SRC.map((y) => box(4, y, 20, y + 10, 0, 6, 2, 0.8)) },
+      { name: "data in", parts: [cyl(52, 44, 13, 0, 7), cyl(52, 44, 13, 9, 16)] },
+      { name: "cleaning", at: [92, 44, 14], parts: [box(84, 30, 100, 58, 0, 10, 2.5, 1), box(86, 30, 98, 58, 10, 18, 2, 0.8)] },
+      { name: "web app", parts: [box(122, 30, 150, 58, 0, 2, 3, 1), box(124, 30, 148, 34, 2, 26, 1.5, 0.6)] },
+      { name: "reports", parts: [box(176, 4, 200, 22, 0, 3, 2, 0.8), box(179, 2, 203, 20, 3, 6, 2, 0.8)] },
+      { name: "audit", parts: [cyl(188, 44, 8, 0, 4), cyl(188, 44, 2, 4, 16), cyl(188, 44, 6, 16, 19)] },
+      { name: "budgets", parts: [0, 1, 2, 3].map((i) => box(178 + i * 6, 70, 182 + i * 6, 82, 0, 5 + i * 3, 0.8, 0.3)) },
+    ];
+    const wires = [
+      ...SRC.map((y) => ({ on: ["sources", "data in"], pts: [[20, y + 5], [30, y + 5], [30, 44], [39, 44]] })),
+      { on: ["data in", "cleaning"], pts: [[65, 44], [84, 44]] },
+      { on: ["cleaning", "web app"], pts: [[100, 44], [122, 44]] },
+      { on: ["reports"], pts: [[150, 44], [164, 44], [164, 12], [176, 12]] },
+      { on: ["audit"], pts: [[150, 44], [180, 44]] },
+      { on: ["budgets"], pts: [[150, 44], [164, 44], [164, 76], [178, 76]] },
+    ];
+    window.hairline({
+      name: "map",
+      means: "Map of the platform: the sources feed getting the data in, then cleaning and testing, then the web app; reports, the tracking audit and the budgets read from it.",
+      range: [5, 8, 10],
+      tour: [[110, 160], [200, 160], [310, 150], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.65, fit: [[-4, -2, -4], [208, 90, -4], [208, -2, -4], [-4, 90, -4], [136, 32, 26]], plinth: [-4, -2, 208, 90, 8], objects, wires, rest: "web app", run: [2, 5, 6, 7], go: { "data in": "platform-data-in.html", cleaning: "platform-clean.html", "web app": "platform-web-app.html", reports: "platform-reports.html", audit: "platform-audit.html", budgets: "platform-spend.html" } }),
+    });
+    }
+    // Getting the data in: five sources, the warehouse, and the three things that read it.
+    {
+    const { box, cyl, scene } = HLKit;
+    const SRC = [["google ads", "Google Ads"], ["microsoft ads", "Microsoft Ads"], ["crm", "CRM leads"], ["tags", "Tag containers"], ["tasks", "Tasks and call summaries"]];
+    const OUT = [["web app", "The web app: the whole account on one page"], ["reports", "Reports and alerts: built overnight"], ["claude", "The team's Claude: questions get the real numbers"]];
+    const objects = [
+      ...SRC.map(([name], i) => ({ name, parts: [box(12, 8 + i * 18, 44, 20 + i * 18, 0, 6)] })),
+      { name: "warehouse", parts: [cyl(110, 50, 17, 0, 9), cyl(110, 50, 17, 11, 20), cyl(110, 50, 17, 22, 31)] },
+      ...OUT.map(([name], i) => ({ name, parts: [box(172, 12 + i * 28, 208, 30 + i * 28, 0, 11, 3, 1.2)] })),
+    ];
+    const wires = [
+      ...SRC.map(([name], i) => ({ on: [name], pts: [[44, 14 + i * 18], [76, 14 + i * 18], [76, 50], [92, 50]] })),
+      ...OUT.map(([name], i) => ({ on: [name], pts: [[128, 50], [150, 50], [150, 21 + i * 28], [172, 21 + i * 28]] })),
+    ];
+    window.hairline({
+      name: "pf-data-in",
+      means: "Five sources on the left feed one warehouse in the middle; three things on the right read from it. Point at one and its pipe lights.",
+      labels: Object.assign({ rest: "Point at a part", warehouse: "The warehouse: every client's data, cleaned and tested" }, Object.fromEntries(SRC.concat(OUT))),
+      range: [5, 8, 10],
+      tour: [[110, 110], [200, 150], [300, 170], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.32, fit: [[-6, -6, -5], [226, 106, -5], [226, -6, -5], [-6, 106, -5], [110, 50, 41]], plinth: [-6, -6, 226, 106, 9], objects, wires, rest: "warehouse", hub: "warehouse", run: [2, 5] }),
+    });
+    }
+    // Cleaning and testing: uneven raw tables reach a gate of tests; clean tables come out lined up; one bad row is stopped.
+    {
+    const { box, scene } = HLKit;
+    const ROWS = [20, 34, 48, 62], RAW = [52, 38, 60, 30];
+    const objects = [
+      { name: "raw", parts: ROWS.map((y, i) => box(10, y, 10 + RAW[i], y + 8, 0, 5, 2, 0.8)) },
+      { name: "stopped", parts: [box(64, 66, 92, 74, 0, 5, 2, 0.8)] },
+      { name: "tests", at: [100, 45, 28], parts: [box(96, 8, 104, 14, 0, 30, 1.5, 0.6), box(96, 76, 104, 82, 0, 30, 1.5, 0.6), box(96, 8, 104, 82, 30, 35, 1.5, 0.6)] },
+      { name: "clean", parts: ROWS.slice(0, 3).map((y) => box(124, y, 206, y + 8, 0, 5, 2, 0.8)) },
+    ];
+    const wires = [
+      ...ROWS.slice(0, 3).map((y, i) => ({ on: ["raw", "tests"], pts: [[12 + RAW[i], y + 4], [96, y + 4]] })),
+      ...ROWS.slice(0, 3).map((y) => ({ on: ["clean", "tests"], pts: [[104, y + 4], [124, y + 4]] })),
+      { on: ["stopped"], dash: true, pts: [[92, 70], [96, 70]] },
+    ];
+    window.hairline({
+      name: "pf-clean",
+      means: "Uneven raw tables reach a gate of tests. Three come out lined up; one bad row is stopped at the gate.",
+      labels: { rest: "Point at a part", raw: "Raw tables: loaded from every source, uneven", tests: "808 tests: a failing test stops everything after it", clean: "215 clean models: what every report and screen reads", stopped: "A bad number: stopped before it reaches a client" },
+      range: [5, 8, 10],
+      tour: [[110, 160], [200, 120], [290, 190], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [100, 8, 45], [100, 82, 45]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "clean", hub: "tests", run: [1, 4] }),
+    });
+    }
+    // The web app: five separate apps on the left, one screen on the right that holds the whole account.
+    {
+    const { box, panel, scene } = HLKit;
+    const APPS = [["google ads", "Google Ads"], ["microsoft ads", "Microsoft Ads"], ["analytics", "Google Analytics"], ["tag manager", "Tag Manager"], ["hubspot", "HubSpot"]];
+    const objects = [
+      ...APPS.map(([name], i) => ({ name, parts: [box(14, 10 + i * 17, 46, 13 + i * 17, 0, 18, 1.4, 0.6)] })),
+      { name: "web app", at: [150, 40, 32], parts: [box(140, 52, 160, 64, 0, 2, 3, 1), box(148, 44, 152, 48, 2, 12, 0.8, 0.4), panel(100, 200, 44, 12, 66, 2.5)],
+        lines: (P) => [24, 32, 40, 48, 56].map((z, i) => H(P, 108 + (i === 2 ? 0 : 0), 41.4, z, [80, 56, 84, 64, 72][i])).join(""),
+        marks: (P) => H(P, 108, 41.4, 40, 84) },
+    ];
+    function H(P, x, y, z, w) { return HL.seg(P(x, y, z), P(x + w, y, z)); }
+    const wires = APPS.map(([name], i) => ({ on: [name], pts: [[46, 11.5 + i * 17], [70, 11.5 + i * 17], [70, 50], [100, 50]] }));
+    window.hairline({
+      name: "pf-web-app",
+      means: "Five separate apps on the left feed one screen on the right, which shows the whole account. Point at one and its line lights.",
+      labels: Object.assign({ rest: "Point at a part", "web app": "The web app: the whole account on one screen, one page per client" }, Object.fromEntries(APPS)),
+      range: [5, 8, 10],
+      tour: [[100, 150], [250, 120], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.35, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [100, 44, 76], [200, 44, 76]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "web app", hub: "web app", run: [0, 4] }),
+    });
+    }
+    // Reports: the numbers come out of the warehouse, a deck is drafted, a checker tests it, the account lead approves it.
+    {
+    const { box, cyl, scene } = HLKit;
+    const objects = [
+      { name: "warehouse", parts: [cyl(26, 46, 13, 0, 7), cyl(26, 46, 13, 9, 16), cyl(26, 46, 13, 18, 25)] },
+      { name: "deck", parts: [box(64, 30, 112, 62, 0, 2.5, 2, 0.8), box(68, 26, 116, 58, 2.5, 5, 2, 0.8), box(72, 22, 120, 54, 5, 7.5, 2, 0.8)],
+        lines: (P) => [30, 36, 42].map((y, i) => HL.seg(P(78, y, 7.6), P(78 + [30, 22, 34][i], y, 7.6))).join("") },
+      { name: "check", parts: [box(144, 32, 168, 60, 0, 16, 3, 1.2)], marks: (P) => HL.open([P(150, 46, 16.2), P(155, 51, 16.2), P(163, 39, 16.2)]) },
+      { name: "lead", parts: [cyl(196, 46, 8, 0, 4), cyl(196, 46, 3, 4, 20), cyl(196, 46, 7, 20, 28)] },
+    ];
+    const wires = [
+      { on: ["warehouse", "deck"], pts: [[39, 46], [64, 46]] },
+      { on: ["deck", "check"], pts: [[120, 46], [144, 46]] },
+      { on: ["check", "lead"], pts: [[168, 46], [188, 46]] },
+    ];
+    window.hairline({
+      name: "pf-reports",
+      means: "The numbers leave the warehouse, a deck is drafted, a checker tests it, and the account lead approves it. Point at a step.",
+      labels: { rest: "Point at a step", warehouse: "The numbers: pulled from the warehouse overnight", deck: "The deck: drafted for every client", check: "The checker: tests the numbers on every slide", lead: "The account lead: edits the draft and approves it" },
+      range: [5, 8, 10],
+      tour: [[90, 160], [180, 170], [260, 180], [330, 170], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.45, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [26, 46, 35], [196, 46, 38]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "check", run: [0, 1, 2] }),
+    });
+    }
+    // The tracking audit: the path a lead's tracking takes, site to CRM, with the nightly audit in the middle checking every link.
+    {
+    const { box, cyl, scene } = HLKit;
+    const STEPS = [["site", "The site's form", 22, 22], ["tag manager", "Tag Manager: the tags that should fire", 70, 14], ["ga4", "GA4: the conversion event", 122, 22], ["google ads", "Google Ads: the conversion it learns from", 172, 14], ["crm", "The CRM: where the lead lands", 196, 62]];
+    const objects = [
+      ...STEPS.map(([name, , x, y]) => ({ name, parts: [box(x - 10, y - 7, x + 10, y + 7, 0, 10, 2.5, 1)] })),
+      { name: "audit", parts: [cyl(96, 70, 11, 0, 5), cyl(96, 70, 2, 5, 22), cyl(96, 70, 8, 22, 26)] },
+      { name: "alert", parts: [box(26, 64, 52, 84, 0, 14, 3, 1.2)], marks: (P) => HL.seg(P(39, 70, 14.2), P(39, 76, 14.2)) + HL.seg(P(39, 79, 14.2), P(39, 79.6, 14.2)) },
+    ];
+    const chain = STEPS.slice(1).map(([name, , x, y], i) => ({ on: [STEPS[i][0], name], pts: [[STEPS[i][2] + 10, STEPS[i][3]], [x - 10, y]] }));
+    const wires = [
+      ...chain,
+      ...STEPS.map(([name, , x, y]) => ({ on: [name], dash: true, pts: [[96, 70], [x, y + 7]] })),
+      { on: ["alert"], pts: [[85, 74], [52, 74]] },
+    ];
+    window.hairline({
+      name: "pf-audit",
+      means: "A lead's tracking runs from the site to the CRM. The nightly audit in the middle checks every link and raises a morning alert.",
+      labels: Object.assign({ rest: "Point at a part", audit: "The audit: checks every client's tracking every night", alert: "The morning alert: what broke, and for which client" }, Object.fromEntries(STEPS.map((s) => [s[0], s[1]]))),
+      range: [5, 8, 10],
+      tour: [[200, 190], [120, 220], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [96, 70, 36], [70, 14, 20]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "audit", hub: "audit", run: [4, 5, 6, 7, 8, 9] }),
+    });
+    }
+    // Budgets: the month's spend so far, the projection to month end, the budget line, the recommended daily budget, and the search terms.
+    {
+    const { box, hullOf, scene } = HLKit;
+    const DAYS = [10, 13, 11, 15, 12, 14, 16, 13, 15, 17, 14, 16, 18, 15];
+    const objects = [
+      { name: "spend", parts: DAYS.map((h, i) => box(12 + i * 8, 30, 17 + i * 8, 40, 0, h * 1.6, 1, 0.4)) },
+      { name: "projection", parts: [0, 1, 2, 3, 4, 5].map((i) => box(124 + i * 8, 30, 129 + i * 8, 40, 0, 24, 1, 0.4)) },
+      { name: "budget", at: [90, 28, 30], parts: [hullOf([[8, 27, 30], [176, 27, 30], [8, 29, 30], [176, 29, 30], [8, 27, 31.5], [176, 27, 31.5], [8, 29, 31.5], [176, 29, 31.5]])] },
+      { name: "recommend", parts: [box(186, 26, 210, 44, 0, 14, 3, 1.2)], marks: (P) => HL.seg(P(192, 35, 14.2), P(204, 35, 14.2)) + HL.seg(P(198, 31, 14.2), P(198, 39, 14.2)) },
+      { name: "terms", parts: [box(60, 62, 140, 86, 0, 4, 2.5, 1)], lines: (P) => [67, 73, 79].map((y, i) => HL.seg(P(68, y, 4.2), P(68 + [44, 60, 36][i], y, 4.2))).join(""), marks: (P) => HL.seg(P(68, 73, 4.4), P(128, 73, 4.4)) },
+    ];
+    const wires = [{ on: ["recommend", "projection"], pts: [[172, 35], [186, 35]] }, { on: ["terms"], dash: true, pts: [[140, 74], [198, 74], [198, 44]] }];
+    window.hairline({
+      name: "pf-spend",
+      means: "A month of daily spend rising toward a budget line, the projection to month end, a recommended daily budget, and the search terms to exclude.",
+      labels: { rest: "Point at a part", spend: "Spend so far this month, day by day", projection: "The projection: where the month will land", budget: "The month's budget", recommend: "The recommended daily budget: a person approves it", terms: "Search terms: the review suggests what to exclude" },
+      range: [5, 8, 10],
+      tour: [[120, 150], [250, 150], [200, 220], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.45, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [100, 30, 40]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "recommend", run: [0, 1] }),
+    });
+    }
+    // One night of data: four sources land in raw, dbt cleans them into staging and builds the tested marts, a check runs
+    // on every push, and the web app, the team's Claude, the decks and the alerts all read the same marts. The stepper
+    // beside the drawing lights each step (hl-set); pointing at a part names it.
+    {
+    const { box, scene } = HLKit;
+    const ROWS = [10, 32, 54, 76];
+    const objects = [
+      { name: "src", at: [18, 46, 5], parts: ROWS.map((y) => box(4, y, 32, y + 14, 0, 8, 2.5, 1)) },
+      { name: "raw", parts: [box(52, 8, 72, 92, 0, 9, 3, 1.2)] },
+      { name: "stg", parts: [box(92, 8, 112, 92, 0, 12, 3, 1.2)] },
+      { name: "mart", parts: [box(132, 8, 152, 92, 0, 15, 3, 1.2)] },
+      { name: "ci", parts: [box(108, -26, 136, -10, 0, 12, 3, 1.2)], marks: (P) => HL.open([P(116, -18, 12.2), P(120, -14, 12.2), P(128, -22, 12.2)]) },
+      { name: "con", at: [186, 46, 5], parts: ROWS.map((y) => box(172, y, 200, y + 14, 0, 8, 2.5, 1)) },
+    ];
+    const wires = [
+      ...ROWS.map((y) => ({ tag: "s", on: ["src", "raw"], pts: [[32, y + 7], [52, y + 7]] })),
+      ...ROWS.map((y) => ({ tag: "rs", on: ["raw", "stg"], pts: [[72, y + 7], [92, y + 7]] })),
+      ...ROWS.map((y) => ({ tag: "sm", on: ["stg", "mart"], pts: [[112, y + 7], [132, y + 7]] })),
+      ...ROWS.map((y) => ({ tag: "c", on: ["mart", "con"], pts: [[152, y + 7], [172, y + 7]] })),
+      { tag: "ci", on: ["ci"], dash: true, pts: [[114, -10], [102, -10], [102, 8]] },
+      { tag: "ci", on: ["ci"], dash: true, pts: [[130, -10], [142, -10], [142, 8]] },
+    ];
+    window.hairline({
+      name: "night",
+      means: "Four sources land in raw; staging cleans them; the marts are tested; a check runs on every push; four readers read the same marts.",
+      labels: { rest: "Point at a part", src: "The sources: ad platforms, CRM leads, tasks and calls, tag containers", raw: "Raw: as delivered, never edited", stg: "Staging: cleaned, one shape, built at 5 am", mart: "Marts: daily facts and rollups, all tested", ci: "A check on every push: tested before it ships", con: "The readers: the web app, the team's Claude, report decks, alerts" },
+      range: [5, 8, 10],
+      mount: scene({ az: 22, k: 0.55, scale: 1.55, fit: [[-6, -30, -5], [206, 100, -5], [206, -30, -5], [-6, 100, -5], [122, -26, 22], [142, 8, 25]], plinth: [-6, -30, 206, 100, 9], objects, wires, rest: "mart", legMs: 1100 }),
     });
     }
   </script>
@@ -3322,7 +3724,10 @@
         var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, cur = 0, playing = false, timer = null, seen = false;
         var q = function (s) { return fig.querySelector(s); };
         var dots = q(".flow-dots"); dots.innerHTML = STEPS.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ": " + esc(s.t) + '">' + (i + 1) + "</button>"; }).join("");
+        var hl = fig.querySelector("[data-hl-stage]");
         function draw() {
+          // The drawing is a Hairline figure: light this step's parts and wires in it.
+          if (hl) { hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: STEPS[cur].on, flow: STEPS[cur].flow } })); return; }
           var W = box.clientWidth, v = W < 560, H = v ? Math.max(360, Math.min(640, window.innerHeight - 400)) : Math.max(280, Math.min(420, window.innerHeight - 200)); box.style.height = H + "px";
           var st = STEPS[cur], on = st.on, fl = st.flow, lanes = [], nodes = [], m = 14;
           var cls = function (k) { return on.indexOf(k) >= 0 ? "on" : "off"; };
@@ -3402,7 +3807,15 @@
       };
       function paths(fig) {
         var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, pick = "claude", tabs = fig.querySelector(".flow-tabs");
+        var hl = fig.querySelector("[data-hl-stage]");
         function draw() {
+          if (hl) {
+            var rq = PATHS[pick];
+            hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: rq.n, flow: rq.e } }));
+            fig.querySelector(".flow-t").textContent = rq.t; fig.querySelector(".flow-b").textContent = rq.b;
+            Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.r === pick)); });
+            return;
+          }
           var W = box.clientWidth, H = Math.max(250, Math.min(W < 560 ? 300 : 330, window.innerHeight - 220)), m = 14; box.style.height = H + "px";
           var colW = (W - 2 * m) / 3, bw = Math.min(200, colW - 30), short = bw < 132;
           var cx = function (i) { return m + colW * (i + 0.5); }, L = function (i) { return cx(i) - bw / 2; }, R = function (i) { return cx(i) + bw / 2; };

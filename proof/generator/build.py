@@ -99,16 +99,12 @@ def case_cards_html(cases):
     order = sorted(cases, key=lambda c: 0 if c.get("pending") else 1 if c.get("published") else 2)
     out = ['<div class="case-cards" data-stagger>']
     for case in order:
-        body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
-        start = body.index("<svg", body.index('<figure class="cs-hero"'))
-        svg = body[start:body.index("</svg>", start) + 6]
-        svg = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true"', svg, count=1)
-        if case.get("card_figures") is False:  # the card shows the picture's shape, never its numbers
-            svg = re.sub(r"<text[^>]*>[^<]*\d[^<]*</text>", "", svg)
+        # The page opens on a Hairline figure with no words in it, so the card shows it as is: small, still, no numbers.
+        svg = f'<span data-hl-stage="{case["file"][:-5]}" data-hl-still aria-hidden="true"></span>'
         # An unnamed client gets no label: the card does not volunteer that a name is missing.
         note = "Published" if case.get("published") else ""
         note = f"<span>{note}</span>" if note else ""
-        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb" data-reveal>{svg}</span>'
+        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb hl-card" data-reveal>{svg}</span>'
                    f'<span class="body"><b>{html.escape(case["card"], quote=False)}</b>'
                    f'<span class="meta"><span>{html.escape(case["kind"])}</span>{note}</span></span></a>')
     out.append("</div>")
@@ -158,9 +154,86 @@ def self_portrait():
     )
 
 
+# Part pages whose drawing is a Hairline figure, in templates/figures/<name>.js. The read-out under it names what the
+# pointer is on (the labels live in hairline-host.js).
+HL_MARK = "  <!--hairline-->\n"  # where a page's figure scripts go, filled in once the page is complete
+FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring", "project"}
+
+
+# Explainer figures: a Hairline figure beside its list. Each row names a part (title, then what happens there); pointing
+# at a row or at the part lights both, and the read-out under the drawing says the row again.
+FLOWS = {
+    "tracked-site-flow": [
+        ("land", "Landing", "a click ID and UTM values arrive"), ("banner", "Consent banner", "all signals start denied"),
+        ("reject", "Reject", "nothing stored, requests marked denied"), ("accept", "Accept", "the click ID is stored in a first-party cookie"),
+        ("submit", "Form submit", "the click ID is sent only with consent"), ("ga4", "GA4", "one generate_lead event"),
+        ("hubspot", "Lead API to HubSpot", "the click ID lands on the contact")],
+    "routing-flow": [
+        ("form", "Form submit", "a click ID, UTMs and consent"), ("saved", "Nothing is blocked", "every lead is saved, even one that does not fit"),
+        ("lead", "Salesforce lead", "fleet size, click IDs, UTMs"), ("flows", "Flows route the lead", "the stage from fleet size, then the campaign and the owner"),
+        ("converts", "Lead converts", "the click ID carries over to the deal"), ("reports", "Reports, checked", "five reports and a dashboard, matched to the raw data"),
+        ("google ads", "Google Ads", "Google's Salesforce connector can read the deal. No ad account is connected in this demo")],
+    "nurture-flow": [
+        ("form", "Form fill", "a lead in Salesforce, a contact in HubSpot"), ("salesforce", "Salesforce", "sets the stage"),
+        ("stage", "Nurture", "for a fleet under 20"), ("sync", "The sync", "carries the stage to HubSpot; Salesforce wins on every field"),
+        ("hubspot", "HubSpot", "the contact gets the stage"), ("emails", "Email 1, then wait", "five emails over 90 days"),
+        ("check", "Still in Nurture?", "checked before every email after the first"), ("stop", "If not", "stop and record why")],
+    "monitoring-flow": [
+        ("hourly", "Hourly browser check", "fills in the real form as a visitor would"), ("read", "Lead read in Salesforce", "missing or stale raises an alert"),
+        ("daily", "Daily tracking watchdog", "reads each day's new leads"), ("lost", "Tracking lost", "a click ID or consent time that did not arrive"),
+        ("alert", "Alert in Slack", "only when something is wrong")],
+}
+FLOWS.update({
+    "timeline": [
+        ("changes", "Changes in the account", "a script stores what changed each day"), ("work", "Work the team logged", "tasks and call notes, by day"),
+        ("leads", "Leads per week", "before the change"), ("after", "A change, followed by more leads", "the report shows them side by side")],
+    "dataread": [
+        ("build", "Morning build", "about 30 GB a day before, about 7.5 GB after"), ("screens", "Screens in the app", "about 7.1 GB before, about 1.7 GB after"),
+        ("scripts", "Scripts outside the build", "about 9.1 GB before, about 1.3 GB after")],
+})
+# The platform map: its rows are the six parts from builds.json, numbered and named the same as their tiles and pages.
+MAP_KEYS = {"data-in": "data in", "clean": "cleaning", "web-app": "web app", "reports": "reports", "audit": "audit", "spend": "budgets"}
+MAP_SUBS = {"data in": "scheduled loads, scripts, raw copies", "cleaning": "models, tests, tested tables", "web app": "sign-in and roles, saved copies, rules and checks",
+            "reports": "deck drafts and client notes", "audit": "an audit page per client", "budgets": "a review doc and a pacing sheet"}
+FLOW_LINKS = {}
+
+
+def set_map(parts):
+    FLOWS["map"] = [("sources", "Sources", "ad platforms, Tag Manager, the CRM, the task tool, meeting recordings")] + [
+        (MAP_KEYS[p["slug"]], f'{i}. {p["name"]}', MAP_SUBS[MAP_KEYS[p["slug"]]]) for i, p in enumerate(parts, 1)]
+    FLOW_LINKS["map"] = {MAP_KEYS[p["slug"]]: p["file"] for p in parts}
+
+
+FLOW_CAPTIONS = {"timeline": "Made-up data. Same layout as the timeline in the reports.", "dataread": "Data read per day. Estimates from my build log, October 2026."}
+# The build pages whose diagram is now one of these.
+BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
+
+
+def flow_html(name):
+    links = FLOW_LINKS.get(name, {})
+    title = lambda k, t: f'<a href="{links[k]}">{html.escape(t)}</a>' if k in links else html.escape(t)
+    items = "".join(f'<li data-k="{html.escape(k)}"><b>{title(k, t)}</b><span>{html.escape(d)}</span></li>' for k, t, d in FLOWS[name])
+    plain = " plain" if name in FLOW_LINKS else ""  # rows that carry their own numbers lose the counter
+    return (f'<figure class="hl-row flow-fig{plain}"><ol class="hl-legend">{items}</ol>'
+            f'<div class="hl-side"><div data-hl-stage="{name}" tabindex="0"></div><p class="hl-read" aria-live="polite"></p>'
+            + (f'<figcaption>{html.escape(FLOW_CAPTIONS[name])}</figcaption>' if name in FLOW_CAPTIONS else "") + '</div></figure>')
+
+
+def figure_html(name):
+    """A Hairline figure on top of a part page, with its read-out under it. The drawing carries the tile's name, so the
+    tile on the platform page still grows into it."""
+    return (f'<figure class="page-fig"><div data-hl-stage="{name}" tabindex="0" style="view-transition-name:cover-{name}"></div>'
+            '<figcaption class="hl-read" aria-live="polite"></figcaption></figure>')
+
+
 def cover(name, grows=False):
-    """A drawn cover, kept as an SVG file in covers/. With grows, it carries a name the browser uses to
+    """A card's drawing. Where the part has a Hairline figure, the card shows the same figure, small and still (no tour,
+    no run), so the card and the page it opens match and the card grows into the page's figure.
+    Otherwise a drawn cover, kept as an SVG file in covers/. With grows, it carries a name the browser uses to
     grow it from a card into the top of the page it opens (same name on both pages)."""
+    if name in FIGURES:
+        vt = f' style="view-transition-name:cover-{name}"' if grows else ""
+        return f'<span class="art hl-card"><span data-hl-stage="{name}" data-hl-still{vt}></span></span>'
     art = (GENERATOR / "covers" / f"{name}.svg").read_text(encoding="utf-8").strip()
     if grows:
         art = art.replace('<svg class="art"', f'<svg class="art" style="view-transition-name:cover-{name}"', 1)
@@ -397,6 +470,8 @@ def build_pages():
     script = indent((GENERATOR / "templates" / "script.js").read_text(encoding="utf-8").strip(), 4)
     # Hairline figures: the kernel (vendored, unchanged), the host that mounts them, then the figures a page uses.
     def hairline(*figures):
+        if not figures:
+            return ""
         files = ["vendor/hairline/kernel.js", "templates/hairline-host.js"] + [f"templates/figures/{n}.js" for n in figures]
         return "  <script>\n" + indent("\n".join((GENERATOR / f).read_text(encoding="utf-8").strip() for f in files), 4) + "\n  </script>\n"
     e = html.escape
@@ -419,7 +494,7 @@ def build_pages():
     pages["index.html"] = template("home.html").substitute(
         style=style,
         script=script,
-        hairline=hairline("desk"),
+        hairline=HL_MARK,
         repo=repo,
         demo=config["demo"],
         proof="",  # owner's call, Dec 3: no one-line proof section on the home page. Results live on their own pages.
@@ -468,7 +543,7 @@ def build_pages():
         if build.get("scene"):
             figure = indent((GENERATOR / "templates" / build["scene"]).read_text(encoding="utf-8").strip(), 4)
         else:
-            figure = '    <div class="figure">\n' + indent(diagram(build["slug"]), 6) + "\n    </div>"
+            figure = ("    " + flow_html(BUILD_FLOWS[build["slug"]])) if build["slug"] in BUILD_FLOWS else '    <div class="figure">\n' + indent(diagram(build["slug"]), 6) + "\n    </div>"
 
         image = ""
         if build.get("image"):
@@ -507,7 +582,8 @@ def build_pages():
             sections = [strip, headline, image, cols, figure, recording, notes]
         else:
             sections = [headline, recording, figure, image, article]
-        banner = sits_html(project, build["slug"]) + f'\n    <div class="page-cover">{cover(build["slug"], grows=True)}</div>'
+        top = figure_html(build["slug"]) if build["slug"] in FIGURES else f'<div class="page-cover">{cover(build["slug"], grows=True)}</div>'
+        banner = sits_html(project, build["slug"]) + "\n    " + top
 
         pages[f'builds/{build["slug"]}.html'] = template("build.html").substitute(
             style=style,
@@ -519,6 +595,7 @@ def build_pages():
             status_text=status_text,
             banner=banner,
             sections="\n".join(s for s in sections if s),
+            hairline=HL_MARK,
             pager=indent("\n".join(pager), 6),
             contact=inner_contact,
             contact_nav=inner_nav,
@@ -528,6 +605,7 @@ def build_pages():
     platform_style = indent((GENERATOR / "templates" / "platform.css").read_text(encoding="utf-8").strip(), 4)
     app_demo = (GENERATOR / "templates" / "platform" / "_app.html").read_text(encoding="utf-8").rstrip()
     app_script = indent((GENERATOR / "templates" / "platform-app.js").read_text(encoding="utf-8").strip(), 4)
+    set_map(config["platform"]["parts"])
     for item in config["platform"]["pages"]:
         body = (GENERATOR / "templates" / "platform" / item["file"]).read_text(encoding="utf-8").rstrip()
         body = body.replace("$$COVER$$", PLATFORM_SHOT)
@@ -538,7 +616,9 @@ def build_pages():
             parts = config["platform"]["parts"]
             at = parts.index(part)
             crumb = crumb_html("index.html#work", "platform.html#hub", "Upgrow operations platform", at + 1, len(parts))
-            body = head + crumb + f'\n<div class="page-cover">{cover("pf-" + part["slug"], grows=True)}</div>\n' + body[len(head):]
+            fig = "pf-" + part["slug"]
+            top = figure_html(fig) if fig in FIGURES else f'<div class="page-cover">{cover(fig, grows=True)}</div>'
+            body = head + crumb + "\n" + top + "\n" + body[len(head):]
             links = []
             if at > 0:
                 links.append(f'<a class="prev" href="{e(parts[at - 1]["file"])}"><span>Previous</span>{at}. {e(parts[at - 1]["name"])}</a>')
@@ -557,13 +637,13 @@ def build_pages():
         pages[item["file"]] = template("platform-shell.html").substitute(
             style=style, platform_style=platform_style, script=script, title=e(item["title"]), file=item["file"], body=body, contact=inner_contact, contact_nav=inner_nav,
             app_script=app_script if 'id="app"' in body or 'id="shots"' in body else "",
-            hairline=hairline("keys") if 'data-hl-stage="keys"' in body else "",
+            hairline=HL_MARK,
         )
 
     for case in config.get("cases", []):  # client work, with no client named
         body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
         pages[case["file"]] = template("platform-shell.html").substitute(
-            style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline="",
+            style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
         )
 
     stops, journey = journey_html(project, builds, status_of)
@@ -586,7 +666,7 @@ def build_pages():
     first = project["journey"][0]
     first_text, first_class = STATUSES[status_of[first["slug"]]]
     pages["project.html"] = template("project.html").substitute(
-        hairline=hairline("parts"),
+        hairline=HL_MARK,
         tiles=indent(tiles, 8),
         rest=indent(rest, 8),
         contact=inner_contact,
@@ -595,7 +675,7 @@ def build_pages():
         script=script,
         repo=repo,
         title=e(project["title"]),
-        banner=cover("project", grows=True),
+        banner=figure_html("project"),
         parts=str(len(builds)),
         started=str(started),
         own=e(project["own"]),
@@ -629,10 +709,15 @@ def build_pages():
     missing = template("platform-shell.html").substitute(
         style=style, platform_style=platform_style, script=script, title="Page not found", file="notfound.html",
         body=(GENERATOR / "templates" / "notfound.html").read_text(encoding="utf-8").rstrip(),
-        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=hairline("empty"),
+        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
     )
     pages["404.html"] = missing.replace("<head>", '<head>\n  <base href="/">', 1)
 
+    for path, text in pages.items():  # an explainer placed by hand in a template: $$FLOW:name$$
+        pages[path] = re.sub(r"\$\$FLOW:([\w-]+)\$\$", lambda m: flow_html(m.group(1)), text)
+    # Each page gets the Hairline kernel and host, and the figure files for the stages it holds, once each.
+    for path, text in pages.items():
+        pages[path] = text.replace(HL_MARK, hairline(*dict.fromkeys(re.findall(r'data-hl-stage="([\w-]+)"', text))))
     return {path: with_preview(path, text, config).rstrip() + "\n" for path, text in pages.items()}
 
 

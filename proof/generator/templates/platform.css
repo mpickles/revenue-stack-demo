@@ -849,3 +849,8 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .own-row .own{margin-top:0}
 @media (min-width:900px){.own-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.own-row .cs-strip{grid-template-columns:1fr;margin-top:0}.own-row .cs-strip div{border-bottom:1px solid var(--line);display:grid;grid-template-columns:8rem 1fr;gap:12px}.own-row .cs-strip dd{margin:0}}
 
+
+/* The two stepper figures are Hairline drawings: the stage sizes itself. */
+.flow-stage.hl-flow{height:auto;padding:8px 12px 14px;display:flex;flex-direction:column;justify-content:center}
+.hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
+.hl-flow .hl-read{margin:0 0 0 6px}
