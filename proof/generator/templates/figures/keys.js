@@ -97,6 +97,14 @@ function mount({ stage, svg, read }, value) {
     move: (p) => { over = unproj(C, p[0], p[1], 16); retarget(); },
     leave: () => { over = null; retarget(); },
   }));
+  // The list beside the figure points too: a row names a key (hl-pick from the host).
+  const pickKey = (e) => {
+    over = null;
+    NAMES.forEach((row, j) => row.forEach((n, i) => { if (n === e.detail) over = [(i + 0.5) * CELL, (j + 0.5) * CELL]; }));
+    retarget();
+  };
+  stage.addEventListener("hl-pick", pickKey);
+  bag.add(() => stage.removeEventListener("hl-pick", pickKey));
   bag.add(() => svg.replaceChildren());
 
   return {

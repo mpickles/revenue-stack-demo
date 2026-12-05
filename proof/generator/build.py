@@ -157,7 +157,7 @@ def self_portrait():
 # Part pages whose drawing is a Hairline figure, in templates/figures/<name>.js. The read-out under it names what the
 # pointer is on (the labels live in hairline-host.js).
 HL_MARK = "  <!--hairline-->\n"  # where a page's figure scripts go, filled in once the page is complete
-FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring", "project"}
+FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring"}
 
 
 # Explainer figures: a Hairline figure beside its list. Each row names a part (title, then what happens there); pointing
@@ -191,19 +191,7 @@ FLOWS.update({
         ("build", "Morning build", "about 30 GB a day before, about 7.5 GB after"), ("screens", "Screens in the app", "about 7.1 GB before, about 1.7 GB after"),
         ("scripts", "Scripts outside the build", "about 9.1 GB before, about 1.3 GB after")],
 })
-# The platform map: its rows are the six parts from builds.json, numbered and named the same as their tiles and pages.
-MAP_KEYS = {"data-in": "data in", "clean": "cleaning", "web-app": "web app", "reports": "reports", "audit": "audit", "spend": "budgets"}
-MAP_SUBS = {"data in": "scheduled loads, scripts, raw copies", "cleaning": "models, tests, tested tables", "web app": "sign-in and roles, saved copies, rules and checks",
-            "reports": "deck drafts and client notes", "audit": "an audit page per client", "budgets": "a review doc and a pacing sheet"}
-FLOW_LINKS = {}
-
-
-def set_map(parts):
-    FLOWS["map"] = [("sources", "Sources", "ad platforms, Tag Manager, the CRM, the task tool, meeting recordings")] + [
-        (MAP_KEYS[p["slug"]], f'{i}. {p["name"]}', MAP_SUBS[MAP_KEYS[p["slug"]]]) for i, p in enumerate(parts, 1)]
-    FLOW_LINKS["map"] = {MAP_KEYS[p["slug"]]: p["file"] for p in parts}
-
-
+FLOW_LINKS = {}  # rows that link to a page, by figure
 FLOW_CAPTIONS = {"timeline": "Made-up data. Same layout as the timeline in the reports.", "dataread": "Data read per day. Estimates from my build log, October 2026."}
 # The build pages whose diagram is now one of these.
 BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
@@ -605,7 +593,6 @@ def build_pages():
     platform_style = indent((GENERATOR / "templates" / "platform.css").read_text(encoding="utf-8").strip(), 4)
     app_demo = (GENERATOR / "templates" / "platform" / "_app.html").read_text(encoding="utf-8").rstrip()
     app_script = indent((GENERATOR / "templates" / "platform-app.js").read_text(encoding="utf-8").strip(), 4)
-    set_map(config["platform"]["parts"])
     for item in config["platform"]["pages"]:
         body = (GENERATOR / "templates" / "platform" / item["file"]).read_text(encoding="utf-8").rstrip()
         body = body.replace("$$COVER$$", PLATFORM_SHOT)
@@ -675,7 +662,7 @@ def build_pages():
         script=script,
         repo=repo,
         title=e(project["title"]),
-        banner=figure_html("project"),
+        banner=cover("project", grows=True),
         parts=str(len(builds)),
         started=str(started),
         own=e(project["own"]),

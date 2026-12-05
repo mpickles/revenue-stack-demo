@@ -151,6 +151,10 @@ function mount({ stage, svg, read }, value) {
   }
 
   bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  // The list beside the figure points too: a row names a card (hl-pick from the host).
+  const pickCard = (e) => setActive(NAMES.indexOf(e.detail));
+  stage.addEventListener("hl-pick", pickCard);
+  bag.add(() => stage.removeEventListener("hl-pick", pickCard));
   bag.add(() => svg.replaceChildren());
 
   return {
