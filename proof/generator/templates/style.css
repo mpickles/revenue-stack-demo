@@ -184,12 +184,11 @@ th{font-weight:500;color:var(--muted);background:var(--panel)}
 .pager span{display:block;font-family:var(--mono);font-size:.8125rem;font-weight:400;letter-spacing:0;color:var(--muted)}
 .pager .next{text-align:right;margin-left:auto}
 
-/* Cursor: the normal pointer stays. A small coral dot trails it and grows into a soft ring over links.
-   Fine pointers only, added by the script. Coral is fixed, whatever the accent colour is. */
+/* Cursor: the normal pointer stays. A small lime dot trails it and grows into a soft ring over links.
+   Fine pointers only, added by the script. Coral stays only as the colour of a fault in the case drawings. */
 :root{--coral:#FF6F61}
-.grid{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--coral);pointer-events:none;z-index:40;opacity:0;transition:background-color .2s var(--ease)}
-.cursor.on-link{background:color-mix(in srgb,var(--coral) 24%,transparent);box-shadow:inset 0 0 0 .5px var(--coral)}
+.cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:40;opacity:0;transition:background-color .2s var(--ease)}
+.cursor.on-link{background:color-mix(in srgb,var(--accent) 24%,transparent);box-shadow:inset 0 0 0 .5px var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.cursor{display:none}}
 /* Covers, notes, case study summary, colophon */
 .art{display:block;width:100%;aspect-ratio:16/10;background:var(--panel)}
@@ -907,3 +906,45 @@ div.hw.note a:hover{color:var(--accent)}
 .more-sec > summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .more-sec > .prose:first-of-type{margin-top:0}
 .more-sec[open]{padding-bottom:48px}
+
+/* The motif in motion: a lime edge waits as a hairline until it is reached; result digits roll into place. */
+.edge{transition:border-top-color .7s var(--ease)}
+.edge-wait{border-top-color:var(--line)!important}
+.rolls{font-variant-numeric:tabular-nums;line-height:1.1}
+roll-d{display:inline-block;height:1.1em;line-height:1.1em;overflow:hidden;vertical-align:top;font:inherit;color:inherit}
+roll-n{display:block;height:1.1em;line-height:1.1em}
+roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bezier(.23,1,.32,1) calc(var(--k) * 70ms)}
+.rolled roll-c{transform:translateY(calc(var(--d) * -1.1em))}
+
+/* The data line on platform pages, in the left margin on wide screens only. */
+.dline{display:none}
+@media (min-width:1240px){
+  .dline-host{position:relative}
+  .dline{display:block;position:absolute;left:-40px;width:1px;background:var(--line);pointer-events:none}
+  .dline::before{content:"";position:absolute;left:0;top:0;width:1px;height:var(--fill,0);background:var(--accent)}
+  .dline b{position:absolute;left:-3px;width:7px;height:1px;background:var(--muted);transition:background-color .4s var(--ease),width .4s var(--ease)}
+  .dline b.on{background:var(--accent);width:11px}
+  .dline-dot{position:absolute;left:-3.5px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+}
+
+/* Hairline figures away from the hero: covers, the platform's six parts, the 404 tray. */
+.hl-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em;margin:6px 0 0}
+.hl-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero-read.hl-read{margin:0}
+.hl-pic{display:flex;align-items:center;justify-content:center}
+.hl-pic [data-hl-stage]{width:min(100%,15rem)}
+.hl-cover{margin:0;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;background:var(--bg)}
+.hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
+.hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
+.hl-side [data-hl-stage]{width:100%;outline:none}
+.hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
+@media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
+.hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
+.hl-legend{list-style:none;margin:0;padding:0;counter-reset:hl;border-top:1px solid var(--line)}
+.hl-legend li{counter-increment:hl;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .3s var(--ease)}
+.hl-legend li::before{content:counter(hl);font-family:var(--mono);font-size:.8125rem;width:1.5em;color:var(--muted);transition:color .3s var(--ease)}
+.hl-legend li.on{color:var(--ink)}
+.hl-legend li.on::before{color:var(--accent)}
+.nf-grid{display:grid;gap:24px 56px;align-items:center}
+@media (min-width:900px){.nf-grid{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}}
+.nf-grid .hl-side{margin:0}

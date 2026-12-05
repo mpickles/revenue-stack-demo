@@ -656,13 +656,20 @@ class CommittedPages(unittest.TestCase):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work"')]
-        self.assertEqual(split.count('<figure class="hero-sys"><div data-hl-stage tabindex="0"></div><figcaption class="hero-read" aria-live="polite">Point at a layer</figcaption></figure>'), 1)
+        self.assertEqual(split.count('<figure class="hero-sys"><div data-hl-stage="stack" tabindex="0"></div><figcaption class="hero-read hl-read" aria-live="polite">Point at a layer</figcaption></figure>'), 1)
         # Drawn by the Hairline kernel, vendored unchanged and pinned, then the host, then the figure.
         kernel = (build.GENERATOR / "vendor" / "hairline" / "kernel.js").read_text(encoding="utf-8")
         self.assertEqual(hashlib.sha256(kernel.encode("utf-8")).hexdigest(), "47ebec7647174e04e4f59c0305277c2a1dab83a763676946b17fa1694e7952fe", "the kernel is never edited")
         self.assertTrue((build.GENERATOR / "vendor" / "hairline" / "LICENSE").is_file())
         self.assertLess(home.index("var HL = (() =>"), home.index("window.hairline = function (figure)"))
         self.assertLess(home.index("window.hairline = function (figure)"), home.index('name: "stack"'))
+        # Each other figure sits on its own page, with the kernel and host in front of it.
+        for page, name in (("platform.html", "keys"), ("project.html", "parts"), ("404.html", "empty")):
+            other = self.pages[page]
+            self.assertEqual(other.count(f'<div data-hl-stage="{name}" tabindex="0"></div>'), 1, page)
+            self.assertLess(other.index("var HL = (() =>"), other.index(f'name: "{name}"'), page)
+        for page in ("case-revver.html", "colophon.html"):
+            self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
         for label in ("ads", "tags", "crm", "work", "warehouse"):
             self.assertIn(f'"{label}"', home, label)
         # One lap of the tour, then it stops: nothing on the site loops.
@@ -679,7 +686,7 @@ class CommittedPages(unittest.TestCase):
         # It draws itself when it scrolls into view, not on load where nobody sees it.
         self.assertIn(".about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}", home)
         # The tour only plays for someone who has not asked for less motion.
-        self.assertIn("if (HL.reducedMotion() || !figure.tour) return;", home)
+        self.assertIn("if (HL.reducedMotion() || !figure.tour || !(\"IntersectionObserver\" in window)) return;", home)
 
     def test_the_site_is_dark_first_with_one_lime_accent(self):
         # Owner's call, Dec 5: Console direction. Dark unless the visitor picks light; one accent everywhere.
