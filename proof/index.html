@@ -695,6 +695,7 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
     :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
     :root[data-theme="dark"] [data-hairline] .city{display:inline;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;opacity:.85}
@@ -1918,7 +1919,7 @@
     {
     /**
      * Desk: Max's desk, drawn from a photo and kept sparse. On the back wall, a window onto the Chicago skyline. Behind the desk,
-     * a big monitor (skills) with a clamp lamp reaching over it (light and dark) and headphones hanging over the lamp's bar (music).
+     * a big monitor (skills) with a clamp lamp reaching over it (light and dark) and headphones hanging on a hook on the lamp's post (music).
      * On the desk: the laptop (projects), keyboard and mouse, a camera (photography), a football (fantasy
      * football), a toy alpaca (the story), a phone (contact) and a notebook (work history). The object under the pointer lifts
      * and takes the bright edge; the read-out names it. At rest the laptop is bright: the work comes first. In dark mode the
@@ -1992,9 +1993,9 @@
       { name: "skills", parts: [rect(140, 14, 176, 38, 9, 1.4, 0, 2.5), rect(155, 15, 161, 20, 1.5, 0.6, 2.5, 38), rect(106, 10, 210, 14, 2, 0.9, 36, 102)],
         lines: (P, h) => [[118, 14], [130, 26], [142, 20], [154, 36], [166, 28], [178, 44], [190, 38], [200, 50]].map(([x, t]) => seg(P(x, 10, 44 + h), P(x, 10, 44 + t + h))).join("") },
       { name: "lamp", at: [180, 12, 128], parts: [rect(226, -4, 238, 8, 1.5, 0.6, -6, 6), rod([232, 2, 6], TOP, 2.6), rod(TOP, TIP, 5)] },
-      { name: "headphones", depth: 1e3, parts: [rect(202, -6, 214, 0, 3, 1, 104, 122), rect(202, 14, 214, 20, 3, 1, 104, 122)], lines: (P, h) => {
-          const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(208, 7 - r * Math.cos(a), 122 + (r + 6) * Math.sin(a) + h); }));
-          return arc(9.5) + arc(8);
+      { name: "headphones", depth: 1e3, parts: [rect(221, 6, 227, 16, 3, 1, 62, 78), rect(237, 6, 243, 16, 3, 1, 62, 78), rod([232, 2, 84.5], [232, 13, 84.5], 1.8)], lines: (P, h) => {
+          const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(232 - r * Math.cos(a), 11, 77 + (r + 1.5) * Math.sin(a) + h); }));
+          return arc(8) + arc(6.5);
         } },
       { name: "projects", parts: [rect(14, HINGE, 82, 70, 3, 1.2, 0, 2.5), pts([[14, HINGE - 1.5, 2.5], [82, HINGE - 1.5, 2.5], [14, HINGE, 2.5], [82, HINGE, 2.5], [14, HINGE - LEAN - 1.5, 2.5 + LID], [82, HINGE - LEAN - 1.5, 2.5 + LID], [14, HINGE - LEAN, 2.5 + LID], [82, HINGE - LEAN, 2.5 + LID]], [[17, HINGE - 0.4, 5], [79, HINGE - 0.4, 5], [79, HINGE - LEAN + 0.4, LID], [17, HINGE - LEAN + 0.4, LID]], K(48, HINGE) - 0.5)],
         lines: (P, h) => {
@@ -2020,7 +2021,7 @@
       const bag = disposer();
       let lift = value;
       const C = Cam(AZ, 0.5, 1.12);
-      fit(C, [[-8, -8, -62], [DX + 8, DY + 8, -62], [DX + 8, -8, -62], [-8, DY + 8, -62], [WIN[0], -6, WIN[3] + LIFT], [WIN[1], -6, WIN[3] + LIFT], [238, 2, 130 + LIFT], [208, 7, 138 + LIFT], [TIP[0], TIP[1], 130 + LIFT]], 200, 160);
+      fit(C, [[-8, -8, -62], [DX + 8, DY + 8, -62], [DX + 8, -8, -62], [-8, DY + 8, -62], [WIN[0], -6, WIN[3] + LIFT], [WIN[1], -6, WIN[3] + LIFT], [238, 2, 130 + LIFT], [TIP[0], TIP[1], 130 + LIFT]], 200, 160);
       const P = proj(C), front = facing(C);
 
       const back = mk("g", {}, svg);
@@ -2041,7 +2042,7 @@
       objs.forEach((o) => {
         o.g = mk("g", {}, o.name === "window" ? back : g);
         o.els = o.parts.map(() => solid(o.g));
-        if (o.lines) o.path = mk("path", { class: o.name === "headphones" ? "nf" : "nf lo" }, o.g);  // the headband is a part, not a detail
+        if (o.lines) o.path = mk("path", { class: o.name === "headphones" ? "nf band" : "nf lo" }, o.g);  // the headband is a part, not a detail
         if (o.name === "window") o.city = mk("path", { class: "city" }, o.g);
         if (o.name === "lamp") o.glow = mk("path", { class: "glow" }, o.g);
         const top = o.parts.reduce((m, p) => Math.max(m, p.z1), -99), bot = o.parts.reduce((m, p) => Math.min(m, p.z0), 99), n = o.parts.length;
