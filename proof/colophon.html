@@ -688,7 +688,7 @@
     @media (min-width:1080px) and (max-height:820px){.ptiles{gap:16px}.ptiles .cover-card .art{aspect-ratio:auto;width:100%;height:clamp(96px,19svh,200px)}.ptiles .cover-card .body{padding:14px 18px 16px}.ptiles .cover-card .meta{margin-top:10px}}
     @media (min-width:1080px){.covers.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.covers.n4 .cover-card .body{padding:16px 16px 18px}.covers.n4 .cover-card b{font-size:1rem}.covers.n4 .cover-card .line{font-size:.875rem}}
     /* First screen: the name and pitch on the left, the system figure on the right. The work cards sit in a row under it.
-       The self-portrait lives in About. */
+       */
     .hero-split{position:relative}
     .hero-sys{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
@@ -713,15 +713,10 @@
     .hero-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
     @media (max-width:999px){.hero-sys [data-hl-stage]{max-width:24rem}}
     .hero-work{margin-top:clamp(36px,5vw,56px)}
-    .about-left .hero-me{margin:36px 0 0}
-    .about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}
-    .about-left .hero-me .me{display:block;height:clamp(14rem,28vw,22rem);width:auto;aspect-ratio:883/1000}
     @media (min-width:1000px){
       .hero-work{grid-template-columns:repeat(3,minmax(0,1fr))}
       .hw.big{grid-column:auto}.hw.big .hw-pic{aspect-ratio:16/10}.hw.big b{font-size:1rem;padding-top:13px}
     }
-    :root[data-theme="dark"] .hero-me .me{filter:invert(1)}
-    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-me .me{filter:invert(1)}}
     /* The sketch draws itself once when the page opens: the bold lines one at a time, then the detail.
        Its lines then shift a hair, four frames a second, the way a hand-drawn loop does. */
     /* Dec 4: the whole drawing takes 1.5 seconds, not 4. It matches SKETCH_SECONDS in build.py. */
@@ -1724,15 +1719,6 @@
         }, 90);
       }, { passive: true });
       mark(0);
-    })();
-
-    // The self-portrait in About draws itself when it scrolls into view, not on load.
-    (function () {
-      var me = document.querySelector(".about-left .hero-me");
-      if (!me) return;
-      if (!("IntersectionObserver" in window)) { me.classList.add("go"); return; }
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { me.classList.add("go"); io.disconnect(); } }); }, { threshold: 0.3 });
-      io.observe(me);
     })();
 
     // The motif: layers of data with checks between them. Lime means "passed" or "the thing that matters".

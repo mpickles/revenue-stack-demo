@@ -687,17 +687,10 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f'id="{target}"', home, target)
         # One lap of the tour, then it stops: nothing on the site loops.
         self.assertIn("if (figure.tour[i] === null) lap.stop();", home)
-        self.assertNotIn('class="hero-me"', split, "the sketch is not on the first screen")
         self.assertNotIn('class="hw', split, "the work cards are under the first screen, not in it")
-        about = home[home.index('id="about"'):]
-        self.assertEqual(about.count('<figure class="hero-me"><svg class="me" viewBox="0 0 883 1000" role="img" aria-label="A sketch of Max, drawn by Max">'), 1)
-        self.assertTrue((build.PROOF / "img" / "self-portrait.webp").is_file())
-        self.assertLess((build.PROOF / "img" / "self-portrait.webp").stat().st_size, 200_000)
-        # Black lines on a clear background, so the drawing turns white on the dark theme.
-        self.assertIn(':root[data-theme="dark"] .hero-me .me{filter:invert(1)}', home)
-        self.assertEqual(home.count('<image href="img/self-portrait.webp"'), 1)
-        # It draws itself when it scrolls into view, not on load where nobody sees it.
-        self.assertIn(".about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}", home)
+        # Owner's call, Dec 5: the sketch of his face is gone from the site.
+        self.assertNotIn('class="hero-me"', home)
+        self.assertNotIn("self-portrait", home)
         # The tour only plays for someone who has not asked for less motion.
         self.assertIn("if (HL.reducedMotion() || !figure.tour || stage.hasAttribute(\"data-hl-still\") || !(\"IntersectionObserver\" in window)) return;", home)
 
@@ -717,25 +710,6 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("--a-l:#41690C;--a-d:#C6F24E;", home)
         self.assertIn('--sans:"Inter Tight"', home)
         self.assertIn('--mono:"JetBrains Mono"', home)
-
-    def test_the_sketch_draws_itself_bold_lines_first_then_the_detail(self):
-        # Owner's call, Nov 27: it is his drawing, shown through pen strokes that follow its lines.
-        home = self.pages["index.html"]
-        rows = [r.split(" ", 3) for r in (build.GENERATOR / "self-portrait-pen.txt").read_text().splitlines()]
-        self.assertGreater(len(rows), 100, "the structure is drawn one stroke at a time")
-        starts = [float(r[0]) for r in rows]
-        self.assertEqual(starts, sorted(starts), "strokes are listed in the order they are drawn")
-        widths = [int(r[2]) for r in rows]
-        self.assertGreater(sum(widths[:40]) / 40, sum(widths[-2:]) / 2, "bold strokes come before light ones")
-        self.assertLess(starts[-1] + float(rows[-1][1]), 8, "all of it within eight seconds")
-        self.assertEqual(home.count('<path class="pen" style="--t:'), len(rows))
-        self.assertEqual(home.count('<mask id="pen"'), 1)
-        self.assertEqual(home.count('mask="url(#pen)"'), 1)
-        self.assertEqual(home.count('class="pen-done"'), 1, "whatever the pen misses still shows at the end")
-        # Nothing moves for someone who asked for less motion: the drawing is simply there.
-        self.assertRegex(home, r"\.pen\{stroke-dasharray:1;stroke-dashoffset:0\}\s*@media \(prefers-reduced-motion:no-preference\)\{\s*\.pen\{animation:pen ")
-        self.assertEqual(home.count("animation:pen "), 1)
-        self.assertEqual(home.count("filter:url(#boil)"), 1)
 
     def test_the_resume_link_shows_only_when_the_file_is_there(self):
         # Owner's call, Nov 27: a download link on the first screen, and never a dead one.
