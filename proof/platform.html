@@ -1019,7 +1019,7 @@
     :root .dia-head{fill:var(--hairline-mid)}
     :root .dia-box,:root .scene .box{transition:stroke .3s var(--ease)}
     :root svg .lit.dia-line,:root svg .lit.wire{stroke:var(--accent);stroke-width:1.6}
-    :root svg rect.lit{stroke:var(--accent)}
+    :root svg rect.lit{stroke:var(--accent)!important;stroke-dasharray:none}
     :root .dia text,:root .scene text{transition:opacity .3s var(--ease)}
     :root .dia rect,:root .scene .box{rx:8px}
     :root .dia-text,:root .scene text{font-weight:400}
@@ -1035,13 +1035,33 @@
     :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
     :root .art .c-box,:root .art .c-node{stroke-width:1}
     .lean-dot{fill:var(--accent)}
+    /* Step by step under a diagram */
+    .dsteps{margin:18px auto 0;max-width:780px}
+    .dsteps-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .dsteps button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px 7px;font-size:.875rem;min-height:36px}
+    .dsteps button.d-play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .dsteps .d-n{margin-left:10px;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}
+    .dsteps .d-t{margin:12px 0 0;min-height:3em;font-size:1.0625rem;line-height:1.45;max-width:44rem}
+    :root svg.dia rect{cursor:pointer}
+    .amap-w + .dsteps{max-width:none}
+    :root .amap .lit rect,:root .amap .rg.lit .rg-b{stroke:var(--accent);stroke-dasharray:none}
+    :root .amap .pp.lit{stroke:var(--accent);stroke-width:1.6}
+    /* Rows of steps, one at a time */
+    .stepping > li{transition:opacity .45s var(--ease),border-color .45s var(--ease),transform .45s var(--ease);cursor:pointer}
+    .stepping > li.later{opacity:.45}
+    .stepping > li.now{transform:translateY(-3px)}
+    .wk.stepping > li.now{border-color:var(--accent)}
+    .flow.stepping > li.now b{color:var(--accent)}
+    @media (min-width:860px){.flow.stepping > li.done:not(:last-child)::after{border-top-style:solid;border-top-color:var(--accent)}}
+    .how-w .dsteps,.wk-loop + .dsteps,ol.wk + .dsteps{margin:16px 0 0}
     /* The draw-in: set by the script only, so with no script every diagram is just there. */
     .draw-wait .draw-in,.draw-wait .draw-line{opacity:0}
     svg.draw-wait > *{opacity:0}
-    .drawing .draw-in{animation:draw-in .5s var(--ease) both;animation-delay:var(--d,0ms)}
-    .drawing .draw-line{animation:draw-line .8s var(--ease) both;animation-delay:var(--d,0ms)}
+    .drawing .draw-in{animation:draw-in .7s var(--ease) both;animation-delay:var(--d,0ms)}
+    .drawing .draw-line{animation:draw-line 1.2s var(--ease) both;animation-delay:var(--d,0ms)}
     @keyframes draw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
     @keyframes draw-line{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
+    :root .scene [data-step].on .box{stroke:var(--accent);stroke-width:1.6}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1951,7 +1971,7 @@
       <figure class="hl-row"><ol class="hl-legend"><li data-k="data in">Getting the data in</li><li data-k="cleaning">Cleaning and testing</li><li data-k="web app">The web app</li><li data-k="reports">Reports and notes</li><li data-k="audit">Tracking audit</li><li data-k="budgets">Search terms and budgets</li></ol><div data-hl-stage="keys" tabindex="0"></div></figure>
       <div class="hub" id="hub">
         <p class="map-hint">Six parts. Each box is something I built. Click one to open it.</p>
-        <div class="amap-w"><svg class="amap" viewBox="0 0 1120 356" role="group" aria-label="Map of the platform"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M1 1L7 4L1 7"/></marker></defs><text class="cap" x="0" y="52">Sources</text><g class="nd src"><rect x="0" y="70" width="138" height="36" rx="7"/><text x="69.0" y="93" text-anchor="middle">Ad platforms</text></g><path class="pp" d="M138 88H160"/><g class="nd src"><rect x="0" y="118" width="138" height="36" rx="7"/><text x="69.0" y="141" text-anchor="middle">Tag manager</text></g><path class="pp" d="M138 136H160"/><g class="nd src"><rect x="0" y="166" width="138" height="36" rx="7"/><text x="69.0" y="189" text-anchor="middle">CRM</text></g><path class="pp" d="M138 184H160"/><g class="nd src"><rect x="0" y="214" width="138" height="36" rx="7"/><text x="69.0" y="237" text-anchor="middle">Task tool</text></g><path class="pp" d="M138 232H160"/><g class="nd src"><rect x="0" y="262" width="138" height="36" rx="7"/><text x="69.0" y="285" text-anchor="middle">Meeting recordings</text></g><path class="pp" d="M138 280H160"/><path class="pp" d="M160 88V280"/><path class="pp" d="M160 184H182" marker-end="url(#ah)"/><a class="rg" href="platform-data-in.html" aria-label="1. Getting the data in"><rect class="rg-b" x="186" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="200" y="108">1</text><text class="rg-n" x="216" y="109">Getting the data in</text><g class="nd "><rect x="200" y="130" width="168" height="36" rx="7"/><text x="284.0" y="153" text-anchor="middle">Scheduled loads</text></g><g class="nd "><rect x="200" y="182" width="168" height="36" rx="7"/><text x="284.0" y="205" text-anchor="middle">Scripts</text></g><g class="nd "><rect x="200" y="234" width="168" height="36" rx="7"/><text x="284.0" y="257" text-anchor="middle">Raw copies</text></g><path class="pp" d="M284.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M284.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="368" y="108" text-anchor="end">Open</text></a><path class="pp" d="M386 184H404" marker-end="url(#ah)"/><a class="rg" href="platform-clean.html" aria-label="2. Cleaning and testing it"><rect class="rg-b" x="408" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="422" y="108">2</text><text class="rg-n" x="438" y="109">Cleaning and testing it</text><g class="nd "><rect x="422" y="130" width="168" height="36" rx="7"/><text x="506.0" y="153" text-anchor="middle">Models</text></g><g class="nd "><rect x="422" y="182" width="168" height="36" rx="7"/><text x="506.0" y="205" text-anchor="middle">Tests</text></g><g class="nd "><rect x="422" y="234" width="168" height="36" rx="7"/><text x="506.0" y="257" text-anchor="middle">Tested tables</text></g><path class="pp" d="M506.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M506.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="590" y="108" text-anchor="end">Open</text></a><path class="pp" d="M608 184H626" marker-end="url(#ah)"/><a class="rg" href="platform-web-app.html" aria-label="3. The web app"><rect class="rg-b" x="630" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="644" y="108">3</text><text class="rg-n" x="660" y="109">The web app</text><g class="nd "><rect x="644" y="130" width="168" height="36" rx="7"/><text x="728.0" y="153" text-anchor="middle">Sign-in and roles</text></g><g class="nd "><rect x="644" y="182" width="168" height="36" rx="7"/><text x="728.0" y="205" text-anchor="middle">Saved copies</text></g><g class="nd "><rect x="644" y="234" width="168" height="36" rx="7"/><text x="728.0" y="257" text-anchor="middle">Rules and checks</text></g><path class="pp" d="M728.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M728.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="812" y="108" text-anchor="end">Open</text></a><path class="pp" d="M826 184H846"/><path class="pp" d="M846 72V296"/><path class="pp" d="M846 72H864" marker-end="url(#ah)"/><path class="pp" d="M846 184H864" marker-end="url(#ah)"/><path class="pp" d="M846 296H864" marker-end="url(#ah)"/><a class="rg" href="platform-reports.html" aria-label="4. Reports and notes"><rect class="rg-b" x="868" y="22" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="46">4</text><text class="rg-n" x="898" y="47">Reports and notes</text><g class="nd "><rect x="882" y="66" width="224" height="36" rx="7"/><text x="994.0" y="89" text-anchor="middle">Deck drafts and client notes</text></g><text class="rg-go" x="1106" y="46" text-anchor="end">Open</text></a><a class="rg" href="platform-audit.html" aria-label="5. Tracking audit"><rect class="rg-b" x="868" y="134" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="158">5</text><text class="rg-n" x="898" y="159">Tracking audit</text><g class="nd "><rect x="882" y="178" width="224" height="36" rx="7"/><text x="994.0" y="201" text-anchor="middle">An audit page per client</text></g><text class="rg-go" x="1106" y="158" text-anchor="end">Open</text></a><a class="rg" href="platform-spend.html" aria-label="6. Search terms and budgets"><rect class="rg-b" x="868" y="246" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="270">6</text><text class="rg-n" x="898" y="271">Search terms and budgets</text><g class="nd "><rect x="882" y="290" width="224" height="36" rx="7"/><text x="994.0" y="313" text-anchor="middle">A review doc and a pacing sheet</text></g><text class="rg-go" x="1106" y="270" text-anchor="end">Open</text></a></svg></div>
+        <div class="amap-w" data-steps="[[&quot;src&quot;, &quot;Five sources: the ad platforms, Tag Manager, the CRM, the task tool and the meeting recordings.&quot;], [&quot;1&quot;, &quot;Getting the data in: scheduled loads and scripts copy every source into the warehouse overnight, untouched.&quot;], [&quot;2&quot;, &quot;Cleaning and testing it: 215 models clean and join the raw copies. 808 tests stop a bad number before anyone reads it.&quot;], [&quot;3&quot;, &quot;The web app: one page per client with the whole account, behind sign-in and roles.&quot;], [&quot;4&quot;, &quot;Reports and notes: decks are drafted overnight from the tested tables, and client notes by the same rule. The account lead edits and approves.&quot;], [&quot;5&quot;, &quot;Tracking audit: every client&#x27;s tracking is checked every night, and the problems are waiting each morning.&quot;], [&quot;6&quot;, &quot;Search terms and budgets: a review suggests what to exclude and a pacing sheet recommends a daily budget. A person approves every change.&quot;]]"><svg class="amap" viewBox="0 0 1120 356" role="group" aria-label="Map of the platform"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M1 1L7 4L1 7"/></marker></defs><text class="cap" x="0" y="52">Sources</text><g class="nd src"><rect x="0" y="70" width="138" height="36" rx="7"/><text x="69.0" y="93" text-anchor="middle">Ad platforms</text></g><path class="pp" d="M138 88H160"/><g class="nd src"><rect x="0" y="118" width="138" height="36" rx="7"/><text x="69.0" y="141" text-anchor="middle">Tag manager</text></g><path class="pp" d="M138 136H160"/><g class="nd src"><rect x="0" y="166" width="138" height="36" rx="7"/><text x="69.0" y="189" text-anchor="middle">CRM</text></g><path class="pp" d="M138 184H160"/><g class="nd src"><rect x="0" y="214" width="138" height="36" rx="7"/><text x="69.0" y="237" text-anchor="middle">Task tool</text></g><path class="pp" d="M138 232H160"/><g class="nd src"><rect x="0" y="262" width="138" height="36" rx="7"/><text x="69.0" y="285" text-anchor="middle">Meeting recordings</text></g><path class="pp" d="M138 280H160"/><path class="pp" d="M160 88V280"/><path class="pp" d="M160 184H182" marker-end="url(#ah)"/><a class="rg" href="platform-data-in.html" aria-label="1. Getting the data in"><rect class="rg-b" x="186" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="200" y="108">1</text><text class="rg-n" x="216" y="109">Getting the data in</text><g class="nd "><rect x="200" y="130" width="168" height="36" rx="7"/><text x="284.0" y="153" text-anchor="middle">Scheduled loads</text></g><g class="nd "><rect x="200" y="182" width="168" height="36" rx="7"/><text x="284.0" y="205" text-anchor="middle">Scripts</text></g><g class="nd "><rect x="200" y="234" width="168" height="36" rx="7"/><text x="284.0" y="257" text-anchor="middle">Raw copies</text></g><path class="pp" d="M284.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M284.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="368" y="108" text-anchor="end">Open</text></a><path class="pp" d="M386 184H404" marker-end="url(#ah)"/><a class="rg" href="platform-clean.html" aria-label="2. Cleaning and testing it"><rect class="rg-b" x="408" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="422" y="108">2</text><text class="rg-n" x="438" y="109">Cleaning and testing it</text><g class="nd "><rect x="422" y="130" width="168" height="36" rx="7"/><text x="506.0" y="153" text-anchor="middle">Models</text></g><g class="nd "><rect x="422" y="182" width="168" height="36" rx="7"/><text x="506.0" y="205" text-anchor="middle">Tests</text></g><g class="nd "><rect x="422" y="234" width="168" height="36" rx="7"/><text x="506.0" y="257" text-anchor="middle">Tested tables</text></g><path class="pp" d="M506.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M506.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="590" y="108" text-anchor="end">Open</text></a><path class="pp" d="M608 184H626" marker-end="url(#ah)"/><a class="rg" href="platform-web-app.html" aria-label="3. The web app"><rect class="rg-b" x="630" y="84" width="196" height="204" rx="14"/><text class="rg-k" x="644" y="108">3</text><text class="rg-n" x="660" y="109">The web app</text><g class="nd "><rect x="644" y="130" width="168" height="36" rx="7"/><text x="728.0" y="153" text-anchor="middle">Sign-in and roles</text></g><g class="nd "><rect x="644" y="182" width="168" height="36" rx="7"/><text x="728.0" y="205" text-anchor="middle">Saved copies</text></g><g class="nd "><rect x="644" y="234" width="168" height="36" rx="7"/><text x="728.0" y="257" text-anchor="middle">Rules and checks</text></g><path class="pp" d="M728.0 166V179" marker-end="url(#ah)"/><path class="pp" d="M728.0 218V231" marker-end="url(#ah)"/><text class="rg-go" x="812" y="108" text-anchor="end">Open</text></a><path class="pp" d="M826 184H846"/><path class="pp" d="M846 72V296"/><path class="pp" d="M846 72H864" marker-end="url(#ah)"/><path class="pp" d="M846 184H864" marker-end="url(#ah)"/><path class="pp" d="M846 296H864" marker-end="url(#ah)"/><a class="rg" href="platform-reports.html" aria-label="4. Reports and notes"><rect class="rg-b" x="868" y="22" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="46">4</text><text class="rg-n" x="898" y="47">Reports and notes</text><g class="nd "><rect x="882" y="66" width="224" height="36" rx="7"/><text x="994.0" y="89" text-anchor="middle">Deck drafts and client notes</text></g><text class="rg-go" x="1106" y="46" text-anchor="end">Open</text></a><a class="rg" href="platform-audit.html" aria-label="5. Tracking audit"><rect class="rg-b" x="868" y="134" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="158">5</text><text class="rg-n" x="898" y="159">Tracking audit</text><g class="nd "><rect x="882" y="178" width="224" height="36" rx="7"/><text x="994.0" y="201" text-anchor="middle">An audit page per client</text></g><text class="rg-go" x="1106" y="158" text-anchor="end">Open</text></a><a class="rg" href="platform-spend.html" aria-label="6. Search terms and budgets"><rect class="rg-b" x="868" y="246" width="252" height="100" rx="14"/><text class="rg-k" x="882" y="270">6</text><text class="rg-n" x="898" y="271">Search terms and budgets</text><g class="nd "><rect x="882" y="290" width="224" height="36" rx="7"/><text x="994.0" y="313" text-anchor="middle">A review doc and a pacing sheet</text></g><text class="rg-go" x="1106" y="270" text-anchor="end">Open</text></a></svg></div>
         <p class="archnote"><span>Nothing goes out without a person's yes.</span><span><b>Nothing writes to an ad account.</b></span></p>
         <div class="covers ptiles" data-stagger>
           <a class="wf-card cover-card" href="platform-data-in.html"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg><span class="body"><b><i>1</i>Getting the data in</b><span class="line">Every client&#x27;s data in one place, every morning</span><span class="meta"><span class="status is-live">Live</span><span>BigQuery</span></span></span></a>
@@ -3256,7 +3276,21 @@
         step.addEventListener("focus", function () { pick(i); });
         step.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(i); } });
       });
-      if (steps.length) pick(0);
+      // Back, Play and Next walk the same boxes; Play goes through once and stops.
+      var ctl = document.querySelector(".scene-ctl"), playing = false, timer = null;
+      function plan() {
+        clearTimeout(timer);
+        if (playing && shown < steps.length - 1) timer = setTimeout(function () { step(shown + 1); }, 3800); else playing = false;
+        if (ctl) { var pb = ctl.querySelector(".d-play"); pb.textContent = playing ? "Pause" : "Play"; pb.setAttribute("aria-pressed", String(playing)); }
+      }
+      function step(i) { pick(Math.max(0, Math.min(steps.length - 1, i))); if (ctl) ctl.querySelector(".d-n").textContent = "Step " + (shown + 1) + " of " + steps.length; plan(); }
+      if (ctl && steps.length) {
+        ctl.querySelector(".d-prev").addEventListener("click", function () { playing = false; step(shown - 1); });
+        ctl.querySelector(".d-next").addEventListener("click", function () { playing = false; step(shown + 1); });
+        ctl.querySelector(".d-play").addEventListener("click", function () { playing = !playing; if (playing && shown === steps.length - 1) shown = -1; if (playing) step(shown + 1); else plan(); });
+        steps.forEach(function (st, i) { st.addEventListener("click", function () { playing = false; step(i); }); });
+      }
+      if (steps.length) { pick(0); if (ctl) ctl.querySelector(".d-n").textContent = "Step 1 of " + steps.length; }
 
       // A screenshot opens large over the page on a click. A click anywhere, or Escape, closes it.
       $$(".frame a, .shots a").forEach(function (link) {
@@ -3880,11 +3914,109 @@
     // every connecting line draws in behind them, so the eye follows the path the data takes. Then a lime dot runs the lime
     // lines once. Nothing loops, and with "reduce motion" the diagram is simply there.
     (function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-      var NS = "http://www.w3.org/2000/svg";
+      if (!("IntersectionObserver" in window)) return;
+      var NS = "http://www.w3.org/2000/svg", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Step by step. One set of controls (Back, Play, Next, "Step 2 of 6") under anything that is a sequence: a diagram, the
+      // platform map, a row of steps. render(i) lights step i. Play goes through once and stops; it starts by itself the first
+      // time the thing is in view, unless the reader asked for less motion.
+      function stepper(after, n, render, say) {
+        var ui = document.createElement("div"), cur = 0, playing = false, timer = null;
+        ui.className = "dsteps";
+        ui.innerHTML = '<div class="dsteps-ctl"><button type="button" class="d-prev" aria-label="Previous step">Back</button><button type="button" class="d-play" aria-pressed="false">Play</button><button type="button" class="d-next" aria-label="Next step">Next</button><span class="d-n"></span></div>' + (say ? '<p class="d-t" aria-live="polite"></p>' : "");
+        after.parentNode.insertBefore(ui, after.nextSibling);
+        function plan() {
+          clearTimeout(timer);
+          if (playing && cur < n - 1) timer = setTimeout(function () { go(cur + 1); }, say ? 4200 : 2600); else playing = false;
+          var pb = ui.querySelector(".d-play"); pb.textContent = playing ? "Pause" : "Play"; pb.setAttribute("aria-pressed", String(playing));
+        }
+        function go(i) {
+          cur = Math.max(0, Math.min(n - 1, i));
+          ui.querySelector(".d-n").textContent = "Step " + (cur + 1) + " of " + n;
+          if (say) ui.querySelector(".d-t").textContent = say(cur);
+          render(cur); plan();
+        }
+        ui.querySelector(".d-prev").addEventListener("click", function () { playing = false; go(cur - 1); });
+        ui.querySelector(".d-next").addEventListener("click", function () { playing = false; go(cur + 1); });
+        ui.querySelector(".d-play").addEventListener("click", function () { playing = !playing; if (playing && cur === n - 1) cur = -1; if (playing) go(cur + 1); else plan(); });
+        ui.querySelector(".d-n").textContent = "Step 1 of " + n;
+        if (say) ui.querySelector(".d-t").textContent = say(0);
+        return { go: function (i) { playing = false; go(i); }, start: function () { playing = !still; go(0); }, now: function () { return cur; } };
+      }
+      function race(svg, lines) {
+        if (still) return;
+        lines.forEach(function (l) {
+          var dot = document.createElementNS(NS, "circle"), t0 = null, L = l.getTotalLength();
+          dot.setAttribute("r", 4.5); dot.setAttribute("class", "lean-dot"); svg.appendChild(dot);
+          (function frame(now) {
+            if (t0 === null) t0 = now;
+            var f = Math.min(1, (now - t0) / 1100), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, pt = l.getPointAtLength(L * e);
+            dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+            if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { dot.remove(); }, 300);
+          })(performance.now());
+        });
+      }
+      var nearBox = function (pt, b, pad) { return pt.x >= b.x - pad && pt.x <= b.x + b.width + pad && pt.y >= b.y - pad && pt.y <= b.y + b.height + pad; };
+      function endOf(p) { return p.getPointAtLength(p.getTotalLength()); }
+
+      // The build diagrams: each step lights its box and the line into it, and a dot runs that line.
+      Array.prototype.forEach.call(document.querySelectorAll(".figure[data-steps]"), function (fig) {
+        var svg = fig.querySelector("svg.dia"), steps = JSON.parse(fig.getAttribute("data-steps"));
+        if (!svg) return;
+        var texts = Array.prototype.slice.call(svg.querySelectorAll("text")), allRects = Array.prototype.slice.call(svg.querySelectorAll("rect")).filter(function (r) { return !r.closest("defs"); });
+        function boxFor(key) {
+          var t = texts.filter(function (x) { return x.textContent.trim().indexOf(key) === 0; })[0]; if (!t) return null;
+          var tb = t.getBBox(), c = { x: tb.x + tb.width / 2, y: tb.y + tb.height / 2 };
+          return allRects.filter(function (r) { return nearBox(c, r.getBBox(), 0); })[0] || null;
+        }
+        var rects = steps.map(function (s) { return boxFor(s[0]); }), lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line"));
+        function paint(i) {
+          var r = rects[i], b = r && r.getBBox(), into = [];
+          allRects.forEach(function (x) { x.classList.toggle("lit", x === r); });
+          lines.forEach(function (l) { var on = !!b && nearBox(endOf(l), b, 8); l.classList.toggle("lit", on); if (on) into.push(l); });
+          return into;
+        }
+        var st = stepper(fig.lastElementChild, steps.length, function (i) { race(svg, paint(i)); }, function (i) { return steps[i][1]; });
+        svg.addEventListener("click", function (e) { var k = rects.indexOf(e.target.closest("rect")); if (k >= 0) st.go(k); });
+        svg._steps = { start: st.start, paint: function () { paint(st.now()); } };
+      });
+
+      // The platform map: the sources, then the six parts in order. Each step lights its boxes and the lines into them.
+      Array.prototype.forEach.call(document.querySelectorAll(".amap-w[data-steps]"), function (wrap) {
+        var svg = wrap.querySelector("svg.amap"), steps = JSON.parse(wrap.getAttribute("data-steps"));
+        if (!svg) return;
+        var srcs = Array.prototype.slice.call(svg.querySelectorAll(".nd.src")), parts = Array.prototype.slice.call(svg.querySelectorAll(".rg")), lines = Array.prototype.slice.call(svg.querySelectorAll(".pp"));
+        function groupsFor(k) { return k === "src" ? srcs : parts.filter(function (g) { return (g.getAttribute("aria-label") || "").indexOf(k + ".") === 0; }); }
+        function paint(i) {
+          var on = groupsFor(steps[i][0]), boxes = on.map(function (g) { return g.getBBox(); }), into = [];
+          srcs.concat(parts).forEach(function (g) { g.classList.toggle("lit", on.indexOf(g) >= 0); });
+          lines.forEach(function (l) {
+            var e = endOf(l), a = l.getPointAtLength(0);
+            var hit = boxes.some(function (b) { return steps[i][0] === "src" ? nearBox(a, b, 10) : nearBox(e, b, 12); });
+            l.classList.toggle("lit", hit); if (hit) into.push(l);
+          });
+          return into;
+        }
+        var st = stepper(wrap, steps.length, function (i) { race(svg, paint(i)); }, function (i) { return steps[i][1]; });
+        svg._steps = { start: st.start, paint: function () { paint(st.now()); } };
+      });
+
+      // Rows of steps (how a sweep runs, how my week ran, and the like): one step at a time comes forward, the ones done
+      // keep a lime link to the next, the ones to come wait a shade lighter.
+      Array.prototype.forEach.call(document.querySelectorAll("ol.flow:not(.par), ol.wk"), function (ol) {
+        var items = Array.prototype.slice.call(ol.children);
+        if (items.length < 3) return;
+        function paint(i) { items.forEach(function (li, n) { li.classList.toggle("now", n === i); li.classList.toggle("done", n < i); li.classList.toggle("later", n > i); }); ol.classList.add("stepping"); }
+        var next = ol.nextElementSibling, after = next && next.classList.contains("wk-loop") ? next : ol;
+        var st = stepper(after, items.length, paint, null);
+        items.forEach(function (li, n) { li.addEventListener("click", function () { st.go(n); }); });
+        var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(st.start, 400); }, { threshold: 0.5 });
+        io.observe(ol);
+      });
+
       Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap, .chart svg"), function (svg) {
         var parts = Array.prototype.slice.call(svg.querySelectorAll("rect, path, text, line, circle, polyline")).filter(function (el) { return !el.closest("defs, marker"); });
         if (!parts.length) return;
+        if (still) { run(svg); return; }  // nothing moves: the diagram is simply there, and still answers the pointer
         // Reading order: top to bottom, then left to right, by where each piece starts.
         var at = parts.map(function (el, i) { var b; try { b = el.getBBox(); } catch (e) { b = { x: 0, y: 0 }; } return { el: el, x: b.x, y: b.y, i: i }; });
         at.sort(function (a, b) { return Math.round(a.y / 24) - Math.round(b.y / 24) || a.x - b.x || a.i - b.i; });
@@ -3892,16 +4024,16 @@
         var io = new IntersectionObserver(function (es) {
           if (!es[0].isIntersecting) return;
           io.disconnect();
-          var step = Math.min(70, 1400 / at.length);
+          var step = Math.min(120, 2600 / at.length);
           at.forEach(function (o, n) {
             var el = o.el, isLine = /^(path|line|polyline)$/.test(el.tagName) && !el.closest(".nd, .rg") && (el.getAttribute("fill") === "none" || /line|wire|pp|ln|lane|ah|dia-line/.test(el.getAttribute("class") || ""));
             el.style.setProperty("--d", (n * step) + "ms");
             if (isLine && el.getTotalLength) { var L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.setProperty("--len", L); el.classList.add("draw-line");
-              if (el.getAttribute("marker-end")) { el.style.markerEnd = "none"; setTimeout(function () { el.style.markerEnd = ""; }, n * step + 760); } }
+              if (el.getAttribute("marker-end")) { el.style.markerEnd = "none"; setTimeout(function () { el.style.markerEnd = ""; }, n * step + 1150); } }
             else el.classList.add("draw-in");
           });
           requestAnimationFrame(function () { svg.classList.remove("draw-wait"); svg.classList.add("drawing"); });
-          var total = at.length * step + 700;
+          var total = at.length * step + 1100;
           setTimeout(function () {
             at.forEach(function (o) { if (o.el.classList.contains("draw-line")) { o.el.style.strokeDasharray = ""; o.el.classList.remove("draw-line"); } });
             run(svg);
@@ -3928,13 +4060,16 @@
           var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
           light(boxes.filter(function (o) { return near(pt, { x: o.b.x + 8, y: o.b.y + 8, width: o.b.width - 16, height: o.b.height - 16 }); })[0] || null);
         });
-        svg.addEventListener("pointerleave", function () { light(null); });
+        svg.addEventListener("pointerleave", function () { light(null); if (svg._steps) svg._steps.paint(); });
+        svg._boxes = boxes; svg._lines = lines; svg._near = near;
       }
       function run(svg) {
         lightable(svg);
+        if (svg._steps) { svg._steps.start(); return; }
+        if (still) return;
         var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
         if (!lines.length) return;
-        var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+        var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 850;
         dot.setAttribute("r", 4.5); dot.setAttribute("class", "lean-dot");
         svg.appendChild(dot);
         function frame(now) {

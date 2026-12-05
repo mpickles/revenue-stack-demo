@@ -1,7 +1,7 @@
 <section class="scene" aria-label="How the routing build works">
   <div class="pin">
     <h2>How it works</h2>
-    <p class="sub">One lead, from the form to the deal. Click a box to see what happens there.</p>
+    <p class="sub">One lead, from the form to the deal. Click a box, or step through it.</p>
     <svg viewBox="0 0 1200 330" role="img" aria-label="A form submit is always saved as a Salesforce lead, is judged on fleet size and routed by two Flows, converts with its click ID kept, and is checked in five reports against the raw data. Google's Salesforce connector reads the deal.">
       <g data-step="A visitor submits the form, with a click ID from the ad."><rect class="box" x="20" y="30" width="230" height="78" rx="4"/><text x="135" y="64">Form submit</text><text class="s" x="135" y="88">click ID, UTMs, consent</text></g>
       <g data-step="Nothing is blocked. Every lead is saved, even one that does not fit."><path class="wire" d="M250 69 H320"/><rect class="box" x="320" y="30" width="230" height="78" rx="4"/><text x="435" y="64">Nothing is blocked</text><text class="s" x="435" y="88">every lead is saved</text></g>
@@ -11,6 +11,7 @@
       <g data-step="Five reports and a dashboard show the funnel, each one checked against the raw data."><path class="wire" d="M920 261 H850"/><rect class="box" x="620" y="222" width="230" height="78" rx="4"/><text x="735" y="256">Reports, checked</text><text class="s" x="735" y="280">matched to the raw data</text></g>
       <g data-step="Google's Salesforce connector can read the deal and its click ID. No ad account is connected in this demo."><path class="wire" d="M620 261 H550"/><rect class="box end" x="320" y="222" width="230" height="78" rx="4"/><text x="435" y="256">Google Ads</text><text class="s" x="435" y="280">can read the deal</text></g>
     </svg>
+    <div class="dsteps-ctl scene-ctl"><button type="button" class="d-prev">Back</button><button type="button" class="d-play" aria-pressed="false">Play</button><button type="button" class="d-next">Next</button><span class="d-n"></span></div>
     <p class="says" aria-hidden="true"></p>
   </div>
 </section>

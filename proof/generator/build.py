@@ -124,6 +124,31 @@ def template(name):
     return Template((GENERATOR / "templates" / name).read_text(encoding="utf-8"))
 
 
+# Each build diagram can be walked step by step: the box a step is about (the start of its title), and what happens there.
+DIAGRAM_STEPS = {
+    "tracked-site": [
+        ("Landing with", "A visitor lands from an ad. The click ID and the UTM values arrive in the address."),
+        ("Consent banner", "Every consent signal starts as denied, before any tag loads. The click ID waits in memory."),
+        ("Nothing stored", "On Reject nothing is stored, and requests to Google are marked denied."),
+        ("Click ID stored", "On Accept the click ID is written to a first-party cookie."),
+        ("Form submit", "On submit the hidden fields are filled. The click ID goes with the form only if the visitor agreed."),
+        ("One generate_lead", "One generate_lead event goes to GA4, counted once per form fill."),
+        ("Lead API", "The lead API writes the contact to HubSpot, with the click ID on it.")],
+    "nurture-sync": [
+        ("Form fill", "The form writes a lead to Salesforce and a contact to HubSpot."),
+        ("Salesforce sets", "Salesforce Flows set the stage from the fleet size."),
+        ("Nurture, for", "A lead in Nurture, a fleet under 20, is the one the emails are for."),
+        ("Sync to HubSpot", "The sync carries the stage to HubSpot within minutes. Salesforce wins on every field."),
+        ("Email 1", "Five emails go out over 90 days."),
+        ("Still in Nurture", "Before every email after the first, the stage is checked again. If the fleet grew, the stage changed or they unsubscribed, the contact leaves and the reason is recorded.")],
+    "monitoring": [
+        ("Hourly browser", "Every hour a browser fills in the real demo form with a test lead, the way a visitor would."),
+        ("Lead read", "A second check reads that lead in Salesforce. If it is missing or stale, that is an alert."),
+        ("Daily tracking", "Once a day a watchdog reads the new form leads and flags any that lost a click ID or a consent time."),
+        ("Alert in Slack", "Either check posts to Slack, and only when something is wrong. A clean run stays silent.")],
+}
+
+
 def diagram(name):
     return (GENERATOR / "diagrams" / f"{name}.svg").read_text(encoding="utf-8").strip()
 
@@ -507,7 +532,7 @@ def build_pages():
         if build.get("scene"):
             figure = indent((GENERATOR / "templates" / build["scene"]).read_text(encoding="utf-8").strip(), 4)
         else:
-            figure = ("    " + flow_html(BUILD_FLOWS[build["slug"]])) if build["slug"] in BUILD_FLOWS else '    <div class="figure">\n' + indent(diagram(build["slug"]), 6) + "\n    </div>"
+            figure = ("    " + flow_html(BUILD_FLOWS[build["slug"]])) if build["slug"] in BUILD_FLOWS else '    <div class="figure"' + (f' data-steps="{html.escape(json.dumps(DIAGRAM_STEPS[build["slug"]]))}"' if build["slug"] in DIAGRAM_STEPS else "") + '>\n' + indent(diagram(build["slug"]), 6) + "\n    </div>"
 
         image = ""
         if build.get("image"):
