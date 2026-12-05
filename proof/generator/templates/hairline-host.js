@@ -13,7 +13,7 @@
     if (!stages.length) return;
     HL.inject(document);
     stages.forEach(function (stage) {
-      var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
+      var box = stage.closest("figure") || stage.parentElement, out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
       var items = box ? Array.prototype.slice.call(box.querySelectorAll(".hl-legend li")) : [];
       stage.setAttribute("data-hairline", figure.name);
       stage.setAttribute("role", "img");
@@ -89,6 +89,17 @@
     return box(x0, y - (t || 1.6), x1, y, z0, z1, 1.6, 0.6);
   }
 
+  /** The point a fraction f of the way along a screen polyline of length L. */
+  function along(pts, L, f) {
+    var want = L * f;
+    for (var i = 1; i < pts.length; i++) {
+      var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+      want -= s;
+    }
+    return pts[pts.length - 1];
+  }
+
   function scene(cfg) {
     var az = cfg.az == null ? 45 : cfg.az, k = cfg.k || 0.5, LIFT = cfg.lift || 10, Kd = depthOf(az);
     return function mount(ctx, value) {
@@ -102,7 +113,7 @@
         var el = H.mk("path", { class: "nf lo" + (w.dash ? " dash" : "") }, wiresG);
         var pts = w.pts.map(function (p) { return P(p[0], p[1], p[2] || 0.4); });
         el.setAttribute("d", H.open(pts));
-        return { el: el, on: w.on || [], pts: pts };
+        return { el: el, on: w.on || [], tag: w.tag, pts: pts };
       });
       var objs = cfg.objects.map(function (o) {
         var p0 = o.parts[0];
@@ -128,20 +139,22 @@
       }
       var B = H.register(stage, function (dt) { var m = false; objs.forEach(function (o) { if (H.stepS(o.sp, dt)) m = true; draw(o); }); return m; });
       bag.add(B.unregister);
-      var act = "";
-      function choose(name) {
-        if (name === act) return;
+      var act = "", setOn = null, setFlow = null;
+      function choose(name, force) {
+        if (name === act && !force) return;
         act = name;
-        var lit = name || cfg.rest;
+        var lit = name ? [name] : setOn || [cfg.rest];
         objs.forEach(function (o) {
           o.sp.t = o.name === name ? lift : 0;
-          o.els.forEach(function (e) { e.sil.classList.toggle("hi", o.name === lit); });
+          o.els.forEach(function (e) { e.sil.classList.toggle("hi", lit.indexOf(o.name) >= 0); });
         });
-        wires.forEach(function (w) { var on = lit === cfg.hub || w.on.indexOf(lit) >= 0; w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on); });
+        wires.forEach(function (w) {
+          var on = name ? name === cfg.hub || w.on.indexOf(name) >= 0 : setFlow ? setFlow.indexOf(w.tag) >= 0 : cfg.rest === cfg.hub || w.on.indexOf(cfg.rest) >= 0;
+          w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on);
+        });
         read.textContent = name || "rest";
         B.wake();
       }
-      choose(null);
       function hit(p) {
         var best = null, d0 = cfg.reach || 34;
         objs.forEach(function (o) { var d = Math.hypot(p[0] - o.rest[0], p[1] - o.rest[1]); if (d < d0) { d0 = d; best = o.name; } });
@@ -151,6 +164,25 @@
       var pick = function (e) { choose(e.detail); };
       stage.addEventListener("hl-pick", pick);
       bag.add(function () { stage.removeEventListener("hl-pick", pick); });
+      // A stepper outside the drawing can light a set of parts and wires (hl-set). Dots then run the lit wires once.
+      var dots = [];
+      function race(ws) {
+        dots.forEach(function (d) { d.remove(); }); dots = [];
+        if (H.reducedMotion() || !ws.length) return;
+        var t0 = null, per = cfg.legMs || 900;
+        var legs = ws.map(function (w) { var L = 0; for (var i = 1; i < w.pts.length; i++) L += Math.hypot(w.pts[i][0] - w.pts[i - 1][0], w.pts[i][1] - w.pts[i - 1][1]); return { pts: w.pts, L: L, dot: H.mk("circle", { class: "dot", r: 3, cx: -20, cy: -20 }, top) }; });
+        dots = legs.map(function (l) { return l.dot; });
+        function frame(now) {
+          if (t0 === null) t0 = now;
+          var f = Math.min(1, (now - t0) / per), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+          legs.forEach(function (l) { var q = along(l.pts, l.L, e); l.dot.setAttribute("cx", q[0]); l.dot.setAttribute("cy", q[1]); });
+          if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { dots.forEach(function (d) { d.remove(); }); }, 250);
+        }
+        requestAnimationFrame(frame);
+      }
+      var setter = function (e) { setOn = e.detail.on; setFlow = e.detail.flow; choose(null, true); race(wires.filter(function (w) { return setFlow.indexOf(w.tag) >= 0; })); };
+      stage.addEventListener("hl-set", setter);
+      bag.add(function () { stage.removeEventListener("hl-set", setter); });
       // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
       if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
         var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
