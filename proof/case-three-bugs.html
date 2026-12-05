@@ -462,7 +462,7 @@
     .stats dd{margin:0;font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
     .stats dt{margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:17rem}
     .hero.v2 .spec{margin-top:clamp(36px,5vw,56px)}
-    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
+    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
     .proj-cover.shot{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift)}
     .proj-cover.shot img{display:block;width:100%;height:auto}.proj-cover.shot .d{display:none}
     :root[data-theme="dark"] .proj-cover.shot .l{display:none}:root[data-theme="dark"] .proj-cover.shot .d{display:block}
@@ -894,6 +894,26 @@
     @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
     .flow .pts{max-width:17rem}
     @media (max-width:859px){.flow .pts{max-width:none}}
+    /* Four parts sit four across on a wide screen, and two by two below that. Never three and one. */
+    @media (min-width:1080px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+    @media (min-width:700px) and (max-width:1079px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* Roadwren part pages, Dec 4: an icon on each result tile, and on wide screens the section
+       heading sits to the left of its text so the page uses its full width. */
+    .tiles dd[data-ic]{gap:10px}
+    .tiles dd[data-ic]::before{width:18px;height:18px;margin-top:.15em}
+    .writeup .lede + .tldr{margin-top:28px}
+    .writeup .wrap > .prose h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.125rem);letter-spacing:-.03em;line-height:1.12}
+    @media (min-width:1100px){
+      .writeup .wrap > .prose{max-width:none;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,46rem);column-gap:56px;justify-content:space-between}
+      .writeup .wrap > .prose > h2{grid-column:1;margin-top:64px;padding-top:14px;border-top:2px solid var(--accent)}
+      .writeup .wrap > .prose > :not(h2){grid-column:2}
+      .writeup .wrap > .prose > h2 + *{margin-top:64px;padding-top:14px;border-top:1px solid var(--line)}
+      .writeup .wrap > .prose > h2 + .tw{margin-top:64px}
+      /* A heading that is followed by a picture, not text, runs the full width above the picture. */
+      .writeup .wrap > .prose > h2:last-child{grid-column:1/-1;margin-bottom:0}
+      .writeup .wrap > .frame,.writeup .wrap > .shots{margin-left:auto;margin-right:auto}
+    }
+    @media (max-width:859px){.tiles:has(>div:nth-child(3):last-child)>div:last-child{grid-column:1/-1}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1223,6 +1243,8 @@
     .verdict{margin:16px 0 0;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.4}
     .more{display:grid;gap:16px;margin:40px 0 0}
     @media (min-width:860px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* A card on its own takes the whole row, so half the row is not left empty. */
+    @media (min-width:860px){.more:has(>article:only-child){grid-template-columns:1fr}.more:has(>article:only-child) article{grid-template-columns:24% 1fr}.more:has(>article:only-child) p{max-width:46rem}}
     .more article{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;display:grid;grid-template-columns:38% 1fr;scroll-margin-top:110px}
     .more .art{height:100%;aspect-ratio:auto;border-right:1px solid var(--line)}
     .more div{padding:20px 22px 22px}
@@ -1736,7 +1758,8 @@
     @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
 
     /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
-    @media (max-width:700px){.amap-w,.map-hint{display:none}}
+    /* The map needs 900px to be readable. Below that the six tiles under it say the same thing, so it is hidden, not scrolled sideways. */
+    @media (max-width:1019px){.amap-w,.map-hint{display:none}}
     /* The ownership statement and the three facts sit side by side on a wide screen, so the right half is not empty. */
     .own-row{display:grid;gap:0 64px;align-items:start;margin-top:36px}
     .own-row .own{margin-top:0}
@@ -1756,7 +1779,7 @@
     <figure class="cs-hero" data-reveal><svg viewBox="0 0 720 250" role="img" aria-label="Version B of a landing page with three broken spots circled: the phone number at the top, the form, and the consent banner at the bottom, each labelled with what was wrong."><rect class="h-b" x="30.0" y="18.0" width="420.0" height="214.0" rx="12"/><rect class="h-s2" x="30.0" y="18.0" width="420.0" height="26.0" rx="12"/><circle class="h-s" cx="46" cy="31" r="4"/><circle class="h-s" cx="60" cy="31" r="4"/><circle class="h-s" cx="74" cy="31" r="4"/><rect class="h-s" x="370.0" y="26.0" width="40.0" height="10.0" rx="5"/><text class="h-tag2" x="392.0" y="35.0" text-anchor="middle">B</text><rect class="h-s" x="48.0" y="58.0" width="70.0" height="8.0" rx="4"/><rect class="h-k" x="300.0" y="56.0" width="120.0" height="14.0" rx="7"/><rect class="h-k" x="48.0" y="90.0" width="190.0" height="14.0" rx="7"/><rect class="h-k" x="48.0" y="112.0" width="150.0" height="14.0" rx="7"/><rect class="h-s2" x="48.0" y="140.0" width="180.0" height="6.0" rx="3"/><rect class="h-s2" x="48.0" y="152.0" width="160.0" height="6.0" rx="3"/><rect class="h-hot" x="262.0" y="90.0" width="170.0" height="104.0" rx="8"/><rect class="h-f" x="274.0" y="102.0" width="146.0" height="18.0" rx="5"/><rect class="h-f" x="274.0" y="126.0" width="146.0" height="18.0" rx="5"/><rect class="h-on" x="274.0" y="156.0" width="146.0" height="26.0" rx="6"/><rect class="h-s2" x="30.0" y="200.0" width="420.0" height="32.0" rx="0"/><rect class="h-s" x="48.0" y="212.0" width="170.0" height="8.0" rx="4"/><rect class="h-ghost" x="352.0" y="208.0" width="80.0" height="16.0" rx="8"/><circle class="h-ring" cx="360" cy="63" r="17"/><circle class="h-ring" cx="347" cy="142" r="17"/><circle class="h-ring" cx="240" cy="216" r="17"/><path class="h-lead" d="M377 63H486"/><circle class="h-dot" cx="500" cy="63" r="11"/><text class="h-tag" x="500.0" y="67.0" text-anchor="middle">1</text><text class="h-t ink" x="518.0" y="68.0" text-anchor="start">Phone number not swapped</text><path class="h-lead" d="M364 142H486"/><circle class="h-dot" cx="500" cy="142" r="11"/><text class="h-tag" x="500.0" y="146.0" text-anchor="middle">2</text><text class="h-t ink" x="518.0" y="147.0" text-anchor="start">Form sent to the wrong page ID</text><path class="h-lead" d="M257 216H486"/><circle class="h-dot" cx="500" cy="216" r="11"/><text class="h-tag" x="500.0" y="220.0" text-anchor="middle">3</text><text class="h-t ink" x="518.0" y="221.0" text-anchor="start">Consent stuck on denied</text></svg></figure>
     <p class="cs-key">1. Phone number not swapped. 2. Form sent to the wrong page ID. 3. Consent stuck on denied.</p>
     <dl class="tldr"><div><dt>Problem</dt><dd>A landing page test had two versions. On version B the form, the tracked phone number and call tracking were all broken.</dd></div><div><dt>What I did</dt><dd>I found three separate causes and fixed the two that were ours to fix. The third is a privacy decision, so I put it to the client with a setup ready to switch on.</dd></div><div><dt>Result</dt><dd>The form bug would have rejected every submission. It was fixed before version B received a single visitor. Version B has since become the only version running.</dd></div></dl>
-    <p class="own">I found all three causes and made the fixes. The privacy decision is the client’s.</p>
+    <p class="own">I found all three causes and made the fixes.</p>
     <div class="nums"><div><b>3</b><span data-ic="warn">separate causes on one page</span></div><div><b>0</b><span data-ic="people">visitors to version B before the fix</span></div><div><b>1</b><span data-ic="shield">live test lead to confirm the form</span></div></div>
 
     <div class="cs-block"><h2 class="cs-h">The three causes</h2><div class="how-w"><p class="how-l">One page, three problems</p><ol class="flow n3"><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="21" cy="21" r="10"/><path class="i-k" d="M29 29l8 8"/><path class="i-l" d="M16 21h10"/></svg><b>The phone number</b><p>The phone swap only recognised standard phone links, and version B used another format, so the tracked number never appeared. Fixed and published.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><b>The form</b><p>Version B’s form pointed at the wrong page ID, so every submission would have been rejected. Corrected and confirmed with a live test lead.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-on" cx="24" cy="17" r="6"/><path class="i-l" d="M12 38c0-7 5-11 12-11s12 4 12 11"/></svg><b>Consent</b><p>Consent defaulted to denied, with no way to grant it on the landing pages, so call tracking could not run. A US consent setup is built and tested, and the decision is with the client.</p></li></ol></div></div>

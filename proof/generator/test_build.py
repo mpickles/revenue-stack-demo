@@ -469,7 +469,8 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
         self.assertLess(hero.index("</h1>"), hero.index('<p class="role-line">'))
-        self.assertIn("<dt>Learning now</dt>", hero)
+        # Owner's call, Dec 4: the page says what I can do. The "Learning now" item is removed.
+        self.assertNotIn("Learning now", home)
         self.assertNotIn('class="stats"', hero)
         for number in ("15 clients", "several clients in a day"):
             self.assertNotIn(number, hero, number)
@@ -758,7 +759,8 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(skills.count("<dt>"), 6)
         self.assertEqual(skills.count('<dt><svg viewBox="0 0 24 24" aria-hidden="true">'), 6, "an icon on each")
         self.assertEqual(skills.count('<ul class="tags">'), 6)
-        self.assertEqual(skills.count("Learning: "), 3, "what I am still learning is said, not hidden")
+        # Owner's call, Dec 4: the "Learning:" lines under the skills are removed.
+        self.assertNotIn("Learning: ", skills)
         about = home[home.index('id="about"'):]
         about = about[: about.index("</section>")]
         self.assertIn('<p class="big">Before any of this I worked on an alpaca ranch and cooked for a sorority house.</p>', about)

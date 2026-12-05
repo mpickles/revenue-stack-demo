@@ -462,7 +462,7 @@
     .stats dd{margin:0;font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
     .stats dt{margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:17rem}
     .hero.v2 .spec{margin-top:clamp(36px,5vw,56px)}
-    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
+    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
     .proj-cover.shot{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift)}
     .proj-cover.shot img{display:block;width:100%;height:auto}.proj-cover.shot .d{display:none}
     :root[data-theme="dark"] .proj-cover.shot .l{display:none}:root[data-theme="dark"] .proj-cover.shot .d{display:block}
@@ -894,6 +894,26 @@
     @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
     .flow .pts{max-width:17rem}
     @media (max-width:859px){.flow .pts{max-width:none}}
+    /* Four parts sit four across on a wide screen, and two by two below that. Never three and one. */
+    @media (min-width:1080px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+    @media (min-width:700px) and (max-width:1079px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* Roadwren part pages, Dec 4: an icon on each result tile, and on wide screens the section
+       heading sits to the left of its text so the page uses its full width. */
+    .tiles dd[data-ic]{gap:10px}
+    .tiles dd[data-ic]::before{width:18px;height:18px;margin-top:.15em}
+    .writeup .lede + .tldr{margin-top:28px}
+    .writeup .wrap > .prose h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.125rem);letter-spacing:-.03em;line-height:1.12}
+    @media (min-width:1100px){
+      .writeup .wrap > .prose{max-width:none;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,46rem);column-gap:56px;justify-content:space-between}
+      .writeup .wrap > .prose > h2{grid-column:1;margin-top:64px;padding-top:14px;border-top:2px solid var(--accent)}
+      .writeup .wrap > .prose > :not(h2){grid-column:2}
+      .writeup .wrap > .prose > h2 + *{margin-top:64px;padding-top:14px;border-top:1px solid var(--line)}
+      .writeup .wrap > .prose > h2 + .tw{margin-top:64px}
+      /* A heading that is followed by a picture, not text, runs the full width above the picture. */
+      .writeup .wrap > .prose > h2:last-child{grid-column:1/-1;margin-bottom:0}
+      .writeup .wrap > .frame,.writeup .wrap > .shots{margin-left:auto;margin-right:auto}
+    }
+    @media (max-width:859px){.tiles:has(>div:nth-child(3):last-child)>div:last-child{grid-column:1/-1}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1223,6 +1243,8 @@
     .verdict{margin:16px 0 0;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.4}
     .more{display:grid;gap:16px;margin:40px 0 0}
     @media (min-width:860px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* A card on its own takes the whole row, so half the row is not left empty. */
+    @media (min-width:860px){.more:has(>article:only-child){grid-template-columns:1fr}.more:has(>article:only-child) article{grid-template-columns:24% 1fr}.more:has(>article:only-child) p{max-width:46rem}}
     .more article{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;display:grid;grid-template-columns:38% 1fr;scroll-margin-top:110px}
     .more .art{height:100%;aspect-ratio:auto;border-right:1px solid var(--line)}
     .more div{padding:20px 22px 22px}
@@ -1736,7 +1758,8 @@
     @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
 
     /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
-    @media (max-width:700px){.amap-w,.map-hint{display:none}}
+    /* The map needs 900px to be readable. Below that the six tiles under it say the same thing, so it is hidden, not scrolled sideways. */
+    @media (max-width:1019px){.amap-w,.map-hint{display:none}}
     /* The ownership statement and the three facts sit side by side on a wide screen, so the right half is not empty. */
     .own-row{display:grid;gap:0 64px;align-items:start;margin-top:36px}
     .own-row .own{margin-top:0}
@@ -1819,7 +1842,7 @@
 
     <div class="cs-block">
       <h2 class="cs-h">The whole system on one page</h2>
-      <div class="rshot"><figure class="rshot-frame" id="arch"><img src="img/platform/00-architecture.webp" alt="The whole platform in five columns: data sources, the BigQuery warehouse built by dbt, the web app, the workflows and the Claude connector. Live sources are marked green and paused ones grey." width="1600" height="960" loading="lazy"><figcaption>Green sources load every day. Grey ones are built and paused.</figcaption></figure></div>
+      <div class="rshot"><figure class="rshot-frame" id="arch"><img src="img/platform/00-architecture.webp" alt="The whole platform in five columns: data sources, the BigQuery warehouse built by dbt, the web app, the workflows and the Claude connector. Live sources are marked green and paused ones grey." width="1600" height="960" loading="lazy"><figcaption>Green sources load every day.</figcaption></figure></div>
     </div>
 
     <div class="cs-block">

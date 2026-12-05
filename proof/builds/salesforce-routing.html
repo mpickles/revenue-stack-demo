@@ -462,7 +462,7 @@
     .stats dd{margin:0;font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
     .stats dt{margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:17rem}
     .hero.v2 .spec{margin-top:clamp(36px,5vw,56px)}
-    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
+    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
     .proj-cover.shot{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift)}
     .proj-cover.shot img{display:block;width:100%;height:auto}.proj-cover.shot .d{display:none}
     :root[data-theme="dark"] .proj-cover.shot .l{display:none}:root[data-theme="dark"] .proj-cover.shot .d{display:block}
@@ -894,6 +894,26 @@
     @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
     .flow .pts{max-width:17rem}
     @media (max-width:859px){.flow .pts{max-width:none}}
+    /* Four parts sit four across on a wide screen, and two by two below that. Never three and one. */
+    @media (min-width:1080px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+    @media (min-width:700px) and (max-width:1079px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* Roadwren part pages, Dec 4: an icon on each result tile, and on wide screens the section
+       heading sits to the left of its text so the page uses its full width. */
+    .tiles dd[data-ic]{gap:10px}
+    .tiles dd[data-ic]::before{width:18px;height:18px;margin-top:.15em}
+    .writeup .lede + .tldr{margin-top:28px}
+    .writeup .wrap > .prose h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.125rem);letter-spacing:-.03em;line-height:1.12}
+    @media (min-width:1100px){
+      .writeup .wrap > .prose{max-width:none;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,46rem);column-gap:56px;justify-content:space-between}
+      .writeup .wrap > .prose > h2{grid-column:1;margin-top:64px;padding-top:14px;border-top:2px solid var(--accent)}
+      .writeup .wrap > .prose > :not(h2){grid-column:2}
+      .writeup .wrap > .prose > h2 + *{margin-top:64px;padding-top:14px;border-top:1px solid var(--line)}
+      .writeup .wrap > .prose > h2 + .tw{margin-top:64px}
+      /* A heading that is followed by a picture, not text, runs the full width above the picture. */
+      .writeup .wrap > .prose > h2:last-child{grid-column:1/-1;margin-bottom:0}
+      .writeup .wrap > .frame,.writeup .wrap > .shots{margin-left:auto;margin-right:auto}
+    }
+    @media (max-width:859px){.tiles:has(>div:nth-child(3):last-child)>div:last-child{grid-column:1/-1}}
   </style>
 </head>
 <body>
@@ -910,12 +930,17 @@
       <p class="status is-live">Live</p>
     </header>
     <p class="eyebrow">Case study. Made-up company, real Salesforce org.</p>
-    <p class="lede">Every demo request gets a stage, a campaign and an owner. The ad click stays attached all the way to the deal. I wrote down the right answer for each test lead before I built anything, then graded Salesforce against it.</p>
+    <p class="lede">Every demo request gets a stage, a campaign and an owner.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>A demo request with no owner waits. An ad click that is lost at conversion cannot be credited to a deal.</dd></div>
+      <div><dt>What I built</dt><dd>Four Salesforce Flows that set the stage, the campaign and the owner. Field maps keep the ad click on the deal.</dd></div>
+      <div><dt>Result</dt><dd>35 of 35 test leads routed correctly. 3 of 3 deals kept the ad click. 5 of 5 dashboard reports match the raw data.</dd></div>
+    </dl>
     <dl class="tiles">
-      <div><dt>35 of 35</dt><dd>test leads landed in the stage, campaign and queue the answer key says</dd></div>
-      <div><dt>3 of 3</dt><dd>converted deals kept their click ID, UTM values and consent</dd></div>
-      <div><dt>11</dt><dd>saved Flow tests that re-run after every change</dd></div>
-      <div><dt>5 of 5</dt><dd>dashboard reports match the raw data, cell by cell</dd></div>
+      <div><dt>35 of 35</dt><dd data-ic="target">test leads landed in the stage, campaign and queue the answer key says</dd></div>
+      <div><dt>3 of 3</dt><dd data-ic="trend">converted deals kept their click ID, UTM values and consent</dd></div>
+      <div><dt>11</dt><dd data-ic="flask">saved Flow tests that re-run after every change</dd></div>
+      <div><dt>5 of 5</dt><dd data-ic="bars">dashboard reports match the raw data, cell by cell</dd></div>
     </dl>
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">

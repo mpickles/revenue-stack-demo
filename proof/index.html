@@ -463,7 +463,7 @@
     .stats dd{margin:0;font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
     .stats dt{margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:17rem}
     .hero.v2 .spec{margin-top:clamp(36px,5vw,56px)}
-    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
+    @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
     .proj-cover.shot{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift)}
     .proj-cover.shot img{display:block;width:100%;height:auto}.proj-cover.shot .d{display:none}
     :root[data-theme="dark"] .proj-cover.shot .l{display:none}:root[data-theme="dark"] .proj-cover.shot .d{display:block}
@@ -895,6 +895,26 @@
     @media (max-width:859px){.flow .pts{grid-column:2;max-width:none}}
     .flow .pts{max-width:17rem}
     @media (max-width:859px){.flow .pts{max-width:none}}
+    /* Four parts sit four across on a wide screen, and two by two below that. Never three and one. */
+    @media (min-width:1080px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+    @media (min-width:700px) and (max-width:1079px){.covers.ptiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* Roadwren part pages, Dec 4: an icon on each result tile, and on wide screens the section
+       heading sits to the left of its text so the page uses its full width. */
+    .tiles dd[data-ic]{gap:10px}
+    .tiles dd[data-ic]::before{width:18px;height:18px;margin-top:.15em}
+    .writeup .lede + .tldr{margin-top:28px}
+    .writeup .wrap > .prose h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.125rem);letter-spacing:-.03em;line-height:1.12}
+    @media (min-width:1100px){
+      .writeup .wrap > .prose{max-width:none;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,46rem);column-gap:56px;justify-content:space-between}
+      .writeup .wrap > .prose > h2{grid-column:1;margin-top:64px;padding-top:14px;border-top:2px solid var(--accent)}
+      .writeup .wrap > .prose > :not(h2){grid-column:2}
+      .writeup .wrap > .prose > h2 + *{margin-top:64px;padding-top:14px;border-top:1px solid var(--line)}
+      .writeup .wrap > .prose > h2 + .tw{margin-top:64px}
+      /* A heading that is followed by a picture, not text, runs the full width above the picture. */
+      .writeup .wrap > .prose > h2:last-child{grid-column:1/-1;margin-bottom:0}
+      .writeup .wrap > .frame,.writeup .wrap > .shots{margin-left:auto;margin-right:auto}
+    }
+    @media (max-width:859px){.tiles:has(>div:nth-child(3):last-child)>div:last-child{grid-column:1/-1}}
   </style>
 </head>
 <body>
@@ -919,14 +939,13 @@
       </div>
       <div class="hero-work" aria-label="Work">
           <a class="hw big" href="platform.html"><span class="hw-pic shot-frame" data-vt-name="cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span><b data-vt-name="title-platform">Operations platform</b><span class="hw-s"><span class="status is-live">Live at work</span></span></a>
-          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-active">In progress</span></span></a>
+          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-live">Live</span></span></a>
           <div class="hw note"><small>Client work</small><a href="case-revver.html">Revver: more qualified leads for less</a><a href="case-eventmobi.html">EventMobi: paid search revenue up 80%</a><a href="case-huddle.html">Huddle Men's Health: 20x organic traffic</a><a href="case-conversion-stopped.html">A conversion that stopped counting</a><a href="case-three-bugs.html">Three bugs on one landing page</a></div>
       </div>
       <dl class="spec">
         <div><dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd></div>
         <div><dt>Trained in</dt><dd>Applied math: data science, optimization, machine learning</dd></div>
         <div><dt>Works in</dt><dd>BigQuery, Tag Manager, GA4, HubSpot, Claude Code</dd></div>
-        <div><dt>Learning now</dt><dd>SQL, dbt, Salesforce Flow</dd></div>
       </dl>
     </div></header>
 
@@ -1006,6 +1025,12 @@
             <ul class="did"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></svg><div><strong>Website</strong><span>Kept the website running. Darrington, Washington.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><div><strong>SEO</strong><span>Handled the site's SEO.</span></div></li></ul>
             <ul class="tags"><li>Web</li><li>SEO</li></ul></div>
         </li>
+      </ol>
+    </div></section>
+
+    <section class="sec" id="education"><div class="wrap">
+      <h2>Education</h2>
+      <ol class="xp" data-stagger>
         <li>
           <span class="when">Degree</span>
           <div><b>B.S. Applied Mathematics, minor in Economics</b><span class="where">UC San Diego</span>
@@ -1017,9 +1042,9 @@
     <section class="sec" id="skills"><div class="wrap">
       <h2>Skills</h2>
       <dl class="skills" data-stagger>
-        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 16v4M17 18h4"/></svg>AI and automation</dt><dd><ul class="tags"><li>Claude Code</li><li>Claude skills</li><li>MCP servers and connectors</li><li>Zapier</li><li>AirOps</li><li>Tools where code checks the output</li></ul><small>Learning: Python, agents graded against answer keys, n8n, Clay</small></dd></div>
-        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="3"/><path d="M4.500 6v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3v-6"/></svg>Data and analysis</dt><dd><ul class="tags"><li>BigQuery</li><li>Lead and account analysis</li><li>HubSpot dashboards and reports</li><li>Salesforce connections</li><li>Offline conversion imports</li></ul><small>Learning: Salesforce Flow, SQL, dbt</small></dd></div>
-        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg>Tracking and analytics</dt><dd><ul class="tags"><li>Google Tag Manager</li><li>GA4</li><li>Conversion tracking</li><li>Enhanced conversions</li><li>Consent mode</li><li>Looker Studio</li></ul><small>Learning: browser tests for consent</small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 16v4M17 18h4"/></svg>AI and automation</dt><dd><ul class="tags"><li>Claude Code</li><li>Claude skills</li><li>MCP servers and connectors</li><li>Zapier</li><li>AirOps</li><li>Tools where code checks the output</li></ul><small></small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="3"/><path d="M4.500 6v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12v6c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3v-6"/></svg>Data and analysis</dt><dd><ul class="tags"><li>BigQuery</li><li>Lead and account analysis</li><li>HubSpot dashboards and reports</li><li>Salesforce connections</li><li>Offline conversion imports</li></ul><small></small></dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg>Tracking and analytics</dt><dd><ul class="tags"><li>Google Tag Manager</li><li>GA4</li><li>Conversion tracking</li><li>Enhanced conversions</li><li>Consent mode</li><li>Looker Studio</li></ul><small></small></dd></div>
         <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.500 5.500"/></svg>Paid media</dt><dd><ul class="tags"><li>Google Ads</li><li>Microsoft Ads</li><li>LinkedIn Ads</li><li>Keyword research</li><li>Ad copy</li><li>Budget pacing</li><li>Experiments</li></ul><small></small></dd></div>
         <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 8h7M8.500 12h4"/><rect x="8.500" y="15" width="6" height="3" rx="1.500"/></svg>Landing pages</dt><dd><ul class="tags"><li>Page builds</li><li>Page copy</li><li>Conversion testing</li><li>Form troubleshooting</li></ul><small></small></dd></div>
         <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg>SEO and content</dt><dd><ul class="tags"><li>Keyword research</li><li>Briefs</li><li>Writing and editing</li><li>Publishing</li><li>Managing writers</li></ul><small></small></dd></div>
@@ -1031,7 +1056,8 @@
       <div class="about two">
         <p class="big">Before any of this I worked on an alpaca ranch and cooked for a sorority house.</p>
         <div>
-          <p>I studied applied mathematics at UC San Diego, focused on data science, optimization and machine learning. I have spent the three-plus years since in marketing and data: web and SEO first, then paid search, paid social and SEO, then operations and conversion tracking.</p>
+          <p>I studied applied mathematics and economics at UC San Diego. I focused on data science, optimization and machine learning.</p>
+          <p>I started at Upgrow as an SEO intern with no marketing experience. I moved to paid search and SEO for clients. Now I do conversion tracking and the team's AI work.</p>
           <p>Because I have done the campaign work, I know which parts are worth automating and when a number looks wrong. I build with Claude Code: I write the specs, decide how the system should work and test what comes out.</p>
         </div>
       </div>
