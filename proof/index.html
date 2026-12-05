@@ -695,6 +695,15 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .fault .sil,[data-hairline] .fault path{stroke:var(--coral)}
+    .cs-hero [data-hl-stage]{width:min(100%,44rem);margin:-9% auto -11%;outline:none}
+    .cs-hero .hl-read{margin:0 0 10px}
+    .cs-hero{position:relative;overflow:hidden}
+    .cs-big{position:absolute;right:4%;top:8%;font-size:clamp(2.5rem,1.5rem + 3vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+    .cs-hero.thumb.hl-card{aspect-ratio:720/250;padding:0;margin:0;border:0;border-radius:0}
+    .cs-hero.thumb.hl-card [data-hl-stage]{left:4%;right:4%;width:auto;margin:0}
+    .ic-fig{display:block;width:100%;max-width:17rem;outline:none;margin:-6% 0 -10%}
+    [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
     :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
@@ -974,6 +983,21 @@
     .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
+    .flow-fig .hl-legend li{display:grid;grid-template-columns:1.5em minmax(0,1fr);column-gap:14px;cursor:default}
+    .flow-fig .hl-legend b{grid-column:2;font-weight:500}
+    .flow-fig .hl-legend span{grid-column:2;color:var(--muted);font-size:.875rem;line-height:1.4;margin-top:2px}
+    .flow-fig{margin-top:32px}
+    @media (min-width:860px){.flow-fig.hl-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+    .flow-fig.hl-row [data-hl-stage]{max-width:none}
+    .flow-fig .hl-side{max-width:none;width:100%}
+    .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig.plain .hl-legend li{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+    .flow-fig.plain .hl-legend li::before{content:none}
+    .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
+    .hl-card{display:block;overflow:hidden;position:relative}
+    .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
+    .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-4% 0 -6%;outline:none}
     .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
     @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
     .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
@@ -1009,7 +1033,7 @@
       </div>
       <div class="hero-work" aria-label="Work">
           <a class="hw big" href="platform.html"><span class="hw-pic shot-frame" data-vt-name="cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span><b data-vt-name="title-platform">Operations platform</b><span class="hw-s"><span class="status is-live">Live at work</span></span></a>
-          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-live">Live</span></span></a>
+          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><span class="art hl-card"><span data-hl-stage="project" data-hl-still></span></span></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-live">Live</span></span></a>
           <div class="hw note"><small>Client work</small><a href="case-revver.html">Revver: more qualified leads for less</a><a href="case-eventmobi.html">EventMobi: paid search revenue up 80%</a><a href="case-huddle.html">Huddle Men's Health: 20x organic traffic</a><a href="case-conversion-stopped.html">A conversion that stopped counting</a><a href="case-three-bugs.html">Three bugs on one landing page</a></div>
       </div>
       <dl class="spec">
@@ -1038,7 +1062,7 @@
         </div>
       </article>
       <article class="sys second lead-in">
-        <a class="proj-cover" href="project.html" aria-label="See the whole system"><svg class="art" style="view-transition-name:cover-project" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></a>
+        <a class="proj-cover" href="project.html" aria-label="See the whole system"><span class="art hl-card"><span data-hl-stage="project" data-hl-still style="view-transition-name:cover-project"></span></span></a>
         <div>
           <h3>GTM system: from an ad click to an owned, nurtured lead</h3>
           <p>One inbound go-to-market system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, and monitors watch the whole path. Four parts, all live, on a made-up company, Roadwren.</p>
@@ -1057,11 +1081,11 @@
     <section class="sec" id="client-work"><div class="wrap">
       <h2>Client work</h2>
       <div class="case-cards" data-stagger>
-        <a class="cover-card case-card" href="case-revver.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><path class="h-ax" d="M40 214H704"/><path class="h-base" d="M40 184H704"/><text class="h-t" x="36.0" y="188.0" text-anchor="end">1x</text><rect class="h-s h-grow" style="--i:0" x="52.0" y="184.0" width="38.0" height="30.0" rx="3"/><rect class="h-s h-grow" style="--i:1" x="112.0" y="184.0" width="38.0" height="30.0" rx="3"/><rect class="h-s h-grow" style="--i:2" x="172.0" y="184.0" width="38.0" height="30.0" rx="3"/><rect class="h-s h-grow" style="--i:3" x="232.0" y="184.0" width="38.0" height="30.0" rx="3"/><rect class="h-s h-grow" style="--i:4" x="292.0" y="185.5" width="38.0" height="28.5" rx="3"/><rect class="h-bad h-grow" style="--i:5" x="352.0" y="187.6" width="38.0" height="26.4" rx="3"/><rect class="h-on h-grow" style="--i:6" x="412.0" y="154.0" width="38.0" height="60.0" rx="3"/><rect class="h-on h-grow" style="--i:7" x="472.0" y="109.0" width="38.0" height="105.0" rx="3"/><rect class="h-on h-grow" style="--i:8" x="532.0" y="49.0" width="38.0" height="165.0" rx="3"/><rect class="h-on h-grow" style="--i:9" x="592.0" y="70.0" width="38.0" height="144.0" rx="3"/><rect class="h-on h-grow" style="--i:10" x="652.0" y="70.0" width="38.0" height="144.0" rx="3"/><text class="h-n1" x="611.0" y="38.0" text-anchor="middle">5x</text></svg></span><span class="body"><b>Revver: more qualified leads at a lower cost each.</b><span class="meta"><span>Paid search</span></span></span></a>
-        <a class="cover-card case-card" href="case-eventmobi.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="16" y="16" width="300" height="218" rx="12"/><rect class="h-f" x="36" y="34" width="260" height="30" rx="15"/><circle class="h-mg" cx="54" cy="48" r="6"/><path class="h-mg" d="M58.5 52.5l5 5"/><rect class="h-s" x="72" y="45" width="110" height="8" rx="4"/><rect class="h-hot" x="36" y="78" width="260" height="62" rx="8"/><rect class="h-on" x="48" y="90" width="30" height="16" rx="4"/><text class="h-tag" x="63" y="102" text-anchor="middle">Ad</text><rect class="h-k" x="86" y="94" width="150" height="8" rx="4"/><rect class="h-s" x="48" y="116" width="220" height="6" rx="3"/><rect class="h-s" x="48" y="128" width="170" height="6" rx="3"/><rect class="h-s" x="36" y="158" width="140" height="8" rx="4"/><rect class="h-s2" x="36" y="174" width="230" height="6" rx="3"/><rect class="h-s2" x="36" y="186" width="190" height="6" rx="3"/><rect class="h-s" x="36" y="206" width="120" height="8" rx="4"/><rect class="h-s2" x="36" y="220" width="210" height="6" rx="3"/><path class="h-ar" d="M330 125H372M364 117l8 8l-8 8"/><path class="h-area" d="M400 140L450 136L500 128L550 117L600 104L650 92L700 81V214H400Z"/><path class="h-ax" d="M396 214H704"/><path class="h-ln draw" pathLength="1" d="M400 140L450 136L500 128L550 117L600 104L650 92L700 81"/><circle class="h-d0" cx="400" cy="140" r="4"/><circle class="h-d1" cx="700" cy="81" r="5.5"/><text class="h-n0" x="400" y="124">100</text><text class="h-n1" x="704" y="62" text-anchor="end">180</text><circle class="h-on" cx="614" cy="48" r="16"/><text class="h-tag big" x="614" y="53.5" text-anchor="middle">$</text></svg></span><span class="body"><b>EventMobi: paid search revenue up 80% in a year.</b><span class="meta"><span>Paid search</span><span>Published</span></span></span></a>
-        <a class="cover-card case-card" href="case-huddle.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="16" y="28" width="170" height="194" rx="10"/><rect class="h-k" x="32" y="46" width="120" height="10" rx="5"/><rect class="h-k" x="32" y="62" width="84" height="10" rx="5"/><rect class="h-s" x="32" y="84" width="138" height="50" rx="6"/><rect class="h-s2" x="32" y="146" width="138" height="6" rx="3"/><rect class="h-s2" x="32" y="158" width="130" height="6" rx="3"/><rect class="h-s2" x="32" y="170" width="138" height="6" rx="3"/><rect class="h-s2" x="32" y="182" width="96" height="6" rx="3"/><rect class="h-on" x="32" y="198" width="64" height="14" rx="7"/><path class="h-ar" d="M196 125H226M218 117l8 8l-8 8"/><rect class="h-b" x="236" y="28" width="200" height="194" rx="10"/><rect class="h-f" x="252" y="44" width="168" height="26" rx="13"/><circle class="h-mg" cx="268" cy="56" r="6"/><path class="h-mg" d="M272.5 60.5l5 5"/><rect class="h-s" x="284" y="53" width="80" height="8" rx="4"/><rect class="h-hot" x="252" y="82" width="168" height="52" rx="8"/><rect class="h-on" x="258" y="95" width="32" height="26" rx="13"/><text class="h-tag big" x="274" y="113.5" text-anchor="middle">#1</text><rect class="h-k" x="294" y="98" width="110" height="8" rx="4"/><rect class="h-s" x="294" y="114" width="90" height="6" rx="3"/><rect class="h-s" x="252" y="150" width="120" height="8" rx="4"/><rect class="h-s2" x="252" y="164" width="160" height="6" rx="3"/><rect class="h-s" x="252" y="186" width="100" height="8" rx="4"/><rect class="h-s2" x="252" y="200" width="150" height="6" rx="3"/><path class="h-ar" d="M446 125H476M468 117l8 8l-8 8"/><path class="h-area" d="M492 205C590 203 660 170 700 34V214H492Z"/><path class="h-ax" d="M488 214H704"/><path class="h-ln draw" pathLength="1" d="M492 205C590 203 660 170 700 34"/><circle class="h-d0" cx="492" cy="205" r="4"/><circle class="h-d1" cx="700" cy="34" r="5.5"/><text class="h-n0" x="492" y="190">1x</text><text class="h-n1" x="684" y="46" text-anchor="end">20x</text></svg></span><span class="body"><b>Huddle Men's Health: 20x the organic traffic in a year.</b><span class="meta"><span>SEO</span><span>Published</span></span></span></a>
-        <a class="cover-card case-card" href="case-conversion-stopped.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><path class="h-ax" d="M40 214H704"/><path class="h-clk" d="M46.0 62.6L64.8 61.2L83.6 65.2L102.4 60.6L121.2 64.3L140.0 62.9L158.8 60.5L177.6 64.1L196.4 60.3L215.2 63.5L234.0 60.6L252.8 60.7L271.6 63.4L290.4 66.6L309.2 61.0L328.0 61.8L346.8 65.0L365.6 67.6L384.4 64.6L403.2 63.2L422.0 67.8L440.8 60.4L459.6 66.9L478.4 62.3L497.2 61.2L516.0 60.9L534.8 62.5L553.6 66.5L572.4 61.4L591.2 64.7L610.0 65.1L628.8 63.0L647.6 64.4L666.4 60.5L685.2 60.5L704.0 61.6"/><text class="h-t" x="46.0" y="52.0" text-anchor="start">Ad clicks</text><rect class="h-on" x="49.6" y="125.3" width="11.7" height="88.7" rx="2"/><rect class="h-on" x="68.4" y="137.8" width="11.7" height="76.2" rx="2"/><rect class="h-on" x="87.2" y="143.4" width="11.7" height="70.6" rx="2"/><rect class="h-on" x="106.0" y="130.0" width="11.7" height="84.0" rx="2"/><rect class="h-on" x="124.8" y="136.6" width="11.7" height="77.4" rx="2"/><rect class="h-on" x="143.6" y="144.2" width="11.7" height="69.8" rx="2"/><rect class="h-on" x="162.4" y="119.7" width="11.7" height="94.3" rx="2"/><rect class="h-on" x="181.2" y="124.4" width="11.7" height="89.6" rx="2"/><rect class="h-on" x="200.0" y="146.9" width="11.7" height="67.1" rx="2"/><rect class="h-on" x="218.8" y="130.6" width="11.7" height="83.4" rx="2"/><rect class="h-on" x="237.6" y="133.0" width="11.7" height="81.0" rx="2"/><rect class="h-on" x="256.4" y="115.7" width="11.7" height="98.3" rx="2"/><rect class="h-on" x="275.2" y="122.9" width="11.7" height="91.1" rx="2"/><rect class="h-on" x="294.0" y="144.7" width="11.7" height="69.3" rx="2"/><rect class="h-on" x="482.0" y="110.5" width="11.7" height="103.5" rx="2"/><rect class="h-on" x="500.8" y="153.2" width="11.7" height="60.8" rx="2"/><rect class="h-on" x="519.6" y="138.3" width="11.7" height="75.7" rx="2"/><rect class="h-on" x="538.4" y="121.5" width="11.7" height="92.5" rx="2"/><rect class="h-on" x="557.2" y="151.5" width="11.7" height="62.5" rx="2"/><rect class="h-on" x="576.0" y="134.8" width="11.7" height="79.2" rx="2"/><rect class="h-on" x="594.8" y="157.1" width="11.7" height="56.9" rx="2"/><rect class="h-on" x="613.6" y="125.9" width="11.7" height="88.1" rx="2"/><rect class="h-on" x="632.4" y="121.2" width="11.7" height="92.8" rx="2"/><rect class="h-on" x="651.2" y="130.6" width="11.7" height="83.4" rx="2"/><rect class="h-on" x="670.0" y="115.7" width="11.7" height="98.3" rx="2"/><rect class="h-on" x="688.8" y="143.5" width="11.7" height="70.5" rx="2"/><rect class="h-gap" x="311.2" y="96.0" width="165.2" height="118.0" rx="6"/><text class="h-t bad" x="393.8" y="138.0" text-anchor="middle">none recorded</text><text class="h-t" x="46.0" y="234.0" text-anchor="start">Conversions a day</text><text class="h-t" x="482.4" y="234.0" text-anchor="start">Rebuilt</text><text class="h-t" x="309.2" y="234.0" text-anchor="end">Goal cleanup</text></svg></span><span class="body"><b>A conversion stopped counting. Proving it was tracking, not demand.</b><span class="meta"><span>Tracking</span></span></span></a>
-        <a class="cover-card case-card" href="case-three-bugs.html"><span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true"><rect class="h-b" x="30.0" y="18.0" width="420.0" height="214.0" rx="12"/><rect class="h-s2" x="30.0" y="18.0" width="420.0" height="26.0" rx="12"/><circle class="h-s" cx="46" cy="31" r="4"/><circle class="h-s" cx="60" cy="31" r="4"/><circle class="h-s" cx="74" cy="31" r="4"/><rect class="h-s" x="370.0" y="26.0" width="40.0" height="10.0" rx="5"/><text class="h-tag2" x="392.0" y="35.0" text-anchor="middle">B</text><rect class="h-s" x="48.0" y="58.0" width="70.0" height="8.0" rx="4"/><rect class="h-k" x="300.0" y="56.0" width="120.0" height="14.0" rx="7"/><rect class="h-k" x="48.0" y="90.0" width="190.0" height="14.0" rx="7"/><rect class="h-k" x="48.0" y="112.0" width="150.0" height="14.0" rx="7"/><rect class="h-s2" x="48.0" y="140.0" width="180.0" height="6.0" rx="3"/><rect class="h-s2" x="48.0" y="152.0" width="160.0" height="6.0" rx="3"/><rect class="h-hot" x="262.0" y="90.0" width="170.0" height="104.0" rx="8"/><rect class="h-f" x="274.0" y="102.0" width="146.0" height="18.0" rx="5"/><rect class="h-f" x="274.0" y="126.0" width="146.0" height="18.0" rx="5"/><rect class="h-on" x="274.0" y="156.0" width="146.0" height="26.0" rx="6"/><rect class="h-s2" x="30.0" y="200.0" width="420.0" height="32.0" rx="0"/><rect class="h-s" x="48.0" y="212.0" width="170.0" height="8.0" rx="4"/><rect class="h-ghost" x="352.0" y="208.0" width="80.0" height="16.0" rx="8"/><circle class="h-ring" cx="360" cy="63" r="17"/><circle class="h-ring" cx="347" cy="142" r="17"/><circle class="h-ring" cx="240" cy="216" r="17"/><path class="h-lead" d="M377 63H486"/><circle class="h-dot" cx="500" cy="63" r="11"/><text class="h-t ink" x="518.0" y="68.0" text-anchor="start">Phone number not swapped</text><path class="h-lead" d="M364 142H486"/><circle class="h-dot" cx="500" cy="142" r="11"/><text class="h-t ink" x="518.0" y="147.0" text-anchor="start">Form sent to the wrong page ID</text><path class="h-lead" d="M257 216H486"/><circle class="h-dot" cx="500" cy="216" r="11"/><text class="h-t ink" x="518.0" y="221.0" text-anchor="start">Consent stuck on denied</text></svg></span><span class="body"><b>Three bugs on one landing page, fixed before launch.</b><span class="meta"><span>Landing pages</span></span></span></a>
+        <a class="cover-card case-card" href="case-revver.html"><span class="cs-hero thumb hl-card" data-reveal><span data-hl-stage="case-revver" data-hl-still aria-hidden="true"></span></span><span class="body"><b>Revver: more qualified leads at a lower cost each.</b><span class="meta"><span>Paid search</span></span></span></a>
+        <a class="cover-card case-card" href="case-eventmobi.html"><span class="cs-hero thumb hl-card" data-reveal><span data-hl-stage="case-eventmobi" data-hl-still aria-hidden="true"></span></span><span class="body"><b>EventMobi: paid search revenue up 80% in a year.</b><span class="meta"><span>Paid search</span><span>Published</span></span></span></a>
+        <a class="cover-card case-card" href="case-huddle.html"><span class="cs-hero thumb hl-card" data-reveal><span data-hl-stage="case-huddle" data-hl-still aria-hidden="true"></span></span><span class="body"><b>Huddle Men's Health: 20x the organic traffic in a year.</b><span class="meta"><span>SEO</span><span>Published</span></span></span></a>
+        <a class="cover-card case-card" href="case-conversion-stopped.html"><span class="cs-hero thumb hl-card" data-reveal><span data-hl-stage="case-conversion-stopped" data-hl-still aria-hidden="true"></span></span><span class="body"><b>A conversion stopped counting. Proving it was tracking, not demand.</b><span class="meta"><span>Tracking</span></span></span></a>
+        <a class="cover-card case-card" href="case-three-bugs.html"><span class="cs-hero thumb hl-card" data-reveal><span data-hl-stage="case-three-bugs" data-hl-still aria-hidden="true"></span></span><span class="body"><b>Three bugs on one landing page, fixed before launch.</b><span class="meta"><span>Landing pages</span></span></span></a>
       </div>
     </div></section>
 
@@ -1878,7 +1902,7 @@
         if (!stages.length) return;
         HL.inject(document);
         stages.forEach(function (stage) {
-          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = LONG[figure.name] || {};
+          var box = stage.closest("figure") || stage.parentElement, out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
           var items = box ? Array.prototype.slice.call(box.querySelectorAll(".hl-legend li")) : [];
           stage.setAttribute("data-hairline", figure.name);
           stage.setAttribute("role", "img");
@@ -1889,12 +1913,19 @@
             get textContent() { return text; },
             set textContent(v) {
               text = v == null ? "" : String(v);
-              if (out) out.textContent = words[text] || text;
+              var said = words[text], row = items.filter(function (li) { return li.getAttribute("data-k") === text; })[0];
+              if (!said && row) { var b = row.querySelector("b"), sp = row.querySelector("span"); said = b && sp ? b.textContent + ": " + sp.textContent : row.textContent; }
+              if (out) out.textContent = said || (text === "rest" ? "Point at a part" : text);
               items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
               stage.style.cursor = figure.name === "desk" && /^(projects|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
             },
           };
           figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
+          // The list drives the drawing too: pointing at a row picks its part.
+          items.forEach(function (li) {
+            li.addEventListener("mouseenter", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: li.getAttribute("data-k") })); });
+            li.addEventListener("mouseleave", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: null })); });
+          });
           // The desk's objects are links: the one under the pointer opens its part of the page.
           var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
           if (figure.name === "desk") {
@@ -1905,7 +1936,7 @@
             });
           }
           if (text === null) read.textContent = "rest";
-          if (HL.reducedMotion() || !figure.tour || !("IntersectionObserver" in window)) return;
+          if (HL.reducedMotion() || !figure.tour || stage.hasAttribute("data-hl-still") || !("IntersectionObserver" in window)) return;
           var io = new IntersectionObserver(function (es) {
             if (!es[0].isIntersecting) return;
             io.disconnect();
@@ -1914,6 +1945,174 @@
           io.observe(stage);
         });
       };
+    })();
+
+    // The scene kit: most figures on the sub-pages are a few solids on a plinth, joined by wires. A figure file gives the
+    // parts and the wires as data and gets a Hairline mount back. The part under the pointer lifts and takes the bright
+    // edge, and its wires light. When the figure first comes into view, a lime dot runs the wires once, in order, to show
+    // the way things move. Nothing loops, and with "reduce motion" the dot does not run.
+    (function () {
+      var H = window.HL;
+      var rings = H.rings, circ = H.circ;
+      var depthOf = function (az) { var a = az * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return function (x, y) { return x * s + y * c; }; };
+      var K = depthOf(45);
+      /** A rounded box from (x0, y0) to (x1, y1), standing from z0 to z1. r is the corner radius, b the crease inset. */
+      function box(x0, y0, x1, y1, z0, z1, r, b) {
+        r = r == null ? 2.5 : r; b = b == null ? 1 : b;
+        return { ring: rings(x0, y0, x1, y1, r, b), z0: z0, z1: z1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      }
+      /** A cylinder at (cx, cy) of radius R, standing from z0 to z1. */
+      function cyl(cx, cy, R, z0, z1, b) {
+        b = b == null ? 1.2 : b;
+        var sh = function (ring) { return ring.map(function (q) { return { u: q.u + cx, v: q.v + cy, nu: q.nu, nv: q.nv }; }); };
+        return { ring: [sh(circ(R, 44)), sh(circ(Math.max(0.4, R - b), 44))], z0: z0, z1: z1, cx: cx, cy: cy };
+      }
+      /** Any solid given by its corners: drawn as the hull of their projections. */
+      function hullOf(points) {
+        var xs = points.map(function (q) { return q[0]; }), ys = points.map(function (q) { return q[1]; }), zs = points.map(function (q) { return q[2]; });
+        var cx = (Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, cy = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+        return { custom: function (P) { return { sil: H.poly(H.hull(points.map(function (q) { return P(q[0], q[1], q[2]); }))), crease: "" }; }, z0: Math.min.apply(0, zs), z1: Math.max.apply(0, zs), cx: cx, cy: cy };
+      }
+      /** A thin panel standing up along x at depth y (a screen, a slide, a gate), from z0 to z1. */
+      function panel(x0, x1, y, z0, z1, t) {
+        return box(x0, y - (t || 1.6), x1, y, z0, z1, 1.6, 0.6);
+      }
+
+      /** The point a fraction f of the way along a screen polyline of length L. */
+      function along(pts, L, f) {
+        var want = L * f;
+        for (var i = 1; i < pts.length; i++) {
+          var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+          want -= s;
+        }
+        return pts[pts.length - 1];
+      }
+
+      function scene(cfg) {
+        var az = cfg.az == null ? 45 : cfg.az, k = cfg.k || 0.5, LIFT = cfg.lift || 10, Kd = depthOf(az);
+        return function mount(ctx, value) {
+          var stage = ctx.stage, svg = ctx.svg, read = ctx.read, bag = H.disposer(), lift = value;
+          var C = H.Cam(az, k, cfg.scale || 1.4);
+          H.fit(C, cfg.fit, 200, cfg.cy || 160);
+          var P = H.proj(C), front = H.facing(C);
+          var base = H.mk("g", {}, svg), wiresG = H.mk("g", {}, svg), g = H.mk("g", {}, svg), top = H.mk("g", {}, svg);
+          if (cfg.plinth) { var q = cfg.plinth, pr = rings(q[0], q[1], q[2], q[3], q[4] || 8, 2); H.put(H.solid(base), H.prism(P, front, pr[0], pr[1], -5, 0)); }
+          var wires = (cfg.wires || []).map(function (w) {
+            var el = H.mk("path", { class: "nf lo" + (w.dash ? " dash" : "") }, wiresG);
+            var pts = w.pts.map(function (p) { return P(p[0], p[1], p[2] || 0.4); });
+            el.setAttribute("d", H.open(pts));
+            return { el: el, on: w.on || [], tag: w.tag, pts: pts };
+          });
+          var objs = cfg.objects.map(function (o) {
+            var p0 = o.parts[0];
+            return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
+          }).sort(function (a, b) { return a.depth - b.depth; });
+          objs.forEach(function (o) {
+            o.g = H.mk("g", o.ghost || o.cls ? { class: [o.ghost ? "ghost" : "", o.cls || ""].join(" ").trim() } : {}, g);
+            o.els = o.parts.map(function () { return H.solid(o.g); });
+            if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
+            if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);
+            var zt = -1e9, zb = 1e9, sx = 0, sy = 0;
+            o.parts.forEach(function (p) { zt = Math.max(zt, p.z1); zb = Math.min(zb, p.z0); sx += p.cx; sy += p.cy; });
+            o.rest = o.at ? P(o.at[0], o.at[1], o.at[2]) : P(sx / o.parts.length, sy / o.parts.length, (zt + zb) / 2);
+          });
+          function draw(o) {
+            var h = o.sp.x;
+            if (h === o.drawn) return;
+            o.drawn = h;
+            var Ph = function (x, y, z) { return P(x, y, z + h); };
+            o.parts.forEach(function (p, i) { H.put(o.els[i], p.custom ? p.custom(Ph) : H.prism(P, front, p.ring[0], p.ring[1], p.z0 + h, p.z1 + h)); });
+            if (o.lines) o.path.setAttribute("d", o.lines(Ph));
+            if (o.marks) o.mark.setAttribute("d", o.marks(Ph));
+          }
+          var B = H.register(stage, function (dt) { var m = false; objs.forEach(function (o) { if (H.stepS(o.sp, dt)) m = true; draw(o); }); return m; });
+          bag.add(B.unregister);
+          var act = "", setOn = null, setFlow = null;
+          function choose(name, force) {
+            if (name === act && !force) return;
+            act = name;
+            var lit = name ? [name] : setOn || [cfg.rest];
+            objs.forEach(function (o) {
+              o.sp.t = o.name === name ? lift : 0;
+              o.els.forEach(function (e) { e.sil.classList.toggle("hi", lit.indexOf(o.name) >= 0); });
+            });
+            wires.forEach(function (w) {
+              var on = name ? name === cfg.hub || w.on.indexOf(name) >= 0 : setFlow ? setFlow.indexOf(w.tag) >= 0 : cfg.rest === cfg.hub || w.on.indexOf(cfg.rest) >= 0;
+              w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on);
+            });
+            read.textContent = name || "rest";
+            if (cfg.go) stage.style.cursor = name && cfg.go[name] ? "pointer" : "";
+            B.wake();
+          }
+          function hit(p) {
+            var best = null, d0 = cfg.reach || 34;
+            objs.forEach(function (o) { var d = Math.hypot(p[0] - o.rest[0], p[1] - o.rest[1]); if (d < d0) { d0 = d; best = o.name; } });
+            return best;
+          }
+          bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          // A part with a page (cfg.go) opens it on a click.
+          if (cfg.go) {
+            var open = function () { var to = act && cfg.go[act]; if (to) location.href = to; };
+            stage.addEventListener("click", open);
+            bag.add(function () { stage.removeEventListener("click", open); });
+          }
+          var pick = function (e) { choose(e.detail); };
+          stage.addEventListener("hl-pick", pick);
+          bag.add(function () { stage.removeEventListener("hl-pick", pick); });
+          // A stepper outside the drawing can light a set of parts and wires (hl-set). Dots then run the lit wires once.
+          var dots = [];
+          function race(ws) {
+            dots.forEach(function (d) { d.remove(); }); dots = [];
+            if (H.reducedMotion() || !ws.length) return;
+            var t0 = null, per = cfg.legMs || 900;
+            var legs = ws.map(function (w) { var L = 0; for (var i = 1; i < w.pts.length; i++) L += Math.hypot(w.pts[i][0] - w.pts[i - 1][0], w.pts[i][1] - w.pts[i - 1][1]); return { pts: w.pts, L: L, dot: H.mk("circle", { class: "dot", r: 3, cx: -20, cy: -20 }, top) }; });
+            dots = legs.map(function (l) { return l.dot; });
+            function frame(now) {
+              if (t0 === null) t0 = now;
+              var f = Math.min(1, (now - t0) / per), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+              legs.forEach(function (l) { var q = along(l.pts, l.L, e); l.dot.setAttribute("cx", q[0]); l.dot.setAttribute("cy", q[1]); });
+              if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { dots.forEach(function (d) { d.remove(); }); }, 250);
+            }
+            requestAnimationFrame(frame);
+          }
+          var setter = function (e) { setOn = e.detail.on; setFlow = e.detail.flow; choose(null, true); race(wires.filter(function (w) { return setFlow.indexOf(w.tag) >= 0; })); };
+          stage.addEventListener("hl-set", setter);
+          bag.add(function () { stage.removeEventListener("hl-set", setter); });
+          // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
+          if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
+            var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
+              if (!es[0].isIntersecting) return;
+              io.disconnect();
+              var legs = cfg.run.filter(function (i) { return wires[i]; }).map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
+              function at(pts, L, f) {
+                var want = L * f;
+                for (var i = 1; i < pts.length; i++) {
+                  var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+                  if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+                  want -= s;
+                }
+                return pts[pts.length - 1];
+              }
+              function frame(now) {
+                if (t0 === null) t0 = now;
+                var e = (now - t0) / per, i = Math.floor(e);
+                if (i >= legs.length) { dot.remove(); return; }
+                var f = e - i, ease = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, q = at(legs[i], lens[i], ease);
+                dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]);
+                requestAnimationFrame(frame);
+              }
+              setTimeout(function () { requestAnimationFrame(frame); }, 300);
+            }, { threshold: 0.4 });
+            io.observe(stage);
+            bag.add(function () { io.disconnect(); });
+          }
+          bag.add(function () { svg.replaceChildren(); });
+          return { set: function (v) { lift = v; }, destroy: bag.dispose };
+        };
+      }
+      window.HLKit = { box: box, cyl: cyl, hullOf: hullOf, panel: panel, scene: scene, K: K };
     })();
     // The desk figure, in Hairline's figure format. A block, so its names stay out of the page's global scope.
     {
@@ -2071,6 +2270,132 @@
       range: [7, 13, 18],
       tour: [[215, 150], [130, 150], [175, 215], null],
       mount,
+    });
+    }
+    // The GTM system as one path: leads from the ads reach the tracked site, the routing gives each one an owner or a
+    // nurture, the nurture keeps the rest warm, and the monitors watch all of it.
+    {
+    const { box, cyl, scene } = HLKit;
+    const D = [[10, 26], [20, 40], [8, 52], [22, 64], [12, 76]];
+    const Q = [26, 50, 74];
+    const objects = [
+      { name: "ads", at: [15, 50, 5], parts: D.map(([x, y]) => cyl(x, y, 4, 0, 8)) },
+      { name: "site", at: [48, 50, 22], parts: [box(44, 14, 52, 20, 0, 30, 1.5, 0.6), box(44, 80, 52, 86, 0, 30, 1.5, 0.6), box(44, 14, 52, 86, 30, 36, 1.5, 0.6)] },
+      { name: "routing", parts: [cyl(90, 50, 12, 0, 6), cyl(90, 50, 8, 6, 15)] },
+      { name: "owners", at: [132, 40, 6], parts: Q.slice(0, 2).map((y) => box(122, y - 6, 146, y + 4, 0, 9, 2.5, 1)) },
+      { name: "nurture", at: [170, 76, 4], parts: [0, 1, 2].map((i) => box(126 + i * 26, 70, 144 + i * 26, 82, 0, 3, 1.5, 0.6)) },
+      { name: "monitoring", parts: [cyl(196, 22, 9, 0, 4), cyl(196, 22, 3, 4, 20), cyl(196, 22, 8, 20, 26)] },
+    ];
+    const wires = [
+      ...D.map(([x, y]) => ({ on: ["ads"], pts: [[x + 4, y], [44, y]] })),
+      { on: ["site", "routing"], pts: [[52, 50], [78, 50]] },
+      ...Q.slice(0, 2).map((y) => ({ on: ["owners"], pts: [[102, 50], [110, 50], [110, y - 1], [122, y - 1]] })),
+      { on: ["nurture"], pts: [[102, 50], [110, 50], [110, 76], [126, 76]] },
+      { on: ["monitoring"], dash: true, pts: [[188, 22], [48, 22], [48, 14]] },
+      { on: ["monitoring"], dash: true, pts: [[196, 31], [196, 50], [146, 50]] },
+    ];
+    window.hairline({
+      name: "project",
+      means: "Leads from the ads reach the tracked site; the routing gives each one an owner or a nurture; the monitors watch the whole path.",
+      labels: { rest: "Point at a part", ads: "Leads from an ad, each with a click ID", site: "1. The tracked site: nothing stored until the visitor agrees", routing: "2. The routing: a stage, a campaign and an owner", owners: "Owned leads: a sales queue by fleet size", nurture: "3. The nurture: five emails, stopped the day the lead qualifies", monitoring: "4. The monitors: a test lead every hour, the tracking every day" },
+      range: [5, 8, 10],
+      tour: [[110, 160], [190, 160], [300, 200], [340, 110], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 100, -5], [216, -6, -5], [-6, 100, -5], [48, 14, 46], [196, 22, 36]], plinth: [-6, -6, 216, 100, 9], objects, wires, rest: "routing", run: [2, 5, 6, 8] }),
+    });
+    }
+    // Revver: qualified leads a month, as bars on a plinth. Level, one low month, then the climb to 5x. The owner's call
+    // (Dec 4): no month names and no caption, just the bars and the 5x beside them.
+    {
+    const { box, scene } = HLKit;
+    const H = [6, 6.5, 6, 7, 6.5, 3.5, 9, 15, 26, 30, 32];
+    const bar = (i) => box(10 + i * 18, 30, 22 + i * 18, 46, 0, H[i] * 1.6, 1.5, 0.6);
+    const objects = [
+      { name: "start", parts: [0, 1, 2, 3, 4].map(bar) },
+      { name: "low", cls: "fault", parts: [bar(5)] },
+      { name: "rebuild", parts: [6, 7].map(bar) },
+      { name: "after", parts: [8, 9, 10].map(bar) },
+    ];
+    window.hairline({
+      name: "case-revver",
+      means: "Qualified leads a month: level, one low month, then a climb to five times the start.",
+      labels: { rest: "", start: "The start: a handful of expensive qualified leads a month", low: "The worst month yet, and the reason to dig in", rebuild: "Measurable again: new ads and landing pages", after: "5x the qualified leads, at 73% lower cost each" },
+      range: [4, 6, 8],
+      tour: [[110, 180], [190, 190], [300, 120], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.65, fit: [[0, 22, -5], [212, 54, -5], [212, 22, -5], [0, 54, -5], [190, 38, 51 + 8]], plinth: [0, 22, 212, 54, 6], objects, rest: "after" }),
+    });
+    }
+    // EventMobi: the year before = 100, against the year after, for the three figures Upgrow published.
+    {
+    const { box, scene } = HLKit;
+    const PAIRS = [["revenue", 180, "Paid search revenue: +80% year over year"], ["customers", 158, "New customers: +58%"], ["roas", 156, "Return on ad spend: +56%"]];
+    const objects = PAIRS.map(([name, after], i) => ({ name, parts: [box(16 + i * 64, 30, 34 + i * 64, 48, 0, 24, 2, 0.8), box(40 + i * 64, 30, 58 + i * 64, 48, 0, 24 * after / 100, 2, 0.8)] }));
+    window.hairline({
+      name: "case-eventmobi",
+      means: "Three pairs of bars: the year before set to 100, beside the year after. Revenue 180, new customers 158, return on ad spend 156.",
+      labels: Object.assign({ rest: "Point at a pair: the year before = 100, then the year after" }, Object.fromEntries(PAIRS.map((p) => [p[0], p[2]]))),
+      range: [4, 6, 8],
+      tour: [[120, 170], [200, 180], [290, 190], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.75, fit: [[0, 20, -5], [196, 58, -5], [196, 20, -5], [0, 58, -5], [49, 39, 43 + 8]], plinth: [0, 20, 196, 58, 6], objects, rest: "revenue" }),
+    });
+    }
+    // Huddle: organic traffic month by month for a year, from 1 before the program to 20x after 12 months.
+    {
+    const { box, scene } = HLKit;
+    const H = [1, 1.3, 1.8, 2.5, 3.4, 4.6, 6.2, 8.2, 10.5, 13, 16.5, 20];
+    const bar = (i) => box(8 + i * 15, 30, 18 + i * 15, 44, 0, 1.2 + H[i] * 2.4, 1.2, 0.5);
+    const objects = [
+      { name: "before", parts: [bar(0)] },
+      { name: "climb", parts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(bar) },
+      { name: "after", parts: [bar(11)] },
+    ];
+    window.hairline({
+      name: "case-huddle",
+      means: "Twelve bars of organic traffic rising from 1, before the program, to 20 times that after 12 months.",
+      labels: { rest: "Point at the months", before: "Before the program: traffic = 1", climb: "The year: content, pages and links, month by month", after: "After 12 months: 20x the organic traffic, 364 booked appointments" },
+      range: [4, 6, 8],
+      tour: [[90, 200], [200, 170], [320, 110], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.75, fit: [[0, 22, -5], [190, 52, -5], [190, 22, -5], [0, 52, -5], [178, 37, 50 + 8]], plinth: [0, 22, 190, 52, 6], objects, rest: "after" }),
+    });
+    }
+    // A conversion that stopped counting: daily conversions as bars, nine empty days, then back; the ad clicks run level
+    // above them the whole time.
+    {
+    const { box, hullOf, scene } = HLKit;
+    const N = 34, GAP = [14, 23], h = (i) => 7 + ((i * 7) % 5);
+    const bar = (i) => box(6 + i * 6, 34, 10 + i * 6, 46, 0, h(i), 0.8, 0.3);
+    const days = [...Array(N).keys()];
+    const rod = (y) => hullOf([[4, y, 22], [210, y, 22], [4, y + 1.6, 22], [210, y + 1.6, 22], [4, y, 23.4], [210, y, 23.4], [4, y + 1.6, 23.4], [210, y + 1.6, 23.4]]);
+    const objects = [
+      { name: "clicks", at: [107, 30, 22], parts: [rod(30)] },
+      { name: "before", parts: days.filter((i) => i < GAP[0]).map(bar) },
+      { name: "gap", cls: "fault", parts: [box(6 + GAP[0] * 6, 34, 6 + GAP[1] * 6 - 2, 46, 0, 1, 0.8, 0.3)] },
+      { name: "after", parts: days.filter((i) => i >= GAP[1]).map(bar) },
+    ];
+    window.hairline({
+      name: "case-conversion-stopped",
+      means: "Daily conversions as bars under a level line of ad clicks. The bars stop for 9 days while the clicks hold, then come back after the rebuild.",
+      labels: { rest: "Point at the days", clicks: "Ad clicks: level the whole time, so demand never dropped", before: "Before: about 50 conversions a week", gap: "9 days with none recorded, from the goal cleanup to the rebuild", after: "After the rebuild: the conversions came back" },
+      range: [4, 6, 8],
+      tour: [[100, 190], [200, 200], [300, 190], [200, 130], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.75, fit: [[0, 24, -5], [214, 52, -5], [214, 24, -5], [0, 52, -5], [107, 30, 24 + 8]], plinth: [0, 24, 214, 52, 6], objects, rest: "gap" }),
+    });
+    }
+    // Three bugs on one landing page: the page lies on the plinth, and the three broken spots stand up from it.
+    {
+    const { box, scene } = HLKit;
+    const objects = [
+      { name: "page", depth: -100, at: [100, 50, 2], parts: [box(40, 6, 160, 96, 0, 2, 3, 1)], lines: (P) => [26, 30, 34].map((y, i) => HL.seg(P(50, y, 2.2), P(50 + [70, 54, 62][i], y, 2.2))).join("") },
+      { name: "phone", cls: "fault", parts: [box(128, 10, 154, 18, 2, 7, 1.5, 0.6)] },
+      { name: "form", cls: "fault", parts: [box(50, 44, 110, 72, 2, 9, 2.5, 1)], lines: (P) => [52, 58, 64].map((y) => HL.seg(P(56, y, 9.2), P(104, y, 9.2))).join("") },
+      { name: "consent", cls: "fault", parts: [box(44, 80, 156, 92, 2, 6, 2, 0.8)] },
+    ];
+    window.hairline({
+      name: "case-three-bugs",
+      means: "Version B of a landing page lying flat, with its three broken spots standing up: the phone number at the top, the form, and the consent banner at the bottom.",
+      labels: { rest: "Point at a broken spot", page: "Version B of the landing page", phone: "1. The phone number was not swapped for the tracked one", form: "2. The form was sent to the wrong page ID: every submission rejected", consent: "3. Consent stuck on denied: a privacy call, put to the client" },
+      range: [5, 8, 10],
+      tour: [[290, 120], [170, 180], [200, 240], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.6, fit: [[30, 0, -5], [170, 102, -5], [170, 0, -5], [30, 102, -5], [100, 50, 20]], plinth: [30, 0, 170, 102, 8], objects, rest: "form" }),
     });
     }
   </script>
@@ -2432,7 +2757,10 @@
         var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, cur = 0, playing = false, timer = null, seen = false;
         var q = function (s) { return fig.querySelector(s); };
         var dots = q(".flow-dots"); dots.innerHTML = STEPS.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ": " + esc(s.t) + '">' + (i + 1) + "</button>"; }).join("");
+        var hl = fig.querySelector("[data-hl-stage]");
         function draw() {
+          // The drawing is a Hairline figure: light this step's parts and wires in it.
+          if (hl) { hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: STEPS[cur].on, flow: STEPS[cur].flow } })); return; }
           var W = box.clientWidth, v = W < 560, H = v ? Math.max(360, Math.min(640, window.innerHeight - 400)) : Math.max(280, Math.min(420, window.innerHeight - 200)); box.style.height = H + "px";
           var st = STEPS[cur], on = st.on, fl = st.flow, lanes = [], nodes = [], m = 14;
           var cls = function (k) { return on.indexOf(k) >= 0 ? "on" : "off"; };
@@ -2512,7 +2840,15 @@
       };
       function paths(fig) {
         var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, pick = "claude", tabs = fig.querySelector(".flow-tabs");
+        var hl = fig.querySelector("[data-hl-stage]");
         function draw() {
+          if (hl) {
+            var rq = PATHS[pick];
+            hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: rq.n, flow: rq.e } }));
+            fig.querySelector(".flow-t").textContent = rq.t; fig.querySelector(".flow-b").textContent = rq.b;
+            Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.r === pick)); });
+            return;
+          }
           var W = box.clientWidth, H = Math.max(250, Math.min(W < 560 ? 300 : 330, window.innerHeight - 220)), m = 14; box.style.height = H + "px";
           var colW = (W - 2 * m) / 3, bw = Math.min(200, colW - 30), short = bw < 132;
           var cx = function (i) { return m + colW * (i + 0.5); }, L = function (i) { return cx(i) - bw / 2; }, R = function (i) { return cx(i) + bw / 2; };
