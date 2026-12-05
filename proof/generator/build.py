@@ -395,6 +395,9 @@ def build_pages():
     builds = config["builds"]
     style = indent((GENERATOR / "templates" / "style.css").read_text(encoding="utf-8").strip(), 4)
     script = indent((GENERATOR / "templates" / "script.js").read_text(encoding="utf-8").strip(), 4)
+    # The hero figure: the Hairline kernel (vendored, unchanged), the host that mounts it, then the figure.
+    hairline = indent("\n".join((GENERATOR / f).read_text(encoding="utf-8").strip() for f in (
+        "vendor/hairline/kernel.js", "templates/hairline-host.js", "templates/hero-stack.js")), 4)
     e = html.escape
 
     rendered = []
@@ -415,6 +418,7 @@ def build_pages():
     pages["index.html"] = template("home.html").substitute(
         style=style,
         script=script,
+        hairline=hairline,
         repo=repo,
         demo=config["demo"],
         proof="",  # owner's call, Dec 3: no one-line proof section on the home page. Results live on their own pages.

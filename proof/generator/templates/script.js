@@ -646,26 +646,6 @@
   mark(0);
 })();
 
-// The system figure on the first screen: its layers part as the pointer comes near,
-// and the layer under the pointer lights up. Nothing moves with reduce motion on.
-(function () {
-  var fig = document.querySelector(".hero-sys");
-  if (!fig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var svg = fig.querySelector("svg"), layers = Array.prototype.slice.call(fig.querySelectorAll(".ly"));
-  function rest() { svg.style.setProperty("--lift-y", "0px"); layers.forEach(function (l) { l.classList.remove("on"); }); }
-  fig.addEventListener("pointermove", function (e) {
-    var r = svg.getBoundingClientRect();
-    var near = 1 - Math.min(1, Math.abs(e.clientY - (r.top + r.height / 2)) / r.height);
-    svg.style.setProperty("--lift-y", (-14 * near).toFixed(1) + "px");
-    var best = null, gap = Infinity;
-    layers.forEach(function (l) { var b = l.getBoundingClientRect(), d = Math.abs(e.clientY - (b.top + b.height / 2)); if (d < gap) { gap = d; best = l; } });
-    layers.forEach(function (l) { l.classList.toggle("on", l === best); });
-  });
-  fig.addEventListener("pointerleave", rest);
-  // On load the layers stack up from the bottom, one at a time.
-  layers.forEach(function (l, n) { l.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 600, delay: 250 + n * 110, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" }); });
-})();
-
 // The self-portrait in About draws itself when it scrolls into view, not on load.
 (function () {
   var me = document.querySelector(".about-left .hero-me");

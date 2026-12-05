@@ -1,3 +1,4 @@
+import hashlib
 """Tests for the proof site builder.
 
     python -m unittest discover -s proof/generator -p "test_*.py"
@@ -655,11 +656,17 @@ class CommittedPages(unittest.TestCase):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work"')]
-        self.assertEqual(split.count('<figure class="hero-sys"'), 1)
-        self.assertEqual(split.count('<g class="ly" style="--i:'), 4, "four sources under the warehouse")
-        self.assertEqual(split.count('<g class="ly ly-top"'), 1, "the warehouse sits on top")
-        for label in ("ads", "tags", "crm", "work", "bigquery", "claude"):
-            self.assertIn(f">{label}</text>", split, label)
+        self.assertEqual(split.count('<figure class="hero-sys"><div data-hl-stage tabindex="0"></div><figcaption class="hero-read" aria-live="polite">Point at a layer</figcaption></figure>'), 1)
+        # Drawn by the Hairline kernel, vendored unchanged and pinned, then the host, then the figure.
+        kernel = (build.GENERATOR / "vendor" / "hairline" / "kernel.js").read_text(encoding="utf-8")
+        self.assertEqual(hashlib.sha256(kernel.encode("utf-8")).hexdigest(), "47ebec7647174e04e4f59c0305277c2a1dab83a763676946b17fa1694e7952fe", "the kernel is never edited")
+        self.assertTrue((build.GENERATOR / "vendor" / "hairline" / "LICENSE").is_file())
+        self.assertLess(home.index("var HL = (() =>"), home.index("window.hairline = function (figure)"))
+        self.assertLess(home.index("window.hairline = function (figure)"), home.index('name: "stack"'))
+        for label in ("ads", "tags", "crm", "work", "warehouse"):
+            self.assertIn(f'"{label}"', home, label)
+        # One lap of the tour, then it stops: nothing on the site loops.
+        self.assertIn("if (figure.tour[i] === null) lap.stop();", home)
         self.assertNotIn('class="hero-me"', split, "the sketch is not on the first screen")
         self.assertNotIn('class="hw', split, "the work cards are under the first screen, not in it")
         about = home[home.index('id="about"'):]
@@ -671,8 +678,8 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(home.count('<image href="img/self-portrait.webp"'), 1)
         # It draws itself when it scrolls into view, not on load where nobody sees it.
         self.assertIn(".about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}", home)
-        # The layers only move for someone who has not asked for less motion.
-        self.assertIn('if (!fig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;', home)
+        # The tour only plays for someone who has not asked for less motion.
+        self.assertIn("if (HL.reducedMotion() || !figure.tour) return;", home)
 
     def test_the_site_is_dark_first_with_one_lime_accent(self):
         # Owner's call, Dec 5: Console direction. Dark unless the visitor picks light; one accent everywhere.

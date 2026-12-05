@@ -536,8 +536,10 @@
     .hw.note i{margin-top:auto;padding-top:18px;font-style:normal;font-size:.875rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
     /* Projects: the one dark band on the page. The two projects sit large inside it, on alternate sides. */
-    .band{--bg:#141612;--ink:#E9EAE4;--muted:#8F928A;--line:rgb(233 234 228/.12);--panel:#1C1F1A;--accent:var(--a-d);--on-accent:#0D0F0C;--ok:#56D38B;--warn:#F0B44C;
-      background:var(--bg);color:var(--ink);margin-top:clamp(64px,7.5vw,104px);padding:clamp(72px,8vw,112px) 0 clamp(72px,8vw,112px);color-scheme:dark}
+    /* Projects band: one step off the page in either theme, so it still reads as a band. */
+    .band{--bg:#EBEBE4;--panel:#E1E1D9;background:var(--bg);color:var(--ink);margin-top:clamp(64px,7.5vw,104px);padding:clamp(72px,8vw,112px) 0 clamp(72px,8vw,112px)}
+    :root[data-theme="dark"] .band{--bg:#141612;--panel:#1C1F1A}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{--bg:#141612;--panel:#1C1F1A}}
     .band .sys:first-of-type{border-top:0;margin-top:40px;padding-top:0}
     .band .sys.second{border-top:1px solid var(--line);margin-top:72px;padding-top:72px}
     .band .proj-cover.shot small{background:var(--panel)}
@@ -595,9 +597,6 @@
     /* Headings arrive a letter at a time, each word behind its own mask. */
     h2 .w-mask{padding-bottom:.14em;margin-bottom:-.14em}
 
-    /* A dark band always shows the dark screenshot, whatever the page's own theme. */
-    .band .rshot-frame .l,.band .proj-cover.shot .l,.band .shot-frame .l{display:none}
-    .band .rshot-frame .d,.band .proj-cover.shot .d,.band .shot-frame .d{display:block}
 
     /* The client work note on the first screen lists each story as its own link. */
     div.hw.note{gap:0}
@@ -692,25 +691,13 @@
     /* First screen: the name and pitch on the left, the system figure on the right. The work cards sit in a row under it.
        The self-portrait lives in About. */
     .hero-split{position:relative}
-    .hero-sys{margin:0;display:flex;justify-content:center}
-    .hero-sys svg{display:block;width:100%;max-width:34rem;height:auto;overflow:visible}
-    .ly{transform:translateY(calc(var(--lift-y,0px) * var(--i)));transition:transform .5s var(--ease)}
-    .ly-face{fill:var(--bg);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-    .ly-side{fill:var(--panel);stroke:var(--ink);stroke-width:1;stroke-opacity:.45;vector-effect:non-scaling-stroke}
-    .ly-lead{stroke:var(--muted);stroke-width:1}
-    .ly text,.ly-node text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
-    .ly.on text{fill:var(--ink)}
-    .ly.on .ly-face{stroke:var(--accent)}
-    .ly-top .ly-face{stroke:var(--accent);stroke-width:1.5}
-    .ly-top text{fill:var(--accent)}
-    .ly-grid{stroke:var(--accent);stroke-opacity:.35;stroke-width:1}
-    .ly-wire{stroke:var(--accent);stroke-width:1.5}
-    .ly-node rect{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
-    .ly-node text{fill:var(--ink);text-anchor:middle}
-    .ly-pulse{fill:var(--accent);opacity:0}
-    @media (prefers-reduced-motion:no-preference){.ly-pulse{animation:pulse 2.4s var(--ease) 1.2s 2}}
-    @keyframes pulse{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
-    @media (max-width:999px){.hero-sys svg{max-width:26rem;margin-top:8px}}
+    .hero-sys{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .hero-sys [data-hl-stage]{width:100%;max-width:38rem;outline:none}
+    /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    :root{--hairline-plate:var(--bg);--hairline-hi:var(--accent);--hairline-edge:color-mix(in srgb,var(--ink) 55%,var(--bg));--hairline-mid:color-mix(in srgb,var(--ink) 30%,var(--bg));--hairline-lo:color-mix(in srgb,var(--ink) 14%,var(--bg))}
+    .hero-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em}
+    .hero-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    @media (max-width:999px){.hero-sys [data-hl-stage]{max-width:24rem}}
     .hero-work{margin-top:clamp(36px,5vw,56px)}
     .about-left .hero-me{margin:36px 0 0}
     .about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}
@@ -2691,26 +2678,6 @@
         }, 90);
       }, { passive: true });
       mark(0);
-    })();
-
-    // The system figure on the first screen: its layers part as the pointer comes near,
-    // and the layer under the pointer lights up. Nothing moves with reduce motion on.
-    (function () {
-      var fig = document.querySelector(".hero-sys");
-      if (!fig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var svg = fig.querySelector("svg"), layers = Array.prototype.slice.call(fig.querySelectorAll(".ly"));
-      function rest() { svg.style.setProperty("--lift-y", "0px"); layers.forEach(function (l) { l.classList.remove("on"); }); }
-      fig.addEventListener("pointermove", function (e) {
-        var r = svg.getBoundingClientRect();
-        var near = 1 - Math.min(1, Math.abs(e.clientY - (r.top + r.height / 2)) / r.height);
-        svg.style.setProperty("--lift-y", (-14 * near).toFixed(1) + "px");
-        var best = null, gap = Infinity;
-        layers.forEach(function (l) { var b = l.getBoundingClientRect(), d = Math.abs(e.clientY - (b.top + b.height / 2)); if (d < gap) { gap = d; best = l; } });
-        layers.forEach(function (l) { l.classList.toggle("on", l === best); });
-      });
-      fig.addEventListener("pointerleave", rest);
-      // On load the layers stack up from the bottom, one at a time.
-      layers.forEach(function (l, n) { l.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 600, delay: 250 + n * 110, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" }); });
     })();
 
     // The self-portrait in About draws itself when it scrolls into view, not on load.
