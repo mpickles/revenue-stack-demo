@@ -671,11 +671,11 @@ class CommittedPages(unittest.TestCase):
         for page in ("case-revver.html", "colophon.html"):
             self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
         # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
-        # Later the same day: a laptop (projects) and a monitor (skills); headphones on the lamp are things
-        # he is into (the controller and football were cut later the same day, to declutter), so they explain themselves and go nowhere.
-        for name in ("projects", "skills", "notebook", "phone", "alpaca", "camera", "window", "lamp", "headphones"):
+        # Later the same day: back to the first layout with a clamp lamp; headphones on the lamp are things
+        # he is into (a monitor, keyboard, controller and football were tried and cut the same day), so they explain themselves and go nowhere.
+        for name in ("projects", "notebook", "phone", "alpaca", "camera", "window", "lamp", "headphones"):
             self.assertIn(f'name: "{name}"', home, name)
-        self.assertIn('var GO = { projects: "#work", skills: "#skills", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
+        self.assertIn('var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
         for name in ("camera", "headphones", "window"):
             self.assertRegex(home, name + r': "[A-Z][a-z]+: I', "the things that go nowhere say what they are about")
         # In dark mode the city's windows light up; in light mode they are not drawn.
@@ -683,7 +683,7 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('[data-hairline] .city,[data-hairline] .glow{display:none}', home)
         self.assertIn(':root[data-theme="dark"] [data-hairline] .glow{display:inline', home, "the lamp is on in dark mode")
         self.assertIn(':root[data-theme="dark"] [data-hairline] .city{display:inline', home)
-        for target in ("work", "skills", "experience", "contact", "about"):
+        for target in ("work", "experience", "contact", "about"):
             self.assertIn(f'id="{target}"', home, target)
         # One lap of the tour, then it stops: nothing on the site loops.
         self.assertIn("if (figure.tour[i] === null) lap.stop();", home)

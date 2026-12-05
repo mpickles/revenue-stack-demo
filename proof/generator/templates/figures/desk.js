@@ -1,29 +1,28 @@
 // The desk figure, in Hairline's figure format. A block, so its names stay out of the page's global scope.
 {
 /**
- * Desk: Max's desk, drawn from a photo and kept sparse. On the back wall, a window onto the Chicago skyline. Behind the desk,
- * a big monitor (skills) with a clamp lamp reaching over it (light and dark) and headphones hanging on a hook on the lamp's post (music).
- * On the desk: the laptop (projects), keyboard and mouse, a camera (photography), a toy alpaca (the story), a phone (contact) and a notebook (work history). The object under the pointer lifts
- * and takes the bright edge; the read-out names it. At rest the laptop is bright: the work comes first. In dark mode the
- * lamp's bar glows and the city's windows light up.
+ * Desk: Max's desk on four legs, a window with the Chicago skyline behind it. Back row: a toy alpaca (the story) and the
+ * laptop (the work). A clamp lamp on the back corner reaches a light bar over the laptop (light and dark); headphones hang
+ * on a hook on its post (music). Front row: a notebook (work history), a phone (contact), a camera (photography). The object
+ * under the pointer lifts and takes the bright edge; the read-out names it. At rest the laptop is bright: the work comes
+ * first. In dark mode the lamp's bar glows and the city's windows light up.
  */
-const { Cam, circ, facing, fit, prism, proj, rings, open, poly, hull, run, seg, spring, stepS, solid, put, mk, pointer, register, disposer } = HL;
+const { Cam, circ, ringAt: _ra, facing, fit, prism, proj, rings, rrect, ringAt, open, poly, hull, run, seg, spring, stepS, solid, put, mk, pointer, register, disposer } = HL;
 
-const DX = 240, DY = 120, LIFT = 16, AZ = 30;
-/** Depth toward the viewer, for painting back to front. */
-const K = (x, y) => x * Math.sin((AZ * Math.PI) / 180) + y * Math.cos((AZ * Math.PI) / 180);
+const DX = 200, DY = 120, LIFT = 18;
 
 /** One part: a ring footprint (rounded rect or circle at a centre) standing from z0 to z1. */
-const rect = (x0, y0, x1, y1, r, b, z0, z1) => ({ ring: rings(x0, y0, x1, y1, r, b), z0, z1, k: K((x0 + x1) / 2, (y0 + y1) / 2), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 });
+const rect = (x0, y0, x1, y1, r, b, z0, z1) => ({ ring: rings(x0, y0, x1, y1, r, b), z0, z1, k: (x0 + x1) / 2 + (y0 + y1) / 2, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 });
 function disc(cx, cy, R, b, z0, z1, n = 40) {
   const shift = (ring) => ring.map((q) => ({ u: q.u + cx, v: q.v + cy, nu: q.nu, nv: q.nv }));
-  return { ring: [shift(circ(R, n)), shift(circ(Math.max(0.4, R - b), n))], z0, z1, k: K(cx, cy), cx, cy };
+  return { ring: [shift(circ(R, n)), shift(circ(Math.max(0.4, R - b), n))], z0, z1, k: cx + cy, cx, cy };
 }
+
 /** Any solid given by its corner points: drawn as the hull of their projections; face, if given, is its crease. */
 function pts(points, face, k) {
   const xs = points.map((q) => q[0]), ys = points.map((q) => q[1]), zs = points.map((q) => q[2]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-  return { custom: (P) => ({ sil: poly(hull(points.map((q) => P(...q)))), crease: face ? poly(face.map((q) => P(...q))) : "" }), z0: Math.min(...zs), z1: Math.max(...zs), k: k ?? K(cx, cy), cx, cy };
+  return { custom: (P) => ({ sil: poly(hull(points.map((q) => P(...q)))), crease: face ? poly(face.map((q) => P(...q))) : "" }), z0: Math.min(...zs), z1: Math.max(...zs), k: k ?? cx + cy, cx, cy };
 }
 /** A rod of square section w from a to b. */
 function rod(a, b, w) {
@@ -35,62 +34,42 @@ function rod(a, b, w) {
   for (const p of [a, b]) for (const s1 of [-1, 1]) for (const s2 of [-1, 1]) c.push(p.map((v, i) => v + s1 * e1[i] + s2 * e2[i]));
   return pts(c);
 }
-/** A short cylinder lying along +y, facing the viewer (a lens). */
+/** A lens: a short cylinder lying along +y, facing the viewer. Written as two rings, as rule 09 allows. */
 function lens(cx, cz, R, y0, y1) {
   const ring = (y, r) => Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * Math.PI * 2; return [cx + r * Math.cos(a), y, cz + r * Math.sin(a)]; });
-  return { custom: (P) => ({ sil: poly(hull(ring(y0, R).concat(ring(y1, R)).map((q) => P(...q)))), crease: poly(ring(y1, R - 1.2).map((q) => P(...q))) }), z0: cz - R, z1: cz + R, k: K(cx, y1), cx, cy: y1 };
-}
-/** A low rounded body (a mouse), or with pointed set, a football lying on its side. */
-function dome(cx, cy, a, b, hgt, z0, pointed) {
-  const p = [];
-  for (let i = 0; i <= 20; i++) for (let j = 0; j < 16; j++) {
-    const t = -1 + (2 * i) / 20, ang = (j / 16) * Math.PI * 2, f = Math.sqrt(Math.max(0, 1 - (i / 20) ** 2)), w = 1 - t * t;
-    p.push(pointed ? [cx + a * t, cy + b * w * Math.cos(ang), z0 + hgt / 2 + (hgt / 2) * w * Math.sin(ang)] : [cx + a * f * Math.cos(ang), cy + b * f * Math.sin(ang), z0 + hgt * (i / 20)]);
-  }
-  const lace = (t, dy) => P0(cx + a * t, cy + dy, z0 + hgt / 2 + (hgt / 2) * (1 - t * t));
-  let P0;
-  return { custom: (P) => { P0 = P; return { sil: poly(hull(p.map((q) => P(...q)))), crease: pointed ? open([-0.45, -0.2, 0, 0.2, 0.45].map((t) => lace(t, 0))) + [-0.24, -0.08, 0.08, 0.24].map((t) => seg(lace(t, -1.4), lace(t, 1.4))).join("") : "" }; }, z0, z1: z0 + hgt, k: K(cx, cy), cx, cy };
-}
-/** The toy alpaca, at scale s, its back left foot at (ox, oy). */
-function alpaca(ox, oy, s) {
-  const R = (x0, y0, x1, y1, r, b, z0, z1) => rect(ox + (x0 - 17) * s, oy + (y0 - 29) * s, ox + (x1 - 17) * s, oy + (y1 - 29) * s, r * s, b * s, z0 * s, z1 * s);
-  return [R(20, 31, 24, 35, 1.2, 0.5, 0, 13), R(20, 42, 24, 46, 1.2, 0.5, 0, 13), R(46, 31, 50, 35, 1.2, 0.5, 0, 13), R(46, 42, 50, 46, 1.2, 0.5, 0, 13),
-    R(17, 29, 53, 48, 6, 1.6, 12, 26), R(44, 34, 53, 43, 3, 1, 26, 46), R(44, 34, 62, 43, 3.5, 1.2, 43, 51), R(45, 35, 48, 38, 1, 0.4, 51, 56), R(45, 39, 48, 42, 1, 0.4, 51, 56)];
+  return { custom: (P) => ({ sil: poly(hull(ring(y0, R).concat(ring(y1, R)).map((q) => P(...q)))), crease: poly(ring(y1, R - 1.2).map((q) => P(...q))) }), z0: cz - R, z1: cz + R, k: cx + y1, cx, cy: y1, lift: true };
 }
 
-// Where things stand. x runs left to right, y from the back of the desk toward you, z up.
-const WIN = [6, 100, 50, 126];            // the window on the back wall: x0, x1, z0, z1
-const HINGE = 32, LEAN = 8, LID = 38;     // the laptop lid leans back from its hinge
-const LAMP = [232, 2], TOP = [232, 2, 128], TIP = [128, 22, 128];
-const SKY = [[12, 62], [12, 76], [22, 76], [22, 90], [30, 90], [30, 72], [38, 72], [38, 104], [42, 110], [46, 104], [46, 84], [54, 84], [54, 116], [58, 116], [58, 122], [60, 122], [60, 116], [64, 116], [64, 86], [74, 86], [74, 96], [82, 96], [82, 78], [94, 78], [94, 62]];
-const TOWERS = [[23, 29, 88], [39, 45, 102], [47, 53, 82], [55, 63, 114], [65, 73, 84], [75, 81, 94], [83, 93, 76]];
-const LIT = TOWERS.flatMap(([x0, x1, top]) => {
-  const out = [];
-  for (let z = 58; z < top - 2; z += 4) for (let x = x0 + 0.6; x + 1.6 <= x1 - 0.4; x += 2.8) if (Math.round(x * 7 + z * 13) % 5 < 3) out.push([x, z]);
-  return out;
-});
+// The lamp: a clamp on the back right corner, a post up, and a light bar reaching left over the laptop.
+const TOP = [192, 3, 118], TIP = [112, 22, 118];
 
 const OBJECTS = [
-  { name: "window", parts: [rect(WIN[0], -6, WIN[1], -2, 2, 1, WIN[2], WIN[3])], lines: (P, h) => open(SKY.map(([x, z]) => P(x, -2, z + h))) },
-  { name: "skills", parts: [rect(140, 14, 176, 38, 9, 1.4, 0, 2.5), rect(155, 15, 161, 20, 1.5, 0.6, 2.5, 38), rect(106, 10, 210, 14, 2, 0.9, 36, 102)],
-    lines: (P, h) => [[118, 14], [130, 26], [142, 20], [154, 36], [166, 28], [178, 44], [190, 38], [200, 50]].map(([x, t]) => seg(P(x, 10, 44 + h), P(x, 10, 44 + t + h))).join("") },
-  { name: "lamp", at: [180, 12, 128], parts: [rect(226, -4, 238, 8, 1.5, 0.6, -6, 6), rod([232, 2, 6], TOP, 2.6), rod(TOP, TIP, 5)] },
-  { name: "headphones", depth: 1e3, parts: [rect(221, 6, 227, 16, 3, 1, 62, 78), rect(237, 6, 243, 16, 3, 1, 62, 78), rod([232, 2, 84.5], [232, 13, 84.5], 1.8)], lines: (P, h) => {
-      const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(232 - r * Math.cos(a), 11, 77 + (r + 1.5) * Math.sin(a) + h); }));
+  { name: "window", parts: [rect(12, -30, 164, -25, 2.5, 1, 26, 118)], lines: (P, h) => {
+      const y = -25, sky = [[18, 30], [18, 46], [28, 46], [28, 58], [36, 58], [36, 40], [44, 40], [44, 70], [48, 76], [52, 70], [52, 52], [62, 52], [62, 88], [66, 88], [66, 96], [68, 96], [68, 88], [72, 88], [72, 96], [74, 96], [74, 88], [78, 88], [78, 48], [90, 48], [90, 62], [100, 62], [100, 44], [112, 44], [116, 74], [114, 74], [114, 80], [118, 80], [118, 74], [122, 44], [132, 44], [132, 56], [144, 56], [144, 38], [158, 38], [158, 30]];
+      return open(sky.map(([x, z]) => P(x, y, z + h))) + seg(P(88, y, 30 + h), P(88, y, 114 + h));
+    } },
+  { name: "lamp", at: [152, 12, 118], parts: [rect(186, -3, 198, 9, 1.5, 0.6, -6, 6), rod([192, 3, 6], TOP, 2.6), rod(TOP, TIP, 5)] },
+  { name: "headphones", depth: 1e3, parts: [rect(181, 7, 187, 17, 3, 1, 62, 78), rect(197, 7, 203, 17, 3, 1, 62, 78), rod([192, 3, 84.5], [192, 14, 84.5], 1.8)], lines: (P, h) => {
+      const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(192 - r * Math.cos(a), 12, 77 + (r + 1.5) * Math.sin(a) + h); }));
       return arc(8) + arc(6.5);
     } },
-  { name: "projects", parts: [rect(14, HINGE, 82, 70, 3, 1.2, 0, 2.5), pts([[14, HINGE - 1.5, 2.5], [82, HINGE - 1.5, 2.5], [14, HINGE, 2.5], [82, HINGE, 2.5], [14, HINGE - LEAN - 1.5, 2.5 + LID], [82, HINGE - LEAN - 1.5, 2.5 + LID], [14, HINGE - LEAN, 2.5 + LID], [82, HINGE - LEAN, 2.5 + LID]], [[17, HINGE - 0.4, 5], [79, HINGE - 0.4, 5], [79, HINGE - LEAN + 0.4, LID], [17, HINGE - LEAN + 0.4, LID]], K(48, HINGE) - 0.5)],
-    lines: (P, h) => {
-      const on = (x, t) => P(x, HINGE - LEAN * t, 2.5 + LID * t + h);
-      return [0.3, 0.45, 0.6, 0.75].map((t, i) => seg(on(24, t), on(24 + [38, 24, 44, 18][i], t))).join("") + seg(P(36, 58, 2.6 + h), P(60, 58, 2.6 + h)) + seg(P(36, 66, 2.6 + h), P(60, 66, 2.6 + h)) + seg(P(36, 58, 2.6 + h), P(36, 66, 2.6 + h)) + seg(P(60, 58, 2.6 + h), P(60, 66, 2.6 + h));
-    } },
-  { name: "keyboard", at: [143, 70, 3], parts: [rect(104, 60, 182, 86, 3, 1.2, 0, 4.5), { ...dome(198, 74, 6, 9, 4, 0), k: K(143, 73) }],
-    lines: (P, h) => [66, 71, 76, 81].map((y) => seg(P(108, y, 4.6 + h), P(178, y, 4.6 + h))).join("") },
-  { name: "camera", parts: [rect(34, 100, 60, 110, 2.5, 1, 0, 14), rect(42, 101, 52, 109, 1.5, 0.6, 14, 18), disc(56, 105, 2, 0.6, 14, 16), lens(47, 7, 5.5, 110, 115)] },
-  { name: "alpaca", parts: alpaca(198, 18, 0.55) },
-  { name: "phone", parts: [rect(214, 54, 226, 78, 2.5, 1, 0, 2)] },
-  { name: "notebook", parts: [rect(190, 92, 228, 116, 2, 0.9, 0, 4)], lines: (P, h) => seg(P(195, 92, 4.2 + h), P(195, 116, 4.2 + h)) + [99, 105, 111].map((y) => seg(P(200, y, 4.2 + h), P(223, y, 4.2 + h))).join("") },
+  { name: "projects", parts: [rect(74, 14, 146, 58, 3.5, 1.4, 0, 3), rect(74, 8, 146, 12, 2, 0.8, 3, 50)], lines: (P, h) => [16, 24, 32, 40].map((z, i) => seg(P(84, 12, z + h), P(84 + [44, 30, 50, 22][i], 12, z + h))).join("") },
+  { name: "alpaca", parts: [
+      rect(20, 31, 24, 35, 1.2, 0.5, 0, 13), rect(20, 42, 24, 46, 1.2, 0.5, 0, 13), rect(46, 31, 50, 35, 1.2, 0.5, 0, 13), rect(46, 42, 50, 46, 1.2, 0.5, 0, 13),
+      rect(17, 29, 53, 48, 6, 1.6, 12, 26), rect(44, 34, 53, 43, 3, 1, 26, 46), rect(44, 34, 62, 43, 3.5, 1.2, 43, 51),
+      rect(45, 35, 48, 38, 1, 0.4, 51, 56), rect(45, 39, 48, 42, 1, 0.4, 51, 56)] },
+  { name: "notebook", parts: [rect(26, 80, 62, 106, 2, 0.9, 0, 4)], lines: (P, h) => seg(P(31, 80, 4.2 + h), P(31, 106, 4.2 + h)) + [87, 93, 99].map((y) => seg(P(36, y, 4.2 + h), P(57, y, 4.2 + h))).join("") },
+  { name: "phone", parts: [rect(96, 82, 108, 106, 2.5, 1, 0, 2)] },
+  { name: "camera", parts: [rect(140, 88, 168, 100, 2.5, 1, 0, 16), rect(144, 90, 152, 98, 1.5, 0.6, 16, 19), disc(162, 93, 2, 0.6, 16, 18), lens(154, 8, 5, 100, 105)] },
 ];
+
+/** Lit windows in the towers, as short dashes. Shown in dark mode only (the page's CSS), so the city lights up at night. */
+const TOWERS = [[29, 35, 58], [45, 51, 70], [53, 61, 52], [63, 77, 88], [79, 87, 48], [91, 99, 62], [101, 111, 44], [113, 121, 72], [123, 131, 44], [133, 143, 56]];
+const LIT = TOWERS.flatMap(([x0, x1, top]) => {
+  const out = [];
+  for (let z = 33; z < top - 2; z += 4) for (let x = x0 + 0.8; x + 1.6 <= x1 - 0.6; x += 3) if (Math.round(x * 7 + z * 13) % 5 < 3) out.push([x, z]);
+  return out;
+});
 
 /** The lamp's light, drawn in dark mode only: the underside of its bar, lit. */
 function glow(P, h) {
@@ -101,14 +80,14 @@ function glow(P, h) {
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let lift = value;
-  const C = Cam(AZ, 0.5, 1.12);
-  fit(C, [[-8, -8, -62], [DX + 8, DY + 8, -62], [DX + 8, -8, -62], [-8, DY + 8, -62], [WIN[0], -6, WIN[3] + LIFT], [WIN[1], -6, WIN[3] + LIFT], [238, 2, 130 + LIFT], [TIP[0], TIP[1], 130 + LIFT]], 200, 160);
+  const C = Cam(45, 0.5, 1.12);
+  fit(C, [[-8, -8, -62], [DX + 8, DY + 8, -62], [DX + 8, -8, -62], [-8, DY + 8, -62], [12, -30, 118 + LIFT], [164, -30, 118 + LIFT], [51, 38, 56 + LIFT], [198, 3, 122 + LIFT], [TIP[0], TIP[1], 122 + LIFT]], 200, 160);
   const P = proj(C), front = facing(C);
 
   const back = mk("g", {}, svg);
   const g = mk("g", {}, svg);
   // The desk: four legs (far ones first), then the top. The window sits behind it, in the object list.
-  const legs = [[0, 0], [DX - 6, 0], [0, DY - 6], [DX - 6, DY - 6]].sort((a, b) => K(...a) - K(...b));
+  const legs = [[0, 0], [DX - 6, 0], [0, DY - 6], [DX - 6, DY - 6]].sort((a, b) => a[0] + a[1] - b[0] - b[1]);
   const deskG = mk("g", {}, svg); svg.insertBefore(deskG, g);
   for (const [x, y] of legs) { const [lr, li] = rings(x, y, x + 6, y + 6, 1.8, 0.7); put(solid(deskG), prism(P, front, lr, li, -62, -6)); }
   const [pr, pi] = rings(-8, -8, DX + 8, DY + 8, 8, 2);
@@ -126,8 +105,8 @@ function mount({ stage, svg, read }, value) {
     if (o.lines) o.path = mk("path", { class: o.name === "headphones" ? "nf band" : "nf lo" }, o.g);  // the headband is a part, not a detail
     if (o.name === "window") o.city = mk("path", { class: "city" }, o.g);
     if (o.name === "lamp") o.glow = mk("path", { class: "glow" }, o.g);
-    const top = o.parts.reduce((m, p) => Math.max(m, p.z1), -99), bot = o.parts.reduce((m, p) => Math.min(m, p.z0), 99), n = o.parts.length;
-    o.rest = o.at ? P(...o.at) : P(o.parts.reduce((s, p) => s + p.cx, 0) / n, o.parts.reduce((s, p) => s + p.cy, 0) / n, (top + bot) / 2);
+    const top = o.parts.reduce((m, p) => Math.max(m, p.z1), 0), n = o.parts.length;
+    o.rest = o.at ? P(...o.at) : P(o.parts.reduce((s, p) => s + p.cx, 0) / n, o.parts.reduce((s, p) => s + p.cy, 0) / n, top * 0.5);
   });
 
   function draw(o) {
@@ -137,7 +116,7 @@ function mount({ stage, svg, read }, value) {
     o.parts.forEach((p, i) => put(o.els[i], p.custom ? p.custom((x, y, z) => P(x, y, z + h)) : prism(P, front, p.ring[0], p.ring[1], p.z0 + h, p.z1 + h)));
     if (o.lines) o.path.setAttribute("d", o.lines(P, h));
     if (o.glow) o.glow.setAttribute("d", glow(P, h));
-    if (o.city) o.city.setAttribute("d", LIT.map(([x, z]) => seg(P(x, -2, z + h), P(x + 1.6, -2, z + h))).join(""));
+    if (o.city) o.city.setAttribute("d", LIT.map(([x, z]) => seg(P(x, -25, z + h), P(x + 1.6, -25, z + h))).join(""));
   }
   const B = register(stage, (dt) => { let m = false; for (const o of objs) { if (stepS(o.sp, dt)) m = true; draw(o); } return m; });
   bag.add(B.unregister);
@@ -169,7 +148,7 @@ function mount({ stage, svg, read }, value) {
 
 window.hairline({
   name: "desk",
-  means: "My desk in Chicago, drawn from a photo of it: a laptop, a big monitor with a clamp lamp over it and headphones hanging on the lamp, a keyboard and mouse, a camera, a toy alpaca, a phone and a notebook, with a window onto the skyline. Point at one and it lifts.",
+  means: "My desk in Chicago: a toy alpaca, a laptop, a clamp lamp with headphones hanging on it, a notebook, a phone and a camera, with a window onto the skyline. Point at one and it lifts.",
   rules: [1, 4, 5, 9],
   range: [7, 13, 18],
   tour: [[215, 150], [130, 150], [175, 215], null],

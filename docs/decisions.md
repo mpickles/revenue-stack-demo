@@ -277,3 +277,4 @@ One line each: chose X over Y because Z, accepting T.
 - Portfolio site, Dec 5 (later): the game controller is cut to declutter the desk (owner's call), the camera takes its corner, and the headphones hang over the lamp's bar instead of straddling its post.
 - Portfolio site, Dec 5 (later): the headphones hang from a small hook on the lamp's post, the band drawn heavier so it reads as resting on the hook, after the owner said they looked like they floated under the bar.
 - Portfolio site, Dec 5 (later): the football is cut too (owner's call, keep it clean).
+- Portfolio site, Dec 5 (later): back to the first desk layout (owner's call): laptop, alpaca, notebook, phone, camera and the window, seen from the corner. From the later tries it keeps only the clamp lamp with its light bar (glows in dark mode) and the headphones on a hook on its post. No monitor, no keyboard.
