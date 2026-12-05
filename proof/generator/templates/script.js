@@ -43,7 +43,21 @@
     step.addEventListener("focus", function () { pick(i); });
     step.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(i); } });
   });
-  if (steps.length) pick(0);
+  // Back, Play and Next walk the same boxes; Play goes through once and stops.
+  var ctl = document.querySelector(".scene-ctl"), playing = false, timer = null;
+  function plan() {
+    clearTimeout(timer);
+    if (playing && shown < steps.length - 1) timer = setTimeout(function () { step(shown + 1); }, 3800); else playing = false;
+    if (ctl) { var pb = ctl.querySelector(".d-play"); pb.textContent = playing ? "Pause" : "Play"; pb.setAttribute("aria-pressed", String(playing)); }
+  }
+  function step(i) { pick(Math.max(0, Math.min(steps.length - 1, i))); if (ctl) ctl.querySelector(".d-n").textContent = "Step " + (shown + 1) + " of " + steps.length; plan(); }
+  if (ctl && steps.length) {
+    ctl.querySelector(".d-prev").addEventListener("click", function () { playing = false; step(shown - 1); });
+    ctl.querySelector(".d-next").addEventListener("click", function () { playing = false; step(shown + 1); });
+    ctl.querySelector(".d-play").addEventListener("click", function () { playing = !playing; if (playing && shown === steps.length - 1) shown = -1; if (playing) step(shown + 1); else plan(); });
+    steps.forEach(function (st, i) { st.addEventListener("click", function () { playing = false; step(i); }); });
+  }
+  if (steps.length) { pick(0); if (ctl) ctl.querySelector(".d-n").textContent = "Step 1 of " + steps.length; }
 
   // A screenshot opens large over the page on a click. A click anywhere, or Escape, closes it.
   $$(".frame a, .shots a").forEach(function (link) {
@@ -667,11 +681,71 @@
 // every connecting line draws in behind them, so the eye follows the path the data takes. Then a lime dot runs the lime
 // lines once. Nothing loops, and with "reduce motion" the diagram is simply there.
 (function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  var NS = "http://www.w3.org/2000/svg";
+  if (!("IntersectionObserver" in window)) return;
+  var NS = "http://www.w3.org/2000/svg", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Step by step: a figure with data-steps gets Back, Play and Next under its diagram. Each step lights its box and the
+  // line that leads into it, a dot runs that line, and the sentence under the drawing says what happens there.
+  Array.prototype.forEach.call(document.querySelectorAll(".figure[data-steps]"), function (fig) {
+    var svg = fig.querySelector("svg.dia"), steps = JSON.parse(fig.getAttribute("data-steps")), cur = 0, playing = false, timer = null;
+    if (!svg) return;
+    var ui = document.createElement("div"); ui.className = "dsteps";
+    ui.innerHTML = '<div class="dsteps-ctl"><button type="button" class="d-prev">Back</button><button type="button" class="d-play" aria-pressed="false">Play</button><button type="button" class="d-next">Next</button><span class="d-n"></span></div><p class="d-t" aria-live="polite"></p>';
+    fig.appendChild(ui);
+    var texts = Array.prototype.slice.call(svg.querySelectorAll("text"));
+    function boxFor(key) {
+      var t = texts.filter(function (x) { return x.textContent.trim().indexOf(key) === 0; })[0]; if (!t) return null;
+      var tb = t.getBBox(), cx = tb.x + tb.width / 2, cy = tb.y + tb.height / 2;
+      return Array.prototype.slice.call(svg.querySelectorAll("rect")).filter(function (r) { var b = r.getBBox(); return !r.closest("defs") && cx > b.x && cx < b.x + b.width && cy > b.y && cy < b.y + b.height; })[0] || null;
+    }
+    var rects = steps.map(function (s) { return boxFor(s[0]); });
+    function paint() {
+      if (!svg._boxes) return;
+      var r = rects[cur], b = r && r.getBBox(), into = [];
+      svg._boxes.forEach(function (o) { o.el.classList.toggle("lit", o.el === r); });
+      svg._lines.forEach(function (l) { var on = !!b && svg._near(l.z, b); l.el.classList.toggle("lit", on); if (on) into.push(l); });
+      return into;
+    }
+    function say() {
+      ui.querySelector(".d-n").textContent = "Step " + (cur + 1) + " of " + steps.length;
+      ui.querySelector(".d-t").textContent = steps[cur][1];
+    }
+    function race(lines) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      lines.forEach(function (l) {
+        var dot = document.createElementNS(NS, "circle"), t0 = null, L = l.el.getTotalLength();
+        dot.setAttribute("r", 4.5); dot.setAttribute("class", "lean-dot"); svg.appendChild(dot);
+        (function frame(now) {
+          if (t0 === null) t0 = now;
+          var f = Math.min(1, (now - t0) / 1100), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, pt = l.el.getPointAtLength(L * e);
+          dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+          if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { dot.remove(); }, 300);
+        })(performance.now());
+      });
+    }
+    function plan() {
+      clearTimeout(timer);
+      if (playing && cur < steps.length - 1) timer = setTimeout(function () { go(cur + 1); }, 4200);
+      else if (playing) playing = false;
+      var pb = ui.querySelector(".d-play"); pb.textContent = playing ? "Pause" : "Play"; pb.setAttribute("aria-pressed", String(playing));
+    }
+    function go(i) { cur = Math.max(0, Math.min(steps.length - 1, i)); say(); race(paint() || []); plan(); }
+    ui.querySelector(".d-prev").addEventListener("click", function () { playing = false; go(cur - 1); });
+    ui.querySelector(".d-next").addEventListener("click", function () { playing = false; go(cur + 1); });
+    ui.querySelector(".d-play").addEventListener("click", function () { playing = !playing; if (playing && cur === steps.length - 1) cur = -1; if (playing) go(cur + 1); else plan(); });
+    svg.addEventListener("click", function (e) {
+      var r = e.target.closest("rect") || null, k = rects.indexOf(r);
+      if (k < 0 && svg._boxes) { var lit = svg._boxes.filter(function (o) { return o.el.classList.contains("lit"); })[0]; k = lit ? rects.indexOf(lit.el) : -1; }
+      if (k >= 0) { playing = false; go(k); }
+    });
+    say();
+    // Called once the drawing has drawn itself: it plays through once, then waits for the reader.
+    svg._steps = { start: function () { playing = !still; go(0); }, paint: paint };
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap, .chart svg"), function (svg) {
     var parts = Array.prototype.slice.call(svg.querySelectorAll("rect, path, text, line, circle, polyline")).filter(function (el) { return !el.closest("defs, marker"); });
     if (!parts.length) return;
+    if (still) { run(svg); return; }  // nothing moves: the diagram is simply there, and still answers the pointer
     // Reading order: top to bottom, then left to right, by where each piece starts.
     var at = parts.map(function (el, i) { var b; try { b = el.getBBox(); } catch (e) { b = { x: 0, y: 0 }; } return { el: el, x: b.x, y: b.y, i: i }; });
     at.sort(function (a, b) { return Math.round(a.y / 24) - Math.round(b.y / 24) || a.x - b.x || a.i - b.i; });
@@ -679,16 +753,16 @@
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      var step = Math.min(70, 1400 / at.length);
+      var step = Math.min(120, 2600 / at.length);
       at.forEach(function (o, n) {
         var el = o.el, isLine = /^(path|line|polyline)$/.test(el.tagName) && !el.closest(".nd, .rg") && (el.getAttribute("fill") === "none" || /line|wire|pp|ln|lane|ah|dia-line/.test(el.getAttribute("class") || ""));
         el.style.setProperty("--d", (n * step) + "ms");
         if (isLine && el.getTotalLength) { var L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.setProperty("--len", L); el.classList.add("draw-line");
-          if (el.getAttribute("marker-end")) { el.style.markerEnd = "none"; setTimeout(function () { el.style.markerEnd = ""; }, n * step + 760); } }
+          if (el.getAttribute("marker-end")) { el.style.markerEnd = "none"; setTimeout(function () { el.style.markerEnd = ""; }, n * step + 1150); } }
         else el.classList.add("draw-in");
       });
       requestAnimationFrame(function () { svg.classList.remove("draw-wait"); svg.classList.add("drawing"); });
-      var total = at.length * step + 700;
+      var total = at.length * step + 1100;
       setTimeout(function () {
         at.forEach(function (o) { if (o.el.classList.contains("draw-line")) { o.el.style.strokeDasharray = ""; o.el.classList.remove("draw-line"); } });
         run(svg);
@@ -715,13 +789,16 @@
       var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
       light(boxes.filter(function (o) { return near(pt, { x: o.b.x + 8, y: o.b.y + 8, width: o.b.width - 16, height: o.b.height - 16 }); })[0] || null);
     });
-    svg.addEventListener("pointerleave", function () { light(null); });
+    svg.addEventListener("pointerleave", function () { light(null); if (svg._steps) svg._steps.paint(); });
+    svg._boxes = boxes; svg._lines = lines; svg._near = near;
   }
   function run(svg) {
     lightable(svg);
+    if (svg._steps) { svg._steps.start(); return; }
+    if (still) return;
     var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
     if (!lines.length) return;
-    var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+    var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 850;
     dot.setAttribute("r", 4.5); dot.setAttribute("class", "lean-dot");
     svg.appendChild(dot);
     function frame(now) {

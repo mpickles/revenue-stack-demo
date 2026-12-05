@@ -989,7 +989,7 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 :root .dia-head{fill:var(--hairline-mid)}
 :root .dia-box,:root .scene .box{transition:stroke .3s var(--ease)}
 :root svg .lit.dia-line,:root svg .lit.wire{stroke:var(--accent);stroke-width:1.6}
-:root svg rect.lit{stroke:var(--accent)}
+:root svg rect.lit{stroke:var(--accent)!important;stroke-dasharray:none}
 :root .dia text,:root .scene text{transition:opacity .3s var(--ease)}
 :root .dia rect,:root .scene .box{rx:8px}
 :root .dia-text,:root .scene text{font-weight:400}
@@ -1005,10 +1005,19 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
 :root .art .c-box,:root .art .c-node{stroke-width:1}
 .lean-dot{fill:var(--accent)}
+/* Step by step under a diagram */
+.dsteps{margin:18px auto 0;max-width:780px}
+.dsteps-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dsteps button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px 7px;font-size:.875rem;min-height:36px}
+.dsteps button.d-play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dsteps .d-n{margin-left:10px;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}
+.dsteps .d-t{margin:12px 0 0;min-height:3em;font-size:1.0625rem;line-height:1.45;max-width:44rem}
+:root svg.dia rect{cursor:pointer}
 /* The draw-in: set by the script only, so with no script every diagram is just there. */
 .draw-wait .draw-in,.draw-wait .draw-line{opacity:0}
 svg.draw-wait > *{opacity:0}
-.drawing .draw-in{animation:draw-in .5s var(--ease) both;animation-delay:var(--d,0ms)}
-.drawing .draw-line{animation:draw-line .8s var(--ease) both;animation-delay:var(--d,0ms)}
+.drawing .draw-in{animation:draw-in .7s var(--ease) both;animation-delay:var(--d,0ms)}
+.drawing .draw-line{animation:draw-line 1.2s var(--ease) both;animation-delay:var(--d,0ms)}
 @keyframes draw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes draw-line{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
+:root .scene [data-step].on .box{stroke:var(--accent);stroke-width:1.6}
