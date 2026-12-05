@@ -931,7 +931,7 @@
     .hero.v2 .hero-acts{margin-top:clamp(24px,3.6svh,36px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
     .hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0}
     /* On a phone the portrait sits top right, so the city goes on its own line and clears it. */
-    @media (max-width:560px){.hero.v2 .role-line span{display:block;margin-top:2px}.hero.v2 .role-line span::before{display:none}.hero.v2 .role-line{max-width:calc(100% - 96px)}}
+    @media (max-width:560px){.hero.v2 .role-line{flex-wrap:wrap;row-gap:4px}.hero.v2 .role-line span{flex-basis:100%;padding-left:17px}.hero.v2 .role-line span::before{display:none}}
     /* A long part page keeps its main story open and folds the extra parts behind one row. */
     .more-sec{margin-top:64px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
     .more-sec > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;min-height:44px}
