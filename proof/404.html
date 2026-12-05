@@ -990,6 +990,8 @@
     .flow-fig.hl-row [data-hl-stage]{max-width:none}
     .flow-fig .hl-side{max-width:none;width:100%}
     .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig.plain .hl-legend li{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+    .flow-fig.plain .hl-legend li::before{content:none}
     .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
     .hl-card{display:block;overflow:hidden;position:relative}
     .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
@@ -2763,6 +2765,7 @@
               w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on);
             });
             read.textContent = name || "rest";
+            if (cfg.go) stage.style.cursor = name && cfg.go[name] ? "pointer" : "";
             B.wake();
           }
           function hit(p) {
@@ -2771,6 +2774,12 @@
             return best;
           }
           bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          // A part with a page (cfg.go) opens it on a click.
+          if (cfg.go) {
+            var open = function () { var to = act && cfg.go[act]; if (to) location.href = to; };
+            stage.addEventListener("click", open);
+            bag.add(function () { stage.removeEventListener("click", open); });
+          }
           var pick = function (e) { choose(e.detail); };
           stage.addEventListener("hl-pick", pick);
           bag.add(function () { stage.removeEventListener("hl-pick", pick); });

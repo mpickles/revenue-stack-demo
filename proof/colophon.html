@@ -990,6 +990,8 @@
     .flow-fig.hl-row [data-hl-stage]{max-width:none}
     .flow-fig .hl-side{max-width:none;width:100%}
     .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig.plain .hl-legend li{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+    .flow-fig.plain .hl-legend li::before{content:none}
     .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
     .hl-card{display:block;overflow:hidden;position:relative}
     .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}

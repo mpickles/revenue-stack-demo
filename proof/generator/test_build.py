@@ -948,7 +948,8 @@ class CommittedPages(unittest.TestCase):
     def test_the_platform_map_its_tiles_and_its_pages_are_the_same_six_things_in_the_same_order(self):
         parts = self.config["platform"]["parts"]
         page = self.pages["platform.html"]
-        boxes = re.findall(r'<a class="rg" href="([^"]+)" aria-label="(\d)\. ([^"]+)"', page)
+        # Owner's call, Dec 5: the map is a Hairline figure beside a list; each row links to its part.
+        boxes = re.findall(r'<li data-k="[^"]+"><b><a href="([^"]+)">(\d)\. ([^<]+)</a></b>', page)
         self.assertEqual([(href, name) for href, _, name in boxes], [(part["file"], html.escape(part["name"])) for part in parts])
         self.assertEqual([number for _, number, _ in boxes], [str(i + 1) for i in range(len(parts))])
         for where in ("platform.html",):

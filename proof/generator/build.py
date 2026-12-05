@@ -191,14 +191,30 @@ FLOWS.update({
         ("build", "Morning build", "about 30 GB a day before, about 7.5 GB after"), ("screens", "Screens in the app", "about 7.1 GB before, about 1.7 GB after"),
         ("scripts", "Scripts outside the build", "about 9.1 GB before, about 1.3 GB after")],
 })
+# The platform map: its rows are the six parts from builds.json, numbered and named the same as their tiles and pages.
+MAP_KEYS = {"data-in": "data in", "clean": "cleaning", "web-app": "web app", "reports": "reports", "audit": "audit", "spend": "budgets"}
+MAP_SUBS = {"data in": "scheduled loads, scripts, raw copies", "cleaning": "models, tests, tested tables", "web app": "sign-in and roles, saved copies, rules and checks",
+            "reports": "deck drafts and client notes", "audit": "an audit page per client", "budgets": "a review doc and a pacing sheet"}
+FLOW_LINKS = {}
+
+
+def set_map(parts):
+    FLOWS["map"] = [("sources", "Sources", "ad platforms, Tag Manager, the CRM, the task tool, meeting recordings")] + [
+        (MAP_KEYS[p["slug"]], f'{i}. {p["name"]}', MAP_SUBS[MAP_KEYS[p["slug"]]]) for i, p in enumerate(parts, 1)]
+    FLOW_LINKS["map"] = {MAP_KEYS[p["slug"]]: p["file"] for p in parts}
+
+
 FLOW_CAPTIONS = {"timeline": "Made-up data. Same layout as the timeline in the reports.", "dataread": "Data read per day. Estimates from my build log, October 2026."}
 # The build pages whose diagram is now one of these.
 BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
 
 
 def flow_html(name):
-    items = "".join(f'<li data-k="{html.escape(k)}"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></li>' for k, t, d in FLOWS[name])
-    return (f'<figure class="hl-row flow-fig"><ol class="hl-legend">{items}</ol>'
+    links = FLOW_LINKS.get(name, {})
+    title = lambda k, t: f'<a href="{links[k]}">{html.escape(t)}</a>' if k in links else html.escape(t)
+    items = "".join(f'<li data-k="{html.escape(k)}"><b>{title(k, t)}</b><span>{html.escape(d)}</span></li>' for k, t, d in FLOWS[name])
+    plain = " plain" if name in FLOW_LINKS else ""  # rows that carry their own numbers lose the counter
+    return (f'<figure class="hl-row flow-fig{plain}"><ol class="hl-legend">{items}</ol>'
             f'<div class="hl-side"><div data-hl-stage="{name}" tabindex="0"></div><p class="hl-read" aria-live="polite"></p>'
             + (f'<figcaption>{html.escape(FLOW_CAPTIONS[name])}</figcaption>' if name in FLOW_CAPTIONS else "") + '</div></figure>')
 
@@ -589,6 +605,7 @@ def build_pages():
     platform_style = indent((GENERATOR / "templates" / "platform.css").read_text(encoding="utf-8").strip(), 4)
     app_demo = (GENERATOR / "templates" / "platform" / "_app.html").read_text(encoding="utf-8").rstrip()
     app_script = indent((GENERATOR / "templates" / "platform-app.js").read_text(encoding="utf-8").strip(), 4)
+    set_map(config["platform"]["parts"])
     for item in config["platform"]["pages"]:
         body = (GENERATOR / "templates" / "platform" / item["file"]).read_text(encoding="utf-8").rstrip()
         body = body.replace("$$COVER$$", PLATFORM_SHOT)

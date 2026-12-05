@@ -153,6 +153,7 @@
           w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on);
         });
         read.textContent = name || "rest";
+        if (cfg.go) stage.style.cursor = name && cfg.go[name] ? "pointer" : "";
         B.wake();
       }
       function hit(p) {
@@ -161,6 +162,12 @@
         return best;
       }
       bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+      // A part with a page (cfg.go) opens it on a click.
+      if (cfg.go) {
+        var open = function () { var to = act && cfg.go[act]; if (to) location.href = to; };
+        stage.addEventListener("click", open);
+        bag.add(function () { stage.removeEventListener("click", open); });
+      }
       var pick = function (e) { choose(e.detail); };
       stage.addEventListener("hl-pick", pick);
       bag.add(function () { stage.removeEventListener("hl-pick", pick); });
