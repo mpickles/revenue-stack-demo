@@ -3,7 +3,8 @@
 /**
  * Desk: Max's desk on four legs, a window with the Chicago skyline behind it. Back row: a toy alpaca (the story) and the
  * laptop (the work). A clamp lamp on the back corner reaches a light bar over the laptop (light and dark); headphones hang
- * on a hook on its post (music). Front row: a notebook (work history), a phone (contact), a camera (photography). The object
+ * on a hook on its post (music). In front of the laptop, a notebook and pen (work history);
+ * to the sides, a phone (contact) and a camera (photography). The object
  * under the pointer lifts and takes the bright edge; the read-out names it. At rest the laptop is bright: the work comes
  * first. In dark mode the lamp's bar glows and the city's windows light up.
  */
@@ -41,7 +42,7 @@ function lens(cx, cz, R, y0, y1) {
 }
 
 // The lamp: a clamp on the back right corner, a post up, and a light bar reaching left over the laptop.
-const TOP = [192, 3, 118], TIP = [112, 22, 118];
+const TOP = [192, 3, 118], TIP = [104, 22, 118];
 
 const OBJECTS = [
   { name: "window", parts: [rect(12, -30, 164, -25, 2.5, 1, 26, 118)], lines: (P, h) => {
@@ -53,14 +54,14 @@ const OBJECTS = [
       const arc = (r) => open(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14); return P(192 - r * Math.cos(a), 12, 77 + (r + 1.5) * Math.sin(a) + h); }));
       return arc(8) + arc(6.5);
     } },
-  { name: "projects", parts: [rect(74, 14, 146, 58, 3.5, 1.4, 0, 3), rect(74, 8, 146, 12, 2, 0.8, 3, 50)], lines: (P, h) => [16, 24, 32, 40].map((z, i) => seg(P(84, 12, z + h), P(84 + [44, 30, 50, 22][i], 12, z + h))).join("") },
+  { name: "projects", parts: [rect(66, 14, 138, 58, 3.5, 1.4, 0, 3), rect(66, 8, 138, 12, 2, 0.8, 3, 50)], lines: (P, h) => [16, 24, 32, 40].map((z, i) => seg(P(76, 12, z + h), P(76 + [44, 30, 50, 22][i], 12, z + h))).join("") },
   { name: "alpaca", parts: [
       rect(20, 31, 24, 35, 1.2, 0.5, 0, 13), rect(20, 42, 24, 46, 1.2, 0.5, 0, 13), rect(46, 31, 50, 35, 1.2, 0.5, 0, 13), rect(46, 42, 50, 46, 1.2, 0.5, 0, 13),
       rect(17, 29, 53, 48, 6, 1.6, 12, 26), rect(44, 34, 53, 43, 3, 1, 26, 46), rect(44, 34, 62, 43, 3.5, 1.2, 43, 51),
       rect(45, 35, 48, 38, 1, 0.4, 51, 56), rect(45, 39, 48, 42, 1, 0.4, 51, 56)] },
-  { name: "notebook", parts: [rect(26, 80, 62, 106, 2, 0.9, 0, 4)], lines: (P, h) => seg(P(31, 80, 4.2 + h), P(31, 106, 4.2 + h)) + [87, 93, 99].map((y) => seg(P(36, y, 4.2 + h), P(57, y, 4.2 + h))).join("") },
-  { name: "phone", parts: [rect(96, 82, 108, 106, 2.5, 1, 0, 2)] },
-  { name: "camera", parts: [rect(140, 88, 168, 100, 2.5, 1, 0, 16), rect(144, 90, 152, 98, 1.5, 0.6, 16, 19), disc(162, 93, 2, 0.6, 16, 18), lens(154, 8, 5, 100, 105)] },
+  { name: "notebook", parts: [rect(80, 68, 118, 96, 2, 0.9, 0, 4), rod([126, 70, 1], [130, 94, 1], 2)], lines: (P, h) => seg(P(85, 68, 4.2 + h), P(85, 96, 4.2 + h)) + [75, 81, 87].map((y) => seg(P(90, y, 4.2 + h), P(113, y, 4.2 + h))).join("") },
+  { name: "phone", parts: [rect(32, 66, 44, 90, 2.5, 1, 0, 2)] },
+  { name: "camera", parts: [rect(156, 28, 184, 40, 2.5, 1, 0, 16), rect(160, 30, 168, 38, 1.5, 0.6, 16, 19), disc(178, 33, 2, 0.6, 16, 18), lens(170, 8, 5, 40, 45)] },
 ];
 
 /** Lit windows in the towers, as short dashes. Shown in dark mode only (the page's CSS), so the city lights up at night. */
@@ -148,7 +149,7 @@ function mount({ stage, svg, read }, value) {
 
 window.hairline({
   name: "desk",
-  means: "My desk in Chicago: a toy alpaca, a laptop, a clamp lamp with headphones hanging on it, a notebook, a phone and a camera, with a window onto the skyline. Point at one and it lifts.",
+  means: "My desk in Chicago: a toy alpaca, a laptop, a clamp lamp with headphones hanging on it, a notebook and pen, a phone and a camera, with a window onto the skyline. Point at one and it lifts.",
   rules: [1, 4, 5, 9],
   range: [7, 13, 18],
   tour: [[215, 150], [130, 150], [175, 215], null],
