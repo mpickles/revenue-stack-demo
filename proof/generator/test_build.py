@@ -649,22 +649,43 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr))", home, "three across on a wide screen: six cards make two full rows")
         self.assertIn('card.addEventListener("pointerenter"', home, "the picture plays again on hover")
 
-    def test_the_first_screen_is_the_name_the_pitch_and_the_self_portrait(self):
-        # Owner's call, Nov 27: his own sketch of himself takes the right side of the first screen
-        # and the work cards move to a row under it.
+    def test_the_first_screen_is_the_name_the_pitch_and_the_system_figure(self):
+        # Owner's call, Dec 5 (Console direction, replaces Nov 27): the first screen shows the system he built,
+        # drawn as stacked layers, and his sketch of himself moves to About.
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work"')]
-        self.assertEqual(split.count('<figure class="hero-me"><svg class="me" viewBox="0 0 883 1000" role="img" aria-label="A sketch of Max, drawn by Max">'), 1)
+        self.assertEqual(split.count('<figure class="hero-sys"'), 1)
+        self.assertEqual(split.count('<g class="ly" style="--i:'), 4, "four sources under the warehouse")
+        self.assertEqual(split.count('<g class="ly ly-top"'), 1, "the warehouse sits on top")
+        for label in ("ads", "tags", "crm", "work", "bigquery", "claude"):
+            self.assertIn(f">{label}</text>", split, label)
+        self.assertNotIn('class="hero-me"', split, "the sketch is not on the first screen")
         self.assertNotIn('class="hw', split, "the work cards are under the first screen, not in it")
+        about = home[home.index('id="about"'):]
+        self.assertEqual(about.count('<figure class="hero-me"><svg class="me" viewBox="0 0 883 1000" role="img" aria-label="A sketch of Max, drawn by Max">'), 1)
         self.assertTrue((build.PROOF / "img" / "self-portrait.webp").is_file())
         self.assertLess((build.PROOF / "img" / "self-portrait.webp").stat().st_size, 200_000)
         # Black lines on a clear background, so the drawing turns white on the dark theme.
         self.assertIn(':root[data-theme="dark"] .hero-me .me{filter:invert(1)}', home)
-        # One drawing for every screen: small beside the name on a phone, large on the right when there is room.
         self.assertEqual(home.count('<image href="img/self-portrait.webp"'), 1)
-        self.assertRegex(home, r"\.hero-me\{position:absolute;top:-10px;right:0;[^}]*\}")
-        self.assertRegex(home, r"@media \(min-width:1000px\)\{\s*\.hero-me\{position:static;")
+        # It draws itself when it scrolls into view, not on load where nobody sees it.
+        self.assertIn(".about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}", home)
+        # The layers only move for someone who has not asked for less motion.
+        self.assertIn('if (!fig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;', home)
+
+    def test_the_site_is_dark_first_with_one_lime_accent(self):
+        # Owner's call, Dec 5: Console direction. Dark unless the visitor picks light; one accent everywhere.
+        for name, page in self.pages.items():
+            if "<html" not in page or 'class="nav"' not in page:
+                continue
+            self.assertNotIn("pairs = [", page, name)
+            self.assertNotIn("IBM Plex", page, name)
+        home = self.pages["index.html"]
+        self.assertIn('el.dataset.theme = theme || "dark";', home)
+        self.assertIn("--a-l:#41690C;--a-d:#C6F24E;", home)
+        self.assertIn('--sans:"Inter Tight"', home)
+        self.assertIn('--mono:"JetBrains Mono"', home)
 
     def test_the_sketch_draws_itself_bold_lines_first_then_the_detail(self):
         # Owner's call, Nov 27: it is his drawing, shown through pen strokes that follow its lines.
