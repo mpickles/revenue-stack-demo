@@ -3,7 +3,7 @@
 // tour once, one lap, when the stage first comes into view. The tour gives way the moment a real pointer arrives.
 (function () {
   var LONG = {
-    desk: { rest: "Point at something on my desk", laptop: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I take photos", window: "Chicago: where I live", lamp: "Lamp: lights on, lights off" },
+    desk: { rest: "Point at something on my desk", projects: "Left monitor: my projects", skills: "Right monitor: the tools I use", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music", controller: "Controller: I play games", football: "Football: I play fantasy football", shelf: "Shelf: headphones live here", window: "Chicago: I live here, in the Loop", lamp: "Lamp: lights on, lights off" },
     parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
     keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
     empty: { rest: "Nothing filed here" }
@@ -26,12 +26,12 @@
           text = v == null ? "" : String(v);
           if (out) out.textContent = words[text] || text;
           items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
-          stage.style.cursor = figure.name === "desk" && /^(laptop|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
+          stage.style.cursor = figure.name === "desk" && /^(projects|skills|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
         },
       };
       figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
       // The desk's objects are links: the one under the pointer opens its part of the page.
-      var GO = { laptop: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
+      var GO = { projects: "#work", skills: "#skills", notebook: "#experience", phone: "#contact", alpaca: "#about" };
       if (figure.name === "desk") {
         stage.addEventListener("click", function () {
           if (text === "lamp") { var t = document.querySelector("[data-theme-toggle]"); if (t) t.click(); return; }

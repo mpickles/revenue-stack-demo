@@ -671,10 +671,18 @@ class CommittedPages(unittest.TestCase):
         for page in ("case-revver.html", "colophon.html"):
             self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
         # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
-        for name in ("laptop", "notebook", "phone", "alpaca", "camera", "window", "lamp"):
+        # Later the same day: two monitors replace the laptop (projects and skills); headphones on a shelf, a game
+        # controller and a football are things he is into, so they explain themselves and go nowhere.
+        for name in ("projects", "skills", "notebook", "phone", "alpaca", "camera", "window", "lamp", "shelf", "headphones", "controller", "football"):
             self.assertIn(f'name: "{name}"', home, name)
-        self.assertIn('var GO = { laptop: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
-        for target in ("work", "experience", "contact", "about"):
+        self.assertIn('var GO = { projects: "#work", skills: "#skills", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
+        for name in ("camera", "headphones", "controller", "football", "window"):
+            self.assertRegex(home, name + r': "[A-Z][a-z]+: I', "the things that go nowhere say what they are about")
+        # In dark mode the city's windows light up; in light mode they are not drawn.
+        self.assertIn('o.city = mk("path", { class: "city" }, o.g)', home)
+        self.assertIn('[data-hairline] .city{display:none}', home)
+        self.assertIn(':root[data-theme="dark"] [data-hairline] .city{display:inline', home)
+        for target in ("work", "skills", "experience", "contact", "about"):
             self.assertIn(f'id="{target}"', home, target)
         # One lap of the tour, then it stops: nothing on the site loops.
         self.assertIn("if (figure.tour[i] === null) lap.stop();", home)
