@@ -2068,9 +2068,10 @@
       var morphedIn = false;
       try { morphedIn = "onpagereveal" in window && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
 
-      // Smooth scrolling. One clock drives the scroll and every animation tied to it.
+      // Scrolling. The wheel and trackpad scroll natively (smoothing them felt floaty); Lenis only eases the
+      // jumps to a part of the page, and one clock drives those and every animation tied to scroll.
       if (window.Lenis) {
-        lenis = new Lenis({ anchors: true, allowNestedScroll: true });
+        lenis = new Lenis({ anchors: true, allowNestedScroll: true, smoothWheel: false });
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
@@ -2116,9 +2117,6 @@
           intro.from(".role-line, .hero.v2 .pitch, .hero-acts", { opacity: 0, y: 12, duration: MED * k, stagger: 0.05, ease: EASE, clearProps: "opacity,transform" }, 0.2 * k);
           intro.from(".hero-work > *", { opacity: 0, y: 24, duration: MED * k, stagger: 0.07, ease: EASE, clearProps: "opacity,transform" }, 0.3 * k);
         }
-
-        // The name eases back as you scroll away from it.
-        if (document.querySelector(".hero h1")) gsap.to(".hero h1", { yPercent: -12, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom 15%", scrub: true } });
 
         // The screenshot grows to full width as it comes up the screen.
         $$("[data-grow]").forEach(function (frame) {
