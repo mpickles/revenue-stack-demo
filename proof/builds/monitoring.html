@@ -974,6 +974,14 @@
     .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
+    .flow-fig .hl-legend li{display:grid;grid-template-columns:1.5em minmax(0,1fr);column-gap:14px;cursor:default}
+    .flow-fig .hl-legend b{grid-column:2;font-weight:500}
+    .flow-fig .hl-legend span{grid-column:2;color:var(--muted);font-size:.875rem;line-height:1.4;margin-top:2px}
+    .flow-fig{margin-top:32px}
+    @media (min-width:860px){.flow-fig.hl-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+    .flow-fig.hl-row [data-hl-stage]{max-width:none}
+    .flow-fig .hl-side{max-width:none;width:100%}
+    .flow-fig .hl-legend li{padding:9px 0}
     .hl-card{display:block;overflow:hidden;position:relative}
     .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
     .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
@@ -1016,28 +1024,7 @@
       <div><dt>5 of 5</dt><dd data-ic="bell">planted failures raised an alert</dd></div>
       <div><dt>0</dt><dd data-ic="shield">alerts on a clean run</dd></div>
     </dl>
-    <div class="figure">
-      <svg class="dia" viewBox="0 0 756 462" role="img" aria-labelledby="monitoring-t monitoring-d" xmlns="http://www.w3.org/2000/svg">
-      <title id="monitoring-t">How the two monitors watch the lead pipeline</title>
-      <desc id="monitoring-d">Every hour a browser fills in the real demo form with a test lead. A second check reads that lead in Salesforce and alerts if it is missing or stale. Once a day a watchdog reads new form leads and alerts on any that lost a click ID or a consent time.</desc>
-      <defs><marker id="monitoring-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
-      <rect x="228" y="14" width="300" height="66" rx="8" class="dia-box "/>
-      <text x="378" y="42" text-anchor="middle" class="dia-text">Hourly browser check</text>
-      <text x="378" y="62" text-anchor="middle" class="dia-sub">Fills the real form as a visitor would</text>
-      <path d="M378 80 L378 126" class="dia-line" marker-end="url(#monitoring-a)"/>
-      <rect x="228" y="126" width="300" height="66" rx="8" class="dia-box b"/>
-      <text x="378" y="154" text-anchor="middle" class="dia-text">Lead read in Salesforce</text>
-      <text x="378" y="174" text-anchor="middle" class="dia-sub">Missing or stale raises an alert</text>
-      <path d="M378 192 L378 238" class="dia-line" marker-end="url(#monitoring-a)"/>
-      <rect x="228" y="238" width="300" height="66" rx="8" class="dia-box b"/>
-      <text x="378" y="266" text-anchor="middle" class="dia-text">Daily tracking watchdog</text>
-      <text x="378" y="286" text-anchor="middle" class="dia-sub">Click ID or consent time lost</text>
-      <path d="M378 304 L378 350" class="dia-line" marker-end="url(#monitoring-a)"/>
-      <rect x="228" y="350" width="300" height="66" rx="8" class="dia-box m"/>
-      <text x="378" y="378" text-anchor="middle" class="dia-text">Alert in Slack</text>
-      <text x="378" y="398" text-anchor="middle" class="dia-sub">Only when something is wrong</text>
-      </svg>
-    </div>
+    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="hourly"><b>Hourly browser check</b><span>fills in the real form as a visitor would</span></li><li data-k="read"><b>Lead read in Salesforce</b><span>missing or stale raises an alert</span></li><li data-k="daily"><b>Daily tracking watchdog</b><span>reads each day&#x27;s new leads</span></li><li data-k="lost"><b>Tracking lost</b><span>a click ID or consent time that did not arrive</span></li><li data-k="alert"><b>Alert in Slack</b><span>only when something is wrong</span></li></ol><div class="hl-side"><div data-hl-stage="monitoring-flow" tabindex="0"></div><figcaption class="hl-read" aria-live="polite"></figcaption></div></figure>
     <div class="prose">
       <h2>What it is</h2>
       <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day's new leads and flags any that lost their tracking on the way in.</p>
@@ -1821,12 +1808,19 @@
             get textContent() { return text; },
             set textContent(v) {
               text = v == null ? "" : String(v);
-              if (out) out.textContent = words[text] || text;
+              var said = words[text], row = items.filter(function (li) { return li.getAttribute("data-k") === text; })[0];
+              if (!said && row) { var b = row.querySelector("b"), sp = row.querySelector("span"); said = b && sp ? b.textContent + ": " + sp.textContent : row.textContent; }
+              if (out) out.textContent = said || (text === "rest" ? "Point at a part" : text);
               items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
               stage.style.cursor = figure.name === "desk" && /^(projects|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
             },
           };
           figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
+          // The list drives the drawing too: pointing at a row picks its part.
+          items.forEach(function (li) {
+            li.addEventListener("mouseenter", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: li.getAttribute("data-k") })); });
+            li.addEventListener("mouseleave", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: null })); });
+          });
           // The desk's objects are links: the one under the pointer opens its part of the page.
           var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
           if (figure.name === "desk") {
@@ -1938,6 +1932,9 @@
             return best;
           }
           bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          var pick = function (e) { choose(e.detail); };
+          stage.addEventListener("hl-pick", pick);
+          bag.add(function () { stage.removeEventListener("hl-pick", pick); });
           // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
           if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
             var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
@@ -1997,6 +1994,31 @@
       range: [5, 8, 10],
       tour: [[90, 170], [220, 160], [250, 220], [330, 160], null],
       mount: scene({ az: 28, k: 0.52, scale: 1.45, fit: [[-6, -6, -5], [216, 90, -5], [216, -6, -5], [-6, 90, -5], [20, 30, 34]], plinth: [-6, -6, 216, 90, 9], objects, wires, rest: "alert", run: [0, 1, 3] }),
+    });
+    }
+    // The two monitors: every hour a browser fills in the real form and the test lead is read in Salesforce; every day a
+    // watchdog reads new leads for lost tracking. Either one raises the Slack alert, and only when something is wrong.
+    {
+    const { box, cyl, scene } = HLKit;
+    const objects = [
+      { name: "hourly", parts: [cyl(16, 24, 9, 0, 4), cyl(16, 24, 3, 4, 18), cyl(16, 24, 8, 18, 24)] },
+      { name: "read", parts: [box(84, 14, 116, 34, 0, 14, 3, 1.2)] },
+      { name: "daily", parts: [cyl(16, 74, 9, 0, 4), cyl(16, 74, 3, 4, 18), cyl(16, 74, 8, 18, 24)] },
+      { name: "lost", ghost: true, parts: [box(84, 64, 116, 84, 0, 10, 3, 1.2)] },
+      { name: "alert", parts: [box(168, 38, 196, 62, 0, 18, 3, 1.2)], marks: (P) => HL.seg(P(182, 45, 18.2), P(182, 52, 18.2)) + HL.seg(P(182, 55, 18.2), P(182, 55.6, 18.2)) },
+    ];
+    const wires = [
+      { on: ["hourly", "read"], pts: [[25, 24], [84, 24]] },
+      { on: ["read", "alert"], dash: true, pts: [[116, 24], [140, 24], [140, 46], [168, 46]] },
+      { on: ["daily", "lost"], pts: [[25, 74], [84, 74]] },
+      { on: ["lost", "alert"], dash: true, pts: [[116, 74], [140, 74], [140, 54], [168, 54]] },
+    ];
+    window.hairline({
+      name: "monitoring-flow",
+      means: "Every hour a test lead goes through the real form and is read in Salesforce; every day a watchdog reads new leads. Either raises the alert when something is wrong.",
+      range: [5, 8, 10],
+      tour: [[90, 140], [90, 230], [320, 170], null],
+      mount: scene({ az: 22, k: 0.55, scale: 1.6, fit: [[-6, 2, -5], [204, 96, -5], [204, 2, -5], [-6, 96, -5], [16, 24, 34]], plinth: [-6, 2, 204, 96, 9], objects, wires, rest: "alert", run: [0, 1, 2, 3] }),
     });
     }
   </script>

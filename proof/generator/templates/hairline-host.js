@@ -24,12 +24,19 @@
         get textContent() { return text; },
         set textContent(v) {
           text = v == null ? "" : String(v);
-          if (out) out.textContent = words[text] || text;
+          var said = words[text], row = items.filter(function (li) { return li.getAttribute("data-k") === text; })[0];
+          if (!said && row) { var b = row.querySelector("b"), sp = row.querySelector("span"); said = b && sp ? b.textContent + ": " + sp.textContent : row.textContent; }
+          if (out) out.textContent = said || (text === "rest" ? "Point at a part" : text);
           items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
           stage.style.cursor = figure.name === "desk" && /^(projects|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
         },
       };
       figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
+      // The list drives the drawing too: pointing at a row picks its part.
+      items.forEach(function (li) {
+        li.addEventListener("mouseenter", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: li.getAttribute("data-k") })); });
+        li.addEventListener("mouseleave", function () { stage.dispatchEvent(new CustomEvent("hl-pick", { detail: null })); });
+      });
       // The desk's objects are links: the one under the pointer opens its part of the page.
       var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
       if (figure.name === "desk") {
@@ -141,6 +148,9 @@
         return best;
       }
       bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+      var pick = function (e) { choose(e.detail); };
+      stage.addEventListener("hl-pick", pick);
+      bag.add(function () { stage.removeEventListener("hl-pick", pick); });
       // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
       if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
         var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {

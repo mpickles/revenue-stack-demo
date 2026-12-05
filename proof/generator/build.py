@@ -164,6 +164,39 @@ HL_MARK = "  <!--hairline-->\n"  # where a page's figure scripts go, filled in o
 FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring", "project"}
 
 
+# Explainer figures: a Hairline figure beside its list. Each row names a part (title, then what happens there); pointing
+# at a row or at the part lights both, and the read-out under the drawing says the row again.
+FLOWS = {
+    "tracked-site-flow": [
+        ("land", "Landing", "a click ID and UTM values arrive"), ("banner", "Consent banner", "all signals start denied"),
+        ("reject", "Reject", "nothing stored, requests marked denied"), ("accept", "Accept", "the click ID is stored in a first-party cookie"),
+        ("submit", "Form submit", "the click ID is sent only with consent"), ("ga4", "GA4", "one generate_lead event"),
+        ("hubspot", "Lead API to HubSpot", "the click ID lands on the contact")],
+    "routing-flow": [
+        ("form", "Form submit", "a click ID, UTMs and consent"), ("saved", "Nothing is blocked", "every lead is saved, even one that does not fit"),
+        ("lead", "Salesforce lead", "fleet size, click IDs, UTMs"), ("flows", "Flows route the lead", "the stage from fleet size, then the campaign and the owner"),
+        ("converts", "Lead converts", "the click ID carries over to the deal"), ("reports", "Reports, checked", "five reports and a dashboard, matched to the raw data"),
+        ("google ads", "Google Ads", "Google's Salesforce connector can read the deal. No ad account is connected in this demo")],
+    "nurture-flow": [
+        ("form", "Form fill", "a lead in Salesforce, a contact in HubSpot"), ("salesforce", "Salesforce", "sets the stage"),
+        ("stage", "Nurture", "for a fleet under 20"), ("sync", "The sync", "carries the stage to HubSpot; Salesforce wins on every field"),
+        ("hubspot", "HubSpot", "the contact gets the stage"), ("emails", "Email 1, then wait", "five emails over 90 days"),
+        ("check", "Still in Nurture?", "checked before every email after the first"), ("stop", "If not", "stop and record why")],
+    "monitoring-flow": [
+        ("hourly", "Hourly browser check", "fills in the real form as a visitor would"), ("read", "Lead read in Salesforce", "missing or stale raises an alert"),
+        ("daily", "Daily tracking watchdog", "reads each day's new leads"), ("lost", "Tracking lost", "a click ID or consent time that did not arrive"),
+        ("alert", "Alert in Slack", "only when something is wrong")],
+}
+# The build pages whose diagram is now one of these.
+BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
+
+
+def flow_html(name):
+    items = "".join(f'<li data-k="{html.escape(k)}"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></li>' for k, t, d in FLOWS[name])
+    return (f'<figure class="hl-row flow-fig"><ol class="hl-legend">{items}</ol>'
+            f'<div class="hl-side"><div data-hl-stage="{name}" tabindex="0"></div><figcaption class="hl-read" aria-live="polite"></figcaption></div></figure>')
+
+
 def figure_html(name):
     """A Hairline figure on top of a part page, with its read-out under it. The drawing carries the tile's name, so the
     tile on the platform page still grows into it."""
@@ -488,7 +521,7 @@ def build_pages():
         if build.get("scene"):
             figure = indent((GENERATOR / "templates" / build["scene"]).read_text(encoding="utf-8").strip(), 4)
         else:
-            figure = '    <div class="figure">\n' + indent(diagram(build["slug"]), 6) + "\n    </div>"
+            figure = ("    " + flow_html(BUILD_FLOWS[build["slug"]])) if build["slug"] in BUILD_FLOWS else '    <div class="figure">\n' + indent(diagram(build["slug"]), 6) + "\n    </div>"
 
         image = ""
         if build.get("image"):
@@ -657,6 +690,8 @@ def build_pages():
     )
     pages["404.html"] = missing.replace("<head>", '<head>\n  <base href="/">', 1)
 
+    for path, text in pages.items():  # an explainer placed by hand in a template: $$FLOW:name$$
+        pages[path] = re.sub(r"\$\$FLOW:([\w-]+)\$\$", lambda m: flow_html(m.group(1)), text)
     # Each page gets the Hairline kernel and host, and the figure files for the stages it holds, once each.
     for path, text in pages.items():
         pages[path] = text.replace(HL_MARK, hairline(*dict.fromkeys(re.findall(r'data-hl-stage="([\w-]+)"', text))))

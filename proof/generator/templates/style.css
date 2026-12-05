@@ -944,6 +944,14 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
 .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
 .hl-side [data-hl-stage]{width:100%;outline:none}
+.flow-fig .hl-legend li{display:grid;grid-template-columns:1.5em minmax(0,1fr);column-gap:14px;cursor:default}
+.flow-fig .hl-legend b{grid-column:2;font-weight:500}
+.flow-fig .hl-legend span{grid-column:2;color:var(--muted);font-size:.875rem;line-height:1.4;margin-top:2px}
+.flow-fig{margin-top:32px}
+@media (min-width:860px){.flow-fig.hl-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.flow-fig.hl-row [data-hl-stage]{max-width:none}
+.flow-fig .hl-side{max-width:none;width:100%}
+.flow-fig .hl-legend li{padding:9px 0}
 .hl-card{display:block;overflow:hidden;position:relative}
 .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
 .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
