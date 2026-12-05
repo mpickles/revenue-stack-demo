@@ -59,7 +59,10 @@
     </figure>
     <div class="prose">
       <p>Each report was compared with a count taken straight from the data. All five match.</p>
-
+    </div>
+    <details class="more-sec">
+      <summary><span>Two more parts<small>Leads from companies we already know, and what happens when routing fails</small></span></summary>
+    <div class="prose">
       <h2>A lead from a company we already know goes to its owner</h2>
       <p>A new lead from an existing customer should not land in the new-business queue as if nobody knew them. A fourth Flow matches the lead's email domain to an account's website. Free email addresses are never matched.</p>
       <div class="tw"><table>
@@ -79,6 +82,7 @@
       <a href="../img/roadwren/salesforce-flow-error-log.webp"><img src="../img/roadwren/salesforce-flow-error-log.webp" width="1568" height="660" loading="lazy" alt="The All Flow Errors list in Salesforce with one record: Lead Flow 2, step Owner, message No queue named Nurture Queue was found."></a>
       <a href="../img/roadwren/salesforce-routing-failed-lead.webp"><img src="../img/roadwren/salesforce-routing-failed-lead.webp" width="1568" height="660" loading="lazy" alt="The test lead Harden Test, owned by the Routing Failed queue, with its campaign history still showing one campaign."></a>
     </div>
+    </details>
     <div class="prose">
 
       <h2>Why it is built this way</h2>
