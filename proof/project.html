@@ -710,10 +710,11 @@
     @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-me .me{filter:invert(1)}}
     /* The sketch draws itself once when the page opens: the bold lines one at a time, then the detail.
        Its lines then shift a hair, four frames a second, the way a hand-drawn loop does. */
+    /* Dec 4: the whole drawing takes 1.5 seconds, not 4. It matches SKETCH_SECONDS in build.py. */
     .pen{stroke-dasharray:1;stroke-dashoffset:0}
     @media (prefers-reduced-motion:no-preference){
-      .pen{animation:pen var(--d) linear calc(var(--t) + .3s) both}
-      .pen-done{animation:pen-done .4s linear 4.4s both}
+      .pen{animation:pen var(--d) linear calc(var(--t) + .1s) both}
+      .pen-done{animation:pen-done .3s linear 1.6s both}
       .boil{filter:url(#boil)}
     }
     @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

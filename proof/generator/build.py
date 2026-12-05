@@ -133,7 +133,7 @@ def link_url(link, repo):
 
 
 # How long the sketch on the home page takes to draw itself, start to finish.
-SKETCH_SECONDS = 4.0
+SKETCH_SECONDS = 1.5
 
 
 def self_portrait():
