@@ -3,8 +3,7 @@
 /**
  * Desk: Max's desk, drawn from a photo and kept sparse. On the back wall, a window onto the Chicago skyline. Behind the desk,
  * a big monitor (skills) with a clamp lamp reaching over it (light and dark) and headphones hanging on a hook on the lamp's post (music).
- * On the desk: the laptop (projects), keyboard and mouse, a camera (photography), a football (fantasy
- * football), a toy alpaca (the story), a phone (contact) and a notebook (work history). The object under the pointer lifts
+ * On the desk: the laptop (projects), keyboard and mouse, a camera (photography), a toy alpaca (the story), a phone (contact) and a notebook (work history). The object under the pointer lifts
  * and takes the bright edge; the read-out names it. At rest the laptop is bright: the work comes first. In dark mode the
  * lamp's bar glows and the city's windows light up.
  */
@@ -88,7 +87,6 @@ const OBJECTS = [
   { name: "keyboard", at: [143, 70, 3], parts: [rect(104, 60, 182, 86, 3, 1.2, 0, 4.5), { ...dome(198, 74, 6, 9, 4, 0), k: K(143, 73) }],
     lines: (P, h) => [66, 71, 76, 81].map((y) => seg(P(108, y, 4.6 + h), P(178, y, 4.6 + h))).join("") },
   { name: "camera", parts: [rect(34, 100, 60, 110, 2.5, 1, 0, 14), rect(42, 101, 52, 109, 1.5, 0.6, 14, 18), disc(56, 105, 2, 0.6, 14, 16), lens(47, 7, 5.5, 110, 115)] },
-  { name: "football", parts: [dome(162, 108, 10, 5.5, 11, 0, true)] },
   { name: "alpaca", parts: alpaca(198, 18, 0.55) },
   { name: "phone", parts: [rect(214, 54, 226, 78, 2.5, 1, 0, 2)] },
   { name: "notebook", parts: [rect(190, 92, 228, 116, 2, 0.9, 0, 4)], lines: (P, h) => seg(P(195, 92, 4.2 + h), P(195, 116, 4.2 + h)) + [99, 105, 111].map((y) => seg(P(200, y, 4.2 + h), P(223, y, 4.2 + h))).join("") },
@@ -171,7 +169,7 @@ function mount({ stage, svg, read }, value) {
 
 window.hairline({
   name: "desk",
-  means: "My desk in Chicago, drawn from a photo of it: a laptop, a big monitor with a clamp lamp over it and headphones hanging on the lamp, a keyboard and mouse, a camera, a football, a toy alpaca, a phone and a notebook, with a window onto the skyline. Point at one and it lifts.",
+  means: "My desk in Chicago, drawn from a photo of it: a laptop, a big monitor with a clamp lamp over it and headphones hanging on the lamp, a keyboard and mouse, a camera, a toy alpaca, a phone and a notebook, with a window onto the skyline. Point at one and it lifts.",
   rules: [1, 4, 5, 9],
   range: [7, 13, 18],
   tour: [[215, 150], [130, 150], [175, 215], null],

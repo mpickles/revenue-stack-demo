@@ -276,3 +276,4 @@ One line each: chose X over Y because Z, accepting T.
 - Portfolio site, Dec 5 (later): the desk is redrawn from scratch after the owner called the photo version cluttered: a wider desk seen more from the front (30 degrees, not 45) so the monitor faces you, the window moved left so nothing stands in front of it, the windowsill dropped, keyboard keys reduced to row lines, and every object given clear space.
 - Portfolio site, Dec 5 (later): the game controller is cut to declutter the desk (owner's call), the camera takes its corner, and the headphones hang over the lamp's bar instead of straddling its post.
 - Portfolio site, Dec 5 (later): the headphones hang from a small hook on the lamp's post, the band drawn heavier so it reads as resting on the hook, after the owner said they looked like they floated under the bar.
+- Portfolio site, Dec 5 (later): the football is cut too (owner's call, keep it clean).

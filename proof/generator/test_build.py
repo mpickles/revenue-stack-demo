@@ -671,12 +671,12 @@ class CommittedPages(unittest.TestCase):
         for page in ("case-revver.html", "colophon.html"):
             self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
         # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
-        # Later the same day: a laptop (projects) and a monitor (skills); headphones on the lamp and a
-        # football are things he is into (the controller was cut later the same day, to declutter), so they explain themselves and go nowhere.
-        for name in ("projects", "skills", "notebook", "phone", "alpaca", "camera", "window", "lamp", "headphones", "football"):
+        # Later the same day: a laptop (projects) and a monitor (skills); headphones on the lamp are things
+        # he is into (the controller and football were cut later the same day, to declutter), so they explain themselves and go nowhere.
+        for name in ("projects", "skills", "notebook", "phone", "alpaca", "camera", "window", "lamp", "headphones"):
             self.assertIn(f'name: "{name}"', home, name)
         self.assertIn('var GO = { projects: "#work", skills: "#skills", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
-        for name in ("camera", "headphones", "football", "window"):
+        for name in ("camera", "headphones", "window"):
             self.assertRegex(home, name + r': "[A-Z][a-z]+: I', "the things that go nowhere say what they are about")
         # In dark mode the city's windows light up; in light mode they are not drawn.
         self.assertIn('o.city = mk("path", { class: "city" }, o.g)', home)
