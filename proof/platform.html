@@ -1029,6 +1029,13 @@
     :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
     :root .art .c-box,:root .art .c-node{stroke-width:1}
     .lean-dot{fill:var(--accent)}
+    /* The draw-in: set by the script only, so with no script every diagram is just there. */
+    .draw-wait .draw-in,.draw-wait .draw-line{opacity:0}
+    svg.draw-wait > *{opacity:0}
+    .drawing .draw-in{animation:draw-in .5s var(--ease) both;animation-delay:var(--d,0ms)}
+    .drawing .draw-line{animation:draw-line .8s var(--ease) both;animation-delay:var(--d,0ms)}
+    @keyframes draw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @keyframes draw-line{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -3861,33 +3868,56 @@
       measure();
     })();
 
-    // The flat diagrams: the first time one comes into view, a lime dot runs its lines once, in the order they are drawn.
-    // Nothing loops, and with "reduce motion" nothing runs.
+    // The flat diagrams draw themselves the first time they come into view: boxes and words appear in reading order and
+    // every connecting line draws in behind them, so the eye follows the path the data takes. Then a lime dot runs the lime
+    // lines once. Nothing loops, and with "reduce motion" the diagram is simply there.
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
       var NS = "http://www.w3.org/2000/svg";
-      Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap"), function (svg) {
-        var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
-        if (!lines.length) return;
+      Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap, .chart svg"), function (svg) {
+        var parts = Array.prototype.slice.call(svg.querySelectorAll("rect, path, text, line, circle, polyline")).filter(function (el) { return !el.closest("defs, marker"); });
+        if (!parts.length) return;
+        // Reading order: top to bottom, then left to right, by where each piece starts.
+        var at = parts.map(function (el, i) { var b; try { b = el.getBBox(); } catch (e) { b = { x: 0, y: 0 }; } return { el: el, x: b.x, y: b.y, i: i }; });
+        at.sort(function (a, b) { return Math.round(a.y / 24) - Math.round(b.y / 24) || a.x - b.x || a.i - b.i; });
+        svg.classList.add("draw-wait");
         var io = new IntersectionObserver(function (es) {
           if (!es[0].isIntersecting) return;
           io.disconnect();
-          var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
-          dot.setAttribute("r", svg.classList.contains("amap") ? 4 : 4.5); dot.setAttribute("class", "lean-dot");
-          svg.appendChild(dot);
-          function frame(now) {
-            if (t0 === null) t0 = now;
-            var f = (now - t0) / per;
-            if (f >= 1) { i++; t0 = now; f = 0; }
-            if (i >= lines.length) { dot.remove(); return; }
-            var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
-            dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
-            requestAnimationFrame(frame);
-          }
-          setTimeout(function () { requestAnimationFrame(frame); }, 250);
-        }, { threshold: 0.4 });
+          var step = Math.min(70, 1400 / at.length);
+          at.forEach(function (o, n) {
+            var el = o.el, isLine = /^(path|line|polyline)$/.test(el.tagName) && !el.closest(".nd, .rg") && (el.getAttribute("fill") === "none" || /line|wire|pp|ln|lane|ah|dia-line/.test(el.getAttribute("class") || ""));
+            el.style.setProperty("--d", (n * step) + "ms");
+            if (isLine && el.getTotalLength) { var L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.setProperty("--len", L); el.classList.add("draw-line");
+              if (el.getAttribute("marker-end")) { el.style.markerEnd = "none"; setTimeout(function () { el.style.markerEnd = ""; }, n * step + 760); } }
+            else el.classList.add("draw-in");
+          });
+          requestAnimationFrame(function () { svg.classList.remove("draw-wait"); svg.classList.add("drawing"); });
+          var total = at.length * step + 700;
+          setTimeout(function () {
+            at.forEach(function (o) { if (o.el.classList.contains("draw-line")) { o.el.style.strokeDasharray = ""; o.el.classList.remove("draw-line"); } });
+            run(svg);
+          }, total);
+        }, { threshold: 0.35 });
         io.observe(svg);
       });
+      function run(svg) {
+        var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
+        if (!lines.length) return;
+        var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+        dot.setAttribute("r", 4.5); dot.setAttribute("class", "lean-dot");
+        svg.appendChild(dot);
+        function frame(now) {
+          if (t0 === null) t0 = now;
+          var f = (now - t0) / per;
+          if (f >= 1) { i++; t0 = now; f = 0; }
+          if (i >= lines.length) { dot.remove(); return; }
+          var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
+          dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
     })();
   </script>
 </body>
