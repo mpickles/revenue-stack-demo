@@ -585,15 +585,6 @@
   mark(0);
 })();
 
-// The self-portrait in About draws itself when it scrolls into view, not on load.
-(function () {
-  var me = document.querySelector(".about-left .hero-me");
-  if (!me) return;
-  if (!("IntersectionObserver" in window)) { me.classList.add("go"); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { me.classList.add("go"); io.disconnect(); } }); }, { threshold: 0.3 });
-  io.observe(me);
-})();
-
 // The motif: layers of data with checks between them. Lime means "passed" or "the thing that matters".
 // Two small motions say that, and only once each, when the thing reaches the screen.
 (function () {
