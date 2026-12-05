@@ -1009,6 +1009,26 @@
     .nf-grid{display:grid;gap:24px 56px;align-items:center}
     @media (min-width:900px){.nf-grid{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}}
     .nf-grid .hl-side{margin:0}
+    /* Lean lines (owner, Dec 5): the flat diagrams keep their words and boxes, drawn the way the Hairline figures are drawn.
+       Hairline strokes, no fills behind the drawing, lime only for the path that matters. */
+    :root .figure,:root .flow-stage,:root .chart{background:none;border-color:var(--line)}
+    :root .dia-box,:root .scene .box,:root .flowfig .n rect,:root .amap .nd rect{fill:var(--bg);stroke:var(--hairline-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+    :root .dia-box.m{stroke:var(--hairline-mid);stroke-dasharray:3 3}
+    :root .scene .box.end{fill:var(--bg);stroke:var(--hairline-mid)}
+    :root .dia-line,:root .scene .wire{stroke:var(--accent);stroke-width:1.1;vector-effect:non-scaling-stroke}
+    :root .dia-text,:root .scene text{font-weight:400}
+    :root .dia-sub,:root .dia-label,:root .scene text.s{fill:var(--muted)}
+    :root .flowfig .n.on rect{stroke:var(--accent);stroke-width:1.4}
+    :root .flowfig .lane{stroke:var(--hairline-lo);stroke-width:1}
+    :root .flowfig .lane.live{stroke:var(--accent);stroke-width:1.1}
+    :root .flowfig .tok circle{fill:var(--accent);r:3}
+    :root .amap .pp,:root .amap .ah{stroke:var(--hairline-mid);stroke-width:1;opacity:1}
+    :root .amap .rg-b{fill:none;stroke:var(--hairline-mid);stroke-width:1;stroke-dasharray:4 4}
+    :root .amap .rg:hover .rg-b,:root .amap .rg:focus-visible .rg-b{fill:none;stroke:var(--accent);stroke-dasharray:none}
+    :root .amap .nd.ink rect{fill:none;stroke:var(--accent)}:root .amap .nd.ink text{fill:var(--ink)}
+    :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
+    :root .art .c-box,:root .art .c-node{stroke-width:1}
+    .lean-dot{fill:var(--accent)}
   </style>
 </head>
 <body>
@@ -1037,7 +1057,43 @@
       <div><dt>2 of 2</dt><dd data-ic="flask">live runs landed as designed: accept and reject</dd></div>
       <div><dt>150+</dt><dd data-ic="tasks">automated tests run on every change, the reject path included</dd></div>
     </dl>
-    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="land"><b>Landing</b><span>a click ID and UTM values arrive</span></li><li data-k="banner"><b>Consent banner</b><span>all signals start denied</span></li><li data-k="reject"><b>Reject</b><span>nothing stored, requests marked denied</span></li><li data-k="accept"><b>Accept</b><span>the click ID is stored in a first-party cookie</span></li><li data-k="submit"><b>Form submit</b><span>the click ID is sent only with consent</span></li><li data-k="ga4"><b>GA4</b><span>one generate_lead event</span></li><li data-k="hubspot"><b>Lead API to HubSpot</b><span>the click ID lands on the contact</span></li></ol><div class="hl-side"><div data-hl-stage="tracked-site-flow" tabindex="0"></div><p class="hl-read" aria-live="polite"></p></div></figure>
+    <div class="figure">
+      <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="tracked-site-t tracked-site-d" xmlns="http://www.w3.org/2000/svg">
+      <title id="tracked-site-t">What the site does with a click ID</title>
+      <desc id="tracked-site-d">A visitor lands with a click ID and UTM values. The consent banner offers Reject or Accept. On Reject nothing is stored and requests to Google are marked denied. On Accept the click ID is stored. On form submit the hidden fields are filled, one generate_lead event goes to GA4, and the lead API writes the contact to HubSpot with the click ID.</desc>
+      <defs><marker id="tracked-site-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+      <path d="M378 80 L378 126" class="dia-line" marker-end="url(#tracked-site-a)"/>
+      <path d="M278 159 L114 159 L114 238" class="dia-line" marker-end="url(#tracked-site-a)"/>
+      <text x="122" y="209" class="dia-label" text-anchor="start">Reject</text>
+      <path d="M478 159 L642 159 L642 238" class="dia-line" marker-end="url(#tracked-site-a)"/>
+      <text x="650" y="209" class="dia-label" text-anchor="start">Accept</text>
+      <path d="M642 304 L642 383 L478 383" class="dia-line" marker-end="url(#tracked-site-a)"/>
+      <path d="M114 304 L114 383 L278 383" class="dia-line dia-dash" marker-end="url(#tracked-site-a)"/>
+      <path d="M328 416 L328 495 L214 495" class="dia-line" marker-end="url(#tracked-site-a)"/>
+      <path d="M428 416 L428 495 L542 495" class="dia-line" marker-end="url(#tracked-site-a)"/>
+      <rect x="278" y="14" width="200" height="66" rx="6" class="dia-box "/>
+      <text x="378.0" y="43" class="dia-text" text-anchor="middle">Landing with a click ID</text>
+      <text x="378.0" y="60" class="dia-text" text-anchor="middle">and UTM values</text>
+      <rect x="278" y="126" width="200" height="66" rx="6" class="dia-box "/>
+      <text x="378.0" y="156" class="dia-text" text-anchor="middle">Consent banner</text>
+      <text x="378.0" y="173" class="dia-sub" text-anchor="middle">all signals start denied</text>
+      <rect x="14" y="238" width="200" height="66" rx="6" class="dia-box m"/>
+      <text x="114.0" y="268" class="dia-text" text-anchor="middle">Nothing stored</text>
+      <text x="114.0" y="285" class="dia-sub" text-anchor="middle">requests marked denied</text>
+      <rect x="542" y="238" width="200" height="66" rx="6" class="dia-box b"/>
+      <text x="642.0" y="268" class="dia-text" text-anchor="middle">Click ID stored</text>
+      <text x="642.0" y="285" class="dia-sub" text-anchor="middle">first-party cookie</text>
+      <rect x="278" y="350" width="200" height="66" rx="6" class="dia-box b"/>
+      <text x="378.0" y="380" class="dia-text" text-anchor="middle">Form submit</text>
+      <text x="378.0" y="397" class="dia-sub" text-anchor="middle">click ID sent only with consent</text>
+      <rect x="14" y="462" width="200" height="66" rx="6" class="dia-box "/>
+      <text x="114.0" y="491" class="dia-text" text-anchor="middle">One generate_lead</text>
+      <text x="114.0" y="508" class="dia-text" text-anchor="middle">event to GA4</text>
+      <rect x="542" y="462" width="200" height="66" rx="6" class="dia-box "/>
+      <text x="642.0" y="492" class="dia-text" text-anchor="middle">Lead API to HubSpot</text>
+      <text x="642.0" y="509" class="dia-sub" text-anchor="middle">click ID on the contact</text>
+      </svg>
+    </div>
     <div class="prose">
       <h2>What it is</h2>
       <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking. When the visitor says yes, tell the business which ad produced the lead. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
@@ -2055,35 +2111,6 @@
       mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 100, -5], [216, -6, -5], [-6, 100, -5], [64, 8, 50], [64, 88, 50]], plinth: [-6, -6, 216, 100, 9], objects, wires, rest: "banner", hub: "banner", run: [1, 5, 6] }),
     });
     }
-    // What the site does with a click ID: land, meet the banner, reject or accept, submit, and the two places the lead goes.
-    {
-    const { box, cyl, scene } = HLKit;
-    const objects = [
-      { name: "land", parts: [box(6, 40, 34, 60, 0, 10, 3, 1.2)] },
-      { name: "banner", at: [56, 50, 20], parts: [box(52, 26, 60, 32, 0, 28, 1.5, 0.6), box(52, 68, 60, 74, 0, 28, 1.5, 0.6), box(52, 26, 60, 74, 28, 33, 1.5, 0.6)] },
-      { name: "reject", ghost: true, parts: [box(82, 4, 112, 24, 0, 8, 3, 1.2)] },
-      { name: "accept", parts: [box(82, 76, 112, 96, 0, 10, 3, 1.2)] },
-      { name: "submit", parts: [box(130, 40, 158, 60, 0, 12, 3, 1.2)], lines: (P) => [46, 51, 56].map((y) => HL.seg(P(135, y, 12.2), P(153, y, 12.2))).join("") },
-      { name: "ga4", parts: [cyl(194, 20, 11, 0, 7), cyl(194, 20, 11, 9, 16)] },
-      { name: "hubspot", parts: [box(180, 70, 208, 90, 0, 12, 3, 1.2)] },
-    ];
-    const wires = [
-      { on: ["land", "banner"], pts: [[34, 50], [52, 50]] },
-      { on: ["reject"], dash: true, pts: [[56, 26], [56, 14], [82, 14]] },
-      { on: ["accept"], pts: [[56, 74], [56, 86], [82, 86]] },
-      { on: ["reject"], dash: true, pts: [[112, 14], [144, 14], [144, 40]] },
-      { on: ["accept", "submit"], pts: [[112, 86], [144, 86], [144, 60]] },
-      { on: ["ga4"], pts: [[158, 50], [170, 50], [170, 20], [183, 20]] },
-      { on: ["hubspot"], pts: [[158, 50], [170, 50], [170, 80], [180, 80]] },
-    ];
-    window.hairline({
-      name: "tracked-site-flow",
-      means: "A visitor lands with a click ID, meets the consent banner, rejects or accepts, submits the form, and the lead goes to GA4 and HubSpot.",
-      range: [5, 8, 10],
-      tour: [[100, 170], [200, 230], [270, 160], null],
-      mount: scene({ az: 22, k: 0.55, scale: 1.6, fit: [[-6, -2, -5], [214, 102, -5], [214, -2, -5], [-6, 102, -5], [56, 26, 45]], plinth: [-6, -2, 214, 102, 9], objects, wires, rest: "banner", run: [0, 2, 4, 6] }),
-    });
-    }
   </script>
   <script>
     // Behaviour and motion for every page. Pages read fine with this script off, and
@@ -2747,6 +2774,35 @@
       window.addEventListener("resize", measure);
       window.addEventListener("load", measure);
       measure();
+    })();
+
+    // The flat diagrams: the first time one comes into view, a lime dot runs its lines once, in the order they are drawn.
+    // Nothing loops, and with "reduce motion" nothing runs.
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      var NS = "http://www.w3.org/2000/svg";
+      Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap"), function (svg) {
+        var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
+        if (!lines.length) return;
+        var io = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+          dot.setAttribute("r", svg.classList.contains("amap") ? 4 : 4.5); dot.setAttribute("class", "lean-dot");
+          svg.appendChild(dot);
+          function frame(now) {
+            if (t0 === null) t0 = now;
+            var f = (now - t0) / per;
+            if (f >= 1) { i++; t0 = now; f = 0; }
+            if (i >= lines.length) { dot.remove(); return; }
+            var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
+            dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+            requestAnimationFrame(frame);
+          }
+          setTimeout(function () { requestAnimationFrame(frame); }, 250);
+        }, { threshold: 0.4 });
+        io.observe(svg);
+      });
     })();
   </script>
 </body>

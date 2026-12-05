@@ -1009,6 +1009,26 @@
     .nf-grid{display:grid;gap:24px 56px;align-items:center}
     @media (min-width:900px){.nf-grid{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}}
     .nf-grid .hl-side{margin:0}
+    /* Lean lines (owner, Dec 5): the flat diagrams keep their words and boxes, drawn the way the Hairline figures are drawn.
+       Hairline strokes, no fills behind the drawing, lime only for the path that matters. */
+    :root .figure,:root .flow-stage,:root .chart{background:none;border-color:var(--line)}
+    :root .dia-box,:root .scene .box,:root .flowfig .n rect,:root .amap .nd rect{fill:var(--bg);stroke:var(--hairline-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+    :root .dia-box.m{stroke:var(--hairline-mid);stroke-dasharray:3 3}
+    :root .scene .box.end{fill:var(--bg);stroke:var(--hairline-mid)}
+    :root .dia-line,:root .scene .wire{stroke:var(--accent);stroke-width:1.1;vector-effect:non-scaling-stroke}
+    :root .dia-text,:root .scene text{font-weight:400}
+    :root .dia-sub,:root .dia-label,:root .scene text.s{fill:var(--muted)}
+    :root .flowfig .n.on rect{stroke:var(--accent);stroke-width:1.4}
+    :root .flowfig .lane{stroke:var(--hairline-lo);stroke-width:1}
+    :root .flowfig .lane.live{stroke:var(--accent);stroke-width:1.1}
+    :root .flowfig .tok circle{fill:var(--accent);r:3}
+    :root .amap .pp,:root .amap .ah{stroke:var(--hairline-mid);stroke-width:1;opacity:1}
+    :root .amap .rg-b{fill:none;stroke:var(--hairline-mid);stroke-width:1;stroke-dasharray:4 4}
+    :root .amap .rg:hover .rg-b,:root .amap .rg:focus-visible .rg-b{fill:none;stroke:var(--accent);stroke-dasharray:none}
+    :root .amap .nd.ink rect{fill:none;stroke:var(--accent)}:root .amap .nd.ink text{fill:var(--ink)}
+    :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
+    :root .art .c-box,:root .art .c-node{stroke-width:1}
+    .lean-dot{fill:var(--accent)}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -3575,6 +3595,35 @@
       window.addEventListener("resize", measure);
       window.addEventListener("load", measure);
       measure();
+    })();
+
+    // The flat diagrams: the first time one comes into view, a lime dot runs its lines once, in the order they are drawn.
+    // Nothing loops, and with "reduce motion" nothing runs.
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      var NS = "http://www.w3.org/2000/svg";
+      Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap"), function (svg) {
+        var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
+        if (!lines.length) return;
+        var io = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+          dot.setAttribute("r", svg.classList.contains("amap") ? 4 : 4.5); dot.setAttribute("class", "lean-dot");
+          svg.appendChild(dot);
+          function frame(now) {
+            if (t0 === null) t0 = now;
+            var f = (now - t0) / per;
+            if (f >= 1) { i++; t0 = now; f = 0; }
+            if (i >= lines.length) { dot.remove(); return; }
+            var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
+            dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+            requestAnimationFrame(frame);
+          }
+          setTimeout(function () { requestAnimationFrame(frame); }, 250);
+        }, { threshold: 0.4 });
+        io.observe(svg);
+      });
     })();
   </script>
 </body>

@@ -660,3 +660,32 @@
   window.addEventListener("load", measure);
   measure();
 })();
+
+// The flat diagrams: the first time one comes into view, a lime dot runs its lines once, in the order they are drawn.
+// Nothing loops, and with "reduce motion" nothing runs.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var NS = "http://www.w3.org/2000/svg";
+  Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap"), function (svg) {
+    var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
+    if (!lines.length) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+      dot.setAttribute("r", svg.classList.contains("amap") ? 4 : 4.5); dot.setAttribute("class", "lean-dot");
+      svg.appendChild(dot);
+      function frame(now) {
+        if (t0 === null) t0 = now;
+        var f = (now - t0) / per;
+        if (f >= 1) { i++; t0 = now; f = 0; }
+        if (i >= lines.length) { dot.remove(); return; }
+        var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
+        dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+        requestAnimationFrame(frame);
+      }
+      setTimeout(function () { requestAnimationFrame(frame); }, 250);
+    }, { threshold: 0.4 });
+    io.observe(svg);
+  });
+})();

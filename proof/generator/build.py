@@ -162,39 +162,11 @@ FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf
 
 # Explainer figures: a Hairline figure beside its list. Each row names a part (title, then what happens there); pointing
 # at a row or at the part lights both, and the read-out under the drawing says the row again.
-FLOWS = {
-    "tracked-site-flow": [
-        ("land", "Landing", "a click ID and UTM values arrive"), ("banner", "Consent banner", "all signals start denied"),
-        ("reject", "Reject", "nothing stored, requests marked denied"), ("accept", "Accept", "the click ID is stored in a first-party cookie"),
-        ("submit", "Form submit", "the click ID is sent only with consent"), ("ga4", "GA4", "one generate_lead event"),
-        ("hubspot", "Lead API to HubSpot", "the click ID lands on the contact")],
-    "routing-flow": [
-        ("form", "Form submit", "a click ID, UTMs and consent"), ("saved", "Nothing is blocked", "every lead is saved, even one that does not fit"),
-        ("lead", "Salesforce lead", "fleet size, click IDs, UTMs"), ("flows", "Flows route the lead", "the stage from fleet size, then the campaign and the owner"),
-        ("converts", "Lead converts", "the click ID carries over to the deal"), ("reports", "Reports, checked", "five reports and a dashboard, matched to the raw data"),
-        ("google ads", "Google Ads", "Google's Salesforce connector can read the deal. No ad account is connected in this demo")],
-    "nurture-flow": [
-        ("form", "Form fill", "a lead in Salesforce, a contact in HubSpot"), ("salesforce", "Salesforce", "sets the stage"),
-        ("stage", "Nurture", "for a fleet under 20"), ("sync", "The sync", "carries the stage to HubSpot; Salesforce wins on every field"),
-        ("hubspot", "HubSpot", "the contact gets the stage"), ("emails", "Email 1, then wait", "five emails over 90 days"),
-        ("check", "Still in Nurture?", "checked before every email after the first"), ("stop", "If not", "stop and record why")],
-    "monitoring-flow": [
-        ("hourly", "Hourly browser check", "fills in the real form as a visitor would"), ("read", "Lead read in Salesforce", "missing or stale raises an alert"),
-        ("daily", "Daily tracking watchdog", "reads each day's new leads"), ("lost", "Tracking lost", "a click ID or consent time that did not arrive"),
-        ("alert", "Alert in Slack", "only when something is wrong")],
-}
-FLOWS.update({
-    "timeline": [
-        ("changes", "Changes in the account", "a script stores what changed each day"), ("work", "Work the team logged", "tasks and call notes, by day"),
-        ("leads", "Leads per week", "before the change"), ("after", "A change, followed by more leads", "the report shows them side by side")],
-    "dataread": [
-        ("build", "Morning build", "about 30 GB a day before, about 7.5 GB after"), ("screens", "Screens in the app", "about 7.1 GB before, about 1.7 GB after"),
-        ("scripts", "Scripts outside the build", "about 9.1 GB before, about 1.3 GB after")],
-})
+FLOWS = {}  # name: [(key, title, what happens there)]; none in use since the owner kept the flat diagrams
+FLOW_CAPTIONS = {}
 FLOW_LINKS = {}  # rows that link to a page, by figure
-FLOW_CAPTIONS = {"timeline": "Made-up data. Same layout as the timeline in the reports.", "dataread": "Data read per day. Estimates from my build log, October 2026."}
 # The build pages whose diagram is now one of these.
-BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
+BUILD_FLOWS = {}  # owner, Dec 5: the build pages keep their flat diagrams, drawn in lean lines
 
 
 def flow_html(name):

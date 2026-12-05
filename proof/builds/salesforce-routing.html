@@ -1009,6 +1009,26 @@
     .nf-grid{display:grid;gap:24px 56px;align-items:center}
     @media (min-width:900px){.nf-grid{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}}
     .nf-grid .hl-side{margin:0}
+    /* Lean lines (owner, Dec 5): the flat diagrams keep their words and boxes, drawn the way the Hairline figures are drawn.
+       Hairline strokes, no fills behind the drawing, lime only for the path that matters. */
+    :root .figure,:root .flow-stage,:root .chart{background:none;border-color:var(--line)}
+    :root .dia-box,:root .scene .box,:root .flowfig .n rect,:root .amap .nd rect{fill:var(--bg);stroke:var(--hairline-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+    :root .dia-box.m{stroke:var(--hairline-mid);stroke-dasharray:3 3}
+    :root .scene .box.end{fill:var(--bg);stroke:var(--hairline-mid)}
+    :root .dia-line,:root .scene .wire{stroke:var(--accent);stroke-width:1.1;vector-effect:non-scaling-stroke}
+    :root .dia-text,:root .scene text{font-weight:400}
+    :root .dia-sub,:root .dia-label,:root .scene text.s{fill:var(--muted)}
+    :root .flowfig .n.on rect{stroke:var(--accent);stroke-width:1.4}
+    :root .flowfig .lane{stroke:var(--hairline-lo);stroke-width:1}
+    :root .flowfig .lane.live{stroke:var(--accent);stroke-width:1.1}
+    :root .flowfig .tok circle{fill:var(--accent);r:3}
+    :root .amap .pp,:root .amap .ah{stroke:var(--hairline-mid);stroke-width:1;opacity:1}
+    :root .amap .rg-b{fill:none;stroke:var(--hairline-mid);stroke-width:1;stroke-dasharray:4 4}
+    :root .amap .rg:hover .rg-b,:root .amap .rg:focus-visible .rg-b{fill:none;stroke:var(--accent);stroke-dasharray:none}
+    :root .amap .nd.ink rect{fill:none;stroke:var(--accent)}:root .amap .nd.ink text{fill:var(--ink)}
+    :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
+    :root .art .c-box,:root .art .c-node{stroke-width:1}
+    .lean-dot{fill:var(--accent)}
   </style>
 </head>
 <body>
@@ -1040,8 +1060,17 @@
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">
         <h2>How it works</h2>
-        <p class="sub">One lead, from the form to the deal. Point at a step, on the list or the drawing, to see what happens there.</p>
-        <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="form"><b>Form submit</b><span>a click ID, UTMs and consent</span></li><li data-k="saved"><b>Nothing is blocked</b><span>every lead is saved, even one that does not fit</span></li><li data-k="lead"><b>Salesforce lead</b><span>fleet size, click IDs, UTMs</span></li><li data-k="flows"><b>Flows route the lead</b><span>the stage from fleet size, then the campaign and the owner</span></li><li data-k="converts"><b>Lead converts</b><span>the click ID carries over to the deal</span></li><li data-k="reports"><b>Reports, checked</b><span>five reports and a dashboard, matched to the raw data</span></li><li data-k="google ads"><b>Google Ads</b><span>Google&#x27;s Salesforce connector can read the deal. No ad account is connected in this demo</span></li></ol><div class="hl-side"><div data-hl-stage="routing-flow" tabindex="0"></div><p class="hl-read" aria-live="polite"></p></div></figure>
+        <p class="sub">One lead, from the form to the deal. Click a box to see what happens there.</p>
+        <svg viewBox="0 0 1200 330" role="img" aria-label="A form submit is always saved as a Salesforce lead, is judged on fleet size and routed by two Flows, converts with its click ID kept, and is checked in five reports against the raw data. Google's Salesforce connector reads the deal.">
+          <g data-step="A visitor submits the form, with a click ID from the ad."><rect class="box" x="20" y="30" width="230" height="78" rx="4"/><text x="135" y="64">Form submit</text><text class="s" x="135" y="88">click ID, UTMs, consent</text></g>
+          <g data-step="Nothing is blocked. Every lead is saved, even one that does not fit."><path class="wire" d="M250 69 H320"/><rect class="box" x="320" y="30" width="230" height="78" rx="4"/><text x="435" y="64">Nothing is blocked</text><text class="s" x="435" y="88">every lead is saved</text></g>
+          <g data-step="The lead lands in Salesforce with its click ID attached."><path class="wire" d="M550 69 H620"/><rect class="box" x="620" y="30" width="230" height="78" rx="4"/><text x="735" y="64">Salesforce lead</text><text class="s" x="735" y="88">fleet size, click IDs, UTMs</text></g>
+          <g data-step="Two Flows set the stage from fleet size, add the campaign and assign the owner."><path class="wire" d="M850 69 H920"/><rect class="box" x="920" y="30" width="260" height="78" rx="4"/><text x="1050" y="64">Flows route the lead</text><text class="s" x="1050" y="88">stage, campaign, owner</text></g>
+          <g data-step="When the lead converts, the click ID carries over to the opportunity."><path class="wire" d="M1050 108 V222"/><rect class="box" x="920" y="222" width="260" height="78" rx="4"/><text x="1050" y="256">Lead converts</text><text class="s" x="1050" y="280">click ID kept on the deal</text></g>
+          <g data-step="Five reports and a dashboard show the funnel, each one checked against the raw data."><path class="wire" d="M920 261 H850"/><rect class="box" x="620" y="222" width="230" height="78" rx="4"/><text x="735" y="256">Reports, checked</text><text class="s" x="735" y="280">matched to the raw data</text></g>
+          <g data-step="Google's Salesforce connector can read the deal and its click ID. No ad account is connected in this demo."><path class="wire" d="M620 261 H550"/><rect class="box end" x="320" y="222" width="230" height="78" rx="4"/><text x="435" y="256">Google Ads</text><text class="s" x="435" y="280">can read the deal</text></g>
+        </svg>
+        <p class="says" aria-hidden="true"></p>
       </div>
     </section>
     <div class="prose">
@@ -2121,35 +2150,6 @@
       mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 102, -5], [216, -6, -5], [-6, 102, -5], [78, 52, 26]], plinth: [-6, -6, 216, 102, 9], objects, wires, rest: "flow", hub: "flow", run: [0, 3, 6] }),
     });
     }
-    // One lead, from the form to the deal: saved, judged by the Flows, converted with its click ID, checked in the reports,
-    // and readable by Google's Salesforce connector.
-    {
-    const { box, cyl, scene } = HLKit;
-    const objects = [
-      { name: "form", parts: [box(6, 16, 34, 36, 0, 12, 3, 1.2)], lines: (P) => [22, 27, 32].map((y) => HL.seg(P(11, y, 12.2), P(29, y, 12.2))).join("") },
-      { name: "saved", parts: [box(56, 16, 84, 36, 0, 8, 3, 1.2)] },
-      { name: "lead", parts: [cyl(122, 26, 12, 0, 6), cyl(122, 26, 12, 8, 14)] },
-      { name: "flows", parts: [cyl(178, 26, 13, 0, 6), cyl(178, 26, 9, 6, 16)] },
-      { name: "converts", parts: [box(164, 66, 194, 86, 0, 14, 3, 1.2)] },
-      { name: "reports", parts: [2, 9, 16].map((h, i) => box(106 + i * 10, 68, 113 + i * 10, 84, 0, h + 6, 1, 0.4)) },
-      { name: "google ads", ghost: true, parts: [box(42, 66, 72, 86, 0, 10, 3, 1.2)] },
-    ];
-    const wires = [
-      { on: ["form", "saved"], pts: [[34, 26], [56, 26]] },
-      { on: ["saved", "lead"], pts: [[84, 26], [110, 26]] },
-      { on: ["lead", "flows"], pts: [[134, 26], [165, 26]] },
-      { on: ["flows", "converts"], pts: [[178, 39], [178, 66]] },
-      { on: ["converts", "reports"], pts: [[164, 76], [136, 76]] },
-      { on: ["google ads", "reports"], pts: [[106, 76], [72, 76]] },
-    ];
-    window.hairline({
-      name: "routing-flow",
-      means: "One lead from the form to the deal: saved, judged and routed by the Flows, converted with its click ID kept, checked in the reports, and readable by Google.",
-      range: [5, 8, 10],
-      tour: [[80, 150], [200, 140], [320, 150], [310, 220], [170, 240], null],
-      mount: scene({ az: 22, k: 0.55, scale: 1.6, fit: [[-6, 4, -5], [204, 96, -5], [204, 4, -5], [-6, 96, -5], [178, 26, 26]], plinth: [-6, 4, 204, 96, 9], objects, wires, rest: "flows", run: [0, 1, 2, 3, 4, 5], legMs: 600 }),
-    });
-    }
   </script>
   <script>
     // Behaviour and motion for every page. Pages read fine with this script off, and
@@ -2813,6 +2813,35 @@
       window.addEventListener("resize", measure);
       window.addEventListener("load", measure);
       measure();
+    })();
+
+    // The flat diagrams: the first time one comes into view, a lime dot runs its lines once, in the order they are drawn.
+    // Nothing loops, and with "reduce motion" nothing runs.
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      var NS = "http://www.w3.org/2000/svg";
+      Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap"), function (svg) {
+        var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
+        if (!lines.length) return;
+        var io = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+          dot.setAttribute("r", svg.classList.contains("amap") ? 4 : 4.5); dot.setAttribute("class", "lean-dot");
+          svg.appendChild(dot);
+          function frame(now) {
+            if (t0 === null) t0 = now;
+            var f = (now - t0) / per;
+            if (f >= 1) { i++; t0 = now; f = 0; }
+            if (i >= lines.length) { dot.remove(); return; }
+            var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
+            dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+            requestAnimationFrame(frame);
+          }
+          setTimeout(function () { requestAnimationFrame(frame); }, 250);
+        }, { threshold: 0.4 });
+        io.observe(svg);
+      });
     })();
   </script>
 </body>
