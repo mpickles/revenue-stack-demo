@@ -1015,7 +1015,13 @@
     :root .dia-box,:root .scene .box,:root .flowfig .n rect,:root .amap .nd rect{fill:var(--bg);stroke:var(--hairline-edge);stroke-width:1;vector-effect:non-scaling-stroke}
     :root .dia-box.m{stroke:var(--hairline-mid);stroke-dasharray:3 3}
     :root .scene .box.end{fill:var(--bg);stroke:var(--hairline-mid)}
-    :root .dia-line,:root .scene .wire{stroke:var(--accent);stroke-width:1.1;vector-effect:non-scaling-stroke}
+    :root .dia-line,:root .scene .wire{stroke:var(--hairline-mid);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:stroke .3s var(--ease)}
+    :root .dia-head{fill:var(--hairline-mid)}
+    :root .dia-box,:root .scene .box{transition:stroke .3s var(--ease)}
+    :root svg .lit.dia-line,:root svg .lit.wire{stroke:var(--accent);stroke-width:1.6}
+    :root svg rect.lit{stroke:var(--accent)}
+    :root .dia text,:root .scene text{transition:opacity .3s var(--ease)}
+    :root .dia rect,:root .scene .box{rx:8px}
     :root .dia-text,:root .scene text{font-weight:400}
     :root .dia-sub,:root .dia-label,:root .scene text.s{fill:var(--muted)}
     :root .flowfig .n.on rect{stroke:var(--accent);stroke-width:1.4}
@@ -1816,13 +1822,15 @@
       once(nums, function (b) { b.classList.add("rolled"); });
     })();
 
-    // Platform pages: a thin data line runs down the left margin. A lime dot travels it as you scroll, and each
-    // section's tick turns lime once the dot has passed it: the page reads like data moving through the stages.
+    // Write-up pages (the platform, the GTM project and its parts, client work): a thin data line runs down the left
+    // margin. A lime dot travels it as you scroll, and each section's tick turns lime once the dot has passed it: the page
+    // reads like data moving through the stages. Not on the home page.
     (function () {
-      if (!/platform/.test(location.pathname)) return;
+      if (document.querySelector(".hero.v2")) return;
       var blocks = Array.prototype.slice.call(document.querySelectorAll(".cs-block"));
-      if (blocks.length < 5) return;
-      var host = blocks[0].parentNode;
+      if (blocks.length < 5) blocks = Array.prototype.slice.call(document.querySelectorAll("main h2")).filter(function (h) { return !h.closest(".contact, details:not([open])"); });
+      if (blocks.length < 3) return;
+      var host = blocks[0].closest(".wrap") || blocks[0].parentNode;
       host.classList.add("dline-host");
       var line = document.createElement("div"); line.className = "dline"; line.setAttribute("aria-hidden", "true");
       var dot = document.createElement("i"); dot.className = "dline-dot"; line.appendChild(dot);
@@ -1836,7 +1844,7 @@
         line.style.top = top0 + "px"; line.style.height = h + "px";
         ticks.forEach(function (t) { t.el.remove(); }); ticks = [];
         blocks.forEach(function (b) {
-          var head = b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
+          var head = b.matches("h2") ? b : b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
           var t = document.createElement("b"); t.style.top = off + "px"; line.appendChild(t); ticks.push({ el: t, y: off });
         });
         paint();
@@ -1887,7 +1895,29 @@
         }, { threshold: 0.35 });
         io.observe(svg);
       });
+      // Point at a box: it and the lines that touch it light up. At rest the lines are quiet, so the lit path reads as one story.
+      function lightable(svg) {
+        if (!svg.matches("svg.dia, .scene svg")) return;
+        var boxes = Array.prototype.slice.call(svg.querySelectorAll("rect")).filter(function (r) { return !r.closest("defs"); }).map(function (r) { return { el: r, b: r.getBBox() }; });
+        var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire")).map(function (p) { var L = p.getTotalLength(); return { el: p, a: p.getPointAtLength(0), z: p.getPointAtLength(L) }; });
+        var near = function (pt, b) { return pt.x >= b.x - 8 && pt.x <= b.x + b.width + 8 && pt.y >= b.y - 8 && pt.y <= b.y + b.height + 8; };
+        var lit = null;
+        function light(box) {
+          if (box === lit) return;
+          lit = box;
+          svg.classList.toggle("pointing", !!box);
+          boxes.forEach(function (o) { o.el.classList.toggle("lit", o === box); });
+          lines.forEach(function (l) { l.el.classList.toggle("lit", !!box && (near(l.a, box.b) || near(l.z, box.b))); });
+        }
+        svg.addEventListener("pointermove", function (e) {
+          var m = svg.getScreenCTM(); if (!m) return;
+          var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
+          light(boxes.filter(function (o) { return near(pt, { x: o.b.x + 8, y: o.b.y + 8, width: o.b.width - 16, height: o.b.height - 16 }); })[0] || null);
+        });
+        svg.addEventListener("pointerleave", function () { light(null); });
+      }
       function run(svg) {
+        lightable(svg);
         var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
         if (!lines.length) return;
         var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;

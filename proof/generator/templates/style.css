@@ -985,7 +985,13 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 :root .dia-box,:root .scene .box,:root .flowfig .n rect,:root .amap .nd rect{fill:var(--bg);stroke:var(--hairline-edge);stroke-width:1;vector-effect:non-scaling-stroke}
 :root .dia-box.m{stroke:var(--hairline-mid);stroke-dasharray:3 3}
 :root .scene .box.end{fill:var(--bg);stroke:var(--hairline-mid)}
-:root .dia-line,:root .scene .wire{stroke:var(--accent);stroke-width:1.1;vector-effect:non-scaling-stroke}
+:root .dia-line,:root .scene .wire{stroke:var(--hairline-mid);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:stroke .3s var(--ease)}
+:root .dia-head{fill:var(--hairline-mid)}
+:root .dia-box,:root .scene .box{transition:stroke .3s var(--ease)}
+:root svg .lit.dia-line,:root svg .lit.wire{stroke:var(--accent);stroke-width:1.6}
+:root svg rect.lit{stroke:var(--accent)}
+:root .dia text,:root .scene text{transition:opacity .3s var(--ease)}
+:root .dia rect,:root .scene .box{rx:8px}
 :root .dia-text,:root .scene text{font-weight:400}
 :root .dia-sub,:root .dia-label,:root .scene text.s{fill:var(--muted)}
 :root .flowfig .n.on rect{stroke:var(--accent);stroke-width:1.4}
