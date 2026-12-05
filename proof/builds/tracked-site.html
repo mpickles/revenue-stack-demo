@@ -990,6 +990,7 @@
     .flow-fig.hl-row [data-hl-stage]{max-width:none}
     .flow-fig .hl-side{max-width:none;width:100%}
     .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
     .hl-card{display:block;overflow:hidden;position:relative}
     .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
     .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
@@ -1033,7 +1034,7 @@
       <div><dt>2 of 2</dt><dd data-ic="flask">live runs landed as designed: accept and reject</dd></div>
       <div><dt>150+</dt><dd data-ic="tasks">automated tests run on every change, the reject path included</dd></div>
     </dl>
-    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="land"><b>Landing</b><span>a click ID and UTM values arrive</span></li><li data-k="banner"><b>Consent banner</b><span>all signals start denied</span></li><li data-k="reject"><b>Reject</b><span>nothing stored, requests marked denied</span></li><li data-k="accept"><b>Accept</b><span>the click ID is stored in a first-party cookie</span></li><li data-k="submit"><b>Form submit</b><span>the click ID is sent only with consent</span></li><li data-k="ga4"><b>GA4</b><span>one generate_lead event</span></li><li data-k="hubspot"><b>Lead API to HubSpot</b><span>the click ID lands on the contact</span></li></ol><div class="hl-side"><div data-hl-stage="tracked-site-flow" tabindex="0"></div><figcaption class="hl-read" aria-live="polite"></figcaption></div></figure>
+    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="land"><b>Landing</b><span>a click ID and UTM values arrive</span></li><li data-k="banner"><b>Consent banner</b><span>all signals start denied</span></li><li data-k="reject"><b>Reject</b><span>nothing stored, requests marked denied</span></li><li data-k="accept"><b>Accept</b><span>the click ID is stored in a first-party cookie</span></li><li data-k="submit"><b>Form submit</b><span>the click ID is sent only with consent</span></li><li data-k="ga4"><b>GA4</b><span>one generate_lead event</span></li><li data-k="hubspot"><b>Lead API to HubSpot</b><span>the click ID lands on the contact</span></li></ol><div class="hl-side"><div data-hl-stage="tracked-site-flow" tabindex="0"></div><p class="hl-read" aria-live="polite"></p></div></figure>
     <div class="prose">
       <h2>What it is</h2>
       <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking. When the visitor says yes, tell the business which ad produced the lead. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>

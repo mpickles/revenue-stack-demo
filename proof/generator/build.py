@@ -183,6 +183,15 @@ FLOWS = {
         ("daily", "Daily tracking watchdog", "reads each day's new leads"), ("lost", "Tracking lost", "a click ID or consent time that did not arrive"),
         ("alert", "Alert in Slack", "only when something is wrong")],
 }
+FLOWS.update({
+    "timeline": [
+        ("changes", "Changes in the account", "a script stores what changed each day"), ("work", "Work the team logged", "tasks and call notes, by day"),
+        ("leads", "Leads per week", "before the change"), ("after", "A change, followed by more leads", "the report shows them side by side")],
+    "dataread": [
+        ("build", "Morning build", "about 30 GB a day before, about 7.5 GB after"), ("screens", "Screens in the app", "about 7.1 GB before, about 1.7 GB after"),
+        ("scripts", "Scripts outside the build", "about 9.1 GB before, about 1.3 GB after")],
+})
+FLOW_CAPTIONS = {"timeline": "Made-up data. Same layout as the timeline in the reports.", "dataread": "Data read per day. Estimates from my build log, October 2026."}
 # The build pages whose diagram is now one of these.
 BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
 
@@ -190,7 +199,8 @@ BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flo
 def flow_html(name):
     items = "".join(f'<li data-k="{html.escape(k)}"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></li>' for k, t, d in FLOWS[name])
     return (f'<figure class="hl-row flow-fig"><ol class="hl-legend">{items}</ol>'
-            f'<div class="hl-side"><div data-hl-stage="{name}" tabindex="0"></div><figcaption class="hl-read" aria-live="polite"></figcaption></div></figure>')
+            f'<div class="hl-side"><div data-hl-stage="{name}" tabindex="0"></div><p class="hl-read" aria-live="polite"></p>'
+            + (f'<figcaption>{html.escape(FLOW_CAPTIONS[name])}</figcaption>' if name in FLOW_CAPTIONS else "") + '</div></figure>')
 
 
 def figure_html(name):

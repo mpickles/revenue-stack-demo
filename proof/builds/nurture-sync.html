@@ -990,6 +990,7 @@
     .flow-fig.hl-row [data-hl-stage]{max-width:none}
     .flow-fig .hl-side{max-width:none;width:100%}
     .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
     .hl-card{display:block;overflow:hidden;position:relative}
     .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
     .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
@@ -1033,7 +1034,7 @@
       <div><dt>365</dt><dd data-ic="clock">days, then the nurture stops for good. One re-entry allowed, 90 days after an exit</dd></div>
       <div><dt>0</dt><dd data-ic="eye">open rates on the scorecard. Mail scanners open email on their own</dd></div>
     </dl>
-    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="form"><b>Form fill</b><span>a lead in Salesforce, a contact in HubSpot</span></li><li data-k="salesforce"><b>Salesforce</b><span>sets the stage</span></li><li data-k="stage"><b>Nurture</b><span>for a fleet under 20</span></li><li data-k="sync"><b>The sync</b><span>carries the stage to HubSpot; Salesforce wins on every field</span></li><li data-k="hubspot"><b>HubSpot</b><span>the contact gets the stage</span></li><li data-k="emails"><b>Email 1, then wait</b><span>five emails over 90 days</span></li><li data-k="check"><b>Still in Nurture?</b><span>checked before every email after the first</span></li><li data-k="stop"><b>If not</b><span>stop and record why</span></li></ol><div class="hl-side"><div data-hl-stage="nurture-flow" tabindex="0"></div><figcaption class="hl-read" aria-live="polite"></figcaption></div></figure>
+    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="form"><b>Form fill</b><span>a lead in Salesforce, a contact in HubSpot</span></li><li data-k="salesforce"><b>Salesforce</b><span>sets the stage</span></li><li data-k="stage"><b>Nurture</b><span>for a fleet under 20</span></li><li data-k="sync"><b>The sync</b><span>carries the stage to HubSpot; Salesforce wins on every field</span></li><li data-k="hubspot"><b>HubSpot</b><span>the contact gets the stage</span></li><li data-k="emails"><b>Email 1, then wait</b><span>five emails over 90 days</span></li><li data-k="check"><b>Still in Nurture?</b><span>checked before every email after the first</span></li><li data-k="stop"><b>If not</b><span>stop and record why</span></li></ol><div class="hl-side"><div data-hl-stage="nurture-flow" tabindex="0"></div><p class="hl-read" aria-live="polite"></p></div></figure>
     <div class="prose">
       <h2>What it is</h2>
       <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead's stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>

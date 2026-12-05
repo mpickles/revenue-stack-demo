@@ -990,6 +990,7 @@
     .flow-fig.hl-row [data-hl-stage]{max-width:none}
     .flow-fig .hl-side{max-width:none;width:100%}
     .flow-fig .hl-legend li{padding:9px 0}
+    .flow-fig figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
     .hl-card{display:block;overflow:hidden;position:relative}
     .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
     .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
@@ -1032,7 +1033,7 @@
       <div><dt>5 of 5</dt><dd data-ic="bell">planted failures raised an alert</dd></div>
       <div><dt>0</dt><dd data-ic="shield">alerts on a clean run</dd></div>
     </dl>
-    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="hourly"><b>Hourly browser check</b><span>fills in the real form as a visitor would</span></li><li data-k="read"><b>Lead read in Salesforce</b><span>missing or stale raises an alert</span></li><li data-k="daily"><b>Daily tracking watchdog</b><span>reads each day&#x27;s new leads</span></li><li data-k="lost"><b>Tracking lost</b><span>a click ID or consent time that did not arrive</span></li><li data-k="alert"><b>Alert in Slack</b><span>only when something is wrong</span></li></ol><div class="hl-side"><div data-hl-stage="monitoring-flow" tabindex="0"></div><figcaption class="hl-read" aria-live="polite"></figcaption></div></figure>
+    <figure class="hl-row flow-fig"><ol class="hl-legend"><li data-k="hourly"><b>Hourly browser check</b><span>fills in the real form as a visitor would</span></li><li data-k="read"><b>Lead read in Salesforce</b><span>missing or stale raises an alert</span></li><li data-k="daily"><b>Daily tracking watchdog</b><span>reads each day&#x27;s new leads</span></li><li data-k="lost"><b>Tracking lost</b><span>a click ID or consent time that did not arrive</span></li><li data-k="alert"><b>Alert in Slack</b><span>only when something is wrong</span></li></ol><div class="hl-side"><div data-hl-stage="monitoring-flow" tabindex="0"></div><p class="hl-read" aria-live="polite"></p></div></figure>
     <div class="prose">
       <h2>What it is</h2>
       <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day's new leads and flags any that lost their tracking on the way in.</p>
