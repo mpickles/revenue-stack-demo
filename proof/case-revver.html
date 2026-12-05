@@ -936,9 +936,10 @@
     .hero.v2 .role-line span::before{content:"/";margin:0 10px;opacity:.6}
     .hero.v2 .pitch{margin-top:clamp(22px,3.2svh,34px)}
     .hero.v2 .pitch2{margin-top:16px;max-width:30rem}
-    .hero.v2 .hero-acts{margin-top:clamp(24px,3.6svh,36px)}
+    .hero.v2 .hero-acts{margin-top:clamp(24px,3.6svh,36px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+    .hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0}
     /* On a phone the portrait sits top right, so the city goes on its own line and clears it. */
-    @media (max-width:560px){.hero.v2 .role-line span{display:block;margin-top:2px}.hero.v2 .role-line span::before{display:none}.hero.v2 .role-line{max-width:calc(100% - 96px)}}
+    @media (max-width:560px){.hero.v2 .role-line{flex-wrap:wrap;row-gap:4px}.hero.v2 .role-line span{flex-basis:100%;padding-left:17px}.hero.v2 .role-line span::before{display:none}}
     /* A long part page keeps its main story open and folds the extra parts behind one row. */
     .more-sec{margin-top:64px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
     .more-sec > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;min-height:44px}
@@ -2630,7 +2631,7 @@
     // tour once, one lap, when the stage first comes into view. The tour gives way the moment a real pointer arrives.
     (function () {
       var LONG = {
-        desk: { rest: "Point at something on my desk", projects: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music, always on", window: "Chicago: I live here, in the Loop", lamp: "Lamp: lights on, lights off" },
+        desk: { rest: "Point at something on my desk", projects: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music, always on", window: "Chicago: I live here", lamp: "Lamp: lights on, lights off" },
         parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
         keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
         empty: { rest: "Nothing filed here" }
