@@ -19,6 +19,6 @@ window.hairline({
   labels: Object.assign({ rest: "Point at a part", audit: "The audit: checks every client's tracking every night", alert: "The morning alert: what broke, and for which client" }, Object.fromEntries(STEPS.map((s) => [s[0], s[1]]))),
   range: [5, 8, 10],
   tour: [[200, 190], [120, 220], null],
-  mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [96, 70, 36], [70, 14, 20]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "audit", hub: "audit", run: [4, 5, 6, 7, 8, 9, 10] }),
+  mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [96, 70, 36], [70, 14, 20]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "audit", hub: "audit", run: [4, 5, 6, 7, 8, 9] }),
 });
 }

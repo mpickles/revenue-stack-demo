@@ -2006,7 +2006,7 @@
             var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
               if (!es[0].isIntersecting) return;
               io.disconnect();
-              var legs = cfg.run.map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var legs = cfg.run.filter(function (i) { return wires[i]; }).map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
               var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
               function at(pts, L, f) {
                 var want = L * f;

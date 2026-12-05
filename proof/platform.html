@@ -2827,7 +2827,7 @@
             var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
               if (!es[0].isIntersecting) return;
               io.disconnect();
-              var legs = cfg.run.map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var legs = cfg.run.filter(function (i) { return wires[i]; }).map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
               var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
               function at(pts, L, f) {
                 var want = L * f;
@@ -3086,7 +3086,7 @@
       labels: Object.assign({ rest: "Point at a part", audit: "The audit: checks every client's tracking every night", alert: "The morning alert: what broke, and for which client" }, Object.fromEntries(STEPS.map((s) => [s[0], s[1]]))),
       range: [5, 8, 10],
       tour: [[200, 190], [120, 220], null],
-      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [96, 70, 36], [70, 14, 20]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "audit", hub: "audit", run: [4, 5, 6, 7, 8, 9, 10] }),
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 96, -5], [216, -6, -5], [-6, 96, -5], [96, 70, 36], [70, 14, 20]], plinth: [-6, -6, 216, 96, 9], objects, wires, rest: "audit", hub: "audit", run: [4, 5, 6, 7, 8, 9] }),
     });
     }
     // Budgets: the month's spend so far, the projection to month end, the budget line, the recommended daily budget, and the search terms.
