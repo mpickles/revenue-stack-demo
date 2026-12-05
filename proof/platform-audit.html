@@ -514,7 +514,7 @@
     .hero.v2 h1.name{font-size:clamp(3.25rem,1rem + 7.6vw,7.25rem);line-height:.88;letter-spacing:-.055em;max-width:none;white-space:nowrap}
     .role-line{margin:26px 0 0;font-size:1rem;font-weight:500;color:var(--muted);line-height:1.3}
     .role-line span{margin-left:12px;font-weight:400}
-    .hero.v2 .role-line + .pitch{margin-top:10px;color:var(--ink);font-size:clamp(1.5rem,1.1rem + 1.5vw,2.125rem);font-weight:500;letter-spacing:-.025em;line-height:1.18;max-width:32rem;text-wrap:balance}
+    .hero.v2 .pitch{margin-top:10px;color:var(--ink);font-size:clamp(1.5rem,1.1rem + 1.5vw,2.125rem);font-weight:500;letter-spacing:-.025em;line-height:1.18;max-width:32rem;text-wrap:balance}
     /* Colour is the lead: a card on the first screen is grey until the pointer (or the keyboard) reaches it. */
     @media (hover:hover) and (pointer:fine){
       .hw .hw-pic > *{filter:grayscale(1) contrast(.94);opacity:.82;transition:filter var(--t-med) var(--ease),opacity var(--t-med) var(--ease)}
@@ -690,7 +690,7 @@
     @media (min-width:900px){.band .pcar .sys.second{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.band .pcar .sys.second .proj-cover{order:0}}
     .pcar .sys .parts-h{margin:20px 0 0}
     /* A short, wide window: the name gives up height so the pitch and the buttons stay on the first screen. */
-    @media (min-width:900px) and (max-height:760px){.hero.v2{padding-top:104px}.hero.v2 h1.name{font-size:clamp(3rem,13svh,5.5rem)}.role-line{margin-top:16px}.hero.v2 .role-line + .pitch{font-size:clamp(1.375rem,4.4svh,1.875rem)}.pitch2{margin-top:10px;font-size:1rem}}
+    @media (min-width:900px) and (max-height:760px){.hero.v2{padding-top:104px}.hero.v2 h1.name{font-size:clamp(3rem,13svh,5.5rem)}.hero.v2 .pitch{font-size:clamp(1.375rem,4.4svh,1.875rem)}.pitch2{margin-top:10px;font-size:1rem}}
     /* Part tiles: on a short window the picture gives up height so both rows of tiles fit one screen. */
     @media (min-width:1080px) and (max-height:820px){.ptiles{gap:16px}.ptiles .cover-card .art{aspect-ratio:auto;width:100%;height:clamp(96px,19svh,200px)}.ptiles .cover-card .body{padding:14px 18px 16px}.ptiles .cover-card .meta{margin-top:10px}}
     @media (min-width:1080px){.covers.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.covers.n4 .cover-card .body{padding:16px 16px 18px}.covers.n4 .cover-card b{font-size:1rem}.covers.n4 .cover-card .line{font-size:.875rem}}
@@ -914,6 +914,16 @@
       .writeup .wrap > .frame,.writeup .wrap > .shots{margin-left:auto;margin-right:auto}
     }
     @media (max-width:859px){.tiles:has(>div:nth-child(3):last-child)>div:last-child{grid-column:1/-1}}
+    /* Hero, Dec 4, owner's call: the title is an eyebrow above the name, so the text under the name
+       is two sizes, not three, with more space between them. */
+    .hero.v2 .role-line{margin:0 0 18px;font-family:var(--mono);font-size:.8125rem;font-weight:400;letter-spacing:.01em}
+    .hero.v2 .role-line span{margin-left:0}
+    .hero.v2 .role-line span::before{content:"/";margin:0 10px;opacity:.6}
+    .hero.v2 .pitch{margin-top:clamp(22px,3.2svh,34px)}
+    .hero.v2 .pitch2{margin-top:16px;max-width:30rem}
+    .hero.v2 .hero-acts{margin-top:clamp(24px,3.6svh,36px)}
+    /* On a phone the portrait sits top right, so the city goes on its own line and clears it. */
+    @media (max-width:560px){.hero.v2 .role-line span{display:block;margin-top:2px}.hero.v2 .role-line span::before{display:none}.hero.v2 .role-line{max-width:calc(100% - 96px)}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 

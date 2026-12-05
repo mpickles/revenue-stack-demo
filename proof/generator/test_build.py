@@ -463,12 +463,14 @@ class CommittedPages(unittest.TestCase):
         # Owner's wording, Nov 27: his title, then what he builds in the words job posts use, then his three years.
         self.assertIn('<p class="role-line">Marketing Operations Specialist<span>Chicago</span></p>', hero)
         self.assertIn('<p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>', hero)
-        self.assertIn("Three years across SEO, paid search, conversion tracking, dashboards and reporting.", hero)
+        # Owner's call, Dec 4: shorter, and the hero does not name the employer. The strip under it does.
+        self.assertIn('<p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>', hero)
         self.assertLess(hero.index('<p class="pitch">'), hero.index('<p class="pitch2">'))
         self.assertIn('<meta name="description" content="Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
-        self.assertLess(hero.index("</h1>"), hero.index('<p class="role-line">'))
+        # Owner's call, Dec 4: the title is an eyebrow above the name, to give the text under the name more room.
+        self.assertLess(hero.index('<p class="role-line">'), hero.index("<h1"))
         # Owner's call, Dec 4: the page says what I can do. The "Learning now" item is removed.
         self.assertNotIn("Learning now", home)
         self.assertNotIn('class="stats"', hero)
