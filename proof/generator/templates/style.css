@@ -1013,6 +1013,17 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 .dsteps .d-n{margin-left:10px;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}
 .dsteps .d-t{margin:12px 0 0;min-height:3em;font-size:1.0625rem;line-height:1.45;max-width:44rem}
 :root svg.dia rect{cursor:pointer}
+.amap-w + .dsteps{max-width:none}
+:root .amap .lit rect,:root .amap .rg.lit .rg-b{stroke:var(--accent);stroke-dasharray:none}
+:root .amap .pp.lit{stroke:var(--accent);stroke-width:1.6}
+/* Rows of steps, one at a time */
+.stepping > li{transition:opacity .45s var(--ease),border-color .45s var(--ease),transform .45s var(--ease);cursor:pointer}
+.stepping > li.later{opacity:.45}
+.stepping > li.now{transform:translateY(-3px)}
+.wk.stepping > li.now{border-color:var(--accent)}
+.flow.stepping > li.now b{color:var(--accent)}
+@media (min-width:860px){.flow.stepping > li.done:not(:last-child)::after{border-top-style:solid;border-top-color:var(--accent)}}
+.how-w .dsteps,.wk-loop + .dsteps,ol.wk + .dsteps{margin:16px 0 0}
 /* The draw-in: set by the script only, so with no script every diagram is just there. */
 .draw-wait .draw-in,.draw-wait .draw-line{opacity:0}
 svg.draw-wait > *{opacity:0}
