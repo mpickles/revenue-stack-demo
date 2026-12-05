@@ -7,11 +7,11 @@
   <title>Max Pickard | Marketing Operations Specialist, Chicago</title>
   <!-- Made by proof/generator/build.py. Do not edit by hand. Edit proof/generator/templates/home.html. -->
   <script>
-    // Runs before the page paints. Light unless the visitor picked dark.
+    // Runs before the page paints. Dark unless the visitor picked light.
     (function () {
       var el = document.documentElement, theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
-      el.dataset.theme = theme || "light";
+      el.dataset.theme = theme || "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@ $style
   <div class="progress" aria-hidden="true"></div>
   <nav class="nav" aria-label="Site">
     <a class="nav-name" href="#top">Max Pickard</a>
-    <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a>$notes_nav$contact_nav<button type="button" data-theme-toggle>Dark</button></div>
+    <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a>$notes_nav$contact_nav<button type="button" data-theme-toggle>Light</button></div>
   </nav>
   <main id="top">
     <header class="hero v2"><div class="wrap">

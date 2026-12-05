@@ -5,9 +5,9 @@
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  // Light and dark. Light until the visitor picks dark.
+  // Light and dark. Dark until the visitor picks light.
   var toggle = document.querySelector("[data-theme-toggle]");
-  function isDark() { return root.dataset.theme === "dark"; }
+  function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : true; }
   function paint() { toggle.textContent = isDark() ? "Light" : "Dark"; }
   paint();
   toggle.addEventListener("click", function () {
