@@ -623,13 +623,15 @@
   once(nums, function (b) { b.classList.add("rolled"); });
 })();
 
-// Platform pages: a thin data line runs down the left margin. A lime dot travels it as you scroll, and each
-// section's tick turns lime once the dot has passed it: the page reads like data moving through the stages.
+// Write-up pages (the platform, the GTM project and its parts, client work): a thin data line runs down the left
+// margin. A lime dot travels it as you scroll, and each section's tick turns lime once the dot has passed it: the page
+// reads like data moving through the stages. Not on the home page.
 (function () {
-  if (!/platform/.test(location.pathname)) return;
+  if (document.querySelector(".hero.v2")) return;
   var blocks = Array.prototype.slice.call(document.querySelectorAll(".cs-block"));
-  if (blocks.length < 5) return;
-  var host = blocks[0].parentNode;
+  if (blocks.length < 5) blocks = Array.prototype.slice.call(document.querySelectorAll("main h2")).filter(function (h) { return !h.closest(".contact, details:not([open])"); });
+  if (blocks.length < 3) return;
+  var host = blocks[0].closest(".wrap") || blocks[0].parentNode;
   host.classList.add("dline-host");
   var line = document.createElement("div"); line.className = "dline"; line.setAttribute("aria-hidden", "true");
   var dot = document.createElement("i"); dot.className = "dline-dot"; line.appendChild(dot);
@@ -643,7 +645,7 @@
     line.style.top = top0 + "px"; line.style.height = h + "px";
     ticks.forEach(function (t) { t.el.remove(); }); ticks = [];
     blocks.forEach(function (b) {
-      var head = b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
+      var head = b.matches("h2") ? b : b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
       var t = document.createElement("b"); t.style.top = off + "px"; line.appendChild(t); ticks.push({ el: t, y: off });
     });
     paint();
@@ -659,4 +661,78 @@
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   measure();
+})();
+
+// The flat diagrams draw themselves the first time they come into view: boxes and words appear in reading order and
+// every connecting line draws in behind them, so the eye follows the path the data takes. Then a lime dot runs the lime
+// lines once. Nothing loops, and with "reduce motion" the diagram is simply there.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var NS = "http://www.w3.org/2000/svg";
+  Array.prototype.forEach.call(document.querySelectorAll("svg.dia, .scene svg, svg.amap, .chart svg"), function (svg) {
+    var parts = Array.prototype.slice.call(svg.querySelectorAll("rect, path, text, line, circle, polyline")).filter(function (el) { return !el.closest("defs, marker"); });
+    if (!parts.length) return;
+    // Reading order: top to bottom, then left to right, by where each piece starts.
+    var at = parts.map(function (el, i) { var b; try { b = el.getBBox(); } catch (e) { b = { x: 0, y: 0 }; } return { el: el, x: b.x, y: b.y, i: i }; });
+    at.sort(function (a, b) { return Math.round(a.y / 24) - Math.round(b.y / 24) || a.x - b.x || a.i - b.i; });
+    svg.classList.add("draw-wait");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var step = Math.min(70, 1400 / at.length);
+      at.forEach(function (o, n) {
+        var el = o.el, isLine = /^(path|line|polyline)$/.test(el.tagName) && !el.closest(".nd, .rg") && (el.getAttribute("fill") === "none" || /line|wire|pp|ln|lane|ah|dia-line/.test(el.getAttribute("class") || ""));
+        el.style.setProperty("--d", (n * step) + "ms");
+        if (isLine && el.getTotalLength) { var L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.setProperty("--len", L); el.classList.add("draw-line");
+          if (el.getAttribute("marker-end")) { el.style.markerEnd = "none"; setTimeout(function () { el.style.markerEnd = ""; }, n * step + 760); } }
+        else el.classList.add("draw-in");
+      });
+      requestAnimationFrame(function () { svg.classList.remove("draw-wait"); svg.classList.add("drawing"); });
+      var total = at.length * step + 700;
+      setTimeout(function () {
+        at.forEach(function (o) { if (o.el.classList.contains("draw-line")) { o.el.style.strokeDasharray = ""; o.el.classList.remove("draw-line"); } });
+        run(svg);
+      }, total);
+    }, { threshold: 0.35 });
+    io.observe(svg);
+  });
+  // Point at a box: it and the lines that touch it light up. At rest the lines are quiet, so the lit path reads as one story.
+  function lightable(svg) {
+    if (!svg.matches("svg.dia, .scene svg")) return;
+    var boxes = Array.prototype.slice.call(svg.querySelectorAll("rect")).filter(function (r) { return !r.closest("defs"); }).map(function (r) { return { el: r, b: r.getBBox() }; });
+    var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire")).map(function (p) { var L = p.getTotalLength(); return { el: p, a: p.getPointAtLength(0), z: p.getPointAtLength(L) }; });
+    var near = function (pt, b) { return pt.x >= b.x - 8 && pt.x <= b.x + b.width + 8 && pt.y >= b.y - 8 && pt.y <= b.y + b.height + 8; };
+    var lit = null;
+    function light(box) {
+      if (box === lit) return;
+      lit = box;
+      svg.classList.toggle("pointing", !!box);
+      boxes.forEach(function (o) { o.el.classList.toggle("lit", o === box); });
+      lines.forEach(function (l) { l.el.classList.toggle("lit", !!box && (near(l.a, box.b) || near(l.z, box.b))); });
+    }
+    svg.addEventListener("pointermove", function (e) {
+      var m = svg.getScreenCTM(); if (!m) return;
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
+      light(boxes.filter(function (o) { return near(pt, { x: o.b.x + 8, y: o.b.y + 8, width: o.b.width - 16, height: o.b.height - 16 }); })[0] || null);
+    });
+    svg.addEventListener("pointerleave", function () { light(null); });
+  }
+  function run(svg) {
+    lightable(svg);
+    var lines = Array.prototype.slice.call(svg.querySelectorAll(".dia-line, .wire, .pp")).filter(function (p) { return p.getTotalLength && p.getTotalLength() > 8; });
+    if (!lines.length) return;
+    var dot = document.createElementNS(NS, "circle"), i = 0, t0 = null, per = 520;
+    dot.setAttribute("r", 4.5); dot.setAttribute("class", "lean-dot");
+    svg.appendChild(dot);
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var f = (now - t0) / per;
+      if (f >= 1) { i++; t0 = now; f = 0; }
+      if (i >= lines.length) { dot.remove(); return; }
+      var p = lines[i], pt = p.getPointAtLength(p.getTotalLength() * (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2));
+      dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
 })();

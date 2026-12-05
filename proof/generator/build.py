@@ -99,12 +99,16 @@ def case_cards_html(cases):
     order = sorted(cases, key=lambda c: 0 if c.get("pending") else 1 if c.get("published") else 2)
     out = ['<div class="case-cards" data-stagger>']
     for case in order:
-        # The page opens on a Hairline figure with no words in it, so the card shows it as is: small, still, no numbers.
-        svg = f'<span data-hl-stage="{case["file"][:-5]}" data-hl-still aria-hidden="true"></span>'
+        body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
+        start = body.index("<svg", body.index('<figure class="cs-hero"'))
+        svg = body[start:body.index("</svg>", start) + 6]
+        svg = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true"', svg, count=1)
+        if case.get("card_figures") is False:  # the card shows the picture's shape, never its numbers
+            svg = re.sub(r"<text[^>]*>[^<]*\d[^<]*</text>", "", svg)
         # An unnamed client gets no label: the card does not volunteer that a name is missing.
         note = "Published" if case.get("published") else ""
         note = f"<span>{note}</span>" if note else ""
-        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb hl-card" data-reveal>{svg}</span>'
+        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb" data-reveal>{svg}</span>'
                    f'<span class="body"><b>{html.escape(case["card"], quote=False)}</b>'
                    f'<span class="meta"><span>{html.escape(case["kind"])}</span>{note}</span></span></a>')
     out.append("</div>")
@@ -157,56 +161,16 @@ def self_portrait():
 # Part pages whose drawing is a Hairline figure, in templates/figures/<name>.js. The read-out under it names what the
 # pointer is on (the labels live in hairline-host.js).
 HL_MARK = "  <!--hairline-->\n"  # where a page's figure scripts go, filled in once the page is complete
-FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring", "project"}
+FIGURES = set()  # owner, Dec 5: the 3D figures on page tops and cards were confusing; back to the flat drawings
 
 
 # Explainer figures: a Hairline figure beside its list. Each row names a part (title, then what happens there); pointing
 # at a row or at the part lights both, and the read-out under the drawing says the row again.
-FLOWS = {
-    "tracked-site-flow": [
-        ("land", "Landing", "a click ID and UTM values arrive"), ("banner", "Consent banner", "all signals start denied"),
-        ("reject", "Reject", "nothing stored, requests marked denied"), ("accept", "Accept", "the click ID is stored in a first-party cookie"),
-        ("submit", "Form submit", "the click ID is sent only with consent"), ("ga4", "GA4", "one generate_lead event"),
-        ("hubspot", "Lead API to HubSpot", "the click ID lands on the contact")],
-    "routing-flow": [
-        ("form", "Form submit", "a click ID, UTMs and consent"), ("saved", "Nothing is blocked", "every lead is saved, even one that does not fit"),
-        ("lead", "Salesforce lead", "fleet size, click IDs, UTMs"), ("flows", "Flows route the lead", "the stage from fleet size, then the campaign and the owner"),
-        ("converts", "Lead converts", "the click ID carries over to the deal"), ("reports", "Reports, checked", "five reports and a dashboard, matched to the raw data"),
-        ("google ads", "Google Ads", "Google's Salesforce connector can read the deal. No ad account is connected in this demo")],
-    "nurture-flow": [
-        ("form", "Form fill", "a lead in Salesforce, a contact in HubSpot"), ("salesforce", "Salesforce", "sets the stage"),
-        ("stage", "Nurture", "for a fleet under 20"), ("sync", "The sync", "carries the stage to HubSpot; Salesforce wins on every field"),
-        ("hubspot", "HubSpot", "the contact gets the stage"), ("emails", "Email 1, then wait", "five emails over 90 days"),
-        ("check", "Still in Nurture?", "checked before every email after the first"), ("stop", "If not", "stop and record why")],
-    "monitoring-flow": [
-        ("hourly", "Hourly browser check", "fills in the real form as a visitor would"), ("read", "Lead read in Salesforce", "missing or stale raises an alert"),
-        ("daily", "Daily tracking watchdog", "reads each day's new leads"), ("lost", "Tracking lost", "a click ID or consent time that did not arrive"),
-        ("alert", "Alert in Slack", "only when something is wrong")],
-}
-FLOWS.update({
-    "timeline": [
-        ("changes", "Changes in the account", "a script stores what changed each day"), ("work", "Work the team logged", "tasks and call notes, by day"),
-        ("leads", "Leads per week", "before the change"), ("after", "A change, followed by more leads", "the report shows them side by side")],
-    "dataread": [
-        ("build", "Morning build", "about 30 GB a day before, about 7.5 GB after"), ("screens", "Screens in the app", "about 7.1 GB before, about 1.7 GB after"),
-        ("scripts", "Scripts outside the build", "about 9.1 GB before, about 1.3 GB after")],
-})
-# The platform map: its rows are the six parts from builds.json, numbered and named the same as their tiles and pages.
-MAP_KEYS = {"data-in": "data in", "clean": "cleaning", "web-app": "web app", "reports": "reports", "audit": "audit", "spend": "budgets"}
-MAP_SUBS = {"data in": "scheduled loads, scripts, raw copies", "cleaning": "models, tests, tested tables", "web app": "sign-in and roles, saved copies, rules and checks",
-            "reports": "deck drafts and client notes", "audit": "an audit page per client", "budgets": "a review doc and a pacing sheet"}
-FLOW_LINKS = {}
-
-
-def set_map(parts):
-    FLOWS["map"] = [("sources", "Sources", "ad platforms, Tag Manager, the CRM, the task tool, meeting recordings")] + [
-        (MAP_KEYS[p["slug"]], f'{i}. {p["name"]}', MAP_SUBS[MAP_KEYS[p["slug"]]]) for i, p in enumerate(parts, 1)]
-    FLOW_LINKS["map"] = {MAP_KEYS[p["slug"]]: p["file"] for p in parts}
-
-
-FLOW_CAPTIONS = {"timeline": "Made-up data. Same layout as the timeline in the reports.", "dataread": "Data read per day. Estimates from my build log, October 2026."}
+FLOWS = {}  # name: [(key, title, what happens there)]; none in use since the owner kept the flat diagrams
+FLOW_CAPTIONS = {}
+FLOW_LINKS = {}  # rows that link to a page, by figure
 # The build pages whose diagram is now one of these.
-BUILD_FLOWS = {"tracked-site": "tracked-site-flow", "nurture-sync": "nurture-flow", "monitoring": "monitoring-flow"}
+BUILD_FLOWS = {}  # owner, Dec 5: the build pages keep their flat diagrams, drawn in lean lines
 
 
 def flow_html(name):
@@ -605,7 +569,6 @@ def build_pages():
     platform_style = indent((GENERATOR / "templates" / "platform.css").read_text(encoding="utf-8").strip(), 4)
     app_demo = (GENERATOR / "templates" / "platform" / "_app.html").read_text(encoding="utf-8").rstrip()
     app_script = indent((GENERATOR / "templates" / "platform-app.js").read_text(encoding="utf-8").strip(), 4)
-    set_map(config["platform"]["parts"])
     for item in config["platform"]["pages"]:
         body = (GENERATOR / "templates" / "platform" / item["file"]).read_text(encoding="utf-8").rstrip()
         body = body.replace("$$COVER$$", PLATFORM_SHOT)
@@ -675,7 +638,7 @@ def build_pages():
         script=script,
         repo=repo,
         title=e(project["title"]),
-        banner=figure_html("project"),
+        banner=cover("project", grows=True),
         parts=str(len(builds)),
         started=str(started),
         own=e(project["own"]),

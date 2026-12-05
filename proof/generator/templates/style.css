@@ -979,3 +979,36 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 .nf-grid{display:grid;gap:24px 56px;align-items:center}
 @media (min-width:900px){.nf-grid{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}}
 .nf-grid .hl-side{margin:0}
+/* Lean lines (owner, Dec 5): the flat diagrams keep their words and boxes, drawn the way the Hairline figures are drawn.
+   Hairline strokes, no fills behind the drawing, lime only for the path that matters. */
+:root .figure,:root .flow-stage,:root .chart{background:none;border-color:var(--line)}
+:root .dia-box,:root .scene .box,:root .flowfig .n rect,:root .amap .nd rect{fill:var(--bg);stroke:var(--hairline-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+:root .dia-box.m{stroke:var(--hairline-mid);stroke-dasharray:3 3}
+:root .scene .box.end{fill:var(--bg);stroke:var(--hairline-mid)}
+:root .dia-line,:root .scene .wire{stroke:var(--hairline-mid);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:stroke .3s var(--ease)}
+:root .dia-head{fill:var(--hairline-mid)}
+:root .dia-box,:root .scene .box{transition:stroke .3s var(--ease)}
+:root svg .lit.dia-line,:root svg .lit.wire{stroke:var(--accent);stroke-width:1.6}
+:root svg rect.lit{stroke:var(--accent)}
+:root .dia text,:root .scene text{transition:opacity .3s var(--ease)}
+:root .dia rect,:root .scene .box{rx:8px}
+:root .dia-text,:root .scene text{font-weight:400}
+:root .dia-sub,:root .dia-label,:root .scene text.s{fill:var(--muted)}
+:root .flowfig .n.on rect{stroke:var(--accent);stroke-width:1.4}
+:root .flowfig .lane{stroke:var(--hairline-lo);stroke-width:1}
+:root .flowfig .lane.live{stroke:var(--accent);stroke-width:1.1}
+:root .flowfig .tok circle{fill:var(--accent);r:3}
+:root .amap .pp,:root .amap .ah{stroke:var(--hairline-mid);stroke-width:1;opacity:1}
+:root .amap .rg-b{fill:none;stroke:var(--hairline-mid);stroke-width:1;stroke-dasharray:4 4}
+:root .amap .rg:hover .rg-b,:root .amap .rg:focus-visible .rg-b{fill:none;stroke:var(--accent);stroke-dasharray:none}
+:root .amap .nd.ink rect{fill:none;stroke:var(--accent)}:root .amap .nd.ink text{fill:var(--ink)}
+:root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
+:root .art .c-box,:root .art .c-node{stroke-width:1}
+.lean-dot{fill:var(--accent)}
+/* The draw-in: set by the script only, so with no script every diagram is just there. */
+.draw-wait .draw-in,.draw-wait .draw-line{opacity:0}
+svg.draw-wait > *{opacity:0}
+.drawing .draw-in{animation:draw-in .5s var(--ease) both;animation-delay:var(--d,0ms)}
+.drawing .draw-line{animation:draw-line .8s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes draw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes draw-line{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}

@@ -541,13 +541,9 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine.", body)
         # Owner's call, Dec 4: the opening picture is a growth graphic. No month names, no caption, just the bars and "5x".
         hero = body[body.index('<figure class="cs-hero"'):body.index("</figure>")]
-        # Owner's call, Dec 5: the bars are a Hairline figure; the 5x sits beside them, still with no months and no caption.
-        self.assertIn('<b class="cs-big" aria-hidden="true">5x</b>', hero)
-        self.assertNotIn('class="hl-read"', hero, "no read-out line: no caption")
-        figure = (build.GENERATOR / "templates" / "figures" / "case-revver.js").read_text(encoding="utf-8")
+        self.assertIn('text-anchor="middle">5x</text>', hero)
         for word in ("Jan", "Aug", "not to scale"):
             self.assertNotIn(word, hero)
-            self.assertNotIn(word, figure)
         # Owner's call, Dec 4: the form swap case study is removed from the site. Nothing links to it.
         self.assertNotIn("case-form-swap.html", body)
         self.assertNotIn("case-form-swap.html", self.pages)
@@ -573,8 +569,7 @@ class CommittedPages(unittest.TestCase):
         bugs = bugs[bugs.index("<main"):bugs.index("</main>")]
         self.assertIn("It was fixed before version B received a single visitor", bugs)
         hero = bugs[bugs.index('<figure class="cs-hero"'):bugs.index("</figure>")]
-        figure = (build.GENERATOR / "templates" / "figures" / "case-three-bugs.js").read_text(encoding="utf-8")
-        self.assertEqual(figure.count('cls: "fault"'), 3, "three broken spots marked")
+        self.assertEqual(hero.count('class="h-ring"'), 3, "three broken spots marked")
         self.assertNotRegex(bugs, r"(more|fewer|\d+%?) calls", "no claim about calls")
 
     def test_a_published_case_study_names_the_client_links_the_source_and_says_my_part(self):
@@ -615,12 +610,11 @@ class CommittedPages(unittest.TestCase):
             hero = hero[:hero.index("</figure>")]
             self.assertLess(body.index("<h1"), body.index('<figure class="cs-hero"'), "the picture sits under the title")
             self.assertLess(body.index('<figure class="cs-hero"'), body.index("<dt>Problem</dt>"), "and above the summary")
-            # Owner's call, Dec 5: drawn as a Hairline figure, still described for a screen reader.
-            self.assertRegex(hero, r'<div data-hl-stage="case-[\w-]+" tabindex="0" role="img" aria-label="[^"]{40,}"></div>', "drawn, and described for a screen reader")
+            self.assertRegex(hero, r'<svg viewBox="[^"]+" role="img" aria-label="[^"]{40,}">', "drawn, and described for a screen reader")
             self.assertNotIn("<figcaption", hero, "the picture carries no caption")
             self.assertNotIn("<img", hero)
             self.assertNotRegex(hero, r"\$\d")
-        self.assertIn(".cs-hero [data-hl-stage]{width:min(100%,44rem);margin:-9% auto -11%;outline:none}", self.pages["case-three-bugs.html"], "never wider than the column")
+        self.assertIn(".cs-hero svg{display:block;width:100%;height:auto;max-height:min(46svh,19rem)}", self.pages["case-three-bugs.html"], "never taller than the screen")
 
     def test_each_job_lists_what_i_did_with_an_icon_per_line(self):
         home = self.pages["index.html"]
@@ -647,8 +641,7 @@ class CommittedPages(unittest.TestCase):
         for case in self.config["cases"]:
             card = block[block.index(f'<a class="cover-card case-card" href="{case["file"]}"'):]
             card = card[:card.index("</a>")]
-            name = case["file"][:-5]
-            self.assertEqual(card.count(f'<span class="cs-hero thumb hl-card" data-reveal><span data-hl-stage="{name}" data-hl-still aria-hidden="true"></span></span>'), 1, "the page's own picture, small and still")
+            self.assertEqual(card.count('<span class="cs-hero thumb" data-reveal><svg viewBox="0 0 720 250" aria-hidden="true">'), 1, "the page's own picture, drawn in as it comes on screen")
             label = "Published" if case.get("published") else ""
             self.assertIn(f'<span class="meta"><span>{case["kind"]}</span>{f"<span>{label}</span>" if label else ""}</span>', card)
             self.assertNotIn("Not named", card)
@@ -675,8 +668,8 @@ class CommittedPages(unittest.TestCase):
             other = self.pages[page]
             self.assertEqual(other.count(f'<div data-hl-stage="{name}" tabindex="0"></div>'), 1, page)
             self.assertLess(other.index("var HL = (() =>"), other.index(f'name: "{name}"'), page)
-        self.assertNotIn("var HL = (() =>", self.pages["colophon.html"], "pages with no figure carry no kernel")
-        self.assertEqual(self.pages["case-revver.html"].count("var HL = (() =>"), 1, "a page with figures carries the kernel once")
+        for page in ("case-revver.html", "colophon.html"):
+            self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
         # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
         # Later the same day: back to the first layout with a clamp lamp; headphones on the lamp are things
         # he is into (a monitor, keyboard, controller and football were tried and cut the same day), so they explain themselves and go nowhere.
@@ -837,9 +830,7 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(self.pages["project.html"].count(name), 1, item["slug"])
             page = self.pages[f'builds/{item["slug"]}.html']
             self.assertEqual(page.count("view-transition-name:"), 1, item["slug"])
-            # Owner's call, Dec 5: the drawing on top may be a Hairline figure (page-fig) instead of the flat cover.
-            start = page.find('<div class="page-cover">') if '<div class="page-cover">' in page else page.index('<figure class="page-fig">')
-            self.assertIn(name, page[start:page.index('<header class="writeup-head">')])
+            self.assertIn(name, page[page.index('<div class="page-cover">'):page.index('<header class="writeup-head">')])
 
     def test_pages_only_slide_into_each_other_when_motion_is_welcome(self):
         for path, text in self.pages.items():
@@ -859,10 +850,7 @@ class CommittedPages(unittest.TestCase):
             page = self.pages[part["file"]]
             self.assertEqual(page.count("view-transition-name:"), 1, part["file"])
             self.assertLess(page.index(name), page.index("<h1"), part["file"])
-            # Owner's call, Dec 5: a part page's drawing may be a Hairline figure (page-fig) instead of
-            # the flat cover; either way it sits above the title and carries the tile's name.
-            top = page[:page.index("<h1")]
-            self.assertTrue('<div class="page-cover">' in top or '<figure class="page-fig">' in top, part["file"])
+            self.assertIn('<div class="page-cover">', page[:page.index("<h1")], part["file"])
 
     def test_every_platform_page_says_what_went_wrong_and_what_i_do_now(self):
         for item in self.config["platform"]["pages"]:
@@ -948,8 +936,7 @@ class CommittedPages(unittest.TestCase):
     def test_the_platform_map_its_tiles_and_its_pages_are_the_same_six_things_in_the_same_order(self):
         parts = self.config["platform"]["parts"]
         page = self.pages["platform.html"]
-        # Owner's call, Dec 5: the map is a Hairline figure beside a list; each row links to its part.
-        boxes = re.findall(r'<li data-k="[^"]+"><b><a href="([^"]+)">(\d)\. ([^<]+)</a></b>', page)
+        boxes = re.findall(r'<a class="rg" href="([^"]+)" aria-label="(\d)\. ([^"]+)"', page)
         self.assertEqual([(href, name) for href, _, name in boxes], [(part["file"], html.escape(part["name"])) for part in parts])
         self.assertEqual([number for _, number, _ in boxes], [str(i + 1) for i in range(len(parts))])
         for where in ("platform.html",):
