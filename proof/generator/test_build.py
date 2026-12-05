@@ -699,7 +699,7 @@ class CommittedPages(unittest.TestCase):
         # It draws itself when it scrolls into view, not on load where nobody sees it.
         self.assertIn(".about-left .hero-me:not(.go) .pen,.about-left .hero-me:not(.go) .pen-done{animation-play-state:paused}", home)
         # The tour only plays for someone who has not asked for less motion.
-        self.assertIn("if (HL.reducedMotion() || !figure.tour || !(\"IntersectionObserver\" in window)) return;", home)
+        self.assertIn("if (HL.reducedMotion() || !figure.tour || stage.hasAttribute(\"data-hl-still\") || !(\"IntersectionObserver\" in window)) return;", home)
 
     def test_the_site_is_light_first_with_one_lime_accent(self):
         # Owner's call, Dec 5 (later the same day, replaces dark first): light unless the visitor picks dark; one accent everywhere.
@@ -830,7 +830,9 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(self.pages["project.html"].count(name), 1, item["slug"])
             page = self.pages[f'builds/{item["slug"]}.html']
             self.assertEqual(page.count("view-transition-name:"), 1, item["slug"])
-            self.assertIn(name, page[page.index('<div class="page-cover">'):page.index('<header class="writeup-head">')])
+            # Owner's call, Dec 5: the drawing on top may be a Hairline figure (page-fig) instead of the flat cover.
+            start = page.find('<div class="page-cover">') if '<div class="page-cover">' in page else page.index('<figure class="page-fig">')
+            self.assertIn(name, page[start:page.index('<header class="writeup-head">')])
 
     def test_pages_only_slide_into_each_other_when_motion_is_welcome(self):
         for path, text in self.pages.items():

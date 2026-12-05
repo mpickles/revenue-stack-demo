@@ -160,7 +160,8 @@ def self_portrait():
 
 # Part pages whose drawing is a Hairline figure, in templates/figures/<name>.js. The read-out under it names what the
 # pointer is on (the labels live in hairline-host.js).
-FIGURES = {"pf-data-in"}
+HL_MARK = "  <!--hairline-->\n"  # where a page's figure scripts go, filled in once the page is complete
+FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring", "project"}
 
 
 def figure_html(name):
@@ -171,8 +172,13 @@ def figure_html(name):
 
 
 def cover(name, grows=False):
-    """A drawn cover, kept as an SVG file in covers/. With grows, it carries a name the browser uses to
+    """A card's drawing. Where the part has a Hairline figure, the card shows the same figure, small and still (no tour,
+    no run), so the card and the page it opens match and the card grows into the page's figure.
+    Otherwise a drawn cover, kept as an SVG file in covers/. With grows, it carries a name the browser uses to
     grow it from a card into the top of the page it opens (same name on both pages)."""
+    if name in FIGURES:
+        vt = f' style="view-transition-name:cover-{name}"' if grows else ""
+        return f'<span class="art hl-card"><span data-hl-stage="{name}" data-hl-still{vt}></span></span>'
     art = (GENERATOR / "covers" / f"{name}.svg").read_text(encoding="utf-8").strip()
     if grows:
         art = art.replace('<svg class="art"', f'<svg class="art" style="view-transition-name:cover-{name}"', 1)
@@ -409,6 +415,8 @@ def build_pages():
     script = indent((GENERATOR / "templates" / "script.js").read_text(encoding="utf-8").strip(), 4)
     # Hairline figures: the kernel (vendored, unchanged), the host that mounts them, then the figures a page uses.
     def hairline(*figures):
+        if not figures:
+            return ""
         files = ["vendor/hairline/kernel.js", "templates/hairline-host.js"] + [f"templates/figures/{n}.js" for n in figures]
         return "  <script>\n" + indent("\n".join((GENERATOR / f).read_text(encoding="utf-8").strip() for f in files), 4) + "\n  </script>\n"
     e = html.escape
@@ -431,7 +439,7 @@ def build_pages():
     pages["index.html"] = template("home.html").substitute(
         style=style,
         script=script,
-        hairline=hairline("desk"),
+        hairline=HL_MARK,
         repo=repo,
         demo=config["demo"],
         proof="",  # owner's call, Dec 3: no one-line proof section on the home page. Results live on their own pages.
@@ -519,7 +527,8 @@ def build_pages():
             sections = [strip, headline, image, cols, figure, recording, notes]
         else:
             sections = [headline, recording, figure, image, article]
-        banner = sits_html(project, build["slug"]) + f'\n    <div class="page-cover">{cover(build["slug"], grows=True)}</div>'
+        top = figure_html(build["slug"]) if build["slug"] in FIGURES else f'<div class="page-cover">{cover(build["slug"], grows=True)}</div>'
+        banner = sits_html(project, build["slug"]) + "\n    " + top
 
         pages[f'builds/{build["slug"]}.html'] = template("build.html").substitute(
             style=style,
@@ -531,6 +540,7 @@ def build_pages():
             status_text=status_text,
             banner=banner,
             sections="\n".join(s for s in sections if s),
+            hairline=HL_MARK,
             pager=indent("\n".join(pager), 6),
             contact=inner_contact,
             contact_nav=inner_nav,
@@ -571,13 +581,13 @@ def build_pages():
         pages[item["file"]] = template("platform-shell.html").substitute(
             style=style, platform_style=platform_style, script=script, title=e(item["title"]), file=item["file"], body=body, contact=inner_contact, contact_nav=inner_nav,
             app_script=app_script if 'id="app"' in body or 'id="shots"' in body else "",
-            hairline=hairline(*re.findall(r'data-hl-stage="([\w-]+)"', body)) if "data-hl-stage" in body else "",
+            hairline=HL_MARK,
         )
 
     for case in config.get("cases", []):  # client work, with no client named
         body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
         pages[case["file"]] = template("platform-shell.html").substitute(
-            style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline="",
+            style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
         )
 
     stops, journey = journey_html(project, builds, status_of)
@@ -600,7 +610,7 @@ def build_pages():
     first = project["journey"][0]
     first_text, first_class = STATUSES[status_of[first["slug"]]]
     pages["project.html"] = template("project.html").substitute(
-        hairline=hairline("parts"),
+        hairline=HL_MARK,
         tiles=indent(tiles, 8),
         rest=indent(rest, 8),
         contact=inner_contact,
@@ -609,7 +619,7 @@ def build_pages():
         script=script,
         repo=repo,
         title=e(project["title"]),
-        banner=cover("project", grows=True),
+        banner=figure_html("project"),
         parts=str(len(builds)),
         started=str(started),
         own=e(project["own"]),
@@ -643,10 +653,13 @@ def build_pages():
     missing = template("platform-shell.html").substitute(
         style=style, platform_style=platform_style, script=script, title="Page not found", file="notfound.html",
         body=(GENERATOR / "templates" / "notfound.html").read_text(encoding="utf-8").rstrip(),
-        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=hairline("empty"),
+        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
     )
     pages["404.html"] = missing.replace("<head>", '<head>\n  <base href="/">', 1)
 
+    # Each page gets the Hairline kernel and host, and the figure files for the stages it holds, once each.
+    for path, text in pages.items():
+        pages[path] = text.replace(HL_MARK, hairline(*dict.fromkeys(re.findall(r'data-hl-stage="([\w-]+)"', text))))
     return {path: with_preview(path, text, config).rstrip() + "\n" for path, text in pages.items()}
 
 

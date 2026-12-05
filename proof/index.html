@@ -695,6 +695,7 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
     :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
@@ -974,8 +975,10 @@
     .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
+    .hl-card{display:block;overflow:hidden;position:relative}
+    .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
     .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
-    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-9% 0 -8%;outline:none}
+    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-4% 0 -6%;outline:none}
     .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
     @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
     .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
@@ -1011,7 +1014,7 @@
       </div>
       <div class="hero-work" aria-label="Work">
           <a class="hw big" href="platform.html"><span class="hw-pic shot-frame" data-vt-name="cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span><b data-vt-name="title-platform">Operations platform</b><span class="hw-s"><span class="status is-live">Live at work</span></span></a>
-          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-live">Live</span></span></a>
+          <a class="hw" href="project.html"><span class="hw-pic" data-vt-name="cover-project"><span class="art hl-card"><span data-hl-stage="project" data-hl-still></span></span></span><b data-vt-name="title-project">GTM system</b><span class="hw-s"><span class="status is-live">Live</span></span></a>
           <div class="hw note"><small>Client work</small><a href="case-revver.html">Revver: more qualified leads for less</a><a href="case-eventmobi.html">EventMobi: paid search revenue up 80%</a><a href="case-huddle.html">Huddle Men's Health: 20x organic traffic</a><a href="case-conversion-stopped.html">A conversion that stopped counting</a><a href="case-three-bugs.html">Three bugs on one landing page</a></div>
       </div>
       <dl class="spec">
@@ -1040,7 +1043,7 @@
         </div>
       </article>
       <article class="sys second lead-in">
-        <a class="proj-cover" href="project.html" aria-label="See the whole system"><svg class="art" style="view-transition-name:cover-project" viewBox="0 0 400 250" role="img" aria-label="Many dots on the left, one in colour. Its line passes a gate, takes one of three branches and runs down through a funnel" xmlns="http://www.w3.org/2000/svg"><circle class="c-dot m-pop" style="--i:0" cx="20" cy="58" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="44" cy="40" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="72" cy="52" r="4"/><circle class="c-dot m-pop" style="--i:3" cx="92" cy="78" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="30" cy="88" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="62" cy="84" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="84" cy="108" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="16" cy="122" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="34" cy="150" r="4"/><circle class="c-dot m-pop" style="--i:4" cx="70" cy="148" r="6"/><circle class="c-dot m-pop" style="--i:0" cx="92" cy="140" r="4"/><circle class="c-dot m-pop" style="--i:1" cx="22" cy="178" r="6"/><circle class="c-dot m-pop" style="--i:2" cx="50" cy="172" r="5"/><circle class="c-dot m-pop" style="--i:3" cx="80" cy="182" r="5"/><circle class="c-dot m-pop" style="--i:4" cx="40" cy="206" r="4"/><circle class="c-dot m-pop" style="--i:0" cx="68" cy="212" r="5"/><circle class="c-dot m-pop" style="--i:1" cx="94" cy="204" r="4"/><circle class="c-dot m-pop" style="--i:2" cx="88" cy="34" r="4"/><rect class="c-gate" x="116" y="40" width="5" height="170" rx="2.5"/><path class="c-line" d="M150 125H232M150 125C176 125 176 177 202 177H232M150 125C176 125 176 73 202 73H232"/><rect class="c-box" x="232" y="111" width="40" height="28" rx="6"/><rect class="c-box" x="232" y="163" width="40" height="28" rx="6"/><rect class="c-bar m-tint" style="--i:10;--t:22" x="306" y="96" width="76" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:12;--t:24" x="317" y="122" width="54" height="14" rx="4"/><rect class="c-bar m-tint" style="--i:14;--t:26" x="328" y="148" width="32" height="14" rx="4"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M54 125H150C176 125 176 73 202 73H232"/><circle class="c-on m-lead" style="--i:0" cx="54" cy="125" r="9"/><rect class="c-on-box m-fill" style="--i:16" x="232" y="59" width="40" height="28" rx="6"/><path class="c-on-line m-draw" style="--i:18" pathLength="1" d="M272 73H344V176"/><rect class="c-on m-pop" style="--i:29" x="333" y="174" width="22" height="14" rx="4"/></svg></a>
+        <a class="proj-cover" href="project.html" aria-label="See the whole system"><span class="art hl-card"><span data-hl-stage="project" data-hl-still style="view-transition-name:cover-project"></span></span></a>
         <div>
           <h3>GTM system: from an ad click to an owned, nurtured lead</h3>
           <p>One inbound go-to-market system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, and monitors watch the whole path. Four parts, all live, on a made-up company, Roadwren.</p>
@@ -1873,15 +1876,14 @@
         desk: { rest: "Point at something on my desk", projects: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music, always on", window: "Chicago: I live here, in the Loop", lamp: "Lamp: lights on, lights off" },
         parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
         keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
-        empty: { rest: "Nothing filed here" },
-        "pf-data-in": { rest: "Point at a part", "google ads": "Google Ads", "microsoft ads": "Microsoft Ads", crm: "CRM leads", tags: "Tag containers", tasks: "Tasks and call summaries", warehouse: "The warehouse: every client's data, cleaned and tested", "web app": "The web app: the whole account on one page", reports: "Reports and alerts: built overnight", claude: "The team's Claude: asks get the real numbers" }
+        empty: { rest: "Nothing filed here" }
       };
       window.hairline = function (figure) {
         var stages = Array.prototype.slice.call(document.querySelectorAll('[data-hl-stage="' + figure.name + '"]'));
         if (!stages.length) return;
         HL.inject(document);
         stages.forEach(function (stage) {
-          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = LONG[figure.name] || {};
+          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
           var items = box ? Array.prototype.slice.call(box.querySelectorAll(".hl-legend li")) : [];
           stage.setAttribute("data-hairline", figure.name);
           stage.setAttribute("role", "img");
@@ -1908,7 +1910,7 @@
             });
           }
           if (text === null) read.textContent = "rest";
-          if (HL.reducedMotion() || !figure.tour || !("IntersectionObserver" in window)) return;
+          if (HL.reducedMotion() || !figure.tour || stage.hasAttribute("data-hl-still") || !("IntersectionObserver" in window)) return;
           var io = new IntersectionObserver(function (es) {
             if (!es[0].isIntersecting) return;
             io.disconnect();
@@ -1917,6 +1919,132 @@
           io.observe(stage);
         });
       };
+    })();
+
+    // The scene kit: most figures on the sub-pages are a few solids on a plinth, joined by wires. A figure file gives the
+    // parts and the wires as data and gets a Hairline mount back. The part under the pointer lifts and takes the bright
+    // edge, and its wires light. When the figure first comes into view, a lime dot runs the wires once, in order, to show
+    // the way things move. Nothing loops, and with "reduce motion" the dot does not run.
+    (function () {
+      var H = window.HL;
+      var rings = H.rings, circ = H.circ;
+      var depthOf = function (az) { var a = az * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return function (x, y) { return x * s + y * c; }; };
+      var K = depthOf(45);
+      /** A rounded box from (x0, y0) to (x1, y1), standing from z0 to z1. r is the corner radius, b the crease inset. */
+      function box(x0, y0, x1, y1, z0, z1, r, b) {
+        r = r == null ? 2.5 : r; b = b == null ? 1 : b;
+        return { ring: rings(x0, y0, x1, y1, r, b), z0: z0, z1: z1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      }
+      /** A cylinder at (cx, cy) of radius R, standing from z0 to z1. */
+      function cyl(cx, cy, R, z0, z1, b) {
+        b = b == null ? 1.2 : b;
+        var sh = function (ring) { return ring.map(function (q) { return { u: q.u + cx, v: q.v + cy, nu: q.nu, nv: q.nv }; }); };
+        return { ring: [sh(circ(R, 44)), sh(circ(Math.max(0.4, R - b), 44))], z0: z0, z1: z1, cx: cx, cy: cy };
+      }
+      /** Any solid given by its corners: drawn as the hull of their projections. */
+      function hullOf(points) {
+        var xs = points.map(function (q) { return q[0]; }), ys = points.map(function (q) { return q[1]; }), zs = points.map(function (q) { return q[2]; });
+        var cx = (Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, cy = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+        return { custom: function (P) { return { sil: H.poly(H.hull(points.map(function (q) { return P(q[0], q[1], q[2]); }))), crease: "" }; }, z0: Math.min.apply(0, zs), z1: Math.max.apply(0, zs), cx: cx, cy: cy };
+      }
+      /** A thin panel standing up along x at depth y (a screen, a slide, a gate), from z0 to z1. */
+      function panel(x0, x1, y, z0, z1, t) {
+        return box(x0, y - (t || 1.6), x1, y, z0, z1, 1.6, 0.6);
+      }
+
+      function scene(cfg) {
+        var az = cfg.az == null ? 45 : cfg.az, k = cfg.k || 0.5, LIFT = cfg.lift || 10, Kd = depthOf(az);
+        return function mount(ctx, value) {
+          var stage = ctx.stage, svg = ctx.svg, read = ctx.read, bag = H.disposer(), lift = value;
+          var C = H.Cam(az, k, cfg.scale || 1.4);
+          H.fit(C, cfg.fit, 200, cfg.cy || 160);
+          var P = H.proj(C), front = H.facing(C);
+          var base = H.mk("g", {}, svg), wiresG = H.mk("g", {}, svg), g = H.mk("g", {}, svg), top = H.mk("g", {}, svg);
+          if (cfg.plinth) { var q = cfg.plinth, pr = rings(q[0], q[1], q[2], q[3], q[4] || 8, 2); H.put(H.solid(base), H.prism(P, front, pr[0], pr[1], -5, 0)); }
+          var wires = (cfg.wires || []).map(function (w) {
+            var el = H.mk("path", { class: "nf lo" + (w.dash ? " dash" : "") }, wiresG);
+            var pts = w.pts.map(function (p) { return P(p[0], p[1], p[2] || 0.4); });
+            el.setAttribute("d", H.open(pts));
+            return { el: el, on: w.on || [], pts: pts };
+          });
+          var objs = cfg.objects.map(function (o) {
+            var p0 = o.parts[0];
+            return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
+          }).sort(function (a, b) { return a.depth - b.depth; });
+          objs.forEach(function (o) {
+            o.g = H.mk("g", o.ghost ? { class: "ghost" } : {}, g);
+            o.els = o.parts.map(function () { return H.solid(o.g); });
+            if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
+            if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);
+            var zt = -1e9, zb = 1e9, sx = 0, sy = 0;
+            o.parts.forEach(function (p) { zt = Math.max(zt, p.z1); zb = Math.min(zb, p.z0); sx += p.cx; sy += p.cy; });
+            o.rest = o.at ? P(o.at[0], o.at[1], o.at[2]) : P(sx / o.parts.length, sy / o.parts.length, (zt + zb) / 2);
+          });
+          function draw(o) {
+            var h = o.sp.x;
+            if (h === o.drawn) return;
+            o.drawn = h;
+            var Ph = function (x, y, z) { return P(x, y, z + h); };
+            o.parts.forEach(function (p, i) { H.put(o.els[i], p.custom ? p.custom(Ph) : H.prism(P, front, p.ring[0], p.ring[1], p.z0 + h, p.z1 + h)); });
+            if (o.lines) o.path.setAttribute("d", o.lines(Ph));
+            if (o.marks) o.mark.setAttribute("d", o.marks(Ph));
+          }
+          var B = H.register(stage, function (dt) { var m = false; objs.forEach(function (o) { if (H.stepS(o.sp, dt)) m = true; draw(o); }); return m; });
+          bag.add(B.unregister);
+          var act = "";
+          function choose(name) {
+            if (name === act) return;
+            act = name;
+            var lit = name || cfg.rest;
+            objs.forEach(function (o) {
+              o.sp.t = o.name === name ? lift : 0;
+              o.els.forEach(function (e) { e.sil.classList.toggle("hi", o.name === lit); });
+            });
+            wires.forEach(function (w) { var on = lit === cfg.hub || w.on.indexOf(lit) >= 0; w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on); });
+            read.textContent = name || "rest";
+            B.wake();
+          }
+          choose(null);
+          function hit(p) {
+            var best = null, d0 = cfg.reach || 34;
+            objs.forEach(function (o) { var d = Math.hypot(p[0] - o.rest[0], p[1] - o.rest[1]); if (d < d0) { d0 = d; best = o.name; } });
+            return best;
+          }
+          bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
+          if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
+            var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
+              if (!es[0].isIntersecting) return;
+              io.disconnect();
+              var legs = cfg.run.map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
+              function at(pts, L, f) {
+                var want = L * f;
+                for (var i = 1; i < pts.length; i++) {
+                  var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+                  if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+                  want -= s;
+                }
+                return pts[pts.length - 1];
+              }
+              function frame(now) {
+                if (t0 === null) t0 = now;
+                var e = (now - t0) / per, i = Math.floor(e);
+                if (i >= legs.length) { dot.remove(); return; }
+                var f = e - i, ease = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, q = at(legs[i], lens[i], ease);
+                dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]);
+                requestAnimationFrame(frame);
+              }
+              setTimeout(function () { requestAnimationFrame(frame); }, 300);
+            }, { threshold: 0.4 });
+            io.observe(stage);
+            bag.add(function () { io.disconnect(); });
+          }
+          bag.add(function () { svg.replaceChildren(); });
+          return { set: function (v) { lift = v; }, destroy: bag.dispose };
+        };
+      }
+      window.HLKit = { box: box, cyl: cyl, hullOf: hullOf, panel: panel, scene: scene, K: K };
     })();
     // The desk figure, in Hairline's figure format. A block, so its names stay out of the page's global scope.
     {
@@ -2074,6 +2202,37 @@
       range: [7, 13, 18],
       tour: [[215, 150], [130, 150], [175, 215], null],
       mount,
+    });
+    }
+    // The GTM system as one path: leads from the ads reach the tracked site, the routing gives each one an owner or a
+    // nurture, the nurture keeps the rest warm, and the monitors watch all of it.
+    {
+    const { box, cyl, scene } = HLKit;
+    const D = [[10, 26], [20, 40], [8, 52], [22, 64], [12, 76]];
+    const Q = [26, 50, 74];
+    const objects = [
+      { name: "ads", at: [15, 50, 5], parts: D.map(([x, y]) => cyl(x, y, 4, 0, 8)) },
+      { name: "site", at: [48, 50, 22], parts: [box(44, 14, 52, 20, 0, 30, 1.5, 0.6), box(44, 80, 52, 86, 0, 30, 1.5, 0.6), box(44, 14, 52, 86, 30, 36, 1.5, 0.6)] },
+      { name: "routing", parts: [cyl(90, 50, 12, 0, 6), cyl(90, 50, 8, 6, 15)] },
+      { name: "owners", at: [132, 40, 6], parts: Q.slice(0, 2).map((y) => box(122, y - 6, 146, y + 4, 0, 9, 2.5, 1)) },
+      { name: "nurture", at: [170, 76, 4], parts: [0, 1, 2].map((i) => box(126 + i * 26, 70, 144 + i * 26, 82, 0, 3, 1.5, 0.6)) },
+      { name: "monitoring", parts: [cyl(196, 22, 9, 0, 4), cyl(196, 22, 3, 4, 20), cyl(196, 22, 8, 20, 26)] },
+    ];
+    const wires = [
+      ...D.map(([x, y]) => ({ on: ["ads"], pts: [[x + 4, y], [44, y]] })),
+      { on: ["site", "routing"], pts: [[52, 50], [78, 50]] },
+      ...Q.slice(0, 2).map((y) => ({ on: ["owners"], pts: [[102, 50], [110, 50], [110, y - 1], [122, y - 1]] })),
+      { on: ["nurture"], pts: [[102, 50], [110, 50], [110, 76], [126, 76]] },
+      { on: ["monitoring"], dash: true, pts: [[188, 22], [48, 22], [48, 14]] },
+      { on: ["monitoring"], dash: true, pts: [[196, 31], [196, 50], [146, 50]] },
+    ];
+    window.hairline({
+      name: "project",
+      means: "Leads from the ads reach the tracked site; the routing gives each one an owner or a nurture; the monitors watch the whole path.",
+      labels: { rest: "Point at a part", ads: "Leads from an ad, each with a click ID", site: "1. The tracked site: nothing stored until the visitor agrees", routing: "2. The routing: a stage, a campaign and an owner", owners: "Owned leads: a sales queue by fleet size", nurture: "3. The nurture: five emails, stopped the day the lead qualifies", monitoring: "4. The monitors: a test lead every hour, the tracking every day" },
+      range: [5, 8, 10],
+      tour: [[110, 160], [190, 160], [300, 200], [340, 110], null],
+      mount: scene({ az: 28, k: 0.52, scale: 1.4, fit: [[-6, -6, -5], [216, 100, -5], [216, -6, -5], [-6, 100, -5], [48, 14, 46], [196, 22, 36]], plinth: [-6, -6, 216, 100, 9], objects, wires, rest: "routing", run: [2, 5, 6, 8] }),
     });
     }
   </script>

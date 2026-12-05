@@ -694,6 +694,7 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
     :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
@@ -973,8 +974,10 @@
     .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
+    .hl-card{display:block;overflow:hidden;position:relative}
+    .hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
     .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
-    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-9% 0 -8%;outline:none}
+    .page-fig [data-hl-stage]{width:min(100%,40rem);margin:-4% 0 -6%;outline:none}
     .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
     @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
     .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
@@ -2590,15 +2593,14 @@
         desk: { rest: "Point at something on my desk", projects: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music, always on", window: "Chicago: I live here, in the Loop", lamp: "Lamp: lights on, lights off" },
         parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
         keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
-        empty: { rest: "Nothing filed here" },
-        "pf-data-in": { rest: "Point at a part", "google ads": "Google Ads", "microsoft ads": "Microsoft Ads", crm: "CRM leads", tags: "Tag containers", tasks: "Tasks and call summaries", warehouse: "The warehouse: every client's data, cleaned and tested", "web app": "The web app: the whole account on one page", reports: "Reports and alerts: built overnight", claude: "The team's Claude: asks get the real numbers" }
+        empty: { rest: "Nothing filed here" }
       };
       window.hairline = function (figure) {
         var stages = Array.prototype.slice.call(document.querySelectorAll('[data-hl-stage="' + figure.name + '"]'));
         if (!stages.length) return;
         HL.inject(document);
         stages.forEach(function (stage) {
-          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = LONG[figure.name] || {};
+          var box = stage.closest("figure"), out = box && box.querySelector(".hl-read"), words = figure.labels || LONG[figure.name] || {};
           var items = box ? Array.prototype.slice.call(box.querySelectorAll(".hl-legend li")) : [];
           stage.setAttribute("data-hairline", figure.name);
           stage.setAttribute("role", "img");
@@ -2625,7 +2627,7 @@
             });
           }
           if (text === null) read.textContent = "rest";
-          if (HL.reducedMotion() || !figure.tour || !("IntersectionObserver" in window)) return;
+          if (HL.reducedMotion() || !figure.tour || stage.hasAttribute("data-hl-still") || !("IntersectionObserver" in window)) return;
           var io = new IntersectionObserver(function (es) {
             if (!es[0].isIntersecting) return;
             io.disconnect();
@@ -2634,6 +2636,132 @@
           io.observe(stage);
         });
       };
+    })();
+
+    // The scene kit: most figures on the sub-pages are a few solids on a plinth, joined by wires. A figure file gives the
+    // parts and the wires as data and gets a Hairline mount back. The part under the pointer lifts and takes the bright
+    // edge, and its wires light. When the figure first comes into view, a lime dot runs the wires once, in order, to show
+    // the way things move. Nothing loops, and with "reduce motion" the dot does not run.
+    (function () {
+      var H = window.HL;
+      var rings = H.rings, circ = H.circ;
+      var depthOf = function (az) { var a = az * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return function (x, y) { return x * s + y * c; }; };
+      var K = depthOf(45);
+      /** A rounded box from (x0, y0) to (x1, y1), standing from z0 to z1. r is the corner radius, b the crease inset. */
+      function box(x0, y0, x1, y1, z0, z1, r, b) {
+        r = r == null ? 2.5 : r; b = b == null ? 1 : b;
+        return { ring: rings(x0, y0, x1, y1, r, b), z0: z0, z1: z1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      }
+      /** A cylinder at (cx, cy) of radius R, standing from z0 to z1. */
+      function cyl(cx, cy, R, z0, z1, b) {
+        b = b == null ? 1.2 : b;
+        var sh = function (ring) { return ring.map(function (q) { return { u: q.u + cx, v: q.v + cy, nu: q.nu, nv: q.nv }; }); };
+        return { ring: [sh(circ(R, 44)), sh(circ(Math.max(0.4, R - b), 44))], z0: z0, z1: z1, cx: cx, cy: cy };
+      }
+      /** Any solid given by its corners: drawn as the hull of their projections. */
+      function hullOf(points) {
+        var xs = points.map(function (q) { return q[0]; }), ys = points.map(function (q) { return q[1]; }), zs = points.map(function (q) { return q[2]; });
+        var cx = (Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, cy = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+        return { custom: function (P) { return { sil: H.poly(H.hull(points.map(function (q) { return P(q[0], q[1], q[2]); }))), crease: "" }; }, z0: Math.min.apply(0, zs), z1: Math.max.apply(0, zs), cx: cx, cy: cy };
+      }
+      /** A thin panel standing up along x at depth y (a screen, a slide, a gate), from z0 to z1. */
+      function panel(x0, x1, y, z0, z1, t) {
+        return box(x0, y - (t || 1.6), x1, y, z0, z1, 1.6, 0.6);
+      }
+
+      function scene(cfg) {
+        var az = cfg.az == null ? 45 : cfg.az, k = cfg.k || 0.5, LIFT = cfg.lift || 10, Kd = depthOf(az);
+        return function mount(ctx, value) {
+          var stage = ctx.stage, svg = ctx.svg, read = ctx.read, bag = H.disposer(), lift = value;
+          var C = H.Cam(az, k, cfg.scale || 1.4);
+          H.fit(C, cfg.fit, 200, cfg.cy || 160);
+          var P = H.proj(C), front = H.facing(C);
+          var base = H.mk("g", {}, svg), wiresG = H.mk("g", {}, svg), g = H.mk("g", {}, svg), top = H.mk("g", {}, svg);
+          if (cfg.plinth) { var q = cfg.plinth, pr = rings(q[0], q[1], q[2], q[3], q[4] || 8, 2); H.put(H.solid(base), H.prism(P, front, pr[0], pr[1], -5, 0)); }
+          var wires = (cfg.wires || []).map(function (w) {
+            var el = H.mk("path", { class: "nf lo" + (w.dash ? " dash" : "") }, wiresG);
+            var pts = w.pts.map(function (p) { return P(p[0], p[1], p[2] || 0.4); });
+            el.setAttribute("d", H.open(pts));
+            return { el: el, on: w.on || [], pts: pts };
+          });
+          var objs = cfg.objects.map(function (o) {
+            var p0 = o.parts[0];
+            return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
+          }).sort(function (a, b) { return a.depth - b.depth; });
+          objs.forEach(function (o) {
+            o.g = H.mk("g", o.ghost ? { class: "ghost" } : {}, g);
+            o.els = o.parts.map(function () { return H.solid(o.g); });
+            if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
+            if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);
+            var zt = -1e9, zb = 1e9, sx = 0, sy = 0;
+            o.parts.forEach(function (p) { zt = Math.max(zt, p.z1); zb = Math.min(zb, p.z0); sx += p.cx; sy += p.cy; });
+            o.rest = o.at ? P(o.at[0], o.at[1], o.at[2]) : P(sx / o.parts.length, sy / o.parts.length, (zt + zb) / 2);
+          });
+          function draw(o) {
+            var h = o.sp.x;
+            if (h === o.drawn) return;
+            o.drawn = h;
+            var Ph = function (x, y, z) { return P(x, y, z + h); };
+            o.parts.forEach(function (p, i) { H.put(o.els[i], p.custom ? p.custom(Ph) : H.prism(P, front, p.ring[0], p.ring[1], p.z0 + h, p.z1 + h)); });
+            if (o.lines) o.path.setAttribute("d", o.lines(Ph));
+            if (o.marks) o.mark.setAttribute("d", o.marks(Ph));
+          }
+          var B = H.register(stage, function (dt) { var m = false; objs.forEach(function (o) { if (H.stepS(o.sp, dt)) m = true; draw(o); }); return m; });
+          bag.add(B.unregister);
+          var act = "";
+          function choose(name) {
+            if (name === act) return;
+            act = name;
+            var lit = name || cfg.rest;
+            objs.forEach(function (o) {
+              o.sp.t = o.name === name ? lift : 0;
+              o.els.forEach(function (e) { e.sil.classList.toggle("hi", o.name === lit); });
+            });
+            wires.forEach(function (w) { var on = lit === cfg.hub || w.on.indexOf(lit) >= 0; w.el.classList.toggle("hi", on); w.el.classList.toggle("lo", !on); });
+            read.textContent = name || "rest";
+            B.wake();
+          }
+          choose(null);
+          function hit(p) {
+            var best = null, d0 = cfg.reach || 34;
+            objs.forEach(function (o) { var d = Math.hypot(p[0] - o.rest[0], p[1] - o.rest[1]); if (d < d0) { d0 = d; best = o.name; } });
+            return best;
+          }
+          bag.add(H.pointer(stage, { move: function (p) { choose(hit(p)); }, leave: function () { choose(null); } }));
+          // The run: once, the first time the figure is in view. A dot travels each wire listed in cfg.run, in order.
+          if (cfg.run && !H.reducedMotion() && !stage.hasAttribute("data-hl-still") && "IntersectionObserver" in window) {
+            var dot = H.mk("circle", { class: "dot", r: 3.2, cx: -20, cy: -20 }, top), io = new IntersectionObserver(function (es) {
+              if (!es[0].isIntersecting) return;
+              io.disconnect();
+              var legs = cfg.run.map(function (i) { return wires[i].pts; }), t0 = null, per = cfg.legMs || 700;
+              var lens = legs.map(function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; });
+              function at(pts, L, f) {
+                var want = L * f;
+                for (var i = 1; i < pts.length; i++) {
+                  var s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+                  if (want <= s || i === pts.length - 1) { var u = s ? Math.min(1, want / s) : 1; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
+                  want -= s;
+                }
+                return pts[pts.length - 1];
+              }
+              function frame(now) {
+                if (t0 === null) t0 = now;
+                var e = (now - t0) / per, i = Math.floor(e);
+                if (i >= legs.length) { dot.remove(); return; }
+                var f = e - i, ease = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, q = at(legs[i], lens[i], ease);
+                dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]);
+                requestAnimationFrame(frame);
+              }
+              setTimeout(function () { requestAnimationFrame(frame); }, 300);
+            }, { threshold: 0.4 });
+            io.observe(stage);
+            bag.add(function () { io.disconnect(); });
+          }
+          bag.add(function () { svg.replaceChildren(); });
+          return { set: function (v) { lift = v; }, destroy: bag.dispose };
+        };
+      }
+      window.HLKit = { box: box, cyl: cyl, hullOf: hullOf, panel: panel, scene: scene, K: K };
     })();
     // The empty figure, in Hairline's figure format. A block, so its names stay out of the page's global scope.
     {

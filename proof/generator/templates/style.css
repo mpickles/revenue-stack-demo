@@ -664,6 +664,7 @@ div.hw.note a:hover{color:var(--accent)}
 .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
 @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
 /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+[data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
 [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
 [data-hairline] .city,[data-hairline] .glow{display:none}
 :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
@@ -943,8 +944,10 @@ roll-c{display:block;transform:translateY(0);transition:transform 1.1s cubic-bez
 .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
 .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
 .hl-side [data-hl-stage]{width:100%;outline:none}
+.hl-card{display:block;overflow:hidden;position:relative}
+.hl-card [data-hl-stage]{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%)}
 .page-fig{margin:0 0 48px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
-.page-fig [data-hl-stage]{width:min(100%,40rem);margin:-9% 0 -8%;outline:none}
+.page-fig [data-hl-stage]{width:min(100%,40rem);margin:-4% 0 -6%;outline:none}
 .hl-row{margin:28px 0 40px;display:grid;gap:8px 48px;align-items:center}
 @media (min-width:860px){.hl-row{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
 .hl-row [data-hl-stage]{width:100%;max-width:26rem;justify-self:center;outline:none}
