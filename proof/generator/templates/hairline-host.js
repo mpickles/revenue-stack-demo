@@ -120,7 +120,7 @@
         return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
       }).sort(function (a, b) { return a.depth - b.depth; });
       objs.forEach(function (o) {
-        o.g = H.mk("g", o.ghost ? { class: "ghost" } : {}, g);
+        o.g = H.mk("g", o.ghost || o.cls ? { class: [o.ghost ? "ghost" : "", o.cls || ""].join(" ").trim() } : {}, g);
         o.els = o.parts.map(function () { return H.solid(o.g); });
         if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
         if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);

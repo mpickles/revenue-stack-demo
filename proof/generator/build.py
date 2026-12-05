@@ -99,16 +99,12 @@ def case_cards_html(cases):
     order = sorted(cases, key=lambda c: 0 if c.get("pending") else 1 if c.get("published") else 2)
     out = ['<div class="case-cards" data-stagger>']
     for case in order:
-        body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
-        start = body.index("<svg", body.index('<figure class="cs-hero"'))
-        svg = body[start:body.index("</svg>", start) + 6]
-        svg = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true"', svg, count=1)
-        if case.get("card_figures") is False:  # the card shows the picture's shape, never its numbers
-            svg = re.sub(r"<text[^>]*>[^<]*\d[^<]*</text>", "", svg)
+        # The page opens on a Hairline figure with no words in it, so the card shows it as is: small, still, no numbers.
+        svg = f'<span data-hl-stage="{case["file"][:-5]}" data-hl-still aria-hidden="true"></span>'
         # An unnamed client gets no label: the card does not volunteer that a name is missing.
         note = "Published" if case.get("published") else ""
         note = f"<span>{note}</span>" if note else ""
-        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb" data-reveal>{svg}</span>'
+        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb hl-card" data-reveal>{svg}</span>'
                    f'<span class="body"><b>{html.escape(case["card"], quote=False)}</b>'
                    f'<span class="meta"><span>{html.escape(case["kind"])}</span>{note}</span></span></a>')
     out.append("</div>")

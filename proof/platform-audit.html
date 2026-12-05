@@ -694,6 +694,12 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .fault .sil,[data-hairline] .fault path{stroke:var(--coral)}
+    .cs-hero [data-hl-stage]{width:min(100%,44rem);margin:-9% auto -11%;outline:none}
+    .cs-hero .hl-read{margin:0 0 10px}
+    .cs-hero{position:relative;overflow:hidden}
+    .cs-big{position:absolute;right:4%;top:8%;font-size:clamp(2.5rem,1.5rem + 3vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+    .cs-hero.thumb.hl-card{aspect-ratio:720/250}
     [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
@@ -2731,7 +2737,7 @@ draw();
             return Object.assign({}, o, { depth: o.depth != null ? o.depth : Kd(p0.cx, p0.cy), sp: H.spring(0), drawn: NaN });
           }).sort(function (a, b) { return a.depth - b.depth; });
           objs.forEach(function (o) {
-            o.g = H.mk("g", o.ghost ? { class: "ghost" } : {}, g);
+            o.g = H.mk("g", o.ghost || o.cls ? { class: [o.ghost ? "ghost" : "", o.cls || ""].join(" ").trim() } : {}, g);
             o.els = o.parts.map(function () { return H.solid(o.g); });
             if (o.lines) o.path = H.mk("path", { class: "nf lo" }, o.g);
             if (o.marks) o.mark = H.mk("path", { class: "nf mk" }, o.g);
