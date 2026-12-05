@@ -18,17 +18,17 @@
   <link rel="canonical" href="https://maxpickard-revenue-stack.vercel.app/platform.html">
   <!-- Made by proof/generator/build.py from templates/platform/platform.html. Do not edit by hand. -->
   <script>
-    // Runs before the page paints. Light unless the visitor picked dark.
+    // Runs before the page paints. Dark unless the visitor picked light.
     (function () {
       var el = document.documentElement, theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
-      el.dataset.theme = theme || "light";
+      el.dataset.theme = theme || "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Console direction. Light first, dark on request. Inter Tight for reading,
+    /* Console direction. Dark first, light on request. Inter Tight for reading,
        JetBrains Mono for data and labels: tables, statuses, eyebrows, diagram notes. One accent: lime. */
     :root{
       --bg:#F5F5F0;--ink:#0D0F0C;--muted:#5B5E58;--line:rgb(13 15 12/.14);--panel:#EAEAE3;--a-l:#41690C;--a-d:#C6F24E;--accent:var(--a-l);--on-accent:#F6F6F4;
@@ -1924,7 +1924,7 @@
   <div class="progress" aria-hidden="true"></div>
   <nav class="nav" aria-label="Site">
     <a class="nav-name" href="index.html">Max Pickard</a>
-    <div><a href="index.html#work">Work</a><a href="platform.html">Platform</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Dark</button></div>
+    <div><a href="index.html#work">Work</a><a href="platform.html">Platform</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Light</button></div>
   </nav>
 <main class="writeup"><div class="wrap">
     <div class="hero-split">
@@ -3238,9 +3238,9 @@
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-      // Light and dark. Light until the visitor picks dark.
+      // Light and dark. Dark until the visitor picks light.
       var toggle = document.querySelector("[data-theme-toggle]");
-      function isDark() { return root.dataset.theme === "dark"; }
+      function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : true; }
       function paint() { toggle.textContent = isDark() ? "Light" : "Dark"; }
       paint();
       toggle.addEventListener("click", function () {

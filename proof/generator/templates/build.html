@@ -7,11 +7,11 @@
   <title>$title | Max Pickard</title>
   <!-- Made by proof/generator/build.py from $readme. Do not edit by hand. -->
   <script>
-    // Runs before the page paints. Light unless the visitor picked dark.
+    // Runs before the page paints. Dark unless the visitor picked light.
     (function () {
       var el = document.documentElement, theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
-      el.dataset.theme = theme || "light";
+      el.dataset.theme = theme || "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@ $style
   <div class="progress" aria-hidden="true"></div>
   <nav class="nav" aria-label="Site">
     <a class="nav-name" href="../index.html">Max Pickard</a>
-    <div><a href="../index.html#work">All builds</a><a href="$folder_url">GitHub</a>$contact_nav<button type="button" data-theme-toggle>Dark</button></div>
+    <div><a href="../index.html#work">All builds</a><a href="$folder_url">GitHub</a>$contact_nav<button type="button" data-theme-toggle>Light</button></div>
   </nav>
   <main class="writeup"><div class="wrap">
 $banner

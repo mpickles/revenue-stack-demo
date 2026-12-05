@@ -701,8 +701,8 @@ class CommittedPages(unittest.TestCase):
         # The tour only plays for someone who has not asked for less motion.
         self.assertIn("if (HL.reducedMotion() || !figure.tour || stage.hasAttribute(\"data-hl-still\") || !(\"IntersectionObserver\" in window)) return;", home)
 
-    def test_the_site_is_light_first_with_one_lime_accent(self):
-        # Owner's call, Dec 5 (later the same day, replaces dark first): light unless the visitor picks dark; one accent everywhere.
+    def test_the_site_is_dark_first_with_one_lime_accent(self):
+        # Owner's call, Dec 5 (last word that day, after a few hours of light first): dark unless the visitor picks light.
         for name, page in self.pages.items():
             if "<html" not in page or 'class="nav"' not in page:
                 continue
@@ -711,9 +711,9 @@ class CommittedPages(unittest.TestCase):
         home = self.pages["index.html"]
         for name, page in self.pages.items():
             if "el.dataset.theme" in page:
-                self.assertIn('el.dataset.theme = theme || "light";', page, name)
-                self.assertNotIn('theme || "dark"', page, name)
-        self.assertIn('function isDark() { return root.dataset.theme === "dark"; }', home)
+                self.assertIn('el.dataset.theme = theme || "dark";', page, name)
+                self.assertNotIn('theme || "light"', page, name)
+        self.assertIn('function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : true; }', home)
         self.assertIn("--a-l:#41690C;--a-d:#C6F24E;", home)
         self.assertIn('--sans:"Inter Tight"', home)
         self.assertIn('--mono:"JetBrains Mono"', home)
