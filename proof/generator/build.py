@@ -99,12 +99,16 @@ def case_cards_html(cases):
     order = sorted(cases, key=lambda c: 0 if c.get("pending") else 1 if c.get("published") else 2)
     out = ['<div class="case-cards" data-stagger>']
     for case in order:
-        # The page opens on a Hairline figure with no words in it, so the card shows it as is: small, still, no numbers.
-        svg = f'<span data-hl-stage="{case["file"][:-5]}" data-hl-still aria-hidden="true"></span>'
+        body = (GENERATOR / "templates" / "cases" / case["file"]).read_text(encoding="utf-8")
+        start = body.index("<svg", body.index('<figure class="cs-hero"'))
+        svg = body[start:body.index("</svg>", start) + 6]
+        svg = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true"', svg, count=1)
+        if case.get("card_figures") is False:  # the card shows the picture's shape, never its numbers
+            svg = re.sub(r"<text[^>]*>[^<]*\d[^<]*</text>", "", svg)
         # An unnamed client gets no label: the card does not volunteer that a name is missing.
         note = "Published" if case.get("published") else ""
         note = f"<span>{note}</span>" if note else ""
-        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb hl-card" data-reveal>{svg}</span>'
+        out.append(f'  <a class="cover-card case-card" href="{case["file"]}"><span class="cs-hero thumb" data-reveal>{svg}</span>'
                    f'<span class="body"><b>{html.escape(case["card"], quote=False)}</b>'
                    f'<span class="meta"><span>{html.escape(case["kind"])}</span>{note}</span></span></a>')
     out.append("</div>")
@@ -157,7 +161,7 @@ def self_portrait():
 # Part pages whose drawing is a Hairline figure, in templates/figures/<name>.js. The read-out under it names what the
 # pointer is on (the labels live in hairline-host.js).
 HL_MARK = "  <!--hairline-->\n"  # where a page's figure scripts go, filled in once the page is complete
-FIGURES = {"pf-data-in", "pf-clean", "pf-web-app", "pf-reports", "pf-audit", "pf-spend", "tracked-site", "salesforce-routing", "nurture-sync", "monitoring"}
+FIGURES = set()  # owner, Dec 5: the 3D figures on page tops and cards were confusing; back to the flat drawings
 
 
 # Explainer figures: a Hairline figure beside its list. Each row names a part (title, then what happens there); pointing
