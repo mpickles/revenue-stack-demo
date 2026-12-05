@@ -279,3 +279,4 @@ One line each: chose X over Y because Z, accepting T.
 - Portfolio site, Dec 5 (later): the football is cut too (owner's call, keep it clean).
 - Portfolio site, Dec 5 (later): back to the first desk layout (owner's call): laptop, alpaca, notebook, phone, camera and the window, seen from the corner. From the later tries it keeps only the clamp lamp with its light bar (glows in dark mode) and the headphones on a hook on its post. No monitor, no keyboard.
 - Portfolio site, Dec 5 (later): desk arranged the way a desk is used (owner's call): the notebook with a pen in front of the laptop, the phone to its left, the camera to its right.
+- Portfolio site, Dec 5 (later): in the hero, the three links (All work, Copy email, LinkedIn) sit on their own line under the See the platform button, on every screen size.

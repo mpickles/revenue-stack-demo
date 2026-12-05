@@ -927,7 +927,8 @@
     .hero.v2 .role-line span::before{content:"/";margin:0 10px;opacity:.6}
     .hero.v2 .pitch{margin-top:clamp(22px,3.2svh,34px)}
     .hero.v2 .pitch2{margin-top:16px;max-width:30rem}
-    .hero.v2 .hero-acts{margin-top:clamp(24px,3.6svh,36px)}
+    .hero.v2 .hero-acts{margin-top:clamp(24px,3.6svh,36px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+    .hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0}
     /* On a phone the portrait sits top right, so the city goes on its own line and clears it. */
     @media (max-width:560px){.hero.v2 .role-line span{display:block;margin-top:2px}.hero.v2 .role-line span::before{display:none}.hero.v2 .role-line{max-width:calc(100% - 96px)}}
     /* A long part page keeps its main story open and folds the extra parts behind one row. */
