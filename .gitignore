@@ -38,3 +38,6 @@ Thumbs.db
 # salesforce cli local state
 .sf/
 .sfdx/
+
+# warehouse data: made by warehouse/generator/make_data.py, never committed
+warehouse/data/
