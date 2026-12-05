@@ -671,9 +671,18 @@ class CommittedPages(unittest.TestCase):
         for page in ("case-revver.html", "colophon.html"):
             self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
         # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
-        for name in ("laptop", "notebook", "phone", "alpaca", "camera", "window", "lamp"):
+        # Later the same day: back to the first layout with a clamp lamp; headphones on the lamp are things
+        # he is into (a monitor, keyboard, controller and football were tried and cut the same day), so they explain themselves and go nowhere.
+        for name in ("projects", "notebook", "phone", "alpaca", "camera", "window", "lamp", "headphones"):
             self.assertIn(f'name: "{name}"', home, name)
-        self.assertIn('var GO = { laptop: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
+        self.assertIn('var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
+        for name in ("camera", "headphones", "window"):
+            self.assertRegex(home, name + r': "[A-Z][a-z]+: I', "the things that go nowhere say what they are about")
+        # In dark mode the city's windows light up; in light mode they are not drawn.
+        self.assertIn('o.city = mk("path", { class: "city" }, o.g)', home)
+        self.assertIn('[data-hairline] .city,[data-hairline] .glow{display:none}', home)
+        self.assertIn(':root[data-theme="dark"] [data-hairline] .glow{display:inline', home, "the lamp is on in dark mode")
+        self.assertIn(':root[data-theme="dark"] [data-hairline] .city{display:inline', home)
         for target in ("work", "experience", "contact", "about"):
             self.assertIn(f'id="{target}"', home, target)
         # One lap of the tour, then it stops: nothing on the site loops.
@@ -692,15 +701,19 @@ class CommittedPages(unittest.TestCase):
         # The tour only plays for someone who has not asked for less motion.
         self.assertIn("if (HL.reducedMotion() || !figure.tour || !(\"IntersectionObserver\" in window)) return;", home)
 
-    def test_the_site_is_dark_first_with_one_lime_accent(self):
-        # Owner's call, Dec 5: Console direction. Dark unless the visitor picks light; one accent everywhere.
+    def test_the_site_is_light_first_with_one_lime_accent(self):
+        # Owner's call, Dec 5 (later the same day, replaces dark first): light unless the visitor picks dark; one accent everywhere.
         for name, page in self.pages.items():
             if "<html" not in page or 'class="nav"' not in page:
                 continue
             self.assertNotIn("pairs = [", page, name)
             self.assertNotIn("IBM Plex", page, name)
         home = self.pages["index.html"]
-        self.assertIn('el.dataset.theme = theme || "dark";', home)
+        for name, page in self.pages.items():
+            if "el.dataset.theme" in page:
+                self.assertIn('el.dataset.theme = theme || "light";', page, name)
+                self.assertNotIn('theme || "dark"', page, name)
+        self.assertIn('function isDark() { return root.dataset.theme === "dark"; }', home)
         self.assertIn("--a-l:#41690C;--a-d:#C6F24E;", home)
         self.assertIn('--sans:"Inter Tight"', home)
         self.assertIn('--mono:"JetBrains Mono"', home)

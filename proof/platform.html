@@ -18,17 +18,17 @@
   <link rel="canonical" href="https://maxpickard-revenue-stack.vercel.app/platform.html">
   <!-- Made by proof/generator/build.py from templates/platform/platform.html. Do not edit by hand. -->
   <script>
-    // Runs before the page paints. Dark unless the visitor picked light.
+    // Runs before the page paints. Light unless the visitor picked dark.
     (function () {
       var el = document.documentElement, theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
-      el.dataset.theme = theme || "dark";
+      el.dataset.theme = theme || "light";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Console direction. Dark first, light on request. Inter Tight for reading,
+    /* Console direction. Light first, dark on request. Inter Tight for reading,
        JetBrains Mono for data and labels: tables, statuses, eyebrows, diagram notes. One accent: lime. */
     :root{
       --bg:#F5F5F0;--ink:#0D0F0C;--muted:#5B5E58;--line:rgb(13 15 12/.14);--panel:#EAEAE3;--a-l:#41690C;--a-d:#C6F24E;--accent:var(--a-l);--on-accent:#F6F6F4;
@@ -694,7 +694,12 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
+    [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
+    [data-hairline] .city,[data-hairline] .glow{display:none}
+    :root[data-theme="dark"] [data-hairline] .glow{display:inline;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent))}
+    :root[data-theme="dark"] [data-hairline] .city{display:inline;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;opacity:.85}
     :root{--hairline-plate:var(--bg);--hairline-hi:var(--accent);--hairline-edge:color-mix(in srgb,var(--ink) 55%,var(--bg));--hairline-mid:color-mix(in srgb,var(--ink) 30%,var(--bg));--hairline-lo:color-mix(in srgb,var(--ink) 14%,var(--bg))}
+    :root[data-theme="dark"]{--hairline-edge:color-mix(in srgb,var(--ink) 85%,var(--bg));--hairline-mid:color-mix(in srgb,var(--ink) 55%,var(--bg));--hairline-lo:color-mix(in srgb,var(--ink) 32%,var(--bg))}
     .hero-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em}
     .hero-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
     @media (max-width:999px){.hero-sys [data-hl-stage]{max-width:24rem}}
@@ -2674,7 +2679,7 @@
     // tour once, one lap, when the stage first comes into view. The tour gives way the moment a real pointer arrives.
     (function () {
       var LONG = {
-        desk: { rest: "Point at something on my desk", laptop: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I take photos", window: "Chicago: where I live", lamp: "Lamp: lights on, lights off" },
+        desk: { rest: "Point at something on my desk", projects: "Laptop: my projects", notebook: "Notebook: where I have worked", phone: "Phone: get in touch", alpaca: "Alpaca: how I got here", camera: "Camera: I'm into photography, on an old Canon 60D", headphones: "Headphones: I'm into music, always on", window: "Chicago: I live here, in the Loop", lamp: "Lamp: lights on, lights off" },
         parts: { rest: "Point at a part", site: "1. Tracked site", routing: "2. Lead routing", nurture: "3. Nurture and sync", monitors: "4. Monitoring" },
         keys: { rest: "Point at a part", "data in": "1. Getting the data in", cleaning: "2. Cleaning and testing", "web app": "3. The web app", reports: "4. Reports and notes", audit: "5. Tracking audit", budgets: "6. Search terms and budgets" },
         empty: { rest: "Nothing filed here" }
@@ -2697,12 +2702,12 @@
               text = v == null ? "" : String(v);
               if (out) out.textContent = words[text] || text;
               items.forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-k") === text); });
-              stage.style.cursor = figure.name === "desk" && /^(laptop|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
+              stage.style.cursor = figure.name === "desk" && /^(projects|notebook|phone|alpaca|lamp)$/.test(text) ? "pointer" : "";
             },
           };
           figure.mount({ stage: stage, svg: svg, read: read }, figure.range[1]);
           // The desk's objects are links: the one under the pointer opens its part of the page.
-          var GO = { laptop: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
+          var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };
           if (figure.name === "desk") {
             stage.addEventListener("click", function () {
               if (text === "lamp") { var t = document.querySelector("[data-theme-toggle]"); if (t) t.click(); return; }
@@ -2966,9 +2971,9 @@
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-      // Light and dark. Dark until the visitor picks light.
+      // Light and dark. Light until the visitor picks dark.
       var toggle = document.querySelector("[data-theme-toggle]");
-      function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : true; }
+      function isDark() { return root.dataset.theme === "dark"; }
       function paint() { toggle.textContent = isDark() ? "Light" : "Dark"; }
       paint();
       toggle.addEventListener("click", function () {
@@ -3153,9 +3158,10 @@
       var morphedIn = false;
       try { morphedIn = "onpagereveal" in window && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
 
-      // Smooth scrolling. One clock drives the scroll and every animation tied to it.
+      // Scrolling. The wheel and trackpad scroll natively (smoothing them felt floaty); Lenis only eases the
+      // jumps to a part of the page, and one clock drives those and every animation tied to scroll.
       if (window.Lenis) {
-        lenis = new Lenis({ anchors: true, allowNestedScroll: true });
+        lenis = new Lenis({ anchors: true, allowNestedScroll: true, smoothWheel: false });
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
@@ -3201,9 +3207,6 @@
           intro.from(".role-line, .hero.v2 .pitch, .hero-acts", { opacity: 0, y: 12, duration: MED * k, stagger: 0.05, ease: EASE, clearProps: "opacity,transform" }, 0.2 * k);
           intro.from(".hero-work > *", { opacity: 0, y: 24, duration: MED * k, stagger: 0.07, ease: EASE, clearProps: "opacity,transform" }, 0.3 * k);
         }
-
-        // The name eases back as you scroll away from it.
-        if (document.querySelector(".hero h1")) gsap.to(".hero h1", { yPercent: -12, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom 15%", scrub: true } });
 
         // The screenshot grows to full width as it comes up the screen.
         $$("[data-grow]").forEach(function (frame) {
