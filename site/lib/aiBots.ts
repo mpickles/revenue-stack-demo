@@ -1,0 +1,55 @@
+// The AI crawlers the site logs. Spec: docs/spec-ai-search.md, part 1.
+//
+// Each company runs separate bots for three purposes, the grouping Cloudflare
+// Radar reports: training a model, building a search index, and fetching a
+// page live because a person asked a question. Each company also publishes the
+// IP ranges its bots call from. A request only counts when its IP is in them.
+
+export type CrawlPurpose = "training" | "search" | "user_action";
+
+export type AiBot = {
+  // The token to look for in the User-Agent header. Also the name stored.
+  token: string;
+  company: string;
+  purpose: CrawlPurpose;
+  // Where the company publishes the IP ranges for this bot.
+  rangesUrl: string;
+};
+
+const OPENAI = "OpenAI";
+const ANTHROPIC = "Anthropic";
+const PERPLEXITY = "Perplexity";
+
+// Anthropic publishes one list for all three of its bots.
+const ANTHROPIC_RANGES = "https://claude.com/crawling/bots.json";
+
+// Order matters only where one token contains another. None does today, but
+// longer tokens come first so a new overlap cannot mislabel a request.
+export const AI_BOTS: readonly AiBot[] = [
+  { token: "OAI-SearchBot", company: OPENAI, purpose: "search", rangesUrl: "https://openai.com/searchbot.json" },
+  { token: "ChatGPT-User", company: OPENAI, purpose: "user_action", rangesUrl: "https://openai.com/chatgpt-user.json" },
+  { token: "GPTBot", company: OPENAI, purpose: "training", rangesUrl: "https://openai.com/gptbot.json" },
+  { token: "Claude-SearchBot", company: ANTHROPIC, purpose: "search", rangesUrl: ANTHROPIC_RANGES },
+  { token: "Claude-User", company: ANTHROPIC, purpose: "user_action", rangesUrl: ANTHROPIC_RANGES },
+  { token: "ClaudeBot", company: ANTHROPIC, purpose: "training", rangesUrl: ANTHROPIC_RANGES },
+  {
+    token: "Perplexity-User",
+    company: PERPLEXITY,
+    purpose: "user_action",
+    rangesUrl: "https://www.perplexity.ai/perplexity-user.json",
+  },
+  {
+    token: "PerplexityBot",
+    company: PERPLEXITY,
+    purpose: "search",
+    rangesUrl: "https://www.perplexity.ai/perplexitybot.json",
+  },
+];
+
+// The bot a User-Agent header claims to be, or null for everyone else.
+// A claim only: the IP check decides whether it is believed.
+export function claimedBot(userAgent: string | null | undefined): AiBot | null {
+  if (!userAgent) return null;
+  const lower = userAgent.toLowerCase();
+  return AI_BOTS.find((bot) => lower.includes(bot.token.toLowerCase())) ?? null;
+}
