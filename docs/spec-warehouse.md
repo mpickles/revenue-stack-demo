@@ -155,7 +155,7 @@ Layout, in dbt's own naming:
 | mart_score_bands | one lead score band: how often it wins |
 | mart_speed_to_lead | one response time band: how often it wins |
 | mart_conversion_gap | one day and platform: conversions per ad platform, per GA4, per CRM |
-| mart_ai_search | one engine and week: share of answers naming Roadwren, share linking a Roadwren page, and AI search sessions, leads and pipeline that week |
+| mart_ai_search | one engine and week: visibility score, share of voice and citation share (the standard AI visibility metrics), next to AI search sessions, leads, pipeline and won revenue that week |
 
 Tests: unique and not null on every key. Relationships on every foreign
 key. Accepted values on stage and channel, with "AI search" as its own channel. Plus these, written by hand:
