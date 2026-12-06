@@ -1097,6 +1097,57 @@
     .dia-line.m{stroke-dasharray:4 3}
     .prose .brief-shot{margin-top:20px}
     .prose .figure{margin-top:20px}
+
+
+    /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
+    .toc a:hover{color:var(--accent)}
+    .toc a:hover i{color:var(--accent)}
+
+    .cs-h[id]{scroll-margin-top:96px}
+    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
+    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .why article .c{transition:background-color .25s var(--ease)}
+    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
+    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
+    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+    /* Part pages: a choice or a failure row shows which one you are reading. */
+    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
+    .why .d b[data-ic]{display:flex;gap:10px}
+    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
+    }
+    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* A "what runs itself" table labels its two columns on a phone, not Before and Now. */
+    @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
+    @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -1125,6 +1176,8 @@
       <div><dt>365</dt><dd data-ic="clock">days, then the nurture stops for good. One re-entry allowed, 90 days after an exit</dd></div>
       <div><dt>0</dt><dd data-ic="eye">open rates on the scorecard. Mail scanners open email on their own</dd></div>
     </dl>
+    <nav class="toc" data-n="8" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#a-gate-before-every-email"><i>2</i>A gate before every email</a></li><li><a href="#the-five-emails"><i>3</i>The five emails</a></li><li><a href="#after-day-90-and-a-way-to-stop"><i>4</i>After day 90, and a way to stop</a></li><li><a href="#one-re-entry-through-a-segment"><i>5</i>One re-entry, through a segment</a></li><li><a href="#the-scorecard"><i>6</i>The scorecard</a></li><li><a href="#why-it-is-built-this-way"><i>7</i>Why it is built this way</a></li><li><a href="#proof"><i>8</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="chat">Nurture and sync</b><p>Sends the nurture emails, scores each contact and keeps HubSpot and Salesforce in step.</p><p>A rep can disqualify a lead, and it leaves the nurture.</p></div></div></div>
     <div class="figure" data-steps="[[&quot;Form fill&quot;, &quot;The form writes a lead to Salesforce and a contact to HubSpot.&quot;], [&quot;Salesforce sets&quot;, &quot;Salesforce Flows set the stage from the fleet size.&quot;], [&quot;Nurture, for&quot;, &quot;A lead in Nurture, a fleet under 20, is the one the emails are for.&quot;], [&quot;Sync to HubSpot&quot;, &quot;The sync carries the stage to HubSpot within minutes. Salesforce wins on every field.&quot;], [&quot;Email 1&quot;, &quot;Five emails go out over 90 days.&quot;], [&quot;Still in Nurture&quot;, &quot;Before every email after the first, the stage is checked again. If the fleet grew, the stage changed or they unsubscribed, the contact leaves and the reason is recorded.&quot;]]">
       <svg class="dia" viewBox="0 0 756 574" role="img" aria-labelledby="nurture-sync-t nurture-sync-d" xmlns="http://www.w3.org/2000/svg">
       <title id="nurture-sync-t">How the nurture follows the Salesforce stage</title>
@@ -1155,14 +1208,14 @@
       <h2>What it is</h2>
       <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead's stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>
 
-      <h2>A gate before every email</h2>
+      <h2 id="a-gate-before-every-email">A gate before every email</h2>
       <p>Before emails 2 to 5, the workflow checks three things in order. Has the fleet grown? Has the stage changed in Salesforce? Has the person unsubscribed? The first match ends the run and records the reason. So the scorecard can say why people left, not only that they left.</p>
     </div>
     <div class="shots n1">
       <a href="../img/roadwren/nurture-workflow-gate.webp"><img src="../img/roadwren/nurture-workflow-gate.webp" width="1568" height="718" loading="lazy" alt="The nurture workflow in HubSpot: email 1, a wait, then a gate with three exits, fleet grew, stage changed and unsubscribed, and a path on to email 2."></a>
     </div>
     <div class="prose">
-      <h2>The five emails</h2>
+      <h2 id="the-five-emails">The five emails</h2>
       <p>Coded templates kept in the repo, checked by a test against the brand guide. Each image carries information: a route map, a dispatch board, a weekly report. The last email is a plain note from a named sender that asks one question.</p>
     </div>
     <div class="shots n5 tall">
@@ -1173,7 +1226,7 @@
       <a href="../img/roadwren/nurture-email-5.webp"><img src="../img/roadwren/nurture-email-5.webp" width="1280" height="1600" loading="lazy" alt="Email 5, day 90: a plain note asking how many vans the shop runs now, with three fleet-size links."></a>
     </div>
     <div class="prose">
-      <h2>After day 90, and a way to stop</h2>
+      <h2 id="after-day-90-and-a-way-to-stop">After day 90, and a way to stop</h2>
       <p>A second workflow resends the fleet question each quarter, behind the same gate, then stops for good at day 365. A third stamps the date on every exit, which is what the one re-entry counts from.</p>
     </div>
     <div class="shots n2">
@@ -1181,7 +1234,7 @@
       <a href="../img/roadwren/nurture-exit-date-workflow.webp"><img src="../img/roadwren/nurture-exit-date-workflow.webp" width="1568" height="661" loading="lazy" alt="The exit date workflow: when Nurture Status changes to any exit, set Nurture exit date to the day it runs."></a>
     </div>
     <div class="prose">
-      <h2>One re-entry, through a segment</h2>
+      <h2 id="one-re-entry-through-a-segment">One re-entry, through a segment</h2>
       <p>A date in a workflow trigger only re-enrolls a lead when the date itself changes. So a lead back in Nurture before day 90 would never return by time alone. A segment is rechecked as the days pass, so the nurture enrolls on membership of "Nurture re-entry due" instead. Same rule, different timing.</p>
     </div>
     <div class="shots n2">
@@ -1189,21 +1242,15 @@
       <a href="../img/roadwren/nurture-reentry-segment.webp"><img src="../img/roadwren/nurture-reentry-segment.webp" width="1568" height="661" loading="lazy" alt="The Nurture re-entry due segment's filters, ending with Nurture exit date more than 90 days ago."></a>
     </div>
     <div class="prose">
-      <h2>The scorecard</h2>
+      <h2 id="the-scorecard">The scorecard</h2>
       <p>Outcomes by exit reason, how many enrolled, and how many small fleets came back qualified. Clicks, unsubscribes and spam reports per email. No opens.</p>
     </div>
     <div class="shots n1">
       <a href="../img/roadwren/nurture-scorecard.webp"><img src="../img/roadwren/nurture-scorecard.webp" width="1568" height="661" loading="lazy" alt="The Small fleet nurture scorecard dashboard: nurture outcomes by status, contacts enrolled, and small fleets that came back qualified."></a>
     </div>
     <div class="prose">
-      <h2>Why it is built this way</h2>
-      <div class="tw"><table>
-        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
-        <tr><td>Salesforce decides the stage and HubSpot reads it</td><td>A fleet rule inside HubSpot too</td><td>Two copies of one rule drift apart</td></tr>
-        <tr><td>The day 90 answer ends in a form submit</td><td>Changing the lead on a link click</td><td>Mail scanners follow links, so a click alone cannot qualify anyone</td></tr>
-        <tr><td>Re-entry through a segment</td><td>A date filter in the trigger</td><td>The trigger never rechecks a date that does not change</td></tr>
-        <tr><td>The hand-built workflow moved to HubSpot's new builder</td><td>Leaving one workflow in the old builder</td><td>All three live in one place. Checked by comparing exports: same trigger, same 32 steps in the same order</td></tr>
-      </table></div>
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why n4" data-stagger><article><div class="c"><small>Because</small><b>Two copies of one rule drift apart</b></div><div class="d"><small>So</small><b data-ic="shield">Salesforce decides the stage and HubSpot reads it</b><p>Instead of: A fleet rule inside HubSpot too.</p></div></article><article><div class="c"><small>Because</small><b>Mail scanners follow links, so a click alone cannot qualify anyone</b></div><div class="d"><small>So</small><b data-ic="target">The day 90 answer ends in a form submit</b><p>Instead of: Changing the lead on a link click.</p></div></article><article><div class="c"><small>Because</small><b>The trigger never rechecks a date that does not change</b></div><div class="d"><small>So</small><b data-ic="flask">Re-entry through a segment</b><p>Instead of: A date filter in the trigger.</p></div></article><article><div class="c"><small>Because</small><b>All three live in one place. Checked by comparing exports: same trigger, same 32 steps in the same order</b></div><div class="d"><small>So</small><b data-ic="people">The hand-built workflow moved to HubSpot's new builder</b><p>Instead of: Leaving one workflow in the old builder.</p></div></article></div>
     </div>
     <div class="shots n2">
       <a href="../img/roadwren/nurture-legacy-builder.webp"><img src="../img/roadwren/nurture-legacy-builder.webp" width="1568" height="718" loading="lazy" alt="The nurture in HubSpot's legacy workflow builder, before the conversion."></a>

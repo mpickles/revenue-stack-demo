@@ -37,9 +37,10 @@ $style
     <dl class="plat">
 $facts
     </dl>
+    <nav class="toc" data-n="5" aria-label="On this page"><small>On this page</small><ol><li><a href="#company"><i>1</i>The company it runs for</a></li><li><a href="#split"><i>2</i>What runs itself</a></li><li><a href="#why"><i>3</i>Why it is built this way</a></li><li><a href="#parts"><i>4</i>The four parts</a></li><li><a href="#follow"><i>5</i>Follow one lead</a></li></ol></nav>
 
     <div class="cs-block">
-      <h2 class="cs-h">The company it runs for</h2>
+      <h2 class="cs-h" id="company">The company it runs for</h2>
       <div class="company">
         <a class="company-shot frame" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site">
           <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span>
@@ -61,7 +62,24 @@ $facts
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h">The four parts</h2>
+      <h2 class="cs-h" id="split">What runs itself, and what people keep</h2>
+      <div class="ba split">
+        <div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div>
+        <div><b data-ic="layout">Tracked site</b><p>Waits for consent, then keeps the ad click ID and sends the form to both CRMs.</p><p>The visitor decides on tracking.</p></div>
+        <div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div>
+        <div><b data-ic="chat">Nurture and sync</b><p>Sends the nurture emails, scores each contact and keeps HubSpot and Salesforce in step.</p><p>A rep can disqualify a lead, and it leaves the nurture.</p></div>
+        <div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="why">Why it is built the way it is</h2>
+      <div class="why" data-stagger>
+$choices
+      </div>
+    </div>
+    <div class="cs-block">
+      <h2 class="cs-h" id="parts">The four parts</h2>
       <figure class="hl-row"><ol class="hl-legend"><li data-k="site">Tracked site</li><li data-k="routing">Lead routing</li><li data-k="nurture">Nurture and sync</li><li data-k="monitors">Monitoring</li></ol>$$REC:gtm$$</figure>
       <div class="covers ptiles feat" data-stagger>
 $tiles
@@ -69,7 +87,7 @@ $tiles
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h">Follow one lead</h2>
+      <h2 class="cs-h" id="follow">Follow one lead</h2>
       <div class="ctl"><button type="button" id="play">Follow the lead</button></div>
       <div class="map" id="map">
 $stops
@@ -90,12 +108,6 @@ $stops
       <script type="application/json" id="journey">$journey</script>
     </div>
 
-    <div class="cs-block">
-      <h2 class="cs-h">Why it is built the way it is</h2>
-      <div class="why" data-stagger>
-$choices
-      </div>
-    </div>
     <nav class="pager" aria-label="Where next"><a class="prev" href="index.html#work"><span>Back</span>All work</a><a class="all" href="platform.html"><span>Other project</span>Operations platform</a><a class="next" href="builds/$first_slug.html"><span>Start with part 1</span>1. $first_tile</a></nav>
   </div></main>
 $contact

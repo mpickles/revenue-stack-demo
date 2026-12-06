@@ -1097,6 +1097,57 @@
     .dia-line.m{stroke-dasharray:4 3}
     .prose .brief-shot{margin-top:20px}
     .prose .figure{margin-top:20px}
+
+
+    /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
+    .toc a:hover{color:var(--accent)}
+    .toc a:hover i{color:var(--accent)}
+
+    .cs-h[id]{scroll-margin-top:96px}
+    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
+    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .why article .c{transition:background-color .25s var(--ease)}
+    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
+    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
+    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+    /* Part pages: a choice or a failure row shows which one you are reading. */
+    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
+    .why .d b[data-ic]{display:flex;gap:10px}
+    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
+    }
+    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* A "what runs itself" table labels its two columns on a phone, not Before and Now. */
+    @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
+    @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -1125,6 +1176,8 @@
       <div><dt>11</dt><dd data-ic="flask">saved Flow tests that re-run after every change</dd></div>
       <div><dt>5 of 5</dt><dd data-ic="bars">dashboard reports match the raw data, cell by cell</dd></div>
     </dl>
+    <nav class="toc" data-n="10" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#one-question-decides-where-a-lead-goes"><i>2</i>One question routes it</a></li><li><a href="#inside-the-flow"><i>3</i>Inside the Flow</a></li><li><a href="#the-ad-click-survives-to-the-deal"><i>4</i>The click reaches the deal</a></li><li><a href="#a-dashboard-where-every-number-was-check"><i>5</i>A checked dashboard</a></li><li><a href="#a-lead-from-a-company-we-already-know-go"><i>6</i>Known companies</a></li><li><a href="#when-routing-fails-someone-owns-it"><i>7</i>When routing fails</a></li><li><a href="#why-it-is-built-this-way"><i>8</i>Why it is built this way</a></li><li><a href="#what-i-would-do-differently-at-a-real-co"><i>9</i>At a real company</a></li><li><a href="#proof"><i>10</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div></div></div>
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">
         <h2>How it works</h2>
@@ -1146,7 +1199,7 @@
       <h2>What it is</h2>
       <p>This is the part of a CRM that decides what happens after someone asks for a demo. It decides who owns the lead and which campaign gets the credit. It also keeps the ad click attached until the lead becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
 
-      <h2>One question decides where a lead goes</h2>
+      <h2 id="one-question-decides-where-a-lead-goes">One question decides where a lead goes</h2>
       <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle. So that one answer sets the stage, the sales queue and the likely deal size.</p>
       <div class="tw"><table>
         <tr><th>Vehicles</th><th>Stage</th><th>Queue</th><th>Expected yearly value</th></tr>
@@ -1161,7 +1214,7 @@
       <p>These numbers are not typed into the Flow. They sit in a lookup table the Flow reads, so moving a threshold means editing one record.</p>
       <p>Nothing is ever rejected. A gmail address on a 50-vehicle fleet is saved. Then it waits in the review queue for a person to check. If the same person fills in the form again, their lead is updated and the repeat is counted.</p>
 
-      <h2>Inside the Flow</h2>
+      <h2 id="inside-the-flow">Inside the Flow</h2>
 
     </div>
     <figure class="frame">
@@ -1169,7 +1222,7 @@
       <figcaption>The Flow that judges each lead. 1: no fleet size, so the lead waits for a person. 2: under 20 vehicles goes to nurture. 3: a free email address is held for review. 4: everything else qualifies. 5: a person can release a held lead by hand. 6: each time the stage changes, the date is stamped, which is how response time gets measured.</figcaption>
     </figure>
     <div class="prose">
-      <h2>The ad click survives to the deal</h2>
+      <h2 id="the-ad-click-survives-to-the-deal">The ad click survives to the deal</h2>
       <p>When a rep converts a lead, Salesforce drops any custom field that has not been mapped to the opportunity. That is where click IDs usually die. I mapped the fields across, then took three leads from form fill to deal to check.</p>
       <div class="tw"><table>
         <tr><th>On the lead</th><th>On the deal after conversion</th></tr>
@@ -1181,7 +1234,7 @@
       </table></div>
       <p>The deal record holds everything Google's Salesforce connector reads.</p>
 
-      <h2>A dashboard where every number was checked</h2>
+      <h2 id="a-dashboard-where-every-number-was-check">A dashboard where every number was checked</h2>
     </div>
     <figure class="frame">
       <a href="../img/salesforce-routing.webp" aria-label="Open the picture at full size"><img src="../img/salesforce-routing.webp" width="1915" height="695" loading="lazy" alt="The Roadwren funnel dashboard in Salesforce: leads by stage and source, conversion by segment, pipeline by campaign, won revenue by campaign, and qualified leads waiting by queue."></a>
@@ -1193,7 +1246,7 @@
     <details class="more-sec">
       <summary><span>Two more parts<small>Leads from companies we already know, and what happens when routing fails</small></span></summary>
     <div class="prose">
-      <h2>A lead from a company we already know goes to its owner</h2>
+      <h2 id="a-lead-from-a-company-we-already-know-go">A lead from a company we already know goes to its owner</h2>
       <p>A new lead from an existing customer should not land in the new-business queue as if nobody knew them. A fourth Flow matches the lead's email domain to an account's website. Free email addresses are never matched.</p>
       <div class="tw"><table>
         <tr><th>The company is</th><th>What happens to the lead</th></tr>
@@ -1204,7 +1257,7 @@
       </table></div>
       <p>A lead a rep has already taken is never moved. 8 of 8 planted leads matched the answer key in a live test. The eight included capitals in the email, a free address and a subdomain.</p>
 
-      <h2>When routing fails, someone owns it</h2>
+      <h2 id="when-routing-fails-someone-owns-it">When routing fails, someone owns it</h2>
       <p>If a Flow step fails, the lead is not lost and the error is not silent. The failure path writes an error record with the Flow, the step and the message. It gives the lead to a Routing Failed queue with a named owner, and emails that queue. Tested live by renaming a queue: the lead landed in Routing Failed, still credited to its campaign.</p>
     </div>
     <div class="shots n3">
@@ -1215,15 +1268,10 @@
     </details>
     <div class="prose">
 
-      <h2>Why it is built this way</h2>
-      <div class="tw"><table>
-        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
-        <tr><td>The site creates the lead through the Salesforce API</td><td>Salesforce's built-in web form</td><td>The site is told whether the lead saved, and a repeat from the same person updates their lead</td></tr>
-        <tr><td>Two Flows: one sets the stage before the save, one sets the owner after</td><td>One Flow that does both</td><td>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</td></tr>
-        <tr><td>Fleet thresholds held in a lookup table</td><td>Typing them into the Flow</td><td>Moving a threshold is an edit to one record, not a change to the automation</td></tr>
-      </table></div>
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>The site is told whether the lead saved, and a repeat from the same person updates their lead</b></div><div class="d"><small>So</small><b data-ic="shield">The site creates the lead through the Salesforce API</b><p>Instead of: Salesforce's built-in web form.</p></div></article><article><div class="c"><small>Because</small><b>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</b></div><div class="d"><small>So</small><b data-ic="target">Two Flows: one sets the stage before the save, one sets the owner after</b><p>Instead of: One Flow that does both.</p></div></article><article><div class="c"><small>Because</small><b>Moving a threshold is an edit to one record, not a change to the automation</b></div><div class="d"><small>So</small><b data-ic="flask">Fleet thresholds held in a lookup table</b><p>Instead of: Typing them into the Flow.</p></div></article></div>
 
-      <h2>What I would do differently at a real company</h2>
+      <h2 id="what-i-would-do-differently-at-a-real-co">What I would do differently at a real company</h2>
       <div class="tw"><table>
         <tr><th>Here</th><th>At a real company</th><th>Why</th></tr>
         <tr><td>The alert workflow asks Salesforce for new leads every minute, from my laptop</td><td>Host it, and have Salesforce send each new lead to it</td><td>A laptop has no public address and goes to sleep</td></tr>

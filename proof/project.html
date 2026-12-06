@@ -1097,6 +1097,57 @@
     .dia-line.m{stroke-dasharray:4 3}
     .prose .brief-shot{margin-top:20px}
     .prose .figure{margin-top:20px}
+
+
+    /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
+    .toc a:hover{color:var(--accent)}
+    .toc a:hover i{color:var(--accent)}
+
+    .cs-h[id]{scroll-margin-top:96px}
+    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
+    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .why article .c{transition:background-color .25s var(--ease)}
+    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
+    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
+    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+    /* Part pages: a choice or a failure row shows which one you are reading. */
+    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
+    .why .d b[data-ic]{display:flex;gap:10px}
+    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
+    }
+    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* A "what runs itself" table labels its two columns on a phone, not Before and Now. */
+    @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
+    @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -1111,15 +1162,16 @@
       <h1 data-rise style="view-transition-name:title-project">GTM system: from an ad click to an owned, nurtured lead</h1>
       <p class="status is-live">4 parts, all live. Proof of work on a made-up company</p>
     </header>
-    <dl class="tldr"><div><dt>Problem</dt><dd>Leads get lost between the tools. The form, the CRM and the email system rarely line up, and nobody notices when one of them breaks.</dd></div><div><dt>What I built</dt><dd>One system that follows a lead from the ad click to an owner or a nurture. Monitors watch the whole path. Four parts, all live.</dd></div><div><dt>Result</dt><dd>Every part is tested. 35 of 35 test leads routed right. 11 of 11 nurture contacts matched the key. 5 of 5 planted failures raised an alert.</dd></div></dl>
+    <dl class="tldr"><div><dt>Problem</dt><dd>Leads get lost between the tools. The form, the CRM and the email system rarely line up, and nobody notices when one of them breaks.</dd></div><div><dt>What I built</dt><dd>One system that follows a lead from the ad click to an owner or a nurture. Monitors watch the whole path. Four parts, all live.</dd></div><div><dt>Result</dt><dd>No one sorts leads by hand: each one gets an owner or a nurture on arrival. Every part is graded against an answer key: 35 of 35 test leads routed right, 11 of 11 nurture contacts matched, 5 of 5 planted failures raised an alert.</dd></div></dl>
     <p class="own">Proof of work on a made-up company, Roadwren, so every file is public. I designed the system and made every decision in it: the tracked site, the lead routing, the nurture and the monitoring.</p>
     <dl class="plat">
       <div><dt>Built with</dt><dd>Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, n8n, Playwright, Python</dd></div>
       <div><dt>Team</dt><dd>One. Me</dd></div>
     </dl>
+    <nav class="toc" data-n="5" aria-label="On this page"><small>On this page</small><ol><li><a href="#company"><i>1</i>The company it runs for</a></li><li><a href="#split"><i>2</i>What runs itself</a></li><li><a href="#why"><i>3</i>Why it is built this way</a></li><li><a href="#parts"><i>4</i>The four parts</a></li><li><a href="#follow"><i>5</i>Follow one lead</a></li></ol></nav>
 
     <div class="cs-block">
-      <h2 class="cs-h">The company it runs for</h2>
+      <h2 class="cs-h" id="company">The company it runs for</h2>
       <div class="company">
         <a class="company-shot frame" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site">
           <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span>
@@ -1141,7 +1193,29 @@
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h">The four parts</h2>
+      <h2 class="cs-h" id="split">What runs itself, and what people keep</h2>
+      <div class="ba split">
+        <div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div>
+        <div><b data-ic="layout">Tracked site</b><p>Waits for consent, then keeps the ad click ID and sends the form to both CRMs.</p><p>The visitor decides on tracking.</p></div>
+        <div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div>
+        <div><b data-ic="chat">Nurture and sync</b><p>Sends the nurture emails, scores each contact and keeps HubSpot and Salesforce in step.</p><p>A rep can disqualify a lead, and it leaves the nurture.</p></div>
+        <div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="why">Why it is built the way it is</h2>
+      <div class="why" data-stagger>
+        <article><div class="c"><small>Because</small><b>A visitor can say no to tracking.</b></div><div class="d"><small>So</small><b data-ic="shield">Nothing is stored until they agree.</b><p>Click IDs wait in memory until consent. Browser storage is storage too.</p></div></article>
+        <article><div class="c"><small>Because</small><b>Google and Meta match a sale to the most recent ad click.</b></div><div class="d"><small>So</small><b data-ic="target">A new ad click replaces the stored one.</b><p>Earlier touches are lost. That is the cost, and it is written down.</p></div></article>
+        <article><div class="c"><small>Because</small><b>An unknown company size is not a small company.</b></div><div class="d"><small>So</small><b data-ic="people">Leads with no fleet size go to a review queue.</b><p>A wrong owner costs more than a short wait.</p></div></article>
+        <article><div class="c"><small>Because</small><b>A page can load while its form is broken.</b></div><div class="d"><small>So</small><b data-ic="warn">A real browser fills the real form every hour.</b><p>A second check confirms the lead reached Salesforce, not just that the site said thanks.</p></div></article>
+        <article><div class="c"><small>Because</small><b>A system can look right and still route wrong.</b></div><div class="d"><small>So</small><b data-ic="flask">Every part is graded against an answer key.</b><p>The key is written before the test runs, and the answer columns never go into the import.</p></div></article>
+        <article><div class="c"><small>Because</small><b>A lead nobody takes goes cold.</b></div><div class="d"><small>So</small><b data-ic="bell">An MQL left too long raises an alert.</b><p>It flags the lead and emails the team. A lead a rep took raises nothing.</p></div></article>
+      </div>
+    </div>
+    <div class="cs-block">
+      <h2 class="cs-h" id="parts">The four parts</h2>
       <figure class="hl-row"><ol class="hl-legend"><li data-k="site">Tracked site</li><li data-k="routing">Lead routing</li><li data-k="nurture">Nurture and sync</li><li data-k="monitors">Monitoring</li></ol><div class="rec" aria-hidden="true"><div class="rec-h"><b>Lead, 14 vans, pest control</b><span>made-up</span></div><div class="rec-f" data-by="1"><span>fleet size</span><span class="v">1-19</span><span class="by">1</span></div><div class="rec-f" data-by="1"><span>gclid</span><span class="v">Cj0KCQiA...</span><span class="by">1</span></div><div class="rec-f" data-by="1"><span>consent</span><span class="v">granted 07:41</span><span class="by">1</span></div><div class="rec-f" data-by="1"><span>channel</span><span class="v">Paid Search</span><span class="by">1</span></div><div class="rec-f" data-by="2"><span>stage</span><span class="v">Nurture</span><span class="by">2</span></div><div class="rec-f" data-by="2"><span>reason</span><span class="v">Below fleet threshold</span><span class="by">2</span></div><div class="rec-f" data-by="2"><span>queue</span><span class="v">Nurture Queue</span><span class="by">2</span></div><div class="rec-f" data-by="3"><span>in HubSpot</span><span class="v">synced 07:44</span><span class="by">3</span></div><div class="rec-f" data-by="3"><span>email</span><span class="v">1 of 5 sent</span><span class="by">3</span></div><div class="rec-f" data-by="4"><span>form test</span><span class="v">passed 08:00</span><span class="by">4</span></div><div class="rec-f" data-by="4"><span>click ID check</span><span class="v">present</span><span class="by">4</span></div><p class="rec-say"></p></div></figure>
       <div class="covers ptiles feat" data-stagger>
         <a class="cover-card" href="builds/tracked-site.html"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg><span class="body"><b><i>1</i>Tracked site</b><span class="line">The visit is tracked, if the visitor agrees</span><span class="proof-line">2 of 2 live runs landed as designed: accept and reject</span><span class="meta"><span class="status is-live">Live</span><span>Next.js, Tag Manager, GA4, HubSpot</span></span></span></a>
@@ -1152,7 +1226,7 @@
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h">Follow one lead</h2>
+      <h2 class="cs-h" id="follow">Follow one lead</h2>
       <div class="ctl"><button type="button" id="play">Follow the lead</button></div>
       <div class="map" id="map">
         <button type="button" class="stop" data-step="0"><svg class="art" style="view-transition-name:cover-tracked-site" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg><span class="stop-cap"><b><i>1</i>Tracked site</b></span></button><div class="link"><i class="ln"></i></div>
@@ -1176,14 +1250,6 @@
       <script type="application/json" id="journey">[{"slug": "tracked-site", "name": "The visit is tracked, if the visitor agrees", "why": "Without the click ID, nobody later on can say which ad this lead came from.", "gets": "A visitor who clicked an ad", "out": "The form fill, the click ID and consent", "status": "Live", "css": "is-live"}, {"slug": "salesforce-routing", "name": "The lead gets an owner", "why": "A lead nobody owns is a lead nobody calls. And the ad platform only learns if it hears which clicks became real leads.", "gets": "The form fill, with the click ID still attached", "out": "A lead with a stage, a campaign and an owner", "status": "Live", "css": "is-live"}, {"slug": "nurture-sync", "name": "The lead that is not ready is kept warm", "why": "Most leads are not ready the day they ask. Salesforce decides the stage, HubSpot sees it within minutes, and nobody who became a real lead keeps getting beginner emails.", "gets": "A lead too small for a sales call", "out": "Five emails over 90 days, stopped the day the lead qualifies", "status": "Live", "css": "is-live"}, {"slug": "monitoring", "name": "The system checks itself", "why": "A form that breaks quietly is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID.", "gets": "Every lead, every hour", "out": "An alert before anyone notices a gap", "status": "Live", "css": "is-live"}]</script>
     </div>
 
-    <div class="cs-block">
-      <h2 class="cs-h">Why it is built the way it is</h2>
-      <div class="why" data-stagger>
-        <article><div class="c"><small>Because</small><b>A visitor can say no to tracking.</b></div><div class="d"><small>So</small><b>Nothing is stored until they agree.</b><p>Click IDs wait in memory until consent. Browser storage is storage too.</p></div></article>
-        <article><div class="c"><small>Because</small><b>Google and Meta match a sale to the most recent ad click.</b></div><div class="d"><small>So</small><b>A new ad click replaces the stored one.</b><p>Earlier touches are lost. That is the cost, and it is written down.</p></div></article>
-        <article><div class="c"><small>Because</small><b>An unknown company size is not a small company.</b></div><div class="d"><small>So</small><b>Leads with no fleet size go to a review queue.</b><p>A wrong owner costs more than a short wait.</p></div></article>
-      </div>
-    </div>
     <nav class="pager" aria-label="Where next"><a class="prev" href="index.html#work"><span>Back</span>All work</a><a class="all" href="platform.html"><span>Other project</span>Operations platform</a><a class="next" href="builds/tracked-site.html"><span>Start with part 1</span>1. Tracked site</a></nav>
   </div></main>
 

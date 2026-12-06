@@ -11,12 +11,14 @@
       <div><dt>2 of 2</dt><dd data-ic="flask">live runs landed as designed: accept and reject</dd></div>
       <div><dt>150+</dt><dd data-ic="tasks">automated tests run on every change, the reject path included</dd></div>
     </dl>
+    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#nothing-is-stored-until-the-visitor-says"><i>2</i>Nothing is stored until the visitor says yes</a></li><li><a href="#the-click-rides-the-form-into-the-crm"><i>3</i>The click rides the form into the CRM</a></li><li><a href="#one-event-counted-once"><i>4</i>One event, counted once</a></li><li><a href="#why-it-is-built-this-way"><i>5</i>Why it is built this way</a></li><li><a href="#proof"><i>6</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="layout">Tracked site</b><p>Waits for consent, then keeps the ad click ID and sends the form to both CRMs.</p><p>The visitor decides on tracking.</p></div></div></div>
 {{scene}}
     <div class="prose">
       <h2>What it is</h2>
       <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking. When the visitor says yes, tell the business which ad produced the lead. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
 
-      <h2>Nothing is stored until the visitor says yes</h2>
+      <h2 id="nothing-is-stored-until-the-visitor-says">Nothing is stored until the visitor says yes</h2>
       <p>Every consent signal starts as denied, before any tag loads. The click ID from the ad waits in memory. It is written to a cookie only after Accept, and removed if the visitor changes their mind.</p>
       <div class="tw"><table>
         <tr><th></th><th>Visitor rejects</th><th>Visitor accepts</th></tr>
@@ -26,19 +28,14 @@
       </table></div>
       <p>A rejection never blocks the lead. The person still asked for a demo. They are just not followed.</p>
 
-      <h2>The click rides the form into the CRM</h2>
+      <h2 id="the-click-rides-the-form-into-the-crm">The click rides the form into the CRM</h2>
       <p>The form has hidden fields for the click ID and the campaign values. The form fills them at the moment of sending, not when the page loads. A visitor can change their consent while the form is open. A second form fill from the same person updates their record. An empty value never wipes a stored click ID.</p>
 
-      <h2>One event, counted once</h2>
+      <h2 id="one-event-counted-once">One event, counted once</h2>
       <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own. That would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
 
-      <h2>Why it is built this way</h2>
-      <div class="tw"><table>
-        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
-        <tr><td>Google's tags load with everything denied and send requests with no cookies</td><td>Loading no tag at all until Accept</td><td>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</td></tr>
-        <tr><td>The latest ad click</td><td>The first one</td><td>It is the one an ad platform can match</td></tr>
-        <tr><td>Memory before consent</td><td>Browser storage</td><td>Browser storage is storage too, and needs the same consent</td></tr>
-      </table></div>
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</b></div><div class="d"><small>So</small><b data-ic="shield">Google's tags load with everything denied and send requests with no cookies</b><p>Instead of: Loading no tag at all until Accept.</p></div></article><article><div class="c"><small>Because</small><b>It is the one an ad platform can match</b></div><div class="d"><small>So</small><b data-ic="target">The latest ad click</b><p>Instead of: The first one.</p></div></article><article><div class="c"><small>Because</small><b>Browser storage is storage too, and needs the same consent</b></div><div class="d"><small>So</small><b data-ic="flask">Memory before consent</b><p>Instead of: Browser storage.</p></div></article></div>
 
       <h2 id="proof">It was tested</h2>
       <p><b>A lead who accepts cookies reaches Salesforce with the ad click attached. A lead who rejects them arrives with no ad click and no cookies set.</b> I checked both in a real browser. The files are in <a href="{{readme_url}}">the repo</a>.</p>

@@ -752,8 +752,8 @@ def build_pages():
         first_gets=e(first["gets"]),
         first_out=e(first["hands_on"]),
         choices=indent("\n".join(
-            f'<article><div class="c"><small>Because</small><b>{e(c)}</b></div><div class="d"><small>So</small><b>{e(d)}</b><p>{e(t)}</p></div></article>'
-            for c, d, t in project["choices"]
+            f'<article><div class="c"><small>Because</small><b>{e(ch[0])}</b></div><div class="d"><small>So</small><b{f' data-ic="{e(ch[3])}"' if len(ch) > 3 else ""}>{e(ch[1])}</b><p>{e(ch[2])}</p></div></article>'
+            for ch in project["choices"]
         ), 8),
     )
 

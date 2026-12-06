@@ -1097,6 +1097,57 @@
     .dia-line.m{stroke-dasharray:4 3}
     .prose .brief-shot{margin-top:20px}
     .prose .figure{margin-top:20px}
+
+
+    /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
+    .toc a:hover{color:var(--accent)}
+    .toc a:hover i{color:var(--accent)}
+
+    .cs-h[id]{scroll-margin-top:96px}
+    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
+    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .why article .c{transition:background-color .25s var(--ease)}
+    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
+    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
+    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+    /* Part pages: a choice or a failure row shows which one you are reading. */
+    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
+    .why .d b[data-ic]{display:flex;gap:10px}
+    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
+    }
+    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* A "what runs itself" table labels its two columns on a phone, not Before and Now. */
+    @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
+    @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -1125,6 +1176,8 @@
       <div><dt>2 of 2</dt><dd data-ic="flask">live runs landed as designed: accept and reject</dd></div>
       <div><dt>150+</dt><dd data-ic="tasks">automated tests run on every change, the reject path included</dd></div>
     </dl>
+    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#nothing-is-stored-until-the-visitor-says"><i>2</i>Nothing is stored until the visitor says yes</a></li><li><a href="#the-click-rides-the-form-into-the-crm"><i>3</i>The click rides the form into the CRM</a></li><li><a href="#one-event-counted-once"><i>4</i>One event, counted once</a></li><li><a href="#why-it-is-built-this-way"><i>5</i>Why it is built this way</a></li><li><a href="#proof"><i>6</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="layout">Tracked site</b><p>Waits for consent, then keeps the ad click ID and sends the form to both CRMs.</p><p>The visitor decides on tracking.</p></div></div></div>
     <div class="figure" data-steps="[[&quot;Landing with&quot;, &quot;A visitor lands from an ad. The click ID and the UTM values arrive in the address.&quot;], [&quot;Consent banner&quot;, &quot;Every consent signal starts as denied, before any tag loads. The click ID waits in memory.&quot;], [&quot;Nothing stored&quot;, &quot;On Reject nothing is stored, and requests to Google are marked denied.&quot;], [&quot;Click ID stored&quot;, &quot;On Accept the click ID is written to a first-party cookie.&quot;], [&quot;Form submit&quot;, &quot;On submit the hidden fields are filled. The click ID goes with the form only if the visitor agreed.&quot;], [&quot;One generate_lead&quot;, &quot;One generate_lead event goes to GA4, counted once per form fill.&quot;], [&quot;Lead API&quot;, &quot;The lead API writes the contact to HubSpot, with the click ID on it.&quot;]]">
       <svg class="dia" viewBox="0 0 756 542" role="img" aria-labelledby="tracked-site-t tracked-site-d" xmlns="http://www.w3.org/2000/svg">
       <title id="tracked-site-t">What the site does with a click ID</title>
@@ -1166,7 +1219,7 @@
       <h2>What it is</h2>
       <p>The front door of the system: a demo request site that has to do two things at once. Respect a visitor who says no to tracking. When the visitor says yes, tell the business which ad produced the lead. Roadwren is a made-up fleet software company. The site, the Tag Manager container and the GA4 property are real and live.</p>
 
-      <h2>Nothing is stored until the visitor says yes</h2>
+      <h2 id="nothing-is-stored-until-the-visitor-says">Nothing is stored until the visitor says yes</h2>
       <p>Every consent signal starts as denied, before any tag loads. The click ID from the ad waits in memory. It is written to a cookie only after Accept, and removed if the visitor changes their mind.</p>
       <div class="tw"><table>
         <tr><th></th><th>Visitor rejects</th><th>Visitor accepts</th></tr>
@@ -1176,19 +1229,14 @@
       </table></div>
       <p>A rejection never blocks the lead. The person still asked for a demo. They are just not followed.</p>
 
-      <h2>The click rides the form into the CRM</h2>
+      <h2 id="the-click-rides-the-form-into-the-crm">The click rides the form into the CRM</h2>
       <p>The form has hidden fields for the click ID and the campaign values. The form fills them at the moment of sending, not when the page loads. A visitor can change their consent while the form is open. A second form fill from the same person updates their record. An empty value never wipes a stored click ID.</p>
 
-      <h2>One event, counted once</h2>
+      <h2 id="one-event-counted-once">One event, counted once</h2>
       <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own. That would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
 
-      <h2>Why it is built this way</h2>
-      <div class="tw"><table>
-        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
-        <tr><td>Google's tags load with everything denied and send requests with no cookies</td><td>Loading no tag at all until Accept</td><td>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</td></tr>
-        <tr><td>The latest ad click</td><td>The first one</td><td>It is the one an ad platform can match</td></tr>
-        <tr><td>Memory before consent</td><td>Browser storage</td><td>Browser storage is storage too, and needs the same consent</td></tr>
-      </table></div>
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</b></div><div class="d"><small>So</small><b data-ic="shield">Google's tags load with everything denied and send requests with no cookies</b><p>Instead of: Loading no tag at all until Accept.</p></div></article><article><div class="c"><small>Because</small><b>It is the one an ad platform can match</b></div><div class="d"><small>So</small><b data-ic="target">The latest ad click</b><p>Instead of: The first one.</p></div></article><article><div class="c"><small>Because</small><b>Browser storage is storage too, and needs the same consent</b></div><div class="d"><small>So</small><b data-ic="flask">Memory before consent</b><p>Instead of: Browser storage.</p></div></article></div>
 
       <h2 id="proof">It was tested</h2>
       <p><b>A lead who accepts cookies reaches Salesforce with the ad click attached. A lead who rejects them arrives with no ad click and no cookies set.</b> I checked both in a real browser. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/README.md">the repo</a>.</p>

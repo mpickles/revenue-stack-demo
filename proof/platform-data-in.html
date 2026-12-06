@@ -1097,6 +1097,57 @@
     .dia-line.m{stroke-dasharray:4 3}
     .prose .brief-shot{margin-top:20px}
     .prose .figure{margin-top:20px}
+
+
+    /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
+    .ba{margin-top:28px;border-top:2px solid var(--accent)}
+    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba b{font-weight:500}
+    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
+    .ba p:nth-of-type(1){color:var(--muted)}
+    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
+    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
+    .toc a:hover{color:var(--accent)}
+    .toc a:hover i{color:var(--accent)}
+
+    .cs-h[id]{scroll-margin-top:96px}
+    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
+    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .why article .c{transition:background-color .25s var(--ease)}
+    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
+    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
+    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+    /* Part pages: a choice or a failure row shows which one you are reading. */
+    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
+    .why .d b[data-ic]{display:flex;gap:10px}
+    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
+    }
+    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* A "what runs itself" table labels its two columns on a phone, not Before and Now. */
+    @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
+    @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1932,14 +1983,7 @@
     .nums b.soon{color:var(--muted)}
 
     /* Before, and now: one row per job, the job, then before and now side by side. */
-    .ba{margin-top:28px;border-top:2px solid var(--accent)}
-    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
-    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
-    .ba b{font-weight:500}
-    .ba p{margin:0;font-size:.9375rem;line-height:1.45}
-    .ba p:nth-of-type(1){color:var(--muted)}
-    .ba-h{font-family:var(--mono);font-size:.6875rem;color:var(--muted);padding:10px 0!important}
-    @media (max-width:859px){.ba-h{display:none!important}.ba p:nth-of-type(1)::before{content:"Before: "}.ba p:nth-of-type(2)::before{content:"Now: ";color:var(--accent)}}
+
 
     /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
     /* The map needs 900px to be readable. Below that the six tiles under it say the same thing, so it is hidden, not scrolled sideways. */
@@ -1954,43 +1998,6 @@
     .flow-stage.hl-flow{height:auto;padding:8px 12px 14px;display:flex;flex-direction:column;justify-content:center}
     .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
     .hl-flow .hl-read{margin:0 0 0 6px}
-
-    /* Section links under the summary: a numbered contents list, in reading order. */
-    .toc{margin:32px 0 0}
-    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
-    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
-    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .toc li{border-bottom:1px solid var(--line)}
-    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
-    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
-    .toc a:hover{color:var(--accent)}
-    .toc a:hover i{color:var(--accent)}
-    .cs-h[id]{scroll-margin-top:96px}
-
-    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
-    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
-    .why article .c{transition:background-color .25s var(--ease)}
-    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
-    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
-    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
-    .why .d b[data-ic]{display:flex;gap:10px}
-    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
-    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
-    @media (prefers-reduced-motion:no-preference){
-      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
-      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
-    }
-    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
-    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
-    @media (prefers-reduced-motion:no-preference){
-      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
-    }
-    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
-
-    /* Part pages: a choice or a failure row shows which one you are reading. */
-    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
-    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
   </style>
 </head>
 <body>
@@ -2004,7 +2011,7 @@
 <div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg></div>
 <header class="writeup-head"><h1>Every client's data in one place, every morning</h1><p class="status is-live">Live at Upgrow</p></header>
 <dl class="tldr"><div><dt>Problem</dt><dd>Every report and every check started with someone downloading numbers by hand, client by client.</dd></div><div><dt>What I built</dt><dd>Scheduled loads that bring every client's data into one warehouse. Plus a daily record of every change made in the ad accounts.</dd></div><div><dt>Result</dt><dd>The data is there every morning. Nobody downloads anything.</dd></div></dl>
-<div class="nums" style="margin-top:0"><div><b>Every morning</b><span>every client's data is loaded and ready</span></div><div><b>10</b><span>sources loading every day, with 5 more built</span></div><div><b>Every change</b><span>to an ad account is on record</span></div></div><nav class="toc" aria-label="On this page"><small>On this page</small><ol><li><a href="#before-five-apps-now-one-warehouse"><i>1</i>Before: five apps. Now: one warehouse</a></li><li><a href="#change-history-before-the-api-was-open-t"><i>2</i>Change history, before the API was open to me</a></li><li><a href="#what-loads-today"><i>3</i>What loads today</a></li><li><a href="#it-runs-for-under-20-a-month"><i>4</i>It runs for under $20 a month</a></li><li><a href="#what-i-chose"><i>5</i>What I chose</a></li><li><a href="#what-went-wrong"><i>6</i>What went wrong</a></li></ol></nav><div class="cs-block"><h2 class="cs-h" id="before-five-apps-now-one-warehouse">Before: five apps. Now: one warehouse</h2>
+<div class="nums" style="margin-top:0"><div><b>Every morning</b><span>every client's data is loaded and ready</span></div><div><b>10</b><span>sources loading every day, with 5 more built</span></div><div><b>Every change</b><span>to an ad account is on record</span></div></div><nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#before-five-apps-now-one-warehouse"><i>1</i>Before: five apps. Now: one warehouse</a></li><li><a href="#change-history-before-the-api-was-open-t"><i>2</i>Change history, before the API was open to me</a></li><li><a href="#what-loads-today"><i>3</i>What loads today</a></li><li><a href="#it-runs-for-under-20-a-month"><i>4</i>It runs for under $20 a month</a></li><li><a href="#what-i-chose"><i>5</i>What I chose</a></li><li><a href="#what-went-wrong"><i>6</i>What went wrong</a></li></ol></nav><div class="cs-block"><h2 class="cs-h" id="before-five-apps-now-one-warehouse">Before: five apps. Now: one warehouse</h2>
 <div class="whub">
 <div><p class="whub-cap">What goes in</p><ul><li data-ic="search">Google Ads</li><li data-ic="search">Microsoft Ads</li><li data-ic="people">CRM leads</li><li data-ic="tag">Tag containers</li><li data-ic="tasks">Tasks and call summaries</li></ul></div>
 <div class="whub-arrow" aria-hidden="true"></div>
