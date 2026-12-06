@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heard_From__c</fullName>
+    <description>The visitor's own answer to "How did you hear about us?" on the demo form. Self-reported source. Compare with UTM Source and Referring Domain: tracking cannot see a visit that began in an AI answer or a conversation.</description>
+    <inlineHelpText>What the lead said when asked how they heard about Roadwren. Blank means they did not answer.</inlineHelpText>
+    <label>Heard From</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>search_engine</fullName>
+                <default>false</default>
+                <label>Search engine (Google, Bing)</label>
+            </value>
+            <value>
+                <fullName>ai_assistant</fullName>
+                <default>false</default>
+                <label>AI assistant (ChatGPT, Gemini, Claude, Perplexity)</label>
+            </value>
+            <value>
+                <fullName>word_of_mouth</fullName>
+                <default>false</default>
+                <label>Colleague or friend</label>
+            </value>
+            <value>
+                <fullName>social_media</fullName>
+                <default>false</default>
+                <label>Social media</label>
+            </value>
+            <value>
+                <fullName>review_site</fullName>
+                <default>false</default>
+                <label>Review or comparison site</label>
+            </value>
+            <value>
+                <fullName>event_webinar</fullName>
+                <default>false</default>
+                <label>Event or webinar</label>
+            </value>
+            <value>
+                <fullName>podcast_newsletter</fullName>
+                <default>false</default>
+                <label>Podcast or newsletter</label>
+            </value>
+            <value>
+                <fullName>other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

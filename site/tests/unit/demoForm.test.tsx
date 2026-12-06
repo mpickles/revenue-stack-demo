@@ -138,6 +138,23 @@ describe("the /api/lead payload from the /demo form", () => {
     expect(payload).not.toHaveProperty("employees");
   });
 
+  it("asks how the visitor heard about us, as an optional choice that is sent with the lead", async () => {
+    renderPage();
+    const select = container.querySelector<HTMLSelectElement>("select#heard_from")!;
+    expect(select.required).toBe(false);
+    expect(container.querySelector('label[for="heard_from"]')!.textContent).toBe("How did you hear about us? (optional)");
+    expect([...select.options].map((option) => option.value)).toContain("ai_assistant");
+    setField("heard_from", "ai_assistant");
+    const payload = await fillAndSubmit();
+    expect(payload.heard_from).toBe("ai_assistant");
+  });
+
+  it("sends an empty answer when the visitor skips the question", async () => {
+    renderPage();
+    const payload = await fillAndSubmit();
+    expect(payload.heard_from).toBe("");
+  });
+
   it("on the reject path still sends the lead, with both consent values false and the time of the choice", async () => {
     renderPage();
     clickBanner("Reject all");

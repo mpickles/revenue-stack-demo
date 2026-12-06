@@ -8,6 +8,7 @@ import { readConsentState } from "@/lib/consent";
 import { push } from "@/lib/dataLayer";
 import { suggestEmail } from "@/lib/emailTypo";
 import { FLEET_SIZE_BANDS, type FleetSizeBand } from "@/lib/fleetSize";
+import { HEARD_FROM_FIELD, HEARD_FROM_OPTIONS } from "@/lib/heardFrom";
 import type { PlanId } from "@/lib/plans";
 
 const FORM_ID = "demo";
@@ -178,6 +179,19 @@ export function DemoForm({ plan, fleet = null }: { plan: PlanId | null; fleet?: 
           ))}
         </select>
         <span className="field-error-text">Choose a fleet size.</span>
+      </div>
+      {/* Optional. Tracking cannot see a visit that began in an AI answer or
+          a conversation, so the form asks. Never blocks the submit. */}
+      <div className="field">
+        <label htmlFor={HEARD_FROM_FIELD}>How did you hear about us? (optional)</label>
+        <select id={HEARD_FROM_FIELD} name={HEARD_FROM_FIELD} defaultValue="">
+          <option value="">Choose one</option>
+          {HEARD_FROM_OPTIONS.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
       </div>
       {/* A trap for bots. A person never sees or reaches it. Off screen and
           not display:none, because some bots skip fields that are hidden. */}

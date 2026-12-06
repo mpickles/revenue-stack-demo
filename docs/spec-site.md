@@ -26,6 +26,16 @@ Pages
  - The six bands, sent exactly as written: 1-19, 20-49, 50-199, 200-499,
   500-999, 1,000+.
  - No band is blocked. A fleet under 20 vehicles is still saved as a lead.
+ - "How did you hear about us? (optional)" is a second select, after fleet
+  size. Its name is heard_from. It is never required and never blocks the
+  submit. Eight choices, value sent and label shown: search_engine (Search
+  engine), ai_assistant (AI assistant), word_of_mouth (Colleague or friend),
+  social_media, review_site, event_webinar, podcast_newsletter, other. The
+  list is in site/lib/heardFrom.ts. A value not on the list is rejected. An
+  empty value is dropped and nothing is sent to a CRM for it, so a repeat
+  form fill never blanks a stored answer. It is sent whether or not the
+  visitor accepted cookies: it is the visitor's own typed answer, not
+  tracking.
  - ?fleet= preselects the fleet size when its value is exactly one of the six
   bands (for example /demo?fleet=20-49, the links in the day 90 nurture
   email). Any other value is ignored and the select stays on "Choose a

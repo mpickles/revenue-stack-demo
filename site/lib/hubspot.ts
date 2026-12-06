@@ -16,6 +16,8 @@ export function toHubSpotProperties(lead: Lead): Record<string, string> {
     form_id: lead.form_id,
   };
   if (lead.plan) properties.plan = lead.plan;
+  // Only sent when the visitor answered, so a repeat lead never blanks it.
+  if (lead.heard_from) properties.heard_from = lead.heard_from;
   for (const name of HIDDEN_FIELD_NAMES) {
     const value = lead[name];
     if (value) properties[name] = value;
