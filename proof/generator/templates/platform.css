@@ -888,3 +888,7 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
   .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
 }
 @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+
+/* Part pages: a choice or a failure row shows which one you are reading. */
+.chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
