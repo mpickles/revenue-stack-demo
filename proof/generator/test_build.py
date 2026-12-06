@@ -1011,7 +1011,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_the_report_page_states_the_real_rule(self):
         page = self.pages["platform-reports.html"]
-        self.assertIn("It does not block.", page)
+        self.assertIn("Code checks the numbers when the deck builds.", page)
         self.assertNotIn("build anyway", page.lower())
 
     def test_the_platform_screenshots_sit_in_the_dark_band(self):
@@ -1077,7 +1077,7 @@ class CommittedPages(unittest.TestCase):
     def test_the_part_pages_carry_the_counts_checked_on_nov_27(self):
         clean = self.pages["platform-clean.html"]
         self.assertIn("236 models and about 950 tests", clean)
-        self.assertIn("69 staging, 61 marts, 73 audit, 9 watch, 3 ops", clean)
+        self.assertIn("78 staging, 72 marts, 73 audit, 9 watch, 4 ops", clean)
         self.assertEqual(69 + 61 + 73 + 9 + 3, 215)
         loads = self.pages["platform-data-in.html"]
         loads = loads[loads.index("What loads today</h2>"):loads.index("What I chose, and what I turned down</h2>")]
@@ -1087,12 +1087,12 @@ class CommittedPages(unittest.TestCase):
         app = self.pages["platform-web-app.html"]
         door = app[app.index("comes in by the same door</h2>"):app.index("It also tracks its own use</h2>")]
         self.assertIn("<dt>59 tools</dt><dd>37 read, 21 write and 1 starts a run.</dd>", door)
-        self.assertEqual(37 + 20 + 1, 58)
+        self.assertEqual(37 + 21 + 1, 59)
         audit = self.pages["platform-audit.html"]
         alerts = audit[audit.index("Alerts, every morning</h2>"):audit.index("What I chose, and what I turned down</h2>")]
         self.assertIn("Eighteen rules", alerts)
         counts = [int(n) for n in re.findall(r"<dt>(?:Critical|Warning|Trend), (\d+) rules</dt>", alerts)]
-        self.assertEqual(sum(counts), 17)
+        self.assertEqual(sum(counts), 18)
         for file in ("platform-clean.html", "platform-web-app.html", "platform-audit.html", "platform-spend.html", "platform-data-in.html", "platform-reports.html"):
             page = self.pages[file]
             said = int(re.search(r"<summary>(\d+) more choices</summary>", page).group(1))
