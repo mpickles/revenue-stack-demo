@@ -1076,7 +1076,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_the_part_pages_carry_the_counts_checked_on_nov_27(self):
         clean = self.pages["platform-clean.html"]
-        self.assertIn("215 models and 808 tests", clean)
+        self.assertIn("236 models and about 950 tests", clean)
         self.assertIn("69 staging, 61 marts, 73 audit, 9 watch, 3 ops", clean)
         self.assertEqual(69 + 61 + 73 + 9 + 3, 215)
         loads = self.pages["platform-data-in.html"]
@@ -1086,11 +1086,11 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("paused", loads.lower())
         app = self.pages["platform-web-app.html"]
         door = app[app.index("comes in by the same door</h2>"):app.index("It also tracks its own use</h2>")]
-        self.assertIn("<dt>58 tools</dt><dd>37 read, 20 write and 1 starts a run.</dd>", door)
+        self.assertIn("<dt>59 tools</dt><dd>37 read, 21 write and 1 starts a run.</dd>", door)
         self.assertEqual(37 + 20 + 1, 58)
         audit = self.pages["platform-audit.html"]
         alerts = audit[audit.index("Alerts, every morning</h2>"):audit.index("What I chose, and what I turned down</h2>")]
-        self.assertIn("Seventeen rules", alerts)
+        self.assertIn("Eighteen rules", alerts)
         counts = [int(n) for n in re.findall(r"<dt>(?:Critical|Warning|Trend), (\d+) rules</dt>", alerts)]
         self.assertEqual(sum(counts), 17)
         for file in ("platform-clean.html", "platform-web-app.html", "platform-audit.html", "platform-spend.html", "platform-data-in.html", "platform-reports.html"):
@@ -1127,8 +1127,8 @@ class CommittedPages(unittest.TestCase):
         app = self.pages["platform-web-app.html"]
         self.assertEqual(app.count('<div class="flowfig" data-flow="paths">'), 1)
         self.assertEqual(len(re.findall(r'<button type="button" data-r="(?:claude|app|deck)"', app)), 3)
-        self.assertIn("808 tests guard 215 models", page, "the diagram quotes the same counts as the warehouse page")
-        self.assertIn("215 models and 808 tests", self.pages["platform-clean.html"])
+        self.assertIn("About 950 tests guard 236 models", page, "the diagram quotes the same counts as the warehouse page")
+        self.assertIn("236 models and about 950 tests", self.pages["platform-clean.html"])
         self.assertIn('matchMedia("(prefers-reduced-motion: reduce)")', page)
 
     def test_the_job_history_matches_the_dates_on_my_profile(self):

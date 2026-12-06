@@ -180,7 +180,7 @@ RECORDS = {
         "note": "made-up client",
         "fields": [
             ("spend yesterday", "$1,284", 1), ("account changes", "3 logged", 1),
-            ("tests", "808 passed", 2), ("numbers", "safe to show", 2),
+            ("tests", "950 passed", 2), ("numbers", "safe to show", 2),
             ("client page", "one screen, not five apps", 3), ("rating", "Good", 3),
             ("monthly deck", "draft ready to review", 4),
             ("tracking", "leads stopped 9 days", 5, "alert"), ("alert", "sent 07:00", 5),
