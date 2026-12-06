@@ -364,7 +364,19 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("made-up", block)
         for scheme in ("light", "dark"):
             self.assertEqual(block.count(f'src="img/roadwren-site/home-{scheme}.webp"'), 1, scheme)
-        self.assertIn("roadwren-brief.md", block)
+        self.assertIn('href="roadwren-brief.html"', block)
+
+    def test_the_company_brief_is_a_page_rendered_from_the_doc(self):
+        # Owner's call, Dec 5: the brief is a page on the site, not only a file on GitHub.
+        page = self.pages["roadwren-brief.html"]
+        doc = (build.REPO_ROOT / "docs" / "roadwren-brief.md").read_text(encoding="utf-8")
+        for heading in re.findall(r"^## (.+)$", doc, re.M):
+            self.assertIn(f"<h2>{html.escape(heading)}</h2>", page, heading)
+        self.assertIn('href="project.html"', page)
+        self.assertIn("made-up", page)
+        for name in ("brief-bands", "brief-stages"):
+            self.assertIn(f"{name}-t", page, f"{name} diagram is on the page")
+        self.assertEqual(page.count('src="img/roadwren-site/home-light.webp"'), 1)
 
     def test_the_project_page_promises_a_result_once_and_shows_no_empty_section(self):
         page = self.pages["project.html"]
