@@ -365,7 +365,7 @@
     .why .c b{font-weight:500;line-height:1.35;display:block}
     .why .d b{font-weight:500;font-size:1.125rem;letter-spacing:-.02em;line-height:1.3;display:block}
     .why .d p{margin:10px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
-    @supports (grid-template-rows:subgrid){@media (min-width:861px){.why{grid-template-rows:auto auto;row-gap:0}.why article{display:grid;grid-row:span 2;grid-template-rows:subgrid}}}
+    @supports (grid-template-rows:subgrid){@media (min-width:861px){.why{grid-template-rows:auto auto;row-gap:0}.why article{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:20px}}}
     .cs-slot{margin:32px 0 0}
     .shows{margin:32px 0 0;border-top:2px solid var(--accent)}
     .shows div{display:grid;gap:6px 40px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -1883,6 +1883,7 @@
       @media (min-width:861px){
         .why{grid-template-rows:auto auto;row-gap:0}
         .why article{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+        .why article{margin-bottom:20px}
       }
     }
 
@@ -1953,6 +1954,39 @@
     .flow-stage.hl-flow{height:auto;padding:8px 12px 14px;display:flex;flex-direction:column;justify-content:center}
     .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
     .hl-flow .hl-read{margin:0 0 0 6px}
+
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
+    .toc a:hover{color:var(--accent)}
+    .toc a:hover i{color:var(--accent)}
+    .cs-h[id]{scroll-margin-top:96px}
+
+    /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
+    .why article{transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .why article .c{transition:background-color .25s var(--ease)}
+    .why article .c small,.why article .d small{transition:color .25s var(--ease)}
+    .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
+    .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+    .why .d b[data-ic]{display:flex;gap:10px}
+    .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    /* Hover replays the pop even after the scroll-in pop has run: a second keyframes name restarts it. */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before,.why.is-in article:hover .d b[data-ic]::before{animation:ic-pop2 .6s var(--ease) both;animation-delay:0s}
+    }
+    @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
   </style>
 </head>
 <body>
@@ -2869,6 +2903,21 @@ draw();
         }
         requestAnimationFrame(frame);
       }
+    })();
+
+    // Reason cards: when the grid first scrolls into view, each icon pops once, one after another.
+    (() => {
+      const grids = document.querySelectorAll(".why");
+      if (!grids.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll("article").forEach((a, i) => a.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.25 });
+      grids.forEach((g) => io.observe(g));
     })();
   </script>
 </body>

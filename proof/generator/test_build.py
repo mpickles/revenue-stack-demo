@@ -933,7 +933,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_the_platform_map_comes_before_the_reasons_and_the_failures(self):
         page = self.pages["platform.html"]
-        self.assertLess(page.index('id="hub"'), page.index("Why it is built the way it is"))
+        self.assertLess(page.index("Why it is built the way it is"), page.index('id="hub"'), "the reasons come right after what runs itself")
         self.assertLess(page.index('id="hub"'), page.index("What I learned</h2>"))
         # Nov 27: the platform page ends on what I learned. The failures and the next steps live on the six part pages.
         self.assertNotIn("What went wrong, and what I do now</h2>", page)
@@ -989,7 +989,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_real_screenshots_carry_the_platform_and_no_page_has_a_rebuilt_replica(self):
         page = self.pages["platform.html"]
-        self.assertLess(page.index('id="shots"'), page.index("Why it is built the way it is"))
+        self.assertLess(page.index("Why it is built the way it is"), page.index('id="shots"'))
         self.assertIn("data-shot", page)
         self.assertIn('getElementById("shots")', page)
         self.assertNotIn('id="app"', page)
@@ -1027,7 +1027,7 @@ class CommittedPages(unittest.TestCase):
         for shot in shots:
             self.assertIn(f'<img src="{shot}-dark.webp" class="d"', page)
             self.assertTrue((build.PROOF / f"{shot}-dark.webp").is_file(), shot)
-        self.assertIn("made-up", page[page.index('id="shots"'):page.index("Why it is built the way it is")])
+        self.assertIn("made-up", page[page.index('id="shots"'):page.index("What I learned</h2>")])
         for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html", "platform-audit.html"):
             self.assertIn('class="rshot-frame"', self.pages[file], file)
 
