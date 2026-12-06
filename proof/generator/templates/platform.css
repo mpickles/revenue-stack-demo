@@ -784,6 +784,7 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
   @media (min-width:861px){
     .why{grid-template-rows:auto auto;row-gap:0}
     .why article{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+    .why article{margin-bottom:20px}
   }
 }
 
