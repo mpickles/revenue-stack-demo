@@ -1,24 +1,24 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
-import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { FAQS } from "@/lib/faqs";
+import { PLANS } from "@/lib/plans";
 import { faqSchema } from "@/lib/schema";
 
 // Every number, vehicle and driver on this page is made up, like the company.
+// Layout and rules: docs/brand.md, "Site layout".
 
 const FACTS = [
   { figure: "20 to 2,000", label: "vehicles in the fleets Roadwren is built for" },
-  { figure: "Every few seconds", label: "each vehicle's position is updated on the map" },
   { figure: "$19", label: "per vehicle a month on the Core plan" },
-  { figure: "30 minutes", label: "for a demo on your own routes" },
+  { figure: "30 min", label: "for a demo on your own routes" },
 ];
 
+// tone: "ok" is fine, "off" is parked, "alert" is the one thing to look at.
 const VEHICLES = [
-  { name: "Van 14", place: "Route 3, stop 6 of 11", status: "Moving", tone: "go" },
-  { name: "Truck 07", place: "Depot North", status: "Stopped", tone: "stop" },
-  { name: "Van 22", place: "Route 5, stop 2 of 9", status: "Moving", tone: "go" },
-  { name: "Van 09", place: "Customer site, 14 min", status: "Idling", tone: "warn" },
+  { name: "Van 14", place: "Route 3, stop 6 of 11", status: "Moving", tone: "ok" },
+  { name: "Truck 07", place: "Depot North", status: "Stopped", tone: "off" },
+  { name: "Van 22", place: "Route 5, stop 2 of 9", status: "Moving", tone: "ok" },
+  { name: "Van 09", place: "Customer site", status: "Idling 14 min", tone: "alert" },
 ];
 
 const DRIVERS = [
@@ -37,160 +37,94 @@ const SERVICES = [
 const STEPS = [
   {
     title: "Book a demo",
-    icon: "call",
     body: "Tell us how many vehicles you run. A 30-minute call shows Roadwren on routes like yours.",
   },
   {
     title: "Connect your vehicles",
-    icon: "plug",
     body: "Each van and truck gets a tracker. Vehicles appear on the map as they come online.",
   },
   {
     title: "Run the fleet from one screen",
-    icon: "screen",
     body: "Location, safety scores and service reminders sit together, for dispatch and for the shop.",
   },
 ];
 
 const FLEETS = [
-  { title: "Last-mile delivery", icon: "box", body: "See which stops are done and which van is running late." },
-  { title: "Distribution", icon: "depot", body: "Track trucks between depots and know when each one is due back." },
-  { title: "HVAC", icon: "fan", body: "Send the closest technician and keep service vans on schedule." },
-  { title: "Plumbing and electrical", icon: "wrench", body: "Know who is on site, who is driving and who is free." },
-  { title: "Landscaping", icon: "leaf", body: "Follow crews across job sites and cut the time spent idling." },
-  { title: "Pest control", icon: "shield", body: "Keep recurring routes tight and vehicles serviced on time." },
+  { title: "Last-mile delivery", body: "See which stops are done and which van is running late." },
+  { title: "Distribution", body: "Track trucks between depots and know when each one is due back." },
+  { title: "HVAC", body: "Send the closest technician and keep service vans on schedule." },
+  { title: "Plumbing and electrical", body: "Know who is on site, who is driving and who is free." },
+  { title: "Landscaping", body: "Follow crews across job sites and cut the time spent idling." },
+  { title: "Pest control", body: "Keep recurring routes tight and vehicles serviced on time." },
 ];
 
-// Line icons, drawn here so the site ships no image files.
-const ICONS: Record<string, ReactNode> = {
-  box: <path d="M3 8l9-5 9 5v8l-9 5-9-5V8zm0 0l9 5 9-5m-9 5v8" />,
-  depot: <path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10" />,
-  fan: <path d="M12 12c0-5 1-8 4-8s3 5-4 8zm0 0c5 0 8 1 8 4s-5 3-8-4zm0 0c0 5-1 8-4 8s-3-5 4-8zm0 0c-5 0-8-1-8-4s5-3 8 4z" />,
-  wrench: <path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-2-2 6-6-1.5-1.5a4 4 0 0 1-5-5L13 9l2-2-2.5-2.5zM5 19l5-5" />,
-  leaf: <path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15zm0 0c2-5 5-8 9-10" />,
-  shield: <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zm-3 9l2 2 4-4" />,
-  call: <path d="M4 5h16v11H9l-5 4V5zm4 4h8M8 12h5" />,
-  plug: <path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0V8zm6 9v4" />,
-  screen: <path d="M3 5h18v11H3V5zm6 15h6m-3-4v4M7 12l3-3 2 2 4-4" />,
-};
+const ROUTE = "M30 330 L30 290 L190 290 L190 210 L380 210 L380 130 L500 130";
 
-function Icon({ name }: { name: string }) {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {ICONS[name]}
-    </svg>
-  );
-}
-
-function Check() {
-  return (
-    <svg className="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="M3.5 8.5 L6.5 11.5 L12.5 5" />
-    </svg>
-  );
+// "$19 per vehicle / month" -> amount "$19", unit "per vehicle / month".
+function splitPrice(price: string) {
+  const [first, ...rest] = price.split(" ");
+  return first.startsWith("$") ? { amount: first, unit: rest.join(" ") } : { amount: price, unit: "" };
 }
 
 export default function Home() {
   return (
     <main className="home">
       <JsonLd data={faqSchema(FAQS)} />
-      <RevealOnScroll />
-      <section className="hero">
+
+      <section className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Fleet telematics for delivery and service fleets</p>
-            <h1 className="hero-title">
-              Know where every vehicle is, and how it is driven
-            </h1>
+            <h1 id="hero-title" className="hero-title">Know where every van is.</h1>
             <p className="hero-sub">
-              Live location, driver safety scores and maintenance alerts in one place.
-              Built for fleet managers and operations leaders running 20 to 2,000 vehicles.
+              Live location, driver safety scores and maintenance alerts for delivery and
+              service fleets of 20 to 2,000 vehicles.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary button-lg" href="/demo">
-                Book a demo
+                Book a 30-minute demo
               </Link>
-              <Link className="button button-ghost button-lg" href="/pricing">
+              <Link className="text-link" href="/pricing">
                 See plans and pricing
               </Link>
             </div>
           </div>
 
-          <div className="hero-field">
-          {/* A made-up fleet map with three alerts on it. Decorative. */}
-          <div className="console" aria-hidden="true">
-            <div className="console-bar">
-              <span className="console-dots">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="console-title">Fleet map</span>
-              <span className="console-live">Live</span>
-            </div>
-            <div className="console-map">
+          {/* A made-up fleet map in the teal field. Decorative. */}
+          <div className="hero-field" aria-hidden="true">
+            <div className="map">
               <svg viewBox="0 0 520 360" preserveAspectRatio="xMidYMid slice" focusable="false">
-                <defs>
-                  <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" className="map-grid" />
-                  </pattern>
-                </defs>
-                <rect width="520" height="360" fill="url(#map-grid)" />
-                <path className="map-block" d="M60 40 h110 v70 h-110 z M210 40 h150 v70 h-150 z M400 40 h90 v150 h-90 z M60 150 h110 v120 h-110 z M210 150 h150 v40 h-150 z M210 230 h150 v90 h-150 z M400 230 h90 v90 h-90 z" />
-                <path className="map-road" d="M0 130 H520 M0 210 H380 M190 0 V360 M380 0 V360" />
                 <path
-                  className="map-route"
-                  d="M30 330 L30 290 L190 290 L190 210 L380 210 L380 130 L500 130"
+                  className="map-block"
+                  d="M60 40 h110 v70 h-110 z M210 40 h150 v70 h-150 z M400 40 h90 v70 h-90 z M60 150 h110 v120 h-110 z M210 150 h150 v40 h-150 z M210 230 h150 v90 h-150 z M400 230 h90 v90 h-90 z M400 150 h90 v40 h-90 z"
                 />
-                <circle className="map-stop" cx="30" cy="330" r="7" />
-                <circle className="map-stop" cx="190" cy="210" r="7" />
-                <circle className="map-stop" cx="500" cy="130" r="7" />
-                <path className="map-route map-route-glow" d="M30 330 L30 290 L190 290 L190 210 L380 210 L380 130 L500 130" />
+                <path className="map-road" d="M0 130 H520 M0 210 H520 M190 0 V360 M380 0 V360" />
+                <path className="map-route" pathLength={1} d={ROUTE} />
+                <circle className="map-stop map-stop-done" cx="30" cy="330" r="6" />
+                <circle className="map-stop map-stop-done" cx="190" cy="210" r="6" />
+                <circle className="map-stop" cx="500" cy="130" r="6" />
+                <g className="van van-parked" transform="translate(440 210)">
+                  <rect x="-11" y="-6" width="22" height="12" rx="3" />
+                </g>
+                <g className="van van-parked van-alert" transform="translate(190 60)">
+                  <rect x="-11" y="-6" width="22" height="12" rx="3" />
+                </g>
                 <g className="van van-main">
-                  <circle className="map-pulse" r="20" />
-                  <rect className="van-body" x="-13" y="-7" width="26" height="14" rx="4" />
-                  <rect className="van-glass" x="4" y="-5" width="6" height="10" rx="2" />
-                </g>
-                <g className="van van-b">
-                  <rect className="van-body van-dim" x="-11" y="-6" width="22" height="12" rx="3.5" />
-                  <rect className="van-glass" x="3" y="-4" width="5" height="8" rx="1.5" />
-                </g>
-                <g className="van van-c">
-                  <rect className="van-body van-warn" x="-11" y="-6" width="22" height="12" rx="3.5" />
-                  <rect className="van-glass" x="3" y="-4" width="5" height="8" rx="1.5" />
+                  <rect x="-13" y="-7" width="26" height="14" rx="3" />
+                  <rect className="van-glass" x="4" y="-5" width="6" height="10" rx="1.5" />
                 </g>
               </svg>
-              <div className="float-card float-card-a">
-                <span className="float-dot float-dot-warn" />
-                <span>
-                  <b>Harsh braking</b>
-                  <small>Van 14, Route 3, 2 min ago</small>
-                </span>
-              </div>
-              <div className="float-card float-card-b">
-                <span className="float-dot float-dot-go" />
-                <span>
-                  <b>42 of 45 moving</b>
-                  <small>2 stopped, 1 idling</small>
-                </span>
-              </div>
-              <div className="float-card float-card-c">
-                <span className="float-dot float-dot-stop" />
-                <span>
-                  <b>Service due</b>
-                  <small>Truck 07, oil change in 400 mi</small>
-                </span>
-              </div>
+              <p className="map-chip">
+                <span className="data">Van 14</span>
+                <span>Route 3, stop 6 of 11</span>
+                <span className="data map-chip-time">2 min ago</span>
+              </p>
             </div>
           </div>
-          </div>
         </div>
-      </section>
 
-      <section className="facts" aria-label="Roadwren at a glance">
-        <ul className="wrap facts-grid">
+        <ul className="wrap facts" aria-label="Roadwren at a glance">
           {FACTS.map((fact) => (
-            <li key={fact.figure} data-reveal style={{ transitionDelay: `${FACTS.indexOf(fact) * 80}ms` }}>
+            <li key={fact.figure}>
               <span className="fact-figure">{fact.figure}</span>
               <span className="fact-label">{fact.label}</span>
             </li>
@@ -198,168 +132,186 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="statement" aria-label="What Roadwren does">
-        <p className="wrap">
-          Stop calling drivers to ask where they are. See every vehicle, score how each one is
-          driven, and service it before it breaks down.
-        </p>
-      </section>
-
       <section className="section" id="product" aria-labelledby="product-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">The product</p>
+          <div className="section-head">
             <h2 id="product-title">One place to run the fleet</h2>
-            <p>Three jobs that usually live in three tools, on one screen.</p>
+            <p>
+              Stop calling drivers to ask where they are. See every vehicle, score how each one
+              is driven, and service it before it breaks down. Three jobs that usually live in
+              three tools, on one screen.
+            </p>
           </div>
 
-          <div className="split" id="location">
-            <div className="split-copy" data-reveal>
-              <p className="eyebrow">Live vehicle location</p>
-              <h3>See every van and truck on one map</h3>
+          <article className="job" id="location" aria-labelledby="location-title">
+            <div className="job-copy">
+              <h3 id="location-title">See every van and truck on one map</h3>
               <p>
-                Positions update every few seconds, so dispatch answers "where is it?"
+                Positions update every few seconds, so dispatch answers &ldquo;where is it?&rdquo;
                 without a phone call.
               </p>
-              <ul className="ticks">
-                <li><Check />Moving, stopped and idling at a glance</li>
-                <li><Check />Each route with its stops, done and to do</li>
-                <li><Check />Trip history you can replay</li>
+              <ul className="dashes">
+                <li>Moving, stopped and idling at a glance</li>
+                <li>Each route with its stops, done and to do</li>
+                <li>Trip history you can replay</li>
               </ul>
             </div>
-            <div className="panel" aria-hidden="true" data-reveal="right">
-              <p className="panel-title">Vehicles <span>45 online</span></p>
+            <figure className="crop" aria-hidden="true">
+              <p className="crop-title">
+                Vehicles <span className="data">45 online</span>
+              </p>
               <ul className="rows">
                 {VEHICLES.map((v) => (
                   <li key={v.name}>
-                    <span>
-                      <b>{v.name}</b>
-                      <small>{v.place}</small>
-                    </span>
-                    <span className={`chip chip-${v.tone}`}>{v.status}</span>
+                    <span className="data row-name">{v.name}</span>
+                    <span className="row-place">{v.place}</span>
+                    <span className={`status status-${v.tone}`}>{v.status}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </figure>
+          </article>
 
-          <div className="split split-flip" id="safety">
-            <div className="split-copy" data-reveal>
-              <p className="eyebrow">Driver safety scores</p>
-              <h3>Know how each vehicle is driven</h3>
+          <article className="job" id="safety" aria-labelledby="safety-title">
+            <div className="job-copy">
+              <h3 id="safety-title">Know how each vehicle is driven</h3>
               <p>
-                Harsh braking, speeding and idling are scored per driver and per week,
-                so coaching starts from the same facts for everyone.
+                Harsh braking, speeding and idling are scored per driver and per week, so
+                coaching starts from the same facts for everyone.
               </p>
-              <ul className="ticks">
-                <li><Check />One score per driver, from 0 to 100</li>
-                <li><Check />The events behind every score</li>
-                <li><Check />Week over week, so progress shows</li>
+              <ul className="dashes">
+                <li>One score per driver, from 0 to 100</li>
+                <li>The events behind every score</li>
+                <li>Week over week, so progress shows</li>
               </ul>
             </div>
-            <div className="panel" aria-hidden="true" data-reveal="right">
-              <p className="panel-title">Safety scores <span>This week</span></p>
+            <figure className="crop" aria-hidden="true">
+              <p className="crop-title">
+                Safety scores <span className="data">This week</span>
+              </p>
               <ul className="rows">
                 {DRIVERS.map((d) => (
                   <li key={d.name}>
-                    <b className="row-name">{d.name}</b>
-                    <span className="meter">
+                    <span className="data row-name">{d.name}</span>
+                    <span className="bar">
                       <i
-                        className={d.score >= 85 ? "meter-go" : d.score >= 70 ? "meter-warn" : "meter-stop"}
-                        style={{ width: `${d.score}%` }}
+                        className={d.score < 70 ? "bar-alert" : undefined}
+                        style={{ transform: `scaleX(${d.score / 100})` }}
                       />
                     </span>
-                    <b className="row-num">{d.score}</b>
+                    <span className="data row-num">{d.score}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </figure>
+          </article>
 
-          <div className="split" id="maintenance">
-            <div className="split-copy" data-reveal>
-              <p className="eyebrow">Maintenance alerts</p>
-              <h3>Service a vehicle before it breaks down</h3>
+          <article className="job" id="maintenance" aria-labelledby="maintenance-title">
+            <div className="job-copy">
+              <h3 id="maintenance-title">Service a vehicle before it breaks down</h3>
               <p>
-                Reminders by mileage and engine hours reach the shop while the vehicle
-                is still on the road, not on a tow truck.
+                Reminders by mileage and engine hours reach the shop while the vehicle is still
+                on the road, not on a tow truck.
               </p>
-              <ul className="ticks">
-                <li><Check />Schedules by mileage or engine hours</li>
-                <li><Check />One list of what is due next</li>
-                <li><Check />Alerts by email when a service is close</li>
+              <ul className="dashes">
+                <li>Schedules by mileage or engine hours</li>
+                <li>One list of what is due next</li>
+                <li>Alerts by email when a service is close</li>
               </ul>
             </div>
-            <div className="panel" aria-hidden="true" data-reveal="right">
-              <p className="panel-title">Service due <span>Next 30 days</span></p>
+            <figure className="crop" aria-hidden="true">
+              <p className="crop-title">
+                Service due <span className="data">Next 30 days</span>
+              </p>
               <ul className="rows">
                 {SERVICES.map((s) => (
                   <li key={s.name} className="row-stack">
                     <span className="row-top">
-                      <b>{s.name}, {s.job}</b>
-                      <small>{s.due}</small>
+                      <span>
+                        <span className="data">{s.name}</span>, {s.job}
+                      </span>
+                      <span className="data row-due">{s.due}</span>
                     </span>
-                    <span className="meter meter-wide">
+                    <span className="bar">
                       <i
-                        className={s.used >= 90 ? "meter-stop" : s.used >= 60 ? "meter-warn" : "meter-go"}
-                        style={{ width: `${s.used}%` }}
+                        className={s.used >= 90 ? "bar-alert" : undefined}
+                        style={{ transform: `scaleX(${s.used / 100})` }}
                       />
                     </span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </figure>
+          </article>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="steps-title">
-        <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">How it works</p>
-            <h2 id="steps-title">From first call to a live map</h2>
-          </div>
-          <ol className="steps-grid">
+      <section className="section section-rule" aria-labelledby="steps-title">
+        <div className="wrap two-col">
+          <h2 id="steps-title">From first call to a live map</h2>
+          <ol className="numbered">
             {STEPS.map((step, i) => (
-              <li key={step.title} data-reveal style={{ transitionDelay: `${i * 110}ms` }}>
-                <span className="step-top">
-                  <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="icon-badge"><Icon name={step.icon} /></span>
+              <li key={step.title}>
+                <span className="data numbered-n">{i + 1}</span>
+                <span>
+                  <b>{step.title}</b>
+                  <span className="numbered-body">{step.body}</span>
                 </span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="section" id="fleets" aria-labelledby="fleets-title">
+      <section className="section section-rule" id="fleets" aria-labelledby="fleets-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">Who it is for</p>
+          <div className="section-head">
             <h2 id="fleets-title">Built for fleets that deliver and fix things</h2>
             <p>Light and medium duty vehicles, out on local routes every day.</p>
           </div>
-          <ul className="card-grid">
-            {FLEETS.map((fleet, i) => (
-              <li key={fleet.title} className="feature-card" data-reveal style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
-                <span className="icon-badge"><Icon name={fleet.icon} /></span>
-                <h3>{fleet.title}</h3>
-                <p>{fleet.body}</p>
-              </li>
+          <dl className="fleet-list">
+            {FLEETS.map((fleet) => (
+              <div key={fleet.title}>
+                <dt>{fleet.title}</dt>
+                <dd>{fleet.body}</dd>
+              </div>
             ))}
+          </dl>
+          <p className="fit-note">
+            Roadwren is built for fleets of 20 to 2,000 vehicles. Smaller fleets can still ask
+            for a demo.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section-rule" id="pricing" aria-labelledby="pricing-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="pricing-title">Priced per vehicle, per month</h2>
+            <p>
+              Billed monthly. All prices are made up. <Link href="/pricing">Compare the plans</Link>
+            </p>
+          </div>
+          <ul className="price-rows">
+            {PLANS.map((plan) => {
+              const { amount, unit } = splitPrice(plan.price);
+              return (
+                <li key={plan.id}>
+                  <b>{plan.name}</b>
+                  <span className={unit ? "price-amount" : "price-amount price-amount-text"}>{amount}</span>
+                  {unit && <span className="price-unit">{unit}</span>}
+                  <span className="price-summary">{plan.summary}</span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
 
-      <section className="section section-tint" id="faq" aria-labelledby="faq-title">
-        <div className="wrap faq-wrap">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">Questions</p>
-            <h2 id="faq-title">Before you book</h2>
-          </div>
-          <div className="faq" data-reveal>
+      <section className="section section-rule" id="faq" aria-labelledby="faq-title">
+        <div className="wrap two-col">
+          <h2 id="faq-title">Questions before you book</h2>
+          <div className="faq">
             {FAQS.map((item) => (
               <details key={item.q}>
                 <summary>{item.q}</summary>
@@ -370,18 +322,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="cta-band band-night" aria-labelledby="cta-title">
-        <div className="wrap cta-inner" data-reveal>
+      <section className="cta-band" aria-labelledby="cta-title">
+        <div className="wrap cta-inner">
           <h2 id="cta-title">See Roadwren on your own routes</h2>
           <p>A 30-minute demo. Tell us your fleet size and we will show you the rest.</p>
-          <div className="hero-actions">
-            <Link className="button button-primary button-lg" href="/demo">
-              Book a demo
-            </Link>
-            <Link className="button button-ghost button-lg" href="/pricing">
-              See plans and pricing
-            </Link>
-          </div>
+          <Link className="button button-on-band button-lg" href="/demo">
+            Book a 30-minute demo
+          </Link>
         </div>
       </section>
     </main>
