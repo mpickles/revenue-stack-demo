@@ -500,11 +500,11 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('aria-label="Max Pickard"', hero[hero.index("<h1"):hero.index("</h1>")])
         # Owner's wording, Nov 27: his title, then what he builds in the words job posts use, then his three years.
         self.assertIn('<p class="role-line">Marketing Operations Specialist<span>Chicago</span></p>', hero)
-        self.assertIn('<p class="pitch">Marketing engineer. I build the AI workflows, automations and internal tools that marketing and GTM teams run on.</p>', hero)
+        self.assertIn('<p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>', hero)
         # Owner's call, Dec 4: shorter, and the hero does not name the employer. The strip under it does.
         self.assertIn('<p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>', hero)
         self.assertLess(hero.index('<p class="pitch">'), hero.index('<p class="pitch2">'))
-        self.assertIn('<meta name="description" content="Marketing Operations Specialist in Chicago. Marketing engineer: I build the AI workflows, automations and internal tools that marketing and GTM teams run on.">', home)
+        self.assertIn('<meta name="description" content="Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
         # Owner's call, Dec 4: the title is an eyebrow above the name, to give the text under the name more room.
