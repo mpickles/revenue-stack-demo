@@ -1128,8 +1128,11 @@
     .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
     .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
     /* Part pages: a choice or a failure row shows which one you are reading. */
-    .chose>div,.shows.learn>div{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
-    .chose>div:hover,.shows.learn>div:hover{background:var(--panel);box-shadow:inset 2px 0 0 var(--accent)}
+    .chose,.shows.learn{isolation:isolate}
+    .chose>div,.shows.learn>div{position:relative}
+    /* The highlight sits behind the row and reaches past its edges, so the bar never touches the words. */
+    .chose>div::before,.shows.learn>div::before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;z-index:-1;background:var(--panel);border-left:2px solid var(--accent);border-radius:0 8px 8px 0;opacity:0;transition:opacity .25s var(--ease)}
+    .chose>div:hover::before,.shows.learn>div:hover::before{opacity:1}
     .why .d b[data-ic]{display:flex;gap:10px}
     .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
     /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
