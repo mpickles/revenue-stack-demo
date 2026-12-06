@@ -55,7 +55,7 @@ class TestLoad(unittest.TestCase):
 
     def test_one_command_per_table_plus_the_dataset(self):
         cmds = load_raw.load_commands("bq", "p", "raw", self.data)
-        self.assertEqual(len(cmds), 1 + 12)
+        self.assertEqual(len(cmds), 1 + 13)
         self.assertIn("--location=US", cmds[0])
         for c in cmds[1:]:
             self.assertIn("--replace", c)
@@ -66,14 +66,14 @@ class TestLoad(unittest.TestCase):
     def test_dry_run_prints_and_runs_nothing(self):
         with redirect_stdout(io.StringIO()) as out:
             self.assertEqual(load_raw.main(["--project", "p", "--data-dir", self.data, "--dry-run"]), 0)
-        self.assertEqual(out.getvalue().count(" load "), 12)
+        self.assertEqual(out.getvalue().count(" load "), 13)
 
     @unittest.skipIf(os.name == "nt", "the fake bq is a shell script")
     def test_load_and_row_check_pass(self):
         self.fake_bq()
         with redirect_stdout(io.StringIO()) as out:
             self.assertEqual(load_raw.main(["--project", "p", "--data-dir", self.data]), 0)
-        self.assertIn("All 12 tables loaded", out.getvalue())
+        self.assertIn("All 13 tables loaded", out.getvalue())
 
     @unittest.skipIf(os.name == "nt", "the fake bq is a shell script")
     def test_row_check_catches_a_short_table(self):

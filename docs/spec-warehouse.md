@@ -41,7 +41,8 @@ from chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com and
 claude.ai, a few of those visitors fill in the demo form, and some of those
 leads become deals. ai_citations stands in for a weekly check of 20 fixed buyer
 questions across three engines, the same shape Part 5 of the GTM system
-(docs/spec-ai-search.md) would produce for real.
+(docs/spec-ai-search.md) would produce for real. A week an engine could not be
+reached is logged as unreachable and never counted as zero.
 
 Size: big enough that a careless join is visible in the totals, small enough
 for the free tier. About 12 campaigns, 300,000 events, 9,000 leads, 1,400

@@ -23,10 +23,10 @@ gcloud config set project YOUR-PROJECT-ID
 ```
 python warehouse/load/load_raw.py
 ```
-It makes the data if you don't have it yet, loads all 12 tables into the `raw` dataset and checks the row count of each one. The last line should be `All 12 tables loaded`.
+It makes the data if you don't have it yet, loads all 13 tables into the `raw` dataset and checks the row count of each one. The last line should be `All 13 tables loaded`.
 
 Sandbox tables are deleted after 60 days. When that happens, run step 5 again.
 
 **If something fails:** the script stops at the first table BigQuery refuses and prints BigQuery's own message. Send me that message.
 
-**Check it in the console:** BigQuery Studio, Explorer panel, your project, `raw`. You should see 12 tables. Click `salesforce__lead`, then Preview.
+**Check it in the console:** BigQuery Studio, Explorer panel, your project, `raw`. You should see 13 tables. Click `salesforce__lead`, then Preview.

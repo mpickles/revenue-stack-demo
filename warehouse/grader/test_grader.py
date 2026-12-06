@@ -65,7 +65,7 @@ class TestAnswerKey(unittest.TestCase):
 
     def test_every_planted_problem_has_a_count(self):
         ids = set(self.key["planted"])
-        for n in range(1, 13):
+        for n in range(1, 14):
             self.assertTrue(any(i.startswith(f"p{n:02d}") for i in ids), n)
         for item in self.key["planted"].values():
             self.assertGreater(item["value"], 0, item["what"])
@@ -75,6 +75,24 @@ class TestAnswerKey(unittest.TestCase):
         self.assertEqual(self.key["stage1"]["q08"]["rows"], [[24]])
         self.assertEqual(self.key["stage1"]["q10"]["rows"][0][0], self.key["planted"]["p08a"]["value"])
         self.assertGreater(self.key["planted"]["p12a"]["value"], self.key["planted"]["p12b"]["value"])
+
+    def test_ai_search_block(self):
+        a = self.key["ai_search"]
+        self.assertGreater(a["sessions"], self.key["planted"]["p13c"]["value"] - 1)
+        self.assertGreater(a["leads"], self.key["planted"]["p13b"]["value"])
+        self.assertGreater(a["won_deals"], 0)
+        self.assertGreater(a["won_revenue"], 0)
+        # 52 weeks x 3 engines, less the runs that could not reach an engine.
+        self.assertEqual(len(a["weekly"]["rows"]), 52 * 3 - len(a["unreachable_runs"]))
+        self.assertEqual(len(a["unreachable_runs"]), 2)
+        for _, _, vis, sov, cite in a["weekly"]["rows"]:
+            for x in (vis, sov, cite):
+                self.assertTrue(x is None or 0 <= x <= 1)
+
+    def test_four_decimal_numbers(self):
+        q = {"columns": [("engine", "str"), ("share", "num4")], "rows": [["Gemini", 0.25]], "ordered": False}
+        self.assertTrue(grade.compare(q, [["Gemini", "0.25000"]])[0])
+        self.assertFalse(grade.compare(q, [["Gemini", "0.2501"]])[0])
 
     def test_ten_drills(self):
         self.assertEqual(sorted(self.key["stage1"]), [f"q{n:02d}" for n in range(1, 11)])

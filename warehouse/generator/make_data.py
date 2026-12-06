@@ -3,8 +3,9 @@
 Plain Python, standard library only. Same seed, same files.
 
 Each table copies the layout of the real export it stands in for:
-Google Ads, Microsoft Ads, GA4, HubSpot and Salesforce. Twelve problems are
-planted on purpose (docs/spec-warehouse.md). Everything is made up.
+Google Ads, Microsoft Ads, GA4, HubSpot and Salesforce, plus a weekly check of
+what AI engines answer to 20 buyer questions. Thirteen problems are planted on
+purpose (docs/spec-warehouse.md). Everything is made up.
 
     python warehouse/generator/make_data.py --out warehouse/data
 
@@ -124,6 +125,55 @@ WEB_BAND_WEIGHTS = [0.22, 0.31, 0.28, 0.11, 0.055, 0.025]
 AI_DOMAINS = ["chatgpt.com", "perplexity.ai", "gemini.google.com",
               "copilot.microsoft.com", "claude.ai"]
 SEARCH_WORDS = ["google", "bing", "duckduckgo", "yahoo", "ecosia", "brave"]
+# Planted 13: ChatGPT adds utm_source=chatgpt.com to the links it shows, and
+# many of those visits (the app, a copied link) carry no referrer. The site's
+# rule reads the medium, then the referrer, so they land as Direct.
+DARK_AI_SHARE = 0.4
+
+# Bump when the data changes, so a saved answer key is rebuilt.
+DATA_VERSION = 2
+
+# ---------------------------------------------------------------- AI answer check
+
+# docs/spec-ai-search.md: 20 fixed buyer questions, asked every week.
+# (engine, base log-odds of naming Roadwren, gain over the year, chance a
+# named Roadwren is also linked)
+AI_ENGINES = [("ChatGPT", -1.9, 1.5, 0.45), ("Perplexity", -1.3, 1.6, 0.85),
+              ("Gemini", -2.3, 1.4, 0.55)]
+AI_QUESTIONS = [
+    ("category", "best fleet tracking software for a 30 van delivery company"),
+    ("category", "best GPS tracking for a small HVAC fleet"),
+    ("category", "fleet management software for plumbing companies"),
+    ("category", "best telematics for a mid-size distribution fleet"),
+    ("category", "top fleet tracking apps for field service businesses"),
+    ("category", "what fleet software do landscaping companies use"),
+    ("category", "best fleet tracking for 200 vehicles"),
+    ("category", "easiest fleet tracking software to set up"),
+    ("problem", "how do I stop drivers idling"),
+    ("problem", "how to cut fuel costs for a delivery fleet"),
+    ("problem", "how do I know where my vans are in real time"),
+    ("problem", "how to schedule fleet maintenance before breakdowns"),
+    ("problem", "how to improve driver safety in a service fleet"),
+    ("problem", "how to prove arrival times to customers"),
+    ("comparison", "Roadwren vs Competitor A for a 40 van fleet"),
+    ("comparison", "Competitor B alternatives for small fleets"),
+    ("comparison", "Competitor C vs Competitor D fleet tracking"),
+    ("comparison", "which fleet tracker has the best driver app"),
+    ("price", "how much does fleet tracking cost per vehicle"),
+    ("price", "cheapest fleet tracking software with maintenance alerts"),
+]
+# How much easier (+) or harder (-) each question type is for Roadwren.
+QUESTION_EASE = {"category": 0.0, "problem": 0.5, "comparison": -0.3, "price": 0.2}
+COMPETITORS = ["Competitor A", "Competitor B", "Competitor C", "Competitor D",
+               "Competitor E", "Competitor F"]
+COMPETITOR_WEIGHTS = [0.30, 0.24, 0.16, 0.12, 0.10, 0.08]
+ROADWREN_PAGES = ["/", "/pricing", "/features/live-location", "/features/safety-scores",
+                  "/features/maintenance", "/blog/fleet-fuel-costs", "/faq"]
+OTHER_SITES = ["fleetopsforum.example.com", "lastmilejournal.example.com",
+               "www.fieldtechreview.example.com", "softwareratings.example.com",
+               "www.reddit.example.com", "fleetbuyersguide.example.com"]
+# A week an engine could not be reached: the run is logged, not counted as 0.
+UNREACHABLE = [("Gemini", date(2026, 4, 13)), ("Perplexity", date(2026, 9, 7))]
 
 
 def channel_for(utm_medium, referring_domain):
@@ -237,6 +287,7 @@ class World:
         self.rng = random.Random(seed)
         self.ids = Ids()
         self.tables = {}
+        self.ai_factor = {}
 
     # ------------------------------------------------------------ people
 
@@ -292,6 +343,74 @@ class World:
                 "band": band, "vehicles": clamp(vehicles, lo, hi), "kind": kind,
                 "title": rng.choice(TITLES)}
 
+    # ------------------------------------------------------------ AI answer check
+
+    def build_citations(self):
+        """One row per engine, week and buyer question (docs/spec-ai-search.md).
+
+        Uses its own random stream. Every number in a row can be recomputed from
+        the row's text: brands_named lists the brands in the order the answer
+        names them, and cited_urls lists every link the answer gives.
+        """
+        rng = random.Random(self.rng.getrandbits(32))
+        rows, weekly = [], {}
+        weeks = [START + timedelta(days=7 * i) for i in range(((END - START).days + 1) // 7)]
+        for engine, base, gain, link_p in AI_ENGINES:
+            for wi, week in enumerate(weeks):
+                drift = rng.gauss(0, 0.25)   # some weeks an engine favours Roadwren more
+                down = (engine, week) in UNREACHABLE
+                named = ok = 0
+                for qi, (qtype, question) in enumerate(AI_QUESTIONS):
+                    checked = datetime.combine(week, time(14)) + timedelta(
+                        minutes=3 * qi + rng.randint(0, 2), seconds=rng.randint(0, 59))
+                    row = {"run_week": iso_date(week), "checked_at": iso_utc(checked),
+                           "engine": engine, "question_id": f"aq{qi + 1:02d}",
+                           "question_type": qtype, "question": question}
+                    if down:
+                        rows.append(dict(row, status="unreachable", answer_text="",
+                                         brands_named="", cited_urls=""))
+                        continue
+                    logit = base + gain * wi / (len(weeks) - 1) + QUESTION_EASE[qtype] + drift
+                    has_rw = rng.random() < 1 / (1 + math.exp(-logit))
+                    k = pick(rng, [2, 3, 4, 5], [0.25, 0.35, 0.28, 0.12])
+                    brands = []
+                    while len(brands) < k - (1 if has_rw else 0):
+                        c = pick(rng, COMPETITORS, COMPETITOR_WEIGHTS)
+                        if c not in brands:
+                            brands.append(c)
+                    if has_rw:
+                        brands.insert(rng.randint(0, len(brands)), "Roadwren")
+                    urls = []
+                    for b in brands:
+                        if b != "Roadwren" and rng.random() < 0.5:
+                            urls.append(f"https://{b.lower().replace(' ', '-')}.example/")
+                    if has_rw and rng.random() < link_p:
+                        urls.append(SITE + rng.choice(ROADWREN_PAGES))
+                    for _ in range(pick(rng, [0, 1, 2, 3], [0.15, 0.35, 0.3, 0.2])):
+                        urls.append(f"https://{rng.choice(OTHER_SITES)}/{rng.randint(100, 999)}")
+                    rng.shuffle(urls)
+                    text = (f"The tools most often recommended here are "
+                            f"{', '.join(brands[:-1])} and {brands[-1]}. "
+                            + rng.choice(["Pick by fleet size and the features you need.",
+                                          "Most offer a free trial, so test two before you buy.",
+                                          "Check what each charges per vehicle before you sign."]))
+                    rows.append(dict(row, status="ok", answer_text=text,
+                                     brands_named=";".join(brands), cited_urls=";".join(urls)))
+                    ok += 1
+                    named += has_rw
+                if ok:
+                    weekly.setdefault(week, []).append(named / ok)
+        rows.sort(key=lambda r: (r["run_week"], r["engine"], r["question_id"]))
+        self.tables["ai_citations"] = rows
+        # Share of answers naming Roadwren each week, averaged over the engines
+        # that answered, scaled so the year averages 1.
+        vis = {w: sum(v) / len(v) for w, v in weekly.items()}
+        mean = sum(vis.values()) / len(vis)
+        self.ai_factor = {w: v / mean for w, v in vis.items()}
+        # Nov 30 starts a week with no run; it keeps the last run's level.
+        last = max(vis)
+        self.ai_factor[last + timedelta(days=7)] = self.ai_factor[last]
+
     # ------------------------------------------------------------ web traffic
 
     def build_traffic(self):
@@ -318,6 +437,9 @@ class World:
             weights = [0.14, 0.03, 0.05, 0.06, 0.24, 0.05, 0.40, 0.03]
         else:
             weights = [0.28, 0.10, 0.04, 0.07, 0.29, 0.05, 0.14, 0.03]
+        # More AI answers naming Roadwren that week, more AI search visits.
+        weights = list(weights)
+        weights[5] *= self.ai_factor.get(day - timedelta(days=day.weekday()), 1.0)
         ch = pick(rng, ["paid_search", "paid_social", "email", "referral", "organic",
                         "ai", "direct", "other"], weights)
         s = {"channel": ch, "source": None, "medium": None, "campaign": None,
@@ -355,6 +477,8 @@ class World:
                                  [0.82, 0.08, 0.05, 0.03, 0.02])
         elif ch == "ai":
             s["referrer"] = pick(rng, AI_DOMAINS, [0.55, 0.18, 0.12, 0.08, 0.07])
+            if s["referrer"] == "chatgpt.com" and rng.random() < DARK_AI_SHARE:
+                s.update(source="chatgpt.com", referrer=None)   # planted 13
         elif ch == "other":
             s.update(source=rng.choice(["facebook", "newsletter", "partner"]),
                      medium=rng.choice(["social", "banner", "paid-social", "Social"]),
@@ -451,8 +575,8 @@ class World:
                 else rng.choice(pages)
             qs = []
             if s["source"]:
-                qs += [f"utm_source={s['source']}", f"utm_medium={s['medium']}",
-                       f"utm_campaign={s['campaign']}"]
+                qs += [f"{k}={s[f]}" for k, f in (("utm_source", "source"), ("utm_medium", "medium"),
+                                                   ("utm_campaign", "campaign")) if s[f] is not None]
             if s["gclid"]:
                 qs.append(f"gclid={s['gclid']}")
             if s["msclkid"]:
@@ -464,7 +588,8 @@ class World:
             if not any([s["campaign"], s["source"], s["medium"], s["gclid"]]):
                 cts = None
             user_ts = {"name": ft["campaign"] or ("(organic)" if ft["channel"] == "organic"
-                                                  else "(referral)" if ft["referrer"] else "(direct)"),
+                                                  else "(referral)" if ft["referrer"] else
+                                                  "(not set)" if ft["source"] else "(direct)"),
                        "medium": ft["medium"] or ("organic" if ft["channel"] == "organic" else
                                                   "referral" if ft["referrer"] else "(none)"),
                        "source": ft["source"] or (ft["referrer"].replace("www.", "") if ft["referrer"]
@@ -634,7 +759,9 @@ class World:
                      "company": f["person"]["company"]["name"], "jobtitle": f["person"]["title"],
                      "fleet_size": f["band"], "createdate": iso_utc(f["at"]),
                      "lastmodifieddate": iso_utc(f["at"]), "lifecyclestage": "lead",
-                     "hs_analytics_source": source_map[ft["channel"]] if f["session"]["visitor"]["consent"]
+                     "hs_analytics_source": ("DIRECT_TRAFFIC" if ft["channel"] == "ai" and not ft["referrer"]
+                                             else source_map[ft["channel"]])
+                     if f["session"]["visitor"]["consent"]
                      else "OFFLINE",
                      "hs_analytics_source_data_1": (ft["source"] or ft["referrer"] or "")
                      if f["session"]["visitor"]["consent"] else "",
@@ -1125,6 +1252,7 @@ class World:
         self.tables["user"] = [public(r) for r in self.users]
 
     def build(self):
+        self.build_citations()
         self.build_traffic()
         self.build_events()
         self.build_ads()
@@ -1150,6 +1278,7 @@ SOURCES = {
     "lead": "salesforce", "account": "salesforce", "opportunity": "salesforce",
     "opportunity_history": "salesforce", "campaign": "salesforce",
     "campaign_member": "salesforce", "user": "salesforce",
+    "ai_citations": "ai_check",
 }
 
 _PARAM_VALUE = {"name": "value", "type": "RECORD", "mode": "NULLABLE", "fields": [
@@ -1192,9 +1321,9 @@ _TYPES = {
               "Revenue", "Amount", "ExpectedRevenue"],
     "BOOLEAN": ["Response_Overdue__c", "IsConverted", "IsClosed", "IsWon", "IsActive",
                 "HasResponded"],
-    "DATE": ["segments_date", "TimePeriod", "ConvertedDate", "CloseDate", "StartDate", "EndDate",
+    "DATE": ["run_week", "segments_date", "TimePeriod", "ConvertedDate", "CloseDate", "StartDate", "EndDate",
              "FirstRespondedDate"],
-    "TIMESTAMP": ["_loaded_at", "createdate", "lastmodifieddate", "first_conversion_date",
+    "TIMESTAMP": ["checked_at", "_loaded_at", "createdate", "lastmodifieddate", "first_conversion_date",
                   "recent_conversion_date", "submitted_at", "CreatedDate",
                   "Latest_Form_Fill_Date__c", "First_MQL_Date__c", "Latest_MQL_Date__c",
                   "SQL_Date__c", "Disqualified_Date__c", "First_Response_Date__c",

@@ -11,7 +11,8 @@ import os
 import tempfile
 import unittest
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from statistics import correlation
 
 import make_data as m
 
@@ -49,7 +50,7 @@ class TestGenerator(Base):
         self.assertEqual(sorted(self.t), sorted([
             "campaign_stats", "campaign_performance", "events", "contacts", "form_submissions",
             "lead", "account", "opportunity", "opportunity_history", "campaign_member", "user",
-            "campaign"]))
+            "campaign", "ai_citations"]))
 
     def test_sizes(self):
         ad_campaigns = {r["campaign_name"] for r in self.t["campaign_stats"]} | \
@@ -268,6 +269,89 @@ class TestPlantedProblems(Base):
         conversions = sum(r["metrics_conversions"] for r in latest.values())
         crm = sum(1 for r in self.leads if r["GCLID__c"])
         self.assertGreater(conversions, crm * 1.1)
+
+
+
+AI = set(m.AI_DOMAINS)
+
+
+class TestAISearch(Base):
+    """docs/spec-warehouse.md planted 13, and the AI answer check table."""
+
+    def test_13_ai_search_hidden_as_referral_in_hubspot(self):
+        hidden = [c for c in self.t["contacts"]
+                  if c["hs_analytics_source"] == "REFERRALS" and c["hs_analytics_source_data_1"] in AI]
+        self.assertGreater(len(hidden), 50)
+
+    def test_13_ai_search_hidden_as_direct(self):
+        direct = [r for r in self.leads if r["LeadSource"] == "Direct" and r["UTM_Source__c"] in AI]
+        self.assertGreater(len(direct), 20)
+        for r in direct:
+            self.assertEqual(r["Referring_Domain__c"], "")
+        # Salesforce's own rule still finds the AI visits that kept their referrer.
+        self.assertGreater(sum(1 for r in self.leads if r["LeadSource"] == "AI Search"), 100)
+
+    def test_13_ga4_keeps_the_source(self):
+        found = 0
+        for e in self.t["events"]:
+            cts = e["collected_traffic_source"]
+            if e["event_name"] == "session_start" and cts and cts["manual_source"] == "chatgpt.com":
+                url = next(p["value"]["string_value"] for p in e["event_params"] if p["key"] == "page_location")
+                self.assertIn("utm_source=chatgpt.com", url)
+                self.assertNotIn("None", url)
+                self.assertIsNone(cts["manual_medium"])
+                found += 1
+        self.assertGreater(found, 300)
+
+    def test_citations_one_row_per_engine_week_question(self):
+        rows = self.t["ai_citations"]
+        keys = {(r["engine"], r["run_week"], r["question_id"]) for r in rows}
+        self.assertEqual(len(keys), len(rows))
+        self.assertEqual(len(rows), 3 * 52 * 20)
+        self.assertEqual({r["engine"] for r in rows}, {"ChatGPT", "Perplexity", "Gemini"})
+        self.assertEqual(len({r["question_id"] for r in rows}), 20)
+        types = Counter(q for q, _ in m.AI_QUESTIONS)
+        self.assertEqual(types, {"category": 8, "problem": 6, "comparison": 4, "price": 2})
+
+    def test_unreachable_runs_are_logged_not_zero(self):
+        down = {(r["engine"], r["run_week"]) for r in self.t["ai_citations"] if r["status"] == "unreachable"}
+        self.assertEqual(down, {(e, d.isoformat()) for e, d in m.UNREACHABLE})
+        for r in self.t["ai_citations"]:
+            if r["status"] == "unreachable":
+                self.assertEqual((r["answer_text"], r["brands_named"], r["cited_urls"]), ("", "", ""))
+
+    def test_mentions_recompute_from_the_text(self):
+        for r in self.t["ai_citations"]:
+            if r["status"] != "ok":
+                continue
+            brands = r["brands_named"].split(";")
+            self.assertEqual(len(brands), len(set(brands)))
+            for b in brands:
+                self.assertEqual(r["answer_text"].count(b), 1, (b, r["answer_text"]))
+            self.assertEqual("Roadwren" in r["answer_text"], "Roadwren" in brands)
+            for b in brands:
+                self.assertTrue(b == "Roadwren" or b.startswith("Competitor "), b)
+            for u in r["cited_urls"].split(";"):
+                self.assertTrue(u == "" or ".example" in u, u)
+
+    def test_visibility_grows_and_brings_ai_visits(self):
+        named = defaultdict(list)
+        for r in self.t["ai_citations"]:
+            if r["status"] == "ok":
+                named[r["run_week"]].append("Roadwren" in r["brands_named"].split(";"))
+        weeks = sorted(named)
+        vis = [sum(named[w]) / len(named[w]) for w in weeks]
+        self.assertLess(sum(vis[:8]) / 8, sum(vis[-8:]) / 8)
+        visits = Counter()
+        for e in self.t["events"]:
+            if e["event_name"] != "session_start":
+                continue
+            ref = next((p["value"]["string_value"] for p in e["event_params"] if p["key"] == "page_referrer"), "")
+            cts = e["collected_traffic_source"] or {}
+            if any(d in (ref or "") for d in AI) or cts.get("manual_source") in AI:
+                d = datetime.strptime(e["event_date"], "%Y%m%d").date()
+                visits[(d - timedelta(days=d.weekday())).isoformat()] += 1
+        self.assertGreater(correlation(vis, [visits[w] for w in weeks]), 0.5)
 
 
 if __name__ == "__main__":
