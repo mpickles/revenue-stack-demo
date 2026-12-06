@@ -1057,6 +1057,23 @@
     @keyframes draw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
     @keyframes draw-line{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
     :root .scene [data-step].on .box{stroke:var(--accent);stroke-width:1.6}
+
+    /* Project page: the made-up company the system runs for. */
+    .company{display:grid;gap:32px;align-items:start}
+    @media (min-width:960px){.company{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px}.company-shot{grid-column:1/-1}}
+    .company-lead{font-size:1.1875rem;line-height:1.5;color:var(--text,inherit)}
+    .company-copy p{max-width:56ch}
+    .company-rules{margin:0;border-top:1px solid var(--line)}
+    .company-rules div{display:grid;grid-template-columns:9.5rem 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .company-rules dt{font-weight:500}
+    .company-rules dd{margin:0;color:var(--muted)}
+    .company-links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+    .company-shot{display:block;margin:0;max-width:none;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+    .company-shot:hover{transform:translateY(-3px)}
+    .writeup .company-shot{max-width:none}
+    .company-shot .d{display:none}
+    :root[data-theme="dark"] .company-shot .l{display:none}:root[data-theme="dark"] .company-shot .d{display:block}
+    @media (prefers-reduced-motion:reduce){.company-shot{transition:none}.company-shot:hover{transform:none}}
   </style>
 </head>
 <body>
@@ -1077,6 +1094,28 @@
       <div><dt>Built with</dt><dd>Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, n8n, Playwright, Python</dd></div>
       <div><dt>Team</dt><dd>One. Me</dd></div>
     </dl>
+
+    <div class="cs-block">
+      <h2 class="cs-h">The company it runs for</h2>
+      <div class="company">
+        <a class="company-shot frame" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span>
+          <img class="l" src="img/roadwren-site/home-light.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page: the headline Know where every van is, a fleet size picker, and a street map with vans on their routes">
+          <img class="d" src="img/roadwren-site/home-dark.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page in dark mode, with the same headline, fleet size picker and street map">
+        </a>
+        <div class="company-copy">
+          <p class="company-lead">Roadwren is a made-up fleet software company, built so every part of this system has a real job to do. It sells live van tracking, driver safety scores and maintenance alerts, at $19 or $29 per vehicle a month, to delivery and field service fleets of 20 to 2,000 vehicles.</p>
+          <p>There is no free signup. Every lead starts as a demo request on its website, and one question on that form, fleet size, decides where the lead goes and what it is worth. That is the scenario the four parts below are built around.</p>
+          <p class="company-links"><a class="go" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/roadwren-brief.md">Read the company brief</a></p>
+        </div>
+        <dl class="company-rules">
+          <div><dt>Who buys</dt><dd>The fleet manager or operations lead. The owner at smaller fleets.</dd></div>
+          <div><dt>The one question</dt><dd>Fleet size, in vehicles. It sets the segment, the sales queue and the expected annual value.</dd></div>
+          <div><dt>Under 20 vehicles</dt><dd>Saved, never blocked. No sales call: the lead goes to a nurture sequence instead.</dd></div>
+          <div><dt>Systems</dt><dd>The site with Tag Manager and GA4, HubSpot for marketing, Salesforce for leads and deals.</dd></div>
+        </dl>
+      </div>
+    </div>
 
     <div class="cs-block">
       <h2 class="cs-h">The four parts</h2>
