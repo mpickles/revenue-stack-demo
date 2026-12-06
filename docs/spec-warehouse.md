@@ -59,8 +59,22 @@ in a model, and write one line on how.
 11. GA4 events with no session ID, and duplicate events.
 12. Google Ads counting more conversions than there are leads in the CRM.
 
+## How every query is done, from Stage 1 on
+Four steps, said out loud, the way a live coding round is graded:
+1. Clarify: which records count, which time zone, what happens on a tie.
+2. Say the grain: what one row of the answer is.
+3. Write it.
+4. Check it: does the total match the raw count, did a join double
+   anything, what happens with a NULL or a zero.
+
+Learning order inside each pattern: see a worked example, then fill in a
+skeleton with blanks, then write it from a blank editor. Hints follow the
+same three steps, one at a time, only when asked.
+
 ## Stage 1: basics
-Course first: SQLBolt, all 18 lessons. Then Kaggle Intro to SQL.
+Course first: SQLBolt lessons 1 to 12 (13 to 18 change tables, which
+analysis never does). Then DataLemur tutorial lessons 205, 206, 208, 209,
+210 and 212 (distinct, arithmetic, division, NULL, CASE, dates).
 Ten questions on the raw tables, written by hand in the BigQuery console,
 saved in warehouse/drills/stage1/. Select, filter, group, join.
 Examples: spend by platform by month; leads by source; won deals by rep.
@@ -83,6 +97,27 @@ again later as a timed drill from a blank editor.
 
 Time bars, blank editor, no AI: dedupe in 10 minutes, first-touch
 attribution in 15, cohort funnel conversion in 20.
+
+Unseen tables: 20 DataLemur problems, 15 minutes each, blank editor, no
+AI, on tables never seen before. Interviews hand over a new schema; the
+Roadwren drills alone do not train that.
+
+Redo from blank: each Stage 1 and Stage 2 query is written again from a
+blank editor a week after it first passed. Spaced recall is what makes it
+stick under pressure.
+
+Python, two drills, the two tasks GTM coding rounds give most often:
+- Enrichment script: read a CSV of leads, call an enrichment API for each,
+  write the results to a new CSV. The API sometimes fails or times out.
+- JSON parsing: pull the needed fields out of a nested API response where
+  some fields are missing or null.
+Claude writes the fake API and the grader; Max writes the script. Plain
+Python, standard library only. Bar: it runs and the output is right, on
+the messy cases too. Saved in warehouse/drills/python/.
+
+Mock rounds: Claude plays the interviewer on a new schema, 30 minutes, out
+loud, with a gap left in the prompt on purpose. Scored on the four steps
+above, not just the answer. One after Stage 2, one before applying.
 
 ## Stage 3: dbt
 Courses first: dbt Fundamentals, then dbt's "How we structure our dbt
@@ -145,6 +180,10 @@ is made up.
 | Planted problems | The owner's count for each of the 12 matches the answer key |
 | Stage 1 and 2 drills | Each saved query returns the answer key's figure |
 | Time bars | All three met, blank editor, no AI |
+| Unseen tables | 20 DataLemur problems solved inside 15 minutes each, no AI |
+| Redo from blank | Every Stage 1 and 2 query passes again a week later, from a blank editor |
+| Python drills | Both scripts pass the grader, including the failed calls and missing fields |
+| Mock rounds | Two done; the second scores clarify, grain and check on every question |
 | dbt build | Every model builds and every test passes |
 | Hand-written tests | All five pass, and each fails when its bug is put back |
 | Funnel | Lead, opportunity and won counts by channel match the answer key |
