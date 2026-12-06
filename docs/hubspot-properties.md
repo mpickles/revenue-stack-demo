@@ -24,6 +24,7 @@ Internal names must match exactly.
 |---------------|------------------|----------------------------|------------------|
 | fleet_size    | Fleet size (vehicles) | Dropdown select       | 1-19, 20-49, 50-199, 200-499, 500-999, 1,000+ |
 | plan          | Plan of interest | Dropdown select            | core (Core), pro (Pro), enterprise (Enterprise) |
+| heard_from    | How did you hear about us? | Dropdown select  | search_engine, ai_assistant, word_of_mouth, social_media, review_site, event_webinar, podcast_newsletter, other. Labels in site/lib/heardFrom.ts. Created by create_properties.py |
 | form_id       | Lead form        | Single-line text           | |
 | gclid         | gclid            | Single-line text           | |
 | gbraid        | gbraid           | Single-line text           | |

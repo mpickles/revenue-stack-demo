@@ -23,6 +23,19 @@ NURTURE_GROUP = ("roadwren_nurture", "Roadwren nurture")
 
 FLEET_SIZES = ["1-19", "20-49", "50-199", "200-499", "500-999", "1,000+"]
 
+# "How did you hear about us?" on the demo form. Internal value, label.
+# Must match site/lib/heardFrom.ts exactly.
+HEARD_FROM = [
+    ("search_engine", "Search engine (Google, Bing)"),
+    ("ai_assistant", "AI assistant (ChatGPT, Gemini, Claude, Perplexity)"),
+    ("word_of_mouth", "Colleague or friend"),
+    ("social_media", "Social media"),
+    ("review_site", "Review or comparison site"),
+    ("event_webinar", "Event or webinar"),
+    ("podcast_newsletter", "Podcast or newsletter"),
+    ("other", "Other"),
+]
+
 TEXT_FIELDS = [
     ("form_id", "Lead form"),
     ("gclid", "gclid"),
@@ -94,6 +107,10 @@ def properties():
         {"name": "plan", "label": "Plan of interest", "type": "enumeration", "fieldType": "select",
          "groupName": ATTRIBUTION_GROUP[0],
          "options": options([("core", "Core"), ("pro", "Pro"), ("enterprise", "Enterprise")])},
+        {"name": "heard_from", "label": "How did you hear about us?", "type": "enumeration",
+         "fieldType": "select", "groupName": ATTRIBUTION_GROUP[0],
+         "description": "The visitor's own answer on the demo form. Compare with utm_source and referring_domain.",
+         "options": options(HEARD_FROM)},
     ]
     props += [text(n, l) for n, l in TEXT_FIELDS]
     props += [
