@@ -12,13 +12,18 @@
 // is taken on the server, before the page is served.
 
 import { claimedBot, type AiBot } from "@/lib/aiBots";
+import { checkSignature } from "@/lib/botSignature";
 import { ipInRanges, rangesFromPublishedFile, type Range } from "@/lib/ipRanges";
 
+// signed:     the request carries a valid signature from a known agent. The
+//             strongest proof. Counted.
 // verified:   the IP is inside the company's published ranges. Counted.
 // unverified: the IP is outside them. Something else using the bot's name.
-// unchecked:  the published list could not be read, so nothing was proven.
-//             Kept apart from both, and never counted as a real crawl.
-export type Verdict = "verified" | "unverified" | "unchecked";
+// unchecked:  the published list or keys could not be read, or the company
+//             publishes none, so nothing was proven. Never counted.
+export type Verdict = "signed" | "verified" | "unverified" | "unchecked";
+
+const proven = (verdict: Verdict) => verdict === "signed" || verdict === "verified";
 
 export type CrawlRow = {
   day: string;
@@ -68,6 +73,7 @@ async function publishedRanges(url: string, now: number): Promise<Range[] | null
 }
 
 export async function verify(bot: AiBot, ip: string | null, now: number): Promise<Verdict> {
+  if (!bot.rangesUrl) return "unchecked";
   const ranges = await publishedRanges(bot.rangesUrl, now);
   if (!ranges) return "unchecked";
   if (!ip) return "unverified";
@@ -88,10 +94,10 @@ export function isLoggablePath(pathname: string): boolean {
 }
 
 // The page is the path only. The query string is dropped: it can carry
-// anything. The page is kept for verified rows only, so somebody faking a
+// anything. The page is kept for proven rows only, so somebody faking a
 // bot's name cannot fill the store with made-up addresses.
 function pageFor(pathname: string, verdict: Verdict): string {
-  return verdict === "verified" ? pathname.slice(0, MAX_PAGE_LENGTH) : "";
+  return proven(verdict) ? pathname.slice(0, MAX_PAGE_LENGTH) : "";
 }
 
 // The caller's IP as the host reports it. Vercel sets both headers itself, so
@@ -170,7 +176,33 @@ export type RequestFacts = {
   headers: Headers;
   origin: string;
   pathname: string;
+  // Needed to check a signature. Optional so older callers still work.
+  method?: string;
+  search?: string;
 };
+
+// Who is calling, and how sure the log is. A signature is tried first. With
+// none, the name in the User-Agent is checked against the published IP list.
+async function identify(
+  facts: RequestFacts,
+  now: number,
+): Promise<{ bot: string; company: string; purpose: string; verdict: Verdict } | null> {
+  const claimed = claimedBot(facts.userAgent);
+  if (facts.headers.get("signature-agent")) {
+    const url = new URL(`${facts.origin}${facts.pathname}${facts.search ?? ""}`);
+    const result = await checkSignature({ method: facts.method ?? "GET", url, headers: facts.headers }, now);
+    if (result.state !== "none") {
+      const who = { bot: result.signer.bot, company: result.signer.company, purpose: "user_action" };
+      if (result.state === "valid") return { ...who, verdict: "signed" };
+      // A signature that does not check out is worse than none: do not fall back.
+      if (result.state === "invalid") return { ...who, verdict: "unverified" };
+      if (!claimed) return { ...who, verdict: "unchecked" };
+    }
+  }
+  if (!claimed) return null;
+  const verdict = await verify(claimed, clientIp(facts.headers), now);
+  return { bot: claimed.token, company: claimed.company, purpose: claimed.purpose, verdict };
+}
 
 // Returns the row that was logged, or null when nothing was. Never throws:
 // a problem with the log must not break the page.
@@ -181,19 +213,21 @@ export async function logAiCrawl(
 ): Promise<CrawlRow | null> {
   try {
     if (facts.headers.get(PROBE_HEADER)) return null;
-    const bot = claimedBot(facts.userAgent);
-    if (!bot || !isLoggablePath(facts.pathname)) return null;
+    if (!isLoggablePath(facts.pathname)) return null;
+    if (!claimedBot(facts.userAgent) && !facts.headers.get("signature-agent")) return null;
     const store = readStore(env);
     if (!store) return null;
 
-    const verdict = await verify(bot, clientIp(facts.headers), now.getTime());
+    const caller = await identify(facts, now.getTime());
+    if (!caller) return null;
+    const { verdict } = caller;
     const row: CrawlRow = {
       day: now.toISOString().slice(0, 10),
-      bot: bot.token,
-      company: bot.company,
-      purpose: bot.purpose,
+      bot: caller.bot,
+      company: caller.company,
+      purpose: caller.purpose,
       verdict,
-      status: verdict === "verified" ? await lookUpStatus(facts.origin, facts.pathname) : 0,
+      status: proven(verdict) ? await lookUpStatus(facts.origin, facts.pathname) : 0,
       page: pageFor(facts.pathname, verdict),
     };
     const written = await writeRow(store, row);

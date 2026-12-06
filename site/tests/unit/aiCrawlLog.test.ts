@@ -173,22 +173,29 @@ describe("the AI crawl log", () => {
 });
 
 describe("the bot list", () => {
-  it("holds the ten bots in the spec, each with a purpose and a published list", () => {
+  it("holds the thirteen bots in the spec, each with a purpose and a published list", () => {
     expect(AI_BOTS.map((bot) => bot.token).sort()).toEqual(
       [
         "ChatGPT-User",
         "Claude-SearchBot",
         "Claude-User",
         "ClaudeBot",
+        "Applebot",
         "GPTBot",
+        "Google-Agent",
         "Googlebot",
         "OAI-SearchBot",
         "Perplexity-User",
         "PerplexityBot",
         "bingbot",
+        "meta-externalagent",
       ].sort(),
     );
-    for (const bot of AI_BOTS) expect(bot.rangesUrl).toMatch(/^https:\/\//);
+    // Meta publishes no list. Every other bot has one.
+    for (const bot of AI_BOTS) {
+      if (bot.token === "meta-externalagent") expect(bot.rangesUrl).toBeNull();
+      else expect(bot.rangesUrl).toMatch(/^https:\/\//);
+    }
   });
 
   it("groups the bots by the three purposes", () => {
@@ -221,6 +228,12 @@ describe("the bot list", () => {
     const bing = claimedBot("Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)");
     expect(bing).toMatchObject({ token: "bingbot", company: "Microsoft" });
     expect(bing?.rangesUrl).toContain("bing.com");
+  });
+
+  it("tells Google's agent from Googlebot", () => {
+    const agent = claimedBot("Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0.0.0 Safari/537.36 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)");
+    expect(agent).toMatchObject({ token: "Google-Agent", purpose: "user_action" });
+    expect(agent?.rangesUrl).toContain("user-triggered-agents.json");
   });
 
   it("does not match a browser, an unlisted crawler or an empty header", () => {
