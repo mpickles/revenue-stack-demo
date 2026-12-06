@@ -7,8 +7,8 @@ Reads the counters the site writes (site/lib/aiCrawlLog.ts) and prints:
   4. the crawl-to-refer ratio per company, when referral sessions are given
   5. what was left out: unverified and unchecked requests
 
-Only verified rows count as crawls. A verified row is a request whose IP was
-inside the ranges the bot's company publishes.
+Only proven rows count as crawls: "verified" (the IP was inside the ranges the
+bot's company publishes) and "signed" (the request carried a valid signature).
 
 Run:  python pipelines/ai_crawl/report.py [--referrals referrals.csv]
 Needs KV_REST_API_URL and KV_REST_API_TOKEN in the environment (names in
@@ -28,10 +28,14 @@ from pathlib import Path
 HERE = Path(__file__).parent
 DAYS_KEY = "ai_crawl:days"
 
-# Googlebot and Bingbot are search engine crawlers whose indexes feed AI
-# answers. They get their own lines, but a page only Googlebot has read still
-# counts as "no AI bot has read it".
-SEARCH_ENGINES = {"Google", "Microsoft"}
+# Googlebot, Bingbot and Applebot are search engine crawlers whose indexes feed
+# AI answers. They get their own lines, but a page only Googlebot has read
+# still counts as "no AI bot has read it".
+SEARCH_ENGINE_BOTS = {"Googlebot", "bingbot", "Applebot"}
+
+# Proven callers. "signed" carries a valid signature from a known agent.
+# "verified" came from an address on the company's published list.
+COUNTED = {"signed", "verified"}
 
 
 def week_start(day):
@@ -62,7 +66,7 @@ def parse_rows(day, fields):
 
 def summarise(rows, key_pages, referrals=None):
     """Everything the report prints, as plain data, so it can be tested."""
-    verified = [r for r in rows if r["verdict"] == "verified"]
+    verified = [r for r in rows if r["verdict"] in COUNTED]
 
     weekly = Counter()
     for r in verified:
@@ -78,7 +82,7 @@ def summarise(rows, key_pages, referrals=None):
             not_found[r["page"]] += r["count"]
             continue
         by_bot[r["bot"]][r["page"]] += r["count"]
-        if r["status"] == 200 and r["company"] not in SEARCH_ENGINES:
+        if r["status"] == 200 and r["bot"] not in SEARCH_ENGINE_BOTS:
             read_pages.add(r["page"])
 
     crawls_by_company = Counter()
@@ -100,7 +104,7 @@ def summarise(rows, key_pages, referrals=None):
 
     left_out = Counter()
     for r in rows:
-        if r["verdict"] != "verified":
+        if r["verdict"] not in COUNTED:
             left_out[(r["bot"], r["verdict"])] += r["count"]
 
     return {
@@ -114,7 +118,7 @@ def summarise(rows, key_pages, referrals=None):
 
 
 def render(summary):
-    out = ["AI crawl report (verified crawls only)", ""]
+    out = ["AI crawl report (verified and signed crawls only)", ""]
     out.append("Crawls per week")
     if not summary["weekly"]:
         out.append("  none yet")
@@ -139,7 +143,9 @@ def render(summary):
     out += ["", "Left out of every number above"]
     out += [f"  {bot:<17} {verdict:<11} {n}" for bot, verdict, n in summary["left_out"]] or ["  nothing"]
     out.append("  unverified: used a bot's name from outside its published IP ranges")
-    out.append("  unchecked:  the published IP list could not be read at the time")
+    out.append("  unchecked:  the published IP list or keys could not be read, or none is published")
+    out.append("  Not in this report at all: AI agents that drive a person's own browser.")
+    out.append("  They send no bot name and no signature, so every count here is a floor.")
     return "\n".join(out)
 
 
