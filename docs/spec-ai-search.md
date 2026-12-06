@@ -25,6 +25,10 @@ AI companies crawl for three purposes, the categories Cloudflare Radar reports: 
 
 - Site middleware records each request from a known AI user agent: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User. Google-Extended is a robots.txt control, not a crawler, so it is set in robots rules and not logged. Googlebot and Bingbot are logged too, with the purpose search: Google's AI Overviews, AI Mode and Gemini read Googlebot's index, and Copilot reads Bing's, and neither runs a separate AI crawler. They are reported on their own lines, never added into the AI bot totals. Stored per row: day, bot, company, purpose (training, search or user action), page, status code. No IP address is stored.
 - Verified, not trusted: a request only counts if its IP is inside the ranges that company publishes. Anything claiming a bot name from outside them is logged as unverified, not counted.
+- Signed requests (Web Bot Auth): some AI agents drive a real browser, so they send a normal browser name and no bot name. Two of them sign their requests instead: OpenAI's cloud browser agent (signs as chatgpt.com) and, on some requests, Google-Agent (signs as agent.bot.goog). The log checks the signature (HTTP Message Signatures, RFC 9421, Ed25519) against the public key the signer posts on its own domain. A valid one is logged as signed and counted. A bad one is logged as unverified. Only signers on a fixed list are checked, and the key address comes from that list, never from the request.
+- More bots: Google-Agent (user action, checked by signature, then by Google's published list), Applebot (search, Apple's published list), and Meta's crawler (training). Meta publishes no IP list, so its requests are always logged as unchecked.
+- Four results: signed, verified, unverified, unchecked. Signed and verified count as crawls. Unchecked covers a list or key that could not be read, and a company that publishes none.
+- What the log cannot see: an AI agent that drives the person's own browser sends no bot name and no signature. It is counted as a human. So every number in the report is a floor, and the report says so.
 - Crawlability check: a script fetches each key page without running JavaScript and confirms the answer text, headings and schema are in the raw HTML.
 - Output: crawls per bot and purpose per week, the pages each bot reads most, pages no AI bot has read, and the crawl-to-refer ratio per company (pages crawled / AI referral sessions from that company's assistant, the measure Cloudflare Radar publishes).
 - `site/` middleware and a small store (the free tier of the host's storage).
@@ -61,7 +65,8 @@ The warehouse joins the weekly visibility metrics to AI search sessions, leads, 
 - A trust block near the top: last-updated date, one or two cited sources, a short answer summary.
 - Statistics, quotations and named sources in the copy, the changes with the most evidence.
 - FAQ built from real buyer questions; schema matched to the page (Organization, FAQPage, Product). Evidence that schema itself raises citations is mixed, so it is done for correctness, not counted on as the lever.
-- Sourced claims, a sitemap listing every page, robots rules that let the AI crawlers in.
+- Sourced claims, a sitemap listing every page, robots rules that let the AI crawlers in (built Dec 6: `site/app/robots.ts`, `site/app/sitemap.ts`).
+- A written list of what Roadwren wants answers to say, and what they should not say: [`ai-attributes.md`](ai-attributes.md).
 - Pages refreshed on a schedule, because engines weigh recency.
 
 **The gap agent and the test:**
@@ -95,6 +100,7 @@ AEO / GEO, answer engine, prompt, topic and tag (groups of prompts), visibility 
 1. A request with a GPTBot user agent from a published OpenAI IP range is logged once, with day, bot, purpose and page, and no IP address. The same user agent from another IP is logged as unverified. A normal visitor is not logged.
 2. The crawlability check passes on every key page: answer text, headings and schema present without JavaScript.
 3. A schema validator passes on the FAQ and home pages; `sitemap.xml` loads and robots rules let the AI crawlers in.
+3a. A request with a valid signature from a listed signer and a normal browser name is logged as signed, with its page. The same request with one signed line changed is logged as unverified. A signer not on the list is ignored and nothing is fetched for it.
 4. A test visit with a chatgpt.com referrer lands in the "AI search" channel in GA4 DebugView, not in Referral.
 5. The weekly metrics computed from `ai_check__ai_citations` match the warehouse answer key, per engine and week, with the unreachable weeks reported as unreachable, and each visibility rate carries its 95% range.
 6. The agent never publishes: a run with no approval leaves the live site unchanged.
