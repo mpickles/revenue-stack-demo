@@ -10,12 +10,14 @@
       <div><dt>5 of 5</dt><dd data-ic="bell">planted failures raised an alert</dd></div>
       <div><dt>0</dt><dd data-ic="shield">alerts on a clean run</dd></div>
     </dl>
+    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#it-checks-the-destination-not-the-page"><i>2</i>It checks the destination, not the page</a></li><li><a href="#why-it-is-built-this-way"><i>3</i>Why it is built this way</a></li><li><a href="#proof"><i>4</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div></div></div>
 {{scene}}
     <div class="prose">
       <h2>What it is</h2>
       <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day's new leads and flags any that lost their tracking on the way in.</p>
 
-      <h2>It checks the destination, not the page</h2>
+      <h2 id="it-checks-the-destination-not-the-page">It checks the destination, not the page</h2>
       <p>The site says thanks when at least one CRM took the lead. So a page can look fine and still lose leads. Each check reads where the lead should have ended up.</p>
       <div class="tw"><table>
         <tr><th>What breaks</th><th>What catches it</th></tr>
@@ -25,13 +27,8 @@
         <tr><td>A lead arrives with consent and no consent time</td><td>The daily tracking check</td></tr>
       </table></div>
 
-      <h2>Why it is built this way</h2>
-      <div class="tw"><table>
-        <tr><th>Chose</th><th>Over</th><th>Because</th></tr>
-        <tr><td>A browser that fills in the form</td><td>Sending the lead straight to the server</td><td>A break in the page itself, like a button pushed out of view, is invisible to the server</td></tr>
-        <tr><td>One fixed test lead, sized to stay out of the sales queue</td><td>A new test lead every hour</td><td>No junk leads, no false alerts to sales, and reports can leave it out</td></tr>
-        <tr><td>Passing the bot checks honestly</td><td>A bypass for the monitor</td><td>A bypass is a hole a bot could use</td></tr>
-      </table></div>
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>A break in the page itself, like a button pushed out of view, is invisible to the server</b></div><div class="d"><small>So</small><b data-ic="shield">A browser that fills in the form</b><p>Instead of: Sending the lead straight to the server.</p></div></article><article><div class="c"><small>Because</small><b>No junk leads, no false alerts to sales, and reports can leave it out</b></div><div class="d"><small>So</small><b data-ic="target">One fixed test lead, sized to stay out of the sales queue</b><p>Instead of: A new test lead every hour.</p></div></article><article><div class="c"><small>Because</small><b>A bypass is a hole a bot could use</b></div><div class="d"><small>So</small><b data-ic="flask">Passing the bot checks honestly</b><p>Instead of: A bypass for the monitor.</p></div></article></div>
 
       <h2 id="proof">It was tested</h2>
       <p><b>5 of 5 planted failures set off the right alert. A clean run set off none.</b> I broke the system on purpose each time. The five were a wrong page, a missing lead, a stale lead and two leads with lost tracking. The files are in <a href="{{readme_url}}">the repo</a>.</p>
