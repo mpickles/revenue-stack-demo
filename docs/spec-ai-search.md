@@ -29,6 +29,18 @@ Mentions are found by text matching against a fixed list of names and aliases, n
 
 Per engine and per week: share of answers that name Roadwren, share that link a Roadwren page, the pages cited, and the competitor labels named most. A run that cannot reach an engine says so and does not count as zero.
 
+## Closing the loop: the gap agent and a control test
+The tracker finds gaps; the system acts on them and proves whether acting worked.
+
+1. **Find the gaps.** Each week, list the buyer questions where competitors are named and Roadwren is not.
+2. **Draft with an agent.** For each gap, an agent drafts an answer-first page section or FAQ entry, with question-shaped headings and sourced claims. It writes to a draft only. A person approves before anything is published, the same rule as the rest of the system.
+3. **Control test.** Gaps are split at random into two groups. Only one group gets new content; the other is left alone. After four weeks, compare the change in visibility score and citation share between the groups. The split and the dates are saved before the test starts, so the result cannot be picked after the fact.
+4. **Tie it to revenue.** The warehouse (Stage 4, question 11) joins the weekly metrics to AI search sessions, leads, pipeline and won revenue.
+
+Extra acceptance checks:
+- The agent never publishes: a test run with no approval leaves the live site unchanged.
+- The test split is saved before any content changes, and the report reads only from that saved split.
+
 ## Considered and turned down
 - **llms.txt.** Large 2026 studies found AI crawlers almost never request it (Ahrefs: 97% of 137,210 domains' files got zero requests in May 2026). Crawl access, answer-first pages and clear structure do the work instead.
 - **A model judging whether the brand was mentioned.** Text matching is cheaper, repeatable and auditable.
