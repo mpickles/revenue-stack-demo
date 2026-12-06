@@ -1965,23 +1965,29 @@
     <div class="hero-split">
     <div class="page-cover"><span class="shot-frame" style="view-transition-name:cover-platform"><img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform's client overview screen, shown with made-up clients" width="1600" height="1000"><img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform's client overview screen in dark mode, shown with made-up clients" width="1600" height="1000"></span></div>
     <header class="writeup-head">
-      <h1 style="view-transition-name:title-platform">I built the platform a paid media team runs its clients on</h1>
+      <h1 style="view-transition-name:title-platform">I built the platform a paid media team&#8217;s clients run on</h1>
       <p class="status is-live">Live at Upgrow, 15 clients. As of December 2026, and still growing</p>
     </header>
     </div>
-    <dl class="tldr"><div><dt>Problem</dt><dd>Every client meant the same manual work each month: spreadsheets, switching between five apps, and decks built by hand. Taking on more clients meant hiring more people.</dd></div><div><dt>What I built</dt><dd>One platform the whole team works in. Every client's data is in one place, with reports, budget pacing, tracking checks and alerts built on top.</dd></div><div><dt>Result</dt><dd>The whole team runs its clients on it. Less work per client, so the team can take on more without adding people. Reports build overnight and tracking is checked every night.</dd></div></dl>
+    <dl class="tldr"><div><dt>Problem</dt><dd>Every client meant the same manual work each month: spreadsheets, five apps, and decks built by hand. The CEO&#8217;s question: can we take on five to ten more clients without hiring?</dd></div><div><dt>What I built</dt><dd>One platform for the whole paid media team. Every client's data is in one place, with reports, budget pacing, tracking checks and alerts built on top.</dd></div><div><dt>Result</dt><dd>Every client&#8217;s numbers come from one tested source. Reports build overnight for the account lead to approve. Tracking is checked every night.</dd></div></dl>
     <div class="own-row"><div><p class="own">I designed it and built <b>every part of it myself</b>: the warehouse, the web app, the workflows and the connections to Claude.</p>
     <p class="own2">I wrote the specs, made every design decision and ran it in production, with Claude writing the code. I also build the Claude skills the team uses, and I run the training.</p></div>
     <dl class="cs-strip">
       <div><dt>Built with</dt><dd>BigQuery, dbt, Postgres, Cloud Run, the Claude API</dd></div>
       <div><dt>Team</dt><dd>One. Me</dd></div>
-      <div><dt>Running cost</dt><dd>Under $20 a month</dd></div>
+      <div><dt>Running cost</dt><dd>$0 hosting. About $1.50 of model cost per deck</dd></div>
     </dl></div>
 
     <div class="cs-block">
       <h2 class="cs-h">The numbers</h2>
-      <div class="nums" style="margin-top:0"><div><b><i>2 hours →</i>7 min</b><span>A monthly report deck: by hand, then built overnight</span></div><div><b><i>5 apps →</i>1 screen</b><span>To see how a whole account is doing</span></div><div><b><i>2 to 3 hours →</i>15 min</b><span>To find why a client’s tracking broke</span></div></div>
-      <p class="sub" style="margin-top:16px">About 10 hours saved per client each month, estimated. A quarterly review deck went from weeks of pulling data to a 15-minute overnight build. <a href="platform-reports.html">Where these numbers come from</a>.</p>
+      <div class="nums" style="margin-top:0"><div><b>95%</b><span>of monthly decks pass the number check on the first try</span></div><div><b><i>5 apps →</i>1 screen</b><span>To see how a whole account is doing</span></div><div><b><i>2 to 3 hours →</i>15 min</b><span>To find why a client’s tracking broke</span></div></div>
+      <p class="sub" style="margin-top:16px">32 decks and 57 search term reviews built from October to early December 2026, from the platform&#8217;s own run log. <a href="platform-reports.html">Where these numbers come from</a>.</p>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h">How it got here</h2>
+      <p class="sub">I did not plan it all at once. Each version broke in a way that showed me the next one.</p>
+      <div class="how-w"><ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Jul</small><b>Sheet scripts</b><p>Ads pulled into one workbook per client. LinkedIn and the CRM were still pasted by hand.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Jul</small><b>A model in sheets</b><p>It hit the limits: 10 million cells, 6-minute scripts, no way to ask across all 15 clients.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Aug</small><b>A warehouse</b><p>BigQuery and dbt. &#8220;No databases&#8221; was the rule, so I showed a working version at no cost.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Sept to Oct</small><b>A control sheet, then the app</b><p>Leads could not run anything themselves. Now they sign in and run it.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>The lead writes the story</b><p>The team said the first quarterly decks were &#8220;a data dump&#8221;. Now no deck builds until the lead approves its story.</p></li></ol></div>
     </div>
 
     <div class="cs-block">
@@ -2060,6 +2066,8 @@
         <article><div class="c"><small>Because</small><b>A model will state a wrong number with total confidence.</b></div><div class="d"><small>So</small><b>Code works out every number. The model only writes.</b><p>Each figure a report can quote is worked out in SQL first and handed over.</p></div></article>
         <article><div class="c"><small>Because</small><b>Client money is on the line.</b></div><div class="d"><small>So</small><b>Nothing writes to an ad account.</b><p>Every change is a proposal a person approves. A wrong draft costs a minute. A wrong budget costs money.</p></div></article>
         <article><div class="c"><small>Because</small><b>I was the only builder, with no engineering team behind me.</b></div><div class="d"><small>So</small><b>Tests block a bad load, so I am not the safety net.</b><p>I chose dbt because a failed test stops everything built on top of it by default.</p></div></article>
+        <article><div class="c"><small>Because</small><b>Ad platforms restate conversions and delete old daily data.</b></div><div class="d"><small>So</small><b>Every number lands in a warehouse Upgrow owns.</b><p>A connector to each platform is a window. Reports need a bank: history, and one view across every platform.</p></div></article>
+        <article><div class="c"><small>Because</small><b>B2B leads are slow. A quiet week is often normal.</b></div><div class="d"><small>So</small><b>Alerts compare each account with its own normal.</b><p>Three levels. Only the critical ones send an email. A change a person made explains a drop instead of raising an alert.</p></div></article>
       </div>
     </div>
 
