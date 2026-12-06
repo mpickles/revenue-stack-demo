@@ -716,6 +716,34 @@
   var nearBox = function (pt, b, pad) { return pt.x >= b.x - pad && pt.x <= b.x + b.width + pad && pt.y >= b.y - pad && pt.y <= b.y + b.height + pad; };
   function endOf(p) { return p.getPointAtLength(p.getTotalLength()); }
 
+  // The record beside a parts list: pick a part and the fields it writes light up. Plays 1 to the last part once, in view.
+  Array.prototype.forEach.call(document.querySelectorAll(".hl-row .rec"), function (rec) {
+    var row = rec.closest(".hl-row"), items = Array.prototype.slice.call(row.querySelectorAll(".hl-legend li"));
+    var fields = Array.prototype.slice.call(rec.querySelectorAll(".rec-f")), say = rec.querySelector(".rec-say"), touched = false;
+    function show(n) {
+      items.forEach(function (li, i) { li.classList.toggle("on", i + 1 === n); });
+      fields.forEach(function (f) {
+        var by = +f.getAttribute("data-by");
+        f.classList.toggle("now", by === n); f.classList.toggle("later", n > 0 && by > n);
+      });
+      var mine = fields.filter(function (f) { return +f.getAttribute("data-by") === n; }).length;
+      say.textContent = n ? n + ". " + items[n - 1].textContent + " writes " + mine + (mine === 1 ? " field" : " fields") + " on this record." : "";
+    }
+    items.forEach(function (li, i) {
+      li.setAttribute("tabindex", "0");
+      var pick = function () { touched = true; show(i + 1); };
+      li.addEventListener("mouseenter", pick); li.addEventListener("focus", pick); li.addEventListener("click", pick);
+    });
+    if (still) { show(items.length); return; }
+    show(1);
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var n = 1, t = setInterval(function () { if (touched || ++n > items.length) { clearInterval(t); return; } show(n); }, 1700);
+    }, { threshold: 0.4 });
+    io.observe(rec);
+  });
+
   // The build diagrams: each step lights its box and the line into it, and a dot runs that line.
   Array.prototype.forEach.call(document.querySelectorAll(".figure[data-steps]"), function (fig) {
     var svg = fig.querySelector("svg.dia"), steps = JSON.parse(fig.getAttribute("data-steps"));

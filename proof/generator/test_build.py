@@ -378,6 +378,17 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f"{name}-t", page, f"{name} diagram is on the page")
         self.assertEqual(page.count('src="img/roadwren-site/home-light.webp"'), 1)
 
+    def test_each_parts_list_stands_beside_a_record_each_part_writes_to(self):
+        # Owner's call, Dec 5 (option B of three mockups): one made-up record, and each part lights the fields it writes.
+        for page, n in (("project.html", 4), ("platform.html", 6)):
+            text = self.pages[page]
+            self.assertEqual(text.count('<div class="rec" aria-hidden="true">'), 1, page)
+            writers = {int(x) for x in re.findall(r'class="rec-f[^"]*" data-by="(\d+)"', text)}
+            self.assertEqual(writers, set(range(1, n + 1)), f"{page}: every part writes at least one field")
+            self.assertIn("made-up", text[text.index('<div class="rec"'):text.index('<div class="rec"') + 300], page)
+            self.assertNotIn('data-hl-stage="keys"', text)
+            self.assertNotIn('data-hl-stage="parts"', text)
+
     def test_the_project_page_promises_a_result_once_and_shows_no_empty_section(self):
         page = self.pages["project.html"]
         self.assertLessEqual(page.count('class="slot"'), 1)
@@ -689,7 +700,8 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(home.index("var HL = (() =>"), home.index("window.hairline = function (figure)"))
         self.assertLess(home.index("window.hairline = function (figure)"), home.index('name: "desk"'))
         # Each other figure sits on its own page, with the kernel and host in front of it.
-        for page, name in (("platform.html", "keys"), ("project.html", "parts"), ("404.html", "empty")):
+        # Owner's call, Dec 5: the keys and the box of folders are gone; a record card stands beside those lists.
+        for page, name in (("404.html", "empty"),):
             other = self.pages[page]
             self.assertEqual(other.count(f'<div data-hl-stage="{name}" tabindex="0"></div>'), 1, page)
             self.assertLess(other.index("var HL = (() =>"), other.index(f'name: "{name}"'), page)
