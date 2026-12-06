@@ -393,6 +393,8 @@ def with_preview(path, text, config):
         line = " ".join(config["project"]["tldr"][1].split(". ")[:2]).rstrip(".") + "."  # what was built, short enough for a search result
     elif path in builds:
         line = (builds[path].get("card_title") or builds[path]["tile"]).rstrip(".") + ". Part of a GTM system I built end to end, from ad click to nurtured lead."
+    elif path == "roadwren-brief.html":
+        line = "Roadwren, the made-up fleet software company my GTM system runs for: who it sells to, how a lead is judged, and the rules every part follows."
     elif path == "colophon.html":
         line = "How this site was made: the type, the colour, the drawings and the build."
     elif path in {c["file"]: c for c in config.get("cases", [])}:
@@ -608,6 +610,26 @@ def build_pages():
         pages[case["file"]] = template("platform-shell.html").substitute(
             style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
         )
+
+    # The company brief, the rules every part follows, as a page of its own. Rendered from the doc, so they never drift.
+    brief_title, brief_body = render_readme((REPO_ROOT / "docs/roadwren-brief.md").read_text(encoding="utf-8"), "docs/roadwren-brief.md", repo)
+    brief = (
+        '<main class="writeup"><div class="wrap">\n'
+        '<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span>'
+        '<a href="project.html">GTM system</a><span aria-hidden="true">/</span><span aria-current="page">Company brief</span></nav>\n'
+        f'    <h1>{e(brief_title)}</h1>\n'
+        '    <p class="status">The made-up company the GTM system runs for. Every part reads its rules from this page.</p>\n'
+        '    <p class="acts" style="margin-top:24px"><a class="see" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> '
+        f'<a class="see" href="{e(github_url(repo, "docs/roadwren-brief.md"))}">See it in the repo</a></p>\n'
+        '    <div class="prose brief">\n' + indent(brief_body.strip(), 6) + '\n    </div>\n'
+        '    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a>'
+        f'<a class="next" href="builds/{e(builds[0]["slug"])}.html"><span>Start with part 1</span>1. {e(builds[0]["tile"])}</a></nav>\n'
+        '  </div></main>'
+    )
+    pages["roadwren-brief.html"] = template("platform-shell.html").substitute(
+        style=style, platform_style=platform_style, script=script, title=e(brief_title), file="roadwren-brief.html", body=brief,
+        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
+    )
 
     stops, journey = journey_html(project, builds, status_of)
     by_slug = {b["slug"]: b for b in builds}
