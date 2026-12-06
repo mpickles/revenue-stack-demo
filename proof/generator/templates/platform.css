@@ -856,10 +856,15 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
 .hl-flow .hl-read{margin:0 0 0 6px}
 
-/* Section links under the summary. */
-.toc{display:flex;flex-wrap:wrap;gap:8px 10px;margin:28px 0 0}
-.toc a{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.875rem;color:var(--muted);min-height:36px;display:inline-flex;align-items:center;transition:color .2s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease)}
-.toc a:hover,.toc a:focus-visible{color:var(--ink);border-color:var(--accent);background:var(--panel)}
+/* Section links under the summary: a plain list, not buttons. */
+.toc{display:grid;gap:0 32px;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+@media (min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.toc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.toc small{grid-column:1/-1;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:4px}
+.toc a{background:none;padding:8px 0;font-size:.9375rem;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.toc a::after{content:"\2193";color:var(--muted);transition:transform .2s var(--ease),color .2s var(--ease)}
+.toc a:hover{color:var(--accent)}
+.toc a:hover::after{color:var(--accent);transform:translateY(2px)}
 .cs-h[id]{scroll-margin-top:96px}
 
 /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
@@ -868,3 +873,5 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .why article .c small,.why article .d small{transition:color .25s var(--ease)}
 .why article:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--lift)}
 .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
+.why .d b[data-ic]{display:flex;gap:10px}
+.why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
