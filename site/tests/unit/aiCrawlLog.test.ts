@@ -173,7 +173,7 @@ describe("the AI crawl log", () => {
 });
 
 describe("the bot list", () => {
-  it("holds the eight bots in the spec, each with a purpose and a published list", () => {
+  it("holds the ten bots in the spec, each with a purpose and a published list", () => {
     expect(AI_BOTS.map((bot) => bot.token).sort()).toEqual(
       [
         "ChatGPT-User",
@@ -181,9 +181,11 @@ describe("the bot list", () => {
         "Claude-User",
         "ClaudeBot",
         "GPTBot",
+        "Googlebot",
         "OAI-SearchBot",
         "Perplexity-User",
         "PerplexityBot",
+        "bingbot",
       ].sort(),
     );
     for (const bot of AI_BOTS) expect(bot.rangesUrl).toMatch(/^https:\/\//);
@@ -193,6 +195,8 @@ describe("the bot list", () => {
     const purpose = (token: string) => AI_BOTS.find((bot) => bot.token === token)?.purpose;
     expect(["GPTBot", "ClaudeBot"].map(purpose)).toEqual(["training", "training"]);
     expect(["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"].map(purpose)).toEqual(["search", "search", "search"]);
+    // The two search engines whose indexes feed AI answers.
+    expect(["Googlebot", "bingbot"].map(purpose)).toEqual(["search", "search"]);
     expect(["ChatGPT-User", "Claude-User", "Perplexity-User"].map(purpose)).toEqual([
       "user_action",
       "user_action",
@@ -210,9 +214,18 @@ describe("the bot list", () => {
     expect(claimedBot("Mozilla/5.0 (compatible; perplexitybot/1.0)")?.token).toBe("PerplexityBot");
   });
 
-  it("does not match a browser, a search engine crawler or an empty header", () => {
+  it("matches the two search engine crawlers, and checks each against its own company's list", () => {
+    const google = claimedBot("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)");
+    expect(google).toMatchObject({ token: "Googlebot", company: "Google" });
+    expect(google?.rangesUrl).toContain("developers.google.com");
+    const bing = claimedBot("Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)");
+    expect(bing).toMatchObject({ token: "bingbot", company: "Microsoft" });
+    expect(bing?.rangesUrl).toContain("bing.com");
+  });
+
+  it("does not match a browser, an unlisted crawler or an empty header", () => {
     expect(claimedBot(PERSON_UA)).toBeNull();
-    expect(claimedBot("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)")).toBeNull();
+    expect(claimedBot("Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)")).toBeNull();
     expect(claimedBot("")).toBeNull();
     expect(claimedBot(null)).toBeNull();
   });

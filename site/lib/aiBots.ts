@@ -1,6 +1,11 @@
-// The AI crawlers the site logs. Spec: docs/spec-ai-search.md, part 1.
+// The crawlers the site logs. Spec: docs/spec-ai-search.md, part 1.
 //
-// Each company runs separate bots for three purposes, the grouping Cloudflare
+// Eight AI bots, plus the two search engine crawlers whose indexes feed AI
+// answers: Googlebot (AI Overviews, AI Mode, Gemini) and Bingbot (Copilot).
+// Neither search engine runs a separate AI crawler, so without these two the
+// log would be blind to the largest AI surfaces.
+//
+// Each AI company runs separate bots for three purposes, the grouping Cloudflare
 // Radar reports: training a model, building a search index, and fetching a
 // page live because a person asked a question. Each company also publishes the
 // IP ranges its bots call from. A request only counts when its IP is in them.
@@ -19,6 +24,8 @@ export type AiBot = {
 const OPENAI = "OpenAI";
 const ANTHROPIC = "Anthropic";
 const PERPLEXITY = "Perplexity";
+const GOOGLE = "Google";
+const MICROSOFT = "Microsoft";
 
 // Anthropic publishes one list for all three of its bots.
 const ANTHROPIC_RANGES = "https://claude.com/crawling/bots.json";
@@ -44,6 +51,13 @@ export const AI_BOTS: readonly AiBot[] = [
     purpose: "search",
     rangesUrl: "https://www.perplexity.ai/perplexitybot.json",
   },
+  {
+    token: "Googlebot",
+    company: GOOGLE,
+    purpose: "search",
+    rangesUrl: "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+  },
+  { token: "bingbot", company: MICROSOFT, purpose: "search", rangesUrl: "https://www.bing.com/toolbox/bingbot.json" },
 ];
 
 // The bot a User-Agent header claims to be, or null for everyone else.
