@@ -52,6 +52,13 @@ class ReportTest(unittest.TestCase):
     def test_key_pages_no_bot_has_read(self):
         self.assertEqual(summarise(ROWS, KEY_PAGES)["unread_key_pages"], ["/demo"])
 
+    def test_a_page_only_a_search_engine_read_is_still_unread_by_ai(self):
+        rows = ROWS + parse_rows("2026-12-07", [field("Googlebot", "Google", "search", "verified", 200, "/demo"), "7"])
+        summary = summarise(rows, KEY_PAGES)
+        self.assertEqual(summary["unread_key_pages"], ["/demo"])
+        self.assertIn(("2026-12-07", "Googlebot", "search", 7), summary["weekly"])
+        self.assertEqual(summary["top_pages"]["Googlebot"], [("/demo", 7)])
+
     def test_a_404_is_not_a_page_read(self):
         summary = summarise(ROWS, KEY_PAGES + ["/old-page"])
         self.assertIn("/old-page", summary["unread_key_pages"])
