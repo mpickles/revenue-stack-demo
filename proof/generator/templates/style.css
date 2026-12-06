@@ -1064,3 +1064,6 @@ svg.draw-wait > *{opacity:0}
 @media (min-width:860px){.hl-row:has(.rec){grid-template-columns:minmax(0,1fr) minmax(0,30rem)}}
 .hl-legend li[tabindex]{cursor:pointer;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.rec-f,.rec-f.now .v{transition:none;animation:none}}
+.dia-line.m{stroke-dasharray:4 3}
+.prose .brief-shot{margin-top:20px}
+.prose .figure{margin-top:20px}

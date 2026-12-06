@@ -1,0 +1,36 @@
+<svg class="dia" viewBox="0 0 756 300" role="img" aria-labelledby="brief-stages-t brief-stages-d" xmlns="http://www.w3.org/2000/svg">
+<title id="brief-stages-t">How a lead moves through the stages</title>
+<desc id="brief-stages-d">A lead starts in New, or goes straight to MQL when it asked for a demo, runs 20 or more vehicles and used a business email. A rep takes an MQL to Working, confirms it on a call as SQL, then converts it to an opportunity. Leads under 20 vehicles go to Nurture and come back as MQL if they ask again and fit. Disqualified leads never leave.</desc>
+<defs><marker id="brief-stages-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<path d="M134 56.0 L166 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M286 56.0 L318 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M438 56.0 L470 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M590 56.0 L622 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M74.0 88 C74.0 190 140 236 196 236" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M358.0 88 C358.0 170 352 210 330 220" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M398.0 88 C398.0 170 420 236 480 236" class="dia-line" marker-end="url(#brief-stages-a)"/>
+<path d="M250 204 C250 150 226 120 226.0 90" class="dia-line m" marker-end="url(#brief-stages-a)"/>
+<text x="236" y="150" class="dia-label" text-anchor="end">asks again, fits</text>
+<text x="150" y="222" class="dia-label" text-anchor="end">under 20</text>
+<rect x="14" y="24" width="120" height="64" rx="6" class="dia-box "/>
+<text x="74" y="53" text-anchor="middle" class="dia-text">New</text>
+<text x="74" y="71" text-anchor="middle" class="dia-sub">not judged yet</text>
+<rect x="166" y="24" width="120" height="64" rx="6" class="dia-box b"/>
+<text x="226" y="53" text-anchor="middle" class="dia-text">MQL</text>
+<text x="226" y="71" text-anchor="middle" class="dia-sub">asked, fits</text>
+<rect x="318" y="24" width="120" height="64" rx="6" class="dia-box "/>
+<text x="378" y="53" text-anchor="middle" class="dia-text">Working</text>
+<text x="378" y="71" text-anchor="middle" class="dia-sub">a rep owns it</text>
+<rect x="470" y="24" width="120" height="64" rx="6" class="dia-box b"/>
+<text x="530" y="53" text-anchor="middle" class="dia-text">SQL</text>
+<text x="530" y="71" text-anchor="middle" class="dia-sub">call confirmed</text>
+<rect x="622" y="24" width="120" height="64" rx="6" class="dia-box b"/>
+<text x="682" y="53" text-anchor="middle" class="dia-text">Opportunity</text>
+<text x="682" y="71" text-anchor="middle" class="dia-sub">a deal</text>
+<rect x="196" y="204" width="140" height="64" rx="6" class="dia-box m"/>
+<text x="266" y="233" text-anchor="middle" class="dia-text">Nurture</text>
+<text x="266" y="251" text-anchor="middle" class="dia-sub">emails, not calls</text>
+<rect x="480" y="204" width="160" height="64" rx="6" class="dia-box m"/>
+<text x="560" y="233" text-anchor="middle" class="dia-text">Disqualified</text>
+<text x="560" y="251" text-anchor="middle" class="dia-sub">never leaves</text>
+</svg>

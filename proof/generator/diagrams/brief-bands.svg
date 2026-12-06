@@ -1,0 +1,50 @@
+<svg class="dia" viewBox="0 0 756 404" role="img" aria-labelledby="brief-bands-t brief-bands-d" xmlns="http://www.w3.org/2000/svg">
+<title id="brief-bands-t">Fleet size decides where a lead goes</title>
+<desc id="brief-bands-d">The demo form asks one question, fleet size in vehicles. Under 20 goes to the Nurture Queue with no sales call. 20 to 49 goes to the Small Business Queue. 50 to 499 goes to the Mid-market Queue. 500 and up goes to the Enterprise Queue. Each band carries an expected annual value, the lowest fleet in the band times 19 dollars times 12.</desc>
+<defs><marker id="brief-bands-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<path d="M196 202 C226 202 222 37 252 37" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M196 202 C226 202 222 103 252 103" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M196 202 C226 202 222 169 252 169" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M196 202 C226 202 222 235 252 235" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M196 202 C226 202 222 301 252 301" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M196 202 C226 202 222 367 252 367" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M408 37 L486 37" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M408 103 L486 103" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M408 169 C440 169 452 202 486 202" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M408 235 C440 235 452 202 486 202" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M408 301 C440 301 452 334 486 334" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<path d="M408 367 C440 367 452 334 486 334" class="dia-line" marker-end="url(#brief-bands-a)"/>
+<rect x="14" y="169.0" width="182" height="66" rx="6" class="dia-box b"/>
+<text x="105" y="199" text-anchor="middle" class="dia-text">Fleet size</text>
+<text x="105" y="217" text-anchor="middle" class="dia-sub">one question on the form</text>
+<rect x="252" y="14" width="156" height="46" rx="6" class="dia-box "/>
+<text x="330" y="34" text-anchor="middle" class="dia-text">1-19 vehicles</text>
+<text x="330" y="52" text-anchor="middle" class="dia-sub">Below Threshold</text>
+<rect x="252" y="80" width="156" height="46" rx="6" class="dia-box "/>
+<text x="330" y="100" text-anchor="middle" class="dia-text">20-49 vehicles</text>
+<text x="330" y="118" text-anchor="middle" class="dia-sub">Small Business</text>
+<rect x="252" y="146" width="156" height="46" rx="6" class="dia-box "/>
+<text x="330" y="166" text-anchor="middle" class="dia-text">50-199 vehicles</text>
+<text x="330" y="184" text-anchor="middle" class="dia-sub">Mid-Market</text>
+<rect x="252" y="212" width="156" height="46" rx="6" class="dia-box "/>
+<text x="330" y="232" text-anchor="middle" class="dia-text">200-499 vehicles</text>
+<text x="330" y="250" text-anchor="middle" class="dia-sub">Mid-Market</text>
+<rect x="252" y="278" width="156" height="46" rx="6" class="dia-box "/>
+<text x="330" y="298" text-anchor="middle" class="dia-text">500-999 vehicles</text>
+<text x="330" y="316" text-anchor="middle" class="dia-sub">Enterprise</text>
+<rect x="252" y="344" width="156" height="46" rx="6" class="dia-box "/>
+<text x="330" y="364" text-anchor="middle" class="dia-text">1,000+ vehicles</text>
+<text x="330" y="382" text-anchor="middle" class="dia-sub">Enterprise</text>
+<rect x="486" y="14" width="256" height="46" rx="6" class="dia-box m"/>
+<text x="614" y="34" text-anchor="middle" class="dia-text">Nurture Queue</text>
+<text x="614" y="52" text-anchor="middle" class="dia-sub">no sales call, 5 emails</text>
+<rect x="486" y="80" width="256" height="46" rx="6" class="dia-box b"/>
+<text x="614" y="100" text-anchor="middle" class="dia-text">Small Business Queue</text>
+<text x="614" y="118" text-anchor="middle" class="dia-sub">at least $4,560 a year</text>
+<rect x="486" y="146" width="256" height="112" rx="6" class="dia-box b"/>
+<text x="614" y="199" text-anchor="middle" class="dia-text">Mid-market Queue</text>
+<text x="614" y="217" text-anchor="middle" class="dia-sub">$11,400 to $45,600 a year</text>
+<rect x="486" y="278" width="256" height="112" rx="6" class="dia-box b"/>
+<text x="614" y="331" text-anchor="middle" class="dia-text">Enterprise Queue</text>
+<text x="614" y="349" text-anchor="middle" class="dia-sub">$114,000 to $228,000 a year</text>
+</svg>
