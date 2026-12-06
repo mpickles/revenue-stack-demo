@@ -95,7 +95,7 @@ export function IdleCalculator() {
           {vans} vehicles &times; {minutes} min &times; {DAYS_PER_WEEK} days. Fuel assumes {GALLONS_PER_IDLE_HOUR} gallons
           an idle hour and {WEEKS_PER_YEAR} working weeks. Made-up company, real arithmetic.
         </p>
-        <Link className="button button-on-band button-lg" href={`/demo?fleet=${encodeURIComponent(band(vans))}`}>
+        <Link className="button button-primary button-lg" href={`/demo?fleet=${encodeURIComponent(band(vans))}`}>
           See where your vans idle
         </Link>
       </div>

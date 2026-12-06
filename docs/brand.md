@@ -7,6 +7,19 @@ Roadwren is a made-up company that sells dispatch and tracking software to servi
 
 Version 1. The site and every email are checked against this page. The email rules are enforced by `crm/hubspot/email_templates/test_email_templates.py`.
 
+## Site, version 2 (Dec 2026)
+
+The website moved to a new look. The emails stay on version 1 (everything below this section), so their template and tests do not change. What ties the two together is the petrol teal: it is still the one colour that means Roadwren, on the site's buttons and links and on the email button.
+
+- **Material:** the Furrow theme from Hallmark (together-ai/hallmark, MIT): warm manila paper, near-black ink drawn as rules, notebook cards on an 8px grid with a 1px ink ring and one lifted shadow, moulded 6px keys.
+- **The signal:** petrol teal `#0e4f52` (light teal `#7fd0cc` in dark) for the main button, the selected tab, the route and links. Tangerine is a fill with ink on it and only marks what needs a look (an idling van, a service due). Never tangerine as type.
+- **Type:** Red Hat Display 600 for headlines, tight; Red Hat Text 400 and 500 for reading and labels; Red Hat Mono for what a dispatcher would copy onto a form: van numbers, times, miles. Self-hosted, SIL Open Font License.
+- **The hero:** the service area drawn as a survey map, generated in the browser (contours, a river, hedges, roads, the depot), never a map tile or a satellite photo. Vans move along their routes and one dispatch entry is open as a notebook card.
+- **Rules:** a 1px ink rule over a list, hairlines between rows, a 2px ink rule over a total. Cards and the open entry are the only things that lift.
+- **Voice:** unchanged. Short, exact, a number in it.
+
+The rest of this guide still holds for the site where it does not conflict with the list above (voice, words, contrast, spacing steps, photos when there are licensed ones).
+
 ## The idea in four lines
 
 1. Warm paper, near-black ink, one petrol teal. No second accent colour.
