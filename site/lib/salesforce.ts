@@ -35,6 +35,8 @@ const OPTIONAL_FIELDS = {
   li_fat_id: "LI_FAT_ID__c",
   referring_domain: "Referring_Domain__c",
   landing_page: "Landing_Page__c",
+  // The visitor's own answer, kept beside the tracked source.
+  heard_from: "Heard_From__c",
 } as const;
 
 type FieldValue = string | number | boolean;

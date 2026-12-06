@@ -1,5 +1,6 @@
 import { toConsentTimestamp } from "./consent";
 import { isFleetSizeBand, type FleetSizeBand } from "./fleetSize";
+import { isHeardFrom, type HeardFrom } from "./heardFrom";
 import { HIDDEN_FIELD_NAMES, type HiddenFieldName } from "./hiddenFields";
 import { PLAN_IDS, type PlanId } from "./plans";
 
@@ -14,6 +15,8 @@ export type Lead = {
   company: string;
   fleet_size: FleetSizeBand;
   plan: PlanId | null;
+  // The visitor's own answer to "How did you hear about us?". Optional.
+  heard_from?: HeardFrom;
   ad_user_data_consent: boolean;
   ad_personalization_consent: boolean;
   // ISO 8601 UTC. Empty when the visitor made no banner choice.
@@ -59,6 +62,14 @@ export function validateLead(input: unknown): LeadResult {
     else errors.push("plan");
   }
 
+  // Optional. Left blank is fine. A value that is not on the list is an error.
+  const rawHeard = body.heard_from;
+  let heardFrom: HeardFrom | undefined;
+  if (rawHeard !== undefined && rawHeard !== null && rawHeard !== "") {
+    if (isHeardFrom(rawHeard)) heardFrom = rawHeard;
+    else errors.push("heard_from");
+  }
+
   const hidden: Partial<Record<HiddenFieldName, string>> = {};
   for (const name of HIDDEN_FIELD_NAMES) {
     const raw = body[name];
@@ -99,6 +110,7 @@ export function validateLead(input: unknown): LeadResult {
       company,
       fleet_size: fleetSize as FleetSizeBand,
       plan,
+      ...(heardFrom ? { heard_from: heardFrom } : {}),
       ad_user_data_consent: adUserData,
       ad_personalization_consent: adPersonalization,
       ad_consent_timestamp: consentTimestamp,
