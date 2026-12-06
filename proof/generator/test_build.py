@@ -353,6 +353,19 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("made", html.unescape(self.config["project"]["title"]).lower(), "the title says what the system does")
         self.assertIn("made-up company", body, "and the page still says plainly that the company is made up")
 
+    def test_the_project_page_opens_on_the_company_it_runs_for(self):
+        # Owner's call, Dec 5: Roadwren is the scenario everything revolves around, so the project
+        # page explains it first, links the live site and shows it in light and dark.
+        page = self.pages["project.html"]
+        body = page[page.index("<main"):page.index("</main>")]
+        self.assertLess(body.index("The company it runs for</h2>"), body.index("The four parts</h2>"))
+        block = body[body.index("The company it runs for</h2>"):body.index("The four parts</h2>")]
+        self.assertIn('href="https://roadwren-demo.vercel.app"', block)
+        self.assertIn("made-up", block)
+        for scheme in ("light", "dark"):
+            self.assertEqual(block.count(f'src="img/roadwren-site/home-{scheme}.webp"'), 1, scheme)
+        self.assertIn("roadwren-brief.md", block)
+
     def test_the_project_page_promises_a_result_once_and_shows_no_empty_section(self):
         page = self.pages["project.html"]
         self.assertLessEqual(page.count('class="slot"'), 1)

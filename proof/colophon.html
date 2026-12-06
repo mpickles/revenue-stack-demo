@@ -1057,6 +1057,23 @@
     @keyframes draw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
     @keyframes draw-line{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
     :root .scene [data-step].on .box{stroke:var(--accent);stroke-width:1.6}
+
+    /* Project page: the made-up company the system runs for. */
+    .company{display:grid;gap:32px;align-items:start}
+    @media (min-width:960px){.company{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px}.company-shot{grid-column:1/-1}}
+    .company-lead{font-size:1.1875rem;line-height:1.5;color:var(--text,inherit)}
+    .company-copy p{max-width:56ch}
+    .company-rules{margin:0;border-top:1px solid var(--line)}
+    .company-rules div{display:grid;grid-template-columns:9.5rem 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .company-rules dt{font-weight:500}
+    .company-rules dd{margin:0;color:var(--muted)}
+    .company-links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+    .company-shot{display:block;margin:0;max-width:none;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+    .company-shot:hover{transform:translateY(-3px)}
+    .writeup .company-shot{max-width:none}
+    .company-shot .d{display:none}
+    :root[data-theme="dark"] .company-shot .l{display:none}:root[data-theme="dark"] .company-shot .d{display:block}
+    @media (prefers-reduced-motion:reduce){.company-shot{transition:none}.company-shot:hover{transform:none}}
   </style>
 </head>
 <body>
