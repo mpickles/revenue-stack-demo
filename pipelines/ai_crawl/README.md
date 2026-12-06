@@ -23,7 +23,13 @@ request -> site/proxy.ts -> a known AI bot's name in the User-Agent?
 
 Stored per row: day, bot, company, purpose (training, search, user action), check result, status code, page, count. The page is kept for verified rows only. No IP address is stored or printed.
 
-The eight bots and where each company publishes its ranges are in [`site/lib/aiBots.ts`](../../site/lib/aiBots.ts).
+Ten bots are logged: eight AI bots (OpenAI, Anthropic, Perplexity) and the two search engine crawlers whose indexes feed AI answers, Googlebot and Bingbot. The list and where each company publishes its ranges are in [`site/lib/aiBots.ts`](../../site/lib/aiBots.ts).
+
+## What the log cannot do
+
+- It does not block anything. Blocking is `robots.txt`, one rule per bot name. Training and search bots follow it. Live fetches made for a person (ChatGPT-User, Perplexity-User) are not promised to.
+- It cannot see the question a person asked. A request holds the page, never the prompt. Prompt tracking covers that side.
+- It checks identity by IP range. Signed requests (Web Bot Auth, HTTP Message Signatures) are the newer method and are not checked here.
 
 ## Turn it on (once)
 

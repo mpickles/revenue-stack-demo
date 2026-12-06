@@ -28,6 +28,11 @@ from pathlib import Path
 HERE = Path(__file__).parent
 DAYS_KEY = "ai_crawl:days"
 
+# Googlebot and Bingbot are search engine crawlers whose indexes feed AI
+# answers. They get their own lines, but a page only Googlebot has read still
+# counts as "no AI bot has read it".
+SEARCH_ENGINES = {"Google", "Microsoft"}
+
 
 def week_start(day):
     """The Monday of the week a day falls in, as text."""
@@ -73,7 +78,7 @@ def summarise(rows, key_pages, referrals=None):
             not_found[r["page"]] += r["count"]
             continue
         by_bot[r["bot"]][r["page"]] += r["count"]
-        if r["status"] == 200:
+        if r["status"] == 200 and r["company"] not in SEARCH_ENGINES:
             read_pages.add(r["page"])
 
     crawls_by_company = Counter()
