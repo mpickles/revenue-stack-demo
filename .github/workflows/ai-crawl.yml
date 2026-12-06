@@ -1,0 +1,25 @@
+# Runs the crawl report and crawlability tests on every pull request that touches them.
+name: ai crawl
+
+on:
+  pull_request:
+    paths:
+      - "pipelines/ai_crawl/**"
+      - ".github/workflows/ai-crawl.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/ai_crawl/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s pipelines/ai_crawl -p "test_*.py"

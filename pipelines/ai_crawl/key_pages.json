@@ -1,0 +1,9 @@
+{
+  "site": "https://roadwren-demo.vercel.app",
+  "pages": [
+    { "path": "/", "schema": ["Organization", "FAQPage"], "text": ["Know where every van is"] },
+    { "path": "/pricing", "schema": ["Organization", "SoftwareApplication"], "text": [] },
+    { "path": "/demo", "schema": ["Organization"], "text": [] },
+    { "path": "/privacy", "schema": ["Organization"], "text": [] }
+  ]
+}
