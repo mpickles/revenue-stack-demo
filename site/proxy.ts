@@ -10,13 +10,16 @@ import { logAiCrawl } from "@/lib/aiCrawlLog";
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const userAgent = request.headers.get("user-agent");
-  if (claimedBot(userAgent)) {
+  // An AI bot gives its name. An AI agent in a real browser gives a signature.
+  if (claimedBot(userAgent) || request.headers.has("signature-agent")) {
     event.waitUntil(
       logAiCrawl({
         userAgent,
         headers: request.headers,
         origin: request.nextUrl.origin,
         pathname: request.nextUrl.pathname,
+        method: request.method,
+        search: request.nextUrl.search,
       }),
     );
   }

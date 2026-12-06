@@ -59,6 +59,19 @@ class ReportTest(unittest.TestCase):
         self.assertIn(("2026-12-07", "Googlebot", "search", 7), summary["weekly"])
         self.assertEqual(summary["top_pages"]["Googlebot"], [("/demo", 7)])
 
+    def test_a_signed_row_counts_as_a_crawl_and_as_a_page_read(self):
+        rows = ROWS + parse_rows("2026-12-07", [field("ChatGPT-Agent", "OpenAI", "user_action", "signed", 200, "/demo"), "2"])
+        summary = summarise(rows, KEY_PAGES)
+        self.assertIn(("2026-12-07", "ChatGPT-Agent", "user_action", 2), summary["weekly"])
+        self.assertEqual(summary["unread_key_pages"], [])
+
+    def test_googles_agent_is_an_ai_reader_but_googlebot_is_not(self):
+        agent = parse_rows("2026-12-07", [field("Google-Agent", "Google", "user_action", "verified", 200, "/demo"), "1"])
+        self.assertEqual(summarise(ROWS + agent, KEY_PAGES)["unread_key_pages"], [])
+
+    def test_the_report_says_its_counts_are_a_floor(self):
+        self.assertIn("floor", render(summarise(ROWS, KEY_PAGES)))
+
     def test_a_404_is_not_a_page_read(self):
         summary = summarise(ROWS, KEY_PAGES + ["/old-page"])
         self.assertIn("/old-page", summary["unread_key_pages"])
