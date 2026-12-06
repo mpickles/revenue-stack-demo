@@ -175,7 +175,81 @@ def planted(t):
     put("p12a", round(sum(r["metrics_conversions"] for r in g_latest.values()), 2),
         "Google Ads conversions, latest load per campaign-day, whole year")
     put("p12b", sum(1 for r in leads if r["GCLID__c"]), "Salesforce leads with a GCLID")
+
+    # 13
+    ai = set(m.AI_DOMAINS)
+    put("p13a", sum(1 for c in t["contacts"]
+                    if c["hs_analytics_source"] == "REFERRALS" and c["hs_analytics_source_data_1"] in ai),
+        "HubSpot contacts with source REFERRALS whose source detail 1 is an AI engine domain")
+    put("p13b", sum(1 for r in leads if r["LeadSource"] == "Direct" and r["UTM_Source__c"] in ai),
+        "Salesforce leads with LeadSource Direct whose UTM_Source__c is an AI engine domain")
+    put("p13c", len(ai_sessions(events)),
+        "GA4 sessions (user_pseudo_id and ga_session_id) from AI search: a session_start whose page_referrer "
+        "host or collected_traffic_source.manual_source is an AI engine domain")
     return out
+
+
+def host(url):
+    return (url or "").split("://")[-1].split("/")[0].lower()
+
+
+def is_ai(domain):
+    return any(domain == d or domain.endswith("." + d) for d in m.AI_DOMAINS)
+
+
+def ai_sessions(events):
+    """Planted 13: AI search sessions, found by referrer or by utm_source."""
+    out = {}
+    for e in events:
+        if e["event_name"] != "session_start":
+            continue
+        p = params(e)
+        if "ga_session_id" not in p:
+            continue
+        ref = host((p.get("page_referrer") or {}).get("string_value"))
+        src = ((e["collected_traffic_source"] or {}).get("manual_source") or "").lower()
+        if is_ai(ref) or is_ai(src):
+            out[(e["user_pseudo_id"], p["ga_session_id"]["int_value"])] = e["event_date"]
+    return out
+
+
+def ai_search(t):
+    """What mart_ai_search and Stage 4 question 11 are checked against.
+
+    A lead is AI search when its LeadSource is AI Search or its UTM_Source__c
+    is an AI engine domain (planted 13). Weekly metrics are per engine, from
+    runs with status ok only, never blended (docs/spec-ai-search.md).
+    """
+    leads = [r for r in t["lead"] if r["LeadSource"] == "AI Search" or is_ai(r["UTM_Source__c"].lower())]
+    opp_ids = {r["ConvertedOpportunityId"] for r in leads if r["IsConverted"]}
+    won = [o for o in t["opportunity"] if o["Id"] in opp_ids and o["IsWon"]]
+    weeks = defaultdict(lambda: [0, 0, 0, 0, 0, 0])   # answers, named, rw mentions, mentions, rw cites, cites
+    unreachable = set()
+    for r in t["ai_citations"]:
+        if r["status"] != "ok":
+            unreachable.add((r["engine"], r["run_week"]))
+            continue
+        w = weeks[(r["engine"], r["run_week"])]
+        brands = [b for b in r["brands_named"].split(";") if b]
+        urls = [u for u in r["cited_urls"].split(";") if u]
+        w[0] += 1
+        w[1] += "Roadwren" in brands
+        w[2] += brands.count("Roadwren")
+        w[3] += len(brands)
+        w[4] += sum(1 for u in urls if host(u) == "roadwren.example")
+        w[5] += len(urls)
+    rows = [(e, wk, round_up(w[1] / w[0], 4), round_up(w[2] / w[3], 4),
+             round_up(w[4] / w[5], 4) if w[5] else None)
+            for (e, wk), w in sorted(weeks.items())]
+    return {
+        "sessions": len(ai_sessions(t["events"])),
+        "leads": len(leads),
+        "won_deals": len(won),
+        "won_revenue": round(sum(o["Amount"] for o in won), 2),
+        "unreachable_runs": sorted([e, w] for e, w in unreachable),
+        "weekly": table([("engine", "str"), ("run_week", "str"), ("visibility_score", "num4"),
+                         ("share_of_voice", "num4"), ("citation_share", "num4")], rows),
+    }
 
 
 def table(columns, rows, ordered=False):
@@ -244,7 +318,8 @@ def stage1(t):
 
 def build(seed=m.SEED, tables=None):
     t = tables or m.World(seed).build()
-    return {"seed": seed, "planted": planted(t), "stage1": stage1(t)}
+    return {"seed": seed, "data_version": m.DATA_VERSION, "planted": planted(t), "stage1": stage1(t),
+            "ai_search": ai_search(t)}
 
 
 def load(path=KEY_PATH, seed=m.SEED):
@@ -252,7 +327,7 @@ def load(path=KEY_PATH, seed=m.SEED):
     if os.path.exists(path):
         with open(path) as fh:
             key = json.load(fh)
-        if key.get("seed") == seed:
+        if key.get("seed") == seed and key.get("data_version") == m.DATA_VERSION:
             return key
     key = build(seed)
     os.makedirs(os.path.dirname(path), exist_ok=True)

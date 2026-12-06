@@ -37,9 +37,9 @@ def norm(value, kind):
             return str(int(round(float(s))))
         except ValueError:
             return s
-    if kind in ("num", "num1"):
+    if kind in ("num", "num1", "num4"):
         try:
-            return f"{float(s):.{1 if kind == 'num1' else 2}f}"
+            return f"{float(s):.{ {'num1': 1, 'num4': 4}.get(kind, 2)}f}"
         except ValueError:
             return s
     if kind == "month":
@@ -60,7 +60,7 @@ def compare(expected, rows):
     if len(got) != len(want):
         notes.append(f"Expected {len(want)} rows, you have {len(got)}.")
     for i, (name, kind) in enumerate(cols):
-        if kind in ("int", "num", "num1") and got:
+        if kind in ("int", "num", "num1", "num4") and got:
             try:
                 g = sum(float(r[i] or 0) for r in got)
                 w = sum(float(r[i] or 0) for r in want)
@@ -110,7 +110,7 @@ def find_sql(qid):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("id", help="q01 to q10, or p01a to p12b")
+    ap.add_argument("id", help="q01 to q10, or p01a to p13c")
     ap.add_argument("value", nargs="?", help="your count, for a planted problem")
     ap.add_argument("--csv", help="a result saved from the BigQuery console")
     args = ap.parse_args(argv)
