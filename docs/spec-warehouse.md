@@ -34,6 +34,14 @@ copies the layout of the real export it stands in for.
 | GA4 | events | one event, with its details nested the way the real export nests them |
 | HubSpot | contacts, form_submissions | one contact; one form fill |
 | Salesforce | lead, account, opportunity, opportunity_history, campaign_member, user | one record; history is one row per stage change |
+| AI answer check | ai_citations | one engine, one week, one buyer question: whether the answer named Roadwren, which Roadwren page it linked, and which competitors it named (as Competitor A, B, C) |
+
+AI search runs through the data like a real channel. Some GA4 sessions arrive
+from chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com and
+claude.ai, a few of those visitors fill in the demo form, and some of those
+leads become deals. ai_citations stands in for a weekly check of 20 fixed buyer
+questions across three engines, the same shape Part 5 of the GTM system
+(docs/spec-ai-search.md) would produce for real.
 
 Size: big enough that a careless join is visible in the totals, small enough
 for the free tier. About 12 campaigns, 300,000 events, 9,000 leads, 1,400
@@ -58,6 +66,9 @@ in a model, and write one line on how.
 10. Test records, internal emails and free email domains.
 11. GA4 events with no session ID, and duplicate events.
 12. Google Ads counting more conversions than there are leads in the CRM.
+13. AI search hidden in other channels: AI referrals land in HubSpot as
+  plain Referral, and some arrive with no referrer at all, so they look like
+  Direct. Counting AI search means reclassifying by the GA4 source.
 
 ## How every query is done, from Stage 1 on
 Four steps, said out loud, the way a live coding round is graded:
@@ -144,9 +155,10 @@ Layout, in dbt's own naming:
 | mart_score_bands | one lead score band: how often it wins |
 | mart_speed_to_lead | one response time band: how often it wins |
 | mart_conversion_gap | one day and platform: conversions per ad platform, per GA4, per CRM |
+| mart_ai_search | one engine and week: share of answers naming Roadwren, share linking a Roadwren page, and AI search sessions, leads and pipeline that week |
 
 Tests: unique and not null on every key. Relationships on every foreign
-key. Accepted values on stage and channel. Plus these, written by hand:
+key. Accepted values on stage and channel, with "AI search" as its own channel. Plus these, written by hand:
 - every lead is counted once
 - each attribution model hands out exactly 100 percent of each opportunity
 - spend in the mart equals spend in raw
@@ -168,6 +180,9 @@ data cannot tell you. Saved in warehouse/analyses/.
 9. Google Ads reports more conversions than the CRM has leads. Why?
 10. Budget is cut 20 percent. What goes under first touch, and does last
   touch disagree?
+11. Is AI search a revenue channel? Its leads, pipeline, won revenue and
+  sales cycle against organic search, and whether weeks with more AI answers
+  naming Roadwren bring more AI search leads.
 
 Then a 6-slide deck on question 1, and a page for the build on the
 portfolio site as the fifth part of the GTM system. The page says the data
@@ -177,7 +192,7 @@ is made up.
 | Check | Pass bar |
 |---|---|
 | Generator | Same seed, same data. Its own unit tests pass |
-| Planted problems | The owner's count for each of the 12 matches the answer key |
+| Planted problems | The owner's count for each of the 13 matches the answer key |
 | Stage 1 and 2 drills | Each saved query returns the answer key's figure |
 | Time bars | All three met, blank editor, no AI |
 | Unseen tables | 20 DataLemur problems solved inside 15 minutes each, no AI |
@@ -187,8 +202,9 @@ is made up.
 | dbt build | Every model builds and every test passes |
 | Hand-written tests | All five pass, and each fails when its bug is put back |
 | Funnel | Lead, opportunity and won counts by channel match the answer key |
+| AI search | AI search sessions, leads and won deals, and the weekly share of answers naming Roadwren, match the answer key |
 | Attribution | 100 percent of opportunities credited under each model |
-| Ten questions | Each has a query, an answer and a stated limit |
+| Eleven questions | Each has a query, an answer and a stated limit |
 | Explain it | Each mart explained aloud without notes: grain, joins, tests |
 
 ## Limits
