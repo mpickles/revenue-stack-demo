@@ -1955,15 +1955,17 @@
     .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
     .hl-flow .hl-read{margin:0 0 0 6px}
 
-    /* Section links under the summary: a plain list, not buttons. */
-    .toc{display:grid;gap:0 32px;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-    @media (min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:980px){.toc{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .toc small{grid-column:1/-1;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:4px}
-    .toc a{background:none;padding:8px 0;font-size:.9375rem;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-    .toc a::after{content:"\2193";color:var(--muted);transition:transform .2s var(--ease),color .2s var(--ease)}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
     .toc a:hover{color:var(--accent)}
-    .toc a:hover::after{color:var(--accent);transform:translateY(2px)}
+    .toc a:hover i{color:var(--accent)}
     .cs-h[id]{scroll-margin-top:96px}
 
     /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */

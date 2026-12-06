@@ -1955,15 +1955,17 @@
     .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
     .hl-flow .hl-read{margin:0 0 0 6px}
 
-    /* Section links under the summary: a plain list, not buttons. */
-    .toc{display:grid;gap:0 32px;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-    @media (min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (min-width:980px){.toc{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .toc small{grid-column:1/-1;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:4px}
-    .toc a{background:none;padding:8px 0;font-size:.9375rem;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-    .toc a::after{content:"\2193";color:var(--muted);transition:transform .2s var(--ease),color .2s var(--ease)}
+    /* Section links under the summary: a numbered contents list, in reading order. */
+    .toc{margin:32px 0 0}
+    .toc small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+    .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
+    @media (min-width:640px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.toc ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .toc li{border-bottom:1px solid var(--line)}
+    .toc a{background:none;display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:.9375rem;color:var(--ink)}
+    .toc a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);min-width:1.25em;transition:color .2s var(--ease)}
     .toc a:hover{color:var(--accent)}
-    .toc a:hover::after{color:var(--accent);transform:translateY(2px)}
+    .toc a:hover i{color:var(--accent)}
     .cs-h[id]{scroll-margin-top:96px}
 
     /* A reason card lifts and takes the accent when you point at it, so you can see which one you are reading. */
@@ -2009,7 +2011,7 @@
       <div><dt>Team</dt><dd>One. Me</dd></div>
       <div><dt>Running cost</dt><dd>Under $20 a month, plus model cost when a workflow runs</dd></div>
     </dl>
-    <nav class="toc" aria-label="On this page"><small>On this page</small><a href="#numbers">The numbers</a><a href="#history">How it got here</a><a href="#split">What runs itself</a><a href="#why">Why it is built this way</a><a href="#before-after">Before and now</a><a href="#parts">How it is put together</a><a href="#screens">The screens</a><a href="#learned">What I learned</a></nav></div>
+    <nav class="toc" aria-label="On this page"><small>On this page</small><ol><li><a href="#numbers"><i>1</i>The numbers</a></li><li><a href="#history"><i>2</i>How it got here</a></li><li><a href="#split"><i>3</i>What runs itself</a></li><li><a href="#why"><i>4</i>Why it is built this way</a></li><li><a href="#before-after"><i>5</i>Before and now</a></li><li><a href="#parts"><i>6</i>How it is put together</a></li><li><a href="#screens"><i>7</i>The screens</a></li><li><a href="#learned"><i>8</i>What I learned</a></li></ol></nav></div>
 
     <div class="cs-block">
       <h2 class="cs-h" id="numbers">The numbers</h2>
