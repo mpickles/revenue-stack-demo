@@ -1,0 +1,37 @@
+# Spec: Part 5, AI search and SEO
+
+Status: draft for Max's OK. Nothing is built yet.
+
+## Why
+Buyers now ask ChatGPT, Perplexity, Gemini and Google's AI Overview which fleet software to buy, and get a written answer that names a few brands. A lead that starts there never shows up as a normal search click. Part 5 makes Roadwren easy for those engines to read and quote, measures the traffic they send, and checks every week whether they name and link Roadwren.
+
+It is the fifth part of the GTM system, before the tracked site: the lead's path now starts at an AI answer.
+
+## What it is (four pieces)
+
+| Piece | What it does | Where |
+|---|---|---|
+| A. Citable site | Answer-first copy on the key pages, an FAQ built from real buyer questions, FAQ and Organization schema, an `llms.txt` file, a sitemap that lists every page, and robots rules that let AI crawlers read the public pages | `site/` |
+| B. AI traffic in GA4 | A custom channel group, "AI search", for sessions from chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com and claude.ai, above Referral so they are not counted there | GA4 admin, documented in `tagging/README.md` |
+| C. AI crawler log | The site records each visit from a known AI crawler (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended) by page and day, without storing IP addresses | `site/` middleware, a small store |
+| D. Citation tracker | Once a week, a script asks each engine a fixed set of 20 buyer questions about fleet software, and records which brands are named and which pages are cited. Roadwren is stored by name; every other brand is stored as Competitor A, B, C, so no real company is in the repo | `agents/ai_search/` |
+
+## The questions
+20 fixed prompts in `agents/ai_search/prompts.csv`, written from the Roadwren brief: 8 category questions ("best fleet tracking software for a 30 van delivery company"), 6 problem questions ("how do I stop drivers idling"), 4 comparison questions, 2 price questions. Never edited after the first run, so weeks compare.
+
+## What it reports
+Per engine and per week: share of answers that name Roadwren, share that link a Roadwren page, the pages cited, and the competitor labels named most. A run that cannot reach an engine says so and does not count as zero.
+
+## Acceptance checks
+1. A schema validator passes on the FAQ and home pages; `llms.txt` and `sitemap.xml` load on the live site.
+2. A test visit with a chatgpt.com referrer lands in the "AI search" channel in GA4 DebugView, not in Referral.
+3. A request with a GPTBot user agent is logged once, with the page and day and no IP address. A normal visitor is not logged.
+4. The tracker, run against saved sample answers, matches an answer key: brands found, Roadwren named or not, pages cited. 10 of 10.
+5. No real company name appears anywhere in the repo, checked by a test over the tracker's output files.
+6. A planted failure (one engine unreachable) is reported as unreachable, not as 0%.
+
+## Decisions for Max
+1. **Engines for the tracker.** Proposed: Perplexity (returns its citations), OpenAI with web search, and Gemini with Google Search grounding. Claude can be added later.
+2. **Cost.** Each needs an API key and bills per call. 20 prompts, 3 engines, weekly is about 240 calls a month; expected to be a few dollars a month. Keys go in `.env` under names in `.env.example`.
+3. **No new package.** The tracker uses Python's standard library for the HTTP calls, so nothing new is installed.
+4. **Honest expectation.** A made-up company on a new site will rarely be named at first. The proof is the system working and measuring correctly, as with the other parts, not a ranking.
