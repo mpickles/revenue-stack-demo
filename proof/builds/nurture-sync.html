@@ -2104,6 +2104,21 @@
         requestAnimationFrame(frame);
       }
     })();
+
+    // Reason cards: when the grid first scrolls into view, each icon pops once, one after another.
+    (() => {
+      const grids = document.querySelectorAll(".why");
+      if (!grids.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll("article").forEach((a, i) => a.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.25 });
+      grids.forEach((g) => io.observe(g));
+    })();
   </script>
 </body>
 </html>

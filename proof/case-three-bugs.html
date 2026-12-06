@@ -1974,6 +1974,12 @@
     .why article:hover .c small,.why article:hover .d small{color:var(--accent)}
     .why .d b[data-ic]{display:flex;gap:10px}
     .why .d b[data-ic]::before{width:20px;height:20px;margin-top:.15em}
+    /* The icon answers the hover: it pops and tilts once, then settles. Off with "reduce motion". */
+    @media (prefers-reduced-motion:no-preference){
+      .why article:hover .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+      .why.is-in article .d b[data-ic]::before{animation:ic-pop .6s var(--ease) both;animation-delay:calc(var(--n,0)*90ms + 200ms)}
+    }
+    @keyframes ic-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
   </style>
 </head>
 <body>
@@ -2891,6 +2897,21 @@
         }
         requestAnimationFrame(frame);
       }
+    })();
+
+    // Reason cards: when the grid first scrolls into view, each icon pops once, one after another.
+    (() => {
+      const grids = document.querySelectorAll(".why");
+      if (!grids.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll("article").forEach((a, i) => a.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.25 });
+      grids.forEach((g) => io.observe(g));
     })();
   </script>
 </body>
