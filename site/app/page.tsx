@@ -2,7 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FleetPicker } from "@/components/home/FleetPicker";
 import { IdleCalculator } from "@/components/home/IdleCalculator";
-import { LiveMap } from "@/components/home/LiveMap";
+import { SurveyMap } from "@/components/home/SurveyMap";
 import { ProductTour } from "@/components/home/ProductTour";
 import { StickyCta } from "@/components/home/StickyCta";
 import { FAQS } from "@/lib/faqs";
@@ -70,7 +70,7 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-field">
-            <LiveMap />
+            <SurveyMap />
           </div>
         </div>
 
@@ -98,9 +98,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band calc-band" id="idling" aria-labelledby="idling-title">
+      <section className="section section-rule calc-section" id="idling" aria-labelledby="idling-title">
         <div className="wrap">
-          <div className="band-head">
+          <div className="section-head">
             <h2 id="idling-title">What idling costs you now</h2>
             <p>Move the sliders to match your fleet. Ten vans idling 30 minutes a day is 25 hours a week.</p>
           </div>
