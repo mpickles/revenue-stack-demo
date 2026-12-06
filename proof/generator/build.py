@@ -146,7 +146,39 @@ DIAGRAM_STEPS = {
         ("Lead read", "A second check reads that lead in Salesforce. If it is missing or stale, that is an alert."),
         ("Daily tracking", "Once a day a watchdog reads the new form leads and flags any that lost a click ID or a consent time."),
         ("Alert in Slack", "Either check posts to Slack, and only when something is wrong. A clean run stays silent.")],
+    "brief-bands": [
+        ("Fleet size", "The demo form asks one question that decides everything: how many vehicles do you run?"),
+        ("Nurture Queue", "Under 20 vehicles: saved, never blocked. No sales call. The lead gets five emails over 90 days instead."),
+        ("Small Business Queue", "20 to 49 vehicles: worth at least $4,560 a year, 20 vehicles at $19 a month."),
+        ("Mid-market Queue", "50 to 499 vehicles: worth $11,400 to $45,600 a year, on the cheapest plan."),
+        ("Enterprise Queue", "500 and up: worth $114,000 a year or more. At 1,000+ the deal is priced by hand.")],
+    "brief-stages": [
+        ("New", "Saved but not judged yet: no fleet size, or a free email address that needs a person to look."),
+        ("MQL", "Asked for a demo, runs 20 or more vehicles and used a business email. The Flow sets it."),
+        ("Working", "A rep took it from the queue and replied. The reply has to land within one business day."),
+        ("SQL", "A rep confirmed it on a call: the fleet fits, the problem is real, a next step is agreed."),
+        ("Opportunity", "Only an SQL can convert, so every deal has passed through Working and SQL."),
+        ("Nurture", "Real but too small, or not now. Emails, not calls. If they ask again and fit, they come back as MQL."),
+        ("Disqualified", "Will never be a customer: spam, a competitor, a student. A reason is required, and it never leaves.")],
 }
+
+
+def brief_extras(body):
+    """The brief's pictures: the live site under the company, and two stepped diagrams for the rules that decide a lead."""
+    def fig(name):
+        return f'<div class="figure" data-steps="{html.escape(json.dumps(DIAGRAM_STEPS[name]))}">\n' + diagram(name) + "\n</div>\n"
+    shot = (
+        '<a class="company-shot frame brief-shot" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site">'
+        '<span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span>'
+        '<img class="l" src="img/roadwren-site/home-light.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page: the headline Know where every van is, a fleet size picker, and a street map with vans on their routes">'
+        '<img class="d" src="img/roadwren-site/home-dark.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page in dark mode, with the same headline, fleet size picker and street map">'
+        "</a>\n"
+    )
+    after = {"<h2>1. The company</h2>\n": shot, "<h2>3. The one qualifying question</h2>\n": fig("brief-bands"), "<h2>4. Lead stages</h2>\n": fig("brief-stages")}
+    for heading, extra in after.items():
+        assert body.count(heading) == 1, heading
+        body = body.replace(heading, heading + extra)
+    return body
 
 
 def diagram(name):
@@ -621,7 +653,7 @@ def build_pages():
         '    <p class="status">The made-up company the GTM system runs for. Every part reads its rules from this page.</p>\n'
         '    <p class="acts" style="margin-top:24px"><a class="see" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> '
         f'<a class="see" href="{e(github_url(repo, "docs/roadwren-brief.md"))}">See it in the repo</a></p>\n'
-        '    <div class="prose brief">\n' + indent(brief_body.strip(), 6) + '\n    </div>\n'
+        '    <div class="prose brief">\n' + indent(brief_extras(brief_body).strip(), 6) + '\n    </div>\n'
         '    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a>'
         f'<a class="next" href="builds/{e(builds[0]["slug"])}.html"><span>Start with part 1</span>1. {e(builds[0]["tile"])}</a></nav>\n'
         '  </div></main>'

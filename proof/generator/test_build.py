@@ -374,6 +374,9 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f"<h2>{html.escape(heading)}</h2>", page, heading)
         self.assertIn('href="project.html"', page)
         self.assertIn("made-up", page)
+        for name in ("brief-bands", "brief-stages"):
+            self.assertIn(f"{name}-t", page, f"{name} diagram is on the page")
+        self.assertEqual(page.count('src="img/roadwren-site/home-light.webp"'), 1)
 
     def test_the_project_page_promises_a_result_once_and_shows_no_empty_section(self):
         page = self.pages["project.html"]

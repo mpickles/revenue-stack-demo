@@ -1074,6 +1074,9 @@
     .company-shot .d{display:none}
     :root[data-theme="dark"] .company-shot .l{display:none}:root[data-theme="dark"] .company-shot .d{display:block}
     @media (prefers-reduced-motion:reduce){.company-shot{transition:none}.company-shot:hover{transform:none}}
+    .dia-line.m{stroke-dasharray:4 3}
+    .prose .brief-shot{margin-top:20px}
+    .prose .figure{margin-top:20px}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -1947,6 +1950,7 @@
       <p>Version 4, November 25, 2026. Roadwren is made up. This page is the one place that says who it sells to and how a lead is judged. Every build in this repo reads its rules from here. If a rule changes, it changes here first, then in the build.</p>
       <p>Review it whenever a threshold, a stage or a channel name changes, and bump the version.</p>
       <h2>1. The company</h2>
+      <a class="company-shot frame brief-shot" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span><img class="l" src="img/roadwren-site/home-light.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page: the headline Know where every van is, a fleet size picker, and a street map with vans on their routes"><img class="d" src="img/roadwren-site/home-dark.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page in dark mode, with the same headline, fleet size picker and street map"></a>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -2005,6 +2009,58 @@
       </table></div>
       <p>The 20-vehicle floor is a choice. Real vendors in this market start sales conversations lower, at about 10 vehicles. Twenty keeps the made-up sales team small.</p>
       <h2>3. The one qualifying question</h2>
+      <div class="figure" data-steps="[[&quot;Fleet size&quot;, &quot;The demo form asks one question that decides everything: how many vehicles do you run?&quot;], [&quot;Nurture Queue&quot;, &quot;Under 20 vehicles: saved, never blocked. No sales call. The lead gets five emails over 90 days instead.&quot;], [&quot;Small Business Queue&quot;, &quot;20 to 49 vehicles: worth at least $4,560 a year, 20 vehicles at $19 a month.&quot;], [&quot;Mid-market Queue&quot;, &quot;50 to 499 vehicles: worth $11,400 to $45,600 a year, on the cheapest plan.&quot;], [&quot;Enterprise Queue&quot;, &quot;500 and up: worth $114,000 a year or more. At 1,000+ the deal is priced by hand.&quot;]]">
+      <svg class="dia" viewBox="0 0 756 404" role="img" aria-labelledby="brief-bands-t brief-bands-d" xmlns="http://www.w3.org/2000/svg">
+      <title id="brief-bands-t">Fleet size decides where a lead goes</title>
+      <desc id="brief-bands-d">The demo form asks one question, fleet size in vehicles. Under 20 goes to the Nurture Queue with no sales call. 20 to 49 goes to the Small Business Queue. 50 to 499 goes to the Mid-market Queue. 500 and up goes to the Enterprise Queue. Each band carries an expected annual value, the lowest fleet in the band times 19 dollars times 12.</desc>
+      <defs><marker id="brief-bands-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+      <path d="M196 202 C226 202 222 37 252 37" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M196 202 C226 202 222 103 252 103" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M196 202 C226 202 222 169 252 169" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M196 202 C226 202 222 235 252 235" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M196 202 C226 202 222 301 252 301" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M196 202 C226 202 222 367 252 367" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M408 37 L486 37" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M408 103 L486 103" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M408 169 C440 169 452 202 486 202" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M408 235 C440 235 452 202 486 202" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M408 301 C440 301 452 334 486 334" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <path d="M408 367 C440 367 452 334 486 334" class="dia-line" marker-end="url(#brief-bands-a)"/>
+      <rect x="14" y="169.0" width="182" height="66" rx="6" class="dia-box b"/>
+      <text x="105" y="199" text-anchor="middle" class="dia-text">Fleet size</text>
+      <text x="105" y="217" text-anchor="middle" class="dia-sub">one question on the form</text>
+      <rect x="252" y="14" width="156" height="46" rx="6" class="dia-box "/>
+      <text x="330" y="34" text-anchor="middle" class="dia-text">1-19 vehicles</text>
+      <text x="330" y="52" text-anchor="middle" class="dia-sub">Below Threshold</text>
+      <rect x="252" y="80" width="156" height="46" rx="6" class="dia-box "/>
+      <text x="330" y="100" text-anchor="middle" class="dia-text">20-49 vehicles</text>
+      <text x="330" y="118" text-anchor="middle" class="dia-sub">Small Business</text>
+      <rect x="252" y="146" width="156" height="46" rx="6" class="dia-box "/>
+      <text x="330" y="166" text-anchor="middle" class="dia-text">50-199 vehicles</text>
+      <text x="330" y="184" text-anchor="middle" class="dia-sub">Mid-Market</text>
+      <rect x="252" y="212" width="156" height="46" rx="6" class="dia-box "/>
+      <text x="330" y="232" text-anchor="middle" class="dia-text">200-499 vehicles</text>
+      <text x="330" y="250" text-anchor="middle" class="dia-sub">Mid-Market</text>
+      <rect x="252" y="278" width="156" height="46" rx="6" class="dia-box "/>
+      <text x="330" y="298" text-anchor="middle" class="dia-text">500-999 vehicles</text>
+      <text x="330" y="316" text-anchor="middle" class="dia-sub">Enterprise</text>
+      <rect x="252" y="344" width="156" height="46" rx="6" class="dia-box "/>
+      <text x="330" y="364" text-anchor="middle" class="dia-text">1,000+ vehicles</text>
+      <text x="330" y="382" text-anchor="middle" class="dia-sub">Enterprise</text>
+      <rect x="486" y="14" width="256" height="46" rx="6" class="dia-box m"/>
+      <text x="614" y="34" text-anchor="middle" class="dia-text">Nurture Queue</text>
+      <text x="614" y="52" text-anchor="middle" class="dia-sub">no sales call, 5 emails</text>
+      <rect x="486" y="80" width="256" height="46" rx="6" class="dia-box b"/>
+      <text x="614" y="100" text-anchor="middle" class="dia-text">Small Business Queue</text>
+      <text x="614" y="118" text-anchor="middle" class="dia-sub">at least $4,560 a year</text>
+      <rect x="486" y="146" width="256" height="112" rx="6" class="dia-box b"/>
+      <text x="614" y="199" text-anchor="middle" class="dia-text">Mid-market Queue</text>
+      <text x="614" y="217" text-anchor="middle" class="dia-sub">$11,400 to $45,600 a year</text>
+      <rect x="486" y="278" width="256" height="112" rx="6" class="dia-box b"/>
+      <text x="614" y="331" text-anchor="middle" class="dia-text">Enterprise Queue</text>
+      <text x="614" y="349" text-anchor="middle" class="dia-sub">$114,000 to $228,000 a year</text>
+      </svg>
+      </div>
       <p>The demo form asks <strong>fleet size, in vehicles</strong>. It does not ask employee count.</p>
       <p>Why: the price is per vehicle, so vehicles decide what a deal is worth. Real fleet software vendors ask this question on their demo forms and define their sales segments with it.</p>
       <div class="tw"><table>
@@ -2065,6 +2121,44 @@
       <p>In Salesforce this table is six records of a custom metadata type, Fleet Band, one for each fleet size on the form. The Flows look a lead's band up there. A threshold, a queue or a value is changed in a record, not in a Flow.</p>
       <p>Employee count stays as Salesforce's standard field. Nothing on the form fills it. An enrichment step can.</p>
       <h2>4. Lead stages</h2>
+      <div class="figure" data-steps="[[&quot;New&quot;, &quot;Saved but not judged yet: no fleet size, or a free email address that needs a person to look.&quot;], [&quot;MQL&quot;, &quot;Asked for a demo, runs 20 or more vehicles and used a business email. The Flow sets it.&quot;], [&quot;Working&quot;, &quot;A rep took it from the queue and replied. The reply has to land within one business day.&quot;], [&quot;SQL&quot;, &quot;A rep confirmed it on a call: the fleet fits, the problem is real, a next step is agreed.&quot;], [&quot;Opportunity&quot;, &quot;Only an SQL can convert, so every deal has passed through Working and SQL.&quot;], [&quot;Nurture&quot;, &quot;Real but too small, or not now. Emails, not calls. If they ask again and fit, they come back as MQL.&quot;], [&quot;Disqualified&quot;, &quot;Will never be a customer: spam, a competitor, a student. A reason is required, and it never leaves.&quot;]]">
+      <svg class="dia" viewBox="0 0 756 300" role="img" aria-labelledby="brief-stages-t brief-stages-d" xmlns="http://www.w3.org/2000/svg">
+      <title id="brief-stages-t">How a lead moves through the stages</title>
+      <desc id="brief-stages-d">A lead starts in New, or goes straight to MQL when it asked for a demo, runs 20 or more vehicles and used a business email. A rep takes an MQL to Working, confirms it on a call as SQL, then converts it to an opportunity. Leads under 20 vehicles go to Nurture and come back as MQL if they ask again and fit. Disqualified leads never leave.</desc>
+      <defs><marker id="brief-stages-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+      <path d="M134 56.0 L166 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M286 56.0 L318 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M438 56.0 L470 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M590 56.0 L622 56.0" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M74.0 88 C74.0 190 140 236 196 236" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M358.0 88 C358.0 170 352 210 330 220" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M398.0 88 C398.0 170 420 236 480 236" class="dia-line" marker-end="url(#brief-stages-a)"/>
+      <path d="M250 204 C250 150 226 120 226.0 90" class="dia-line m" marker-end="url(#brief-stages-a)"/>
+      <text x="236" y="150" class="dia-label" text-anchor="end">asks again, fits</text>
+      <text x="150" y="222" class="dia-label" text-anchor="end">under 20</text>
+      <rect x="14" y="24" width="120" height="64" rx="6" class="dia-box "/>
+      <text x="74" y="53" text-anchor="middle" class="dia-text">New</text>
+      <text x="74" y="71" text-anchor="middle" class="dia-sub">not judged yet</text>
+      <rect x="166" y="24" width="120" height="64" rx="6" class="dia-box b"/>
+      <text x="226" y="53" text-anchor="middle" class="dia-text">MQL</text>
+      <text x="226" y="71" text-anchor="middle" class="dia-sub">asked, fits</text>
+      <rect x="318" y="24" width="120" height="64" rx="6" class="dia-box "/>
+      <text x="378" y="53" text-anchor="middle" class="dia-text">Working</text>
+      <text x="378" y="71" text-anchor="middle" class="dia-sub">a rep owns it</text>
+      <rect x="470" y="24" width="120" height="64" rx="6" class="dia-box b"/>
+      <text x="530" y="53" text-anchor="middle" class="dia-text">SQL</text>
+      <text x="530" y="71" text-anchor="middle" class="dia-sub">call confirmed</text>
+      <rect x="622" y="24" width="120" height="64" rx="6" class="dia-box b"/>
+      <text x="682" y="53" text-anchor="middle" class="dia-text">Opportunity</text>
+      <text x="682" y="71" text-anchor="middle" class="dia-sub">a deal</text>
+      <rect x="196" y="204" width="140" height="64" rx="6" class="dia-box m"/>
+      <text x="266" y="233" text-anchor="middle" class="dia-text">Nurture</text>
+      <text x="266" y="251" text-anchor="middle" class="dia-sub">emails, not calls</text>
+      <rect x="480" y="204" width="160" height="64" rx="6" class="dia-box m"/>
+      <text x="560" y="233" text-anchor="middle" class="dia-text">Disqualified</text>
+      <text x="560" y="251" text-anchor="middle" class="dia-sub">never leaves</text>
+      </svg>
+      </div>
       <p>One custom field on the Lead, Lifecycle Stage, holds marketing's view of the lead. The standard Lead Status field is left to the rep as a follow-up worklist. The two are never mixed.</p>
       <div class="tw"><table>
       <thead>
