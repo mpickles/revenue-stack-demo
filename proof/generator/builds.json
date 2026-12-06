@@ -51,23 +51,44 @@
       [
         "A visitor can say no to tracking.",
         "Nothing is stored until they agree.",
-        "Click IDs wait in memory until consent. Browser storage is storage too."
+        "Click IDs wait in memory until consent. Browser storage is storage too.",
+        "shield"
       ],
       [
         "Google and Meta match a sale to the most recent ad click.",
         "A new ad click replaces the stored one.",
-        "Earlier touches are lost. That is the cost, and it is written down."
+        "Earlier touches are lost. That is the cost, and it is written down.",
+        "target"
       ],
       [
         "An unknown company size is not a small company.",
         "Leads with no fleet size go to a review queue.",
-        "A wrong owner costs more than a short wait."
+        "A wrong owner costs more than a short wait.",
+        "people"
+      ],
+      [
+        "A page can load while its form is broken.",
+        "A real browser fills the real form every hour.",
+        "A second check confirms the lead reached Salesforce, not just that the site said thanks.",
+        "warn"
+      ],
+      [
+        "A system can look right and still route wrong.",
+        "Every part is graded against an answer key.",
+        "The key is written before the test runs, and the answer columns never go into the import.",
+        "flask"
+      ],
+      [
+        "A lead nobody takes goes cold.",
+        "An MQL left too long raises an alert.",
+        "It flags the lead and emails the team. A lead a rep took raises nothing.",
+        "bell"
       ]
     ],
     "tldr": [
       "Leads get lost between the tools. The form, the CRM and the email system rarely line up, and nobody notices when one of them breaks.",
       "One system that follows a lead from the ad click to an owner or a nurture. Monitors watch the whole path. Four parts, all live.",
-      "Every part is tested. 35 of 35 test leads routed right. 11 of 11 nurture contacts matched the key. 5 of 5 planted failures raised an alert."
+      "No one sorts leads by hand: each one gets an owner or a nurture on arrival. Every part is graded against an answer key: 35 of 35 test leads routed right, 11 of 11 nurture contacts matched, 5 of 5 planted failures raised an alert."
     ],
     "featured": [
       "tracked-site",

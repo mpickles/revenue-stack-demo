@@ -328,7 +328,8 @@ class CommittedPages(unittest.TestCase):
         page = self.pages["project.html"]
         body = page[page.index("<main"):page.index("</main>")]
         # Owner's call, Dec 4: the four planned parts are cut. Every part shown is live, in one section, in the order a lead moves.
-        order = ["The four parts</h2>", "Follow one lead</h2>", "Why it is built the way it is</h2>", '<nav class="pager"']
+        # Owner's call, Dec 5: like the platform page, the reasons follow "what runs itself" and come before the parts.
+        order = ["What runs itself, and what people keep</h2>", "Why it is built the way it is</h2>", "The four parts</h2>", "Follow one lead</h2>", '<nav class="pager"']
         marks = [body.index(mark) for mark in order]
         self.assertEqual(marks, sorted(marks), "the same sections in the same order as the platform page")
         self.assertNotIn("The rest of the system", body)
@@ -424,7 +425,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_the_project_page_gives_a_reason_for_each_choice(self):
         page = self.pages["project.html"]
-        for because, so, detail in self.config["project"]["choices"]:
+        for because, so, detail, *icon in self.config["project"]["choices"]:
             for line in (because, so, detail):
                 self.assertIn(html.escape(line), page)
 
