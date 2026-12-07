@@ -33,6 +33,24 @@ Container GTM-NPC2XP3W, exported to [`container.json`](container.json). GA4 prop
 | Reject, `/demo?gclid=TEST-REJECT-1` | Google requests carry `gcs=G100` and `npa=1`. Salesforce lead has no GCLID and consent false |
 | No choice made | Nothing in Realtime. Same as reject: cookieless pings only, which GA4 does not show in Realtime |
 
+## AI search channel in GA4 (Dec 6, 2026)
+
+A custom channel group in the GA4 property, built by hand in Admin > Data display > Channel groups. It is a copy of the default group with one channel added at the top.
+
+| Setting | Value |
+|---|---|
+| Group | Roadwren channels |
+| Channel | AI Search, first in the order, above Referral and above GA4's own AI Assistant channel |
+| Rule | Source matches regex `chatgpt\.com\|chat\.openai\.com\|perplexity\.ai\|gemini\.google\.com\|copilot\.microsoft\.com\|claude\.ai` |
+
+Why a custom channel when GA4 has had a default AI Assistant channel since May 2026: the default only covers the assistants Google lists, so the rest land in Referral. The custom rule is a list this project controls and can extend.
+
+The rule reads Source, so it catches both ways an AI visit arrives: with a referrer (source is the referring site) and with `utm_source=chatgpt.com` and no referrer, which is how ChatGPT tags its links. The second kind is what a referrer-only rule files as Direct.
+
+What it cannot see, so the number is a floor: visits from an assistant's app with no referrer and no tag, a buyer who reads an AI answer and types the address later, and Google's AI Overviews, which arrive as Organic Search. The demo form's "How did you hear about us?" question is the check on that gap.
+
+Test: one visit to `/?utm_source=chatgpt.com` with consent accepted, sent Dec 6. Custom channel groups do not show in Realtime. The check is the next day, in Reports > Acquisition > Traffic acquisition with the dimension set to Roadwren channels. Not yet checked.
+
 ## What is left
 
 - HubSpot: a free developer test account, the contact properties in [`docs/hubspot-properties.md`](../docs/hubspot-properties.md) and a service key.
