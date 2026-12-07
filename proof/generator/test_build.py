@@ -1032,21 +1032,26 @@ class CommittedPages(unittest.TestCase):
         for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html", "platform-audit.html"):
             self.assertIn('class="rshot-frame"', self.pages[file], file)
 
-    def test_the_platform_shows_the_team_screens_and_the_detailed_diagram(self):
+    def test_the_platform_shows_the_team_screens_in_the_one_gallery(self):
+        # Owner, Dec 7 2026: the team gallery and the main gallery became one, and the separate system map section was cut.
         page = self.pages["platform.html"]
-        block = page[page.index('id="shots2"'):page.index('id="shots"')]
+        self.assertNotIn('id="shots2"', page)
+        self.assertNotIn("The whole system on one page", page)
+        self.assertNotIn("img/platform/00-architecture.webp", page)
+        block = page[page.index('id="shots"'):page.index("How it got here</h2>")]
         shots = re.findall(r'<img src="(img/platform/[^"]+\.webp)" class="[ld]" alt="[^"]+"', block)
-        self.assertEqual(len(shots), 8, "four screens, each in light and dark")
-        self.assertEqual(sum(1 for shot in shots if shot.endswith("-dark.webp")), 4)
-        self.assertEqual(block.count("data-shot="), 4)
+        self.assertEqual(len(shots), 20, "ten screens, each in light and dark")
+        self.assertEqual(sum(1 for shot in shots if shot.endswith("-dark.webp")), 10)
+        self.assertEqual(block.count("data-shot="), 10)
+        self.assertEqual(block.count("data-pane="), 10)
+        self.assertEqual(block.count("data-pane=") - block.count(" hidden>"), 1, "one screen shows at a time")
         self.assertEqual(block.count("(demo data)"), 4)
-        self.assertIn("made up", block)
-        diagram = "img/platform/00-architecture.webp"
-        self.assertEqual(page.count(f'<img src="{diagram}"'), 1)
-        self.assertLess(page.index(diagram), page.index('id="shots2"'))
-        for shot in shots + [diagram]:
+        for name in ("Portfolio", "Timeline", "Alerts", "Workflows"):
+            self.assertEqual(block.count(f'aria-pressed="false">{name}</button>'), 1, name)
+        self.assertIn("made-up", block)
+        for shot in shots:
             self.assertTrue((build.PROOF / shot).is_file(), shot)
-        self.assertIn('getElementById("shots2")', page)
+        self.assertIn('getElementById("shots")', page)
 
     def test_the_projects_sit_in_a_carousel_with_named_tabs_and_arrows(self):
         home = self.pages["index.html"]
@@ -1122,7 +1127,7 @@ class CommittedPages(unittest.TestCase):
     def test_the_animated_diagrams_have_their_controls_and_agree_with_the_pages(self):
         page = self.pages["platform.html"]
         self.assertEqual(page.count('<div class="flowfig" data-flow="route">'), 1)
-        fig = page[page.index('<div class="flowfig" data-flow="route">'):page.index("Running the accounts, and the team</h2>")]
+        fig = page[page.index('<div class="flowfig" data-flow="route">'):page.index("What it looks like</h2>")]
         for part in ('class="flow-prev"', 'class="flow-play"', 'class="flow-next"', 'class="flow-dots"', 'aria-live="polite"', 'role="img" aria-label="'):
             self.assertEqual(fig.count(part), 1, part)
         app = self.pages["platform-web-app.html"]
