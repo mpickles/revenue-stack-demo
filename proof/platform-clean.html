@@ -1155,58 +1155,6 @@
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    /* How a job sounds, then the trail of steps it really takes. A filled dot is a step a person or the model decides. */
-    .real{margin-top:40px}
-    .real-said{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin:0}
-    .real-said small,.real-said b{display:block}
-    .real-said small{font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:8px}
-    .real-said b{font-weight:500;font-size:clamp(1.375rem,1rem + 1.6vw,2rem);letter-spacing:-.03em;line-height:1.15;max-width:22ch}
-    .real-two{display:flex;align-items:center;flex:none}
-    .real-two i,.real li i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);transition:border-color .25s var(--ease),transform .25s var(--ease)}
-    .real-two i::before,.real li i::before{margin:0;width:22px;height:22px}
-    .real-two i+i{margin-left:56px;position:relative}
-    .real-two i+i::after{content:"";position:absolute;right:100%;top:50%;width:56px;border-top:1px dashed var(--muted)}
-    .real-two i::before{background:var(--muted)}
-    .real-into{margin:56px 0 0;font-family:var(--mono);font-size:.6875rem;color:var(--accent);display:flex;align-items:center;gap:14px}
-    .real-into::after{content:"";flex:1;border-top:1px solid var(--line)}
-    .real ol{list-style:none;margin:32px 0 0;padding:0;display:grid;counter-reset:rs}
-    .real li{counter-increment:rs;position:relative;display:flex;align-items:center;gap:16px;padding:9px 0}
-    .real li p{margin:0;font-size:.9375rem;line-height:1.35}
-    .real li small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:3px}
-    .real li small::before{content:counter(rs,decimal-leading-zero)}
-    .real li small:not(:empty)::before{content:counter(rs,decimal-leading-zero) "\00a0\00a0"}
-    .real li.p i,.real li.j i{background:var(--accent);border-color:var(--accent)}
-    .real li.p i::before,.real li.j i::before{background:var(--bg)}
-    .real li.p small,.real li.j small{color:var(--accent)}
-    .real li::after{content:"";position:absolute;left:24px;top:calc(50% + 24px);height:18px;border-left:1px solid var(--line)}
-    .real li:last-child::after{content:none}
-    .real li:hover i{border-color:var(--accent);transform:scale(1.06)}
-    @media (min-width:700px){
-      .real ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:44px}
-      .real li{flex-direction:column;align-items:flex-start;gap:14px;padding:0 24px 0 0}
-      .real li p{max-width:12rem}
-      .real li small{margin-bottom:5px}
-      .real li::after{left:48px;right:0;top:24px;height:0;border-left:0;border-top:1px solid var(--line);transform-origin:left}
-      .real li:nth-child(4n)::after{content:none}
-    }
-    @media (min-width:1000px){
-      .real.n12 ol{grid-template-columns:repeat(6,minmax(0,1fr))}
-      .real.n12 li:nth-child(4n)::after{content:""}
-      .real.n12 li:nth-child(6n)::after{content:none}
-    }
-    .real-n{display:grid;gap:0 40px;margin:52px 0 0;border-top:2px solid var(--accent)}
-    @media (min-width:700px){.real-n{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    .real-n div{padding:18px 0 4px}
-    .real-n b{display:block;font-weight:500;font-size:clamp(2rem,1.5rem + 2vw,3.25rem);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-    .real-n span{display:block;margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:19rem}
-    @media (prefers-reduced-motion:no-preference){
-      .real.is-in li i{animation:real-pop .5s var(--ease) both;animation-delay:calc(var(--n,0)*70ms)}
-      .real.is-in li p{animation:real-in .5s var(--ease) both;animation-delay:calc(var(--n,0)*70ms + 60ms)}
-      .real.is-in li::after{animation:real-line .4s var(--ease) both;animation-delay:calc(var(--n,0)*70ms + 120ms)}
-    }
-    @keyframes real-pop{from{opacity:0;transform:scale(.6)}}
-    @keyframes real-in{from{opacity:0;transform:translateY(6px)}}
-    @keyframes real-line{from{opacity:0;transform:scaleX(0)}}
     /* The jobs weighed before building: an icon, a bar for the hours, and what a mistake costs. */
     .ba.weigh>div{padding:22px 0;align-items:start}
     @media (min-width:860px){.ba.weigh>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
@@ -1217,6 +1165,9 @@
     .ba.weigh .hrs i{display:block;height:6px;border-radius:3px;background:var(--accent);width:calc(var(--h,0)/8*100%);margin:8px 0 10px;max-width:14rem}
     .ba.weigh .hrs i.na{background:none;border-top:1px dashed var(--muted);height:0;margin:11px 0 13px;width:100%}
     @media (max-width:859px){.ba.weigh p:nth-of-type(1)::before{content:none}.ba.weigh p:nth-of-type(2)::before{content:none}.ba.weigh p:nth-of-type(3)::before{content:"If it goes wrong: ";color:var(--muted)}}
+    /* In a diagram, a box where a person or the model makes the call. */
+    :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
+    :root .dia-sub.k{fill:var(--accent)}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -3027,21 +2978,6 @@ document.getElementById("lrun").addEventListener("click",function(){
         }
       }, { threshold: 0.25 });
       grids.forEach((g) => io.observe(g));
-    })();
-
-    // "What it takes" steps: they come in one after another the first time the block is on screen.
-    (() => {
-      const blocks = document.querySelectorAll(".real");
-      if (!blocks.length || !("IntersectionObserver" in window)) return;
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--n", i));
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
-        }
-      }, { threshold: 0.2 });
-      blocks.forEach((b) => io.observe(b));
     })();
   </script>
 </body>

@@ -1155,58 +1155,6 @@
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    /* How a job sounds, then the trail of steps it really takes. A filled dot is a step a person or the model decides. */
-    .real{margin-top:40px}
-    .real-said{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin:0}
-    .real-said small,.real-said b{display:block}
-    .real-said small{font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:8px}
-    .real-said b{font-weight:500;font-size:clamp(1.375rem,1rem + 1.6vw,2rem);letter-spacing:-.03em;line-height:1.15;max-width:22ch}
-    .real-two{display:flex;align-items:center;flex:none}
-    .real-two i,.real li i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);transition:border-color .25s var(--ease),transform .25s var(--ease)}
-    .real-two i::before,.real li i::before{margin:0;width:22px;height:22px}
-    .real-two i+i{margin-left:56px;position:relative}
-    .real-two i+i::after{content:"";position:absolute;right:100%;top:50%;width:56px;border-top:1px dashed var(--muted)}
-    .real-two i::before{background:var(--muted)}
-    .real-into{margin:56px 0 0;font-family:var(--mono);font-size:.6875rem;color:var(--accent);display:flex;align-items:center;gap:14px}
-    .real-into::after{content:"";flex:1;border-top:1px solid var(--line)}
-    .real ol{list-style:none;margin:32px 0 0;padding:0;display:grid;counter-reset:rs}
-    .real li{counter-increment:rs;position:relative;display:flex;align-items:center;gap:16px;padding:9px 0}
-    .real li p{margin:0;font-size:.9375rem;line-height:1.35}
-    .real li small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:3px}
-    .real li small::before{content:counter(rs,decimal-leading-zero)}
-    .real li small:not(:empty)::before{content:counter(rs,decimal-leading-zero) "\00a0\00a0"}
-    .real li.p i,.real li.j i{background:var(--accent);border-color:var(--accent)}
-    .real li.p i::before,.real li.j i::before{background:var(--bg)}
-    .real li.p small,.real li.j small{color:var(--accent)}
-    .real li::after{content:"";position:absolute;left:24px;top:calc(50% + 24px);height:18px;border-left:1px solid var(--line)}
-    .real li:last-child::after{content:none}
-    .real li:hover i{border-color:var(--accent);transform:scale(1.06)}
-    @media (min-width:700px){
-      .real ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:44px}
-      .real li{flex-direction:column;align-items:flex-start;gap:14px;padding:0 24px 0 0}
-      .real li p{max-width:12rem}
-      .real li small{margin-bottom:5px}
-      .real li::after{left:48px;right:0;top:24px;height:0;border-left:0;border-top:1px solid var(--line);transform-origin:left}
-      .real li:nth-child(4n)::after{content:none}
-    }
-    @media (min-width:1000px){
-      .real.n12 ol{grid-template-columns:repeat(6,minmax(0,1fr))}
-      .real.n12 li:nth-child(4n)::after{content:""}
-      .real.n12 li:nth-child(6n)::after{content:none}
-    }
-    .real-n{display:grid;gap:0 40px;margin:52px 0 0;border-top:2px solid var(--accent)}
-    @media (min-width:700px){.real-n{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    .real-n div{padding:18px 0 4px}
-    .real-n b{display:block;font-weight:500;font-size:clamp(2rem,1.5rem + 2vw,3.25rem);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-    .real-n span{display:block;margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:19rem}
-    @media (prefers-reduced-motion:no-preference){
-      .real.is-in li i{animation:real-pop .5s var(--ease) both;animation-delay:calc(var(--n,0)*70ms)}
-      .real.is-in li p{animation:real-in .5s var(--ease) both;animation-delay:calc(var(--n,0)*70ms + 60ms)}
-      .real.is-in li::after{animation:real-line .4s var(--ease) both;animation-delay:calc(var(--n,0)*70ms + 120ms)}
-    }
-    @keyframes real-pop{from{opacity:0;transform:scale(.6)}}
-    @keyframes real-in{from{opacity:0;transform:translateY(6px)}}
-    @keyframes real-line{from{opacity:0;transform:scaleX(0)}}
     /* The jobs weighed before building: an icon, a bar for the hours, and what a mistake costs. */
     .ba.weigh>div{padding:22px 0;align-items:start}
     @media (min-width:860px){.ba.weigh>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
@@ -1217,6 +1165,9 @@
     .ba.weigh .hrs i{display:block;height:6px;border-radius:3px;background:var(--accent);width:calc(var(--h,0)/8*100%);margin:8px 0 10px;max-width:14rem}
     .ba.weigh .hrs i.na{background:none;border-top:1px dashed var(--muted);height:0;margin:11px 0 13px;width:100%}
     @media (max-width:859px){.ba.weigh p:nth-of-type(1)::before{content:none}.ba.weigh p:nth-of-type(2)::before{content:none}.ba.weigh p:nth-of-type(3)::before{content:"If it goes wrong: ";color:var(--muted)}}
+    /* In a diagram, a box where a person or the model makes the call. */
+    :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
+    :root .dia-sub.k{fill:var(--accent)}
   </style>
 </head>
 <body>
@@ -1262,8 +1213,70 @@
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h" id="takes">How it sounds, and what it takes</h2>
-      <div class="real n12"><p class="real-said"><span class="real-two" aria-hidden="true"><i data-ic="layout"></i><i data-ic="people"></i></span><span><small>How it sounds</small><b>Someone fills in a form and sales calls them.</b></span></p><p class="real-into">What it takes</p><ol><li><i data-ic="shield" aria-hidden="true"></i><p><small></small>Ask before storing anything</p></li><li><i data-ic="clock" aria-hidden="true"></i><p><small></small>Hold the ad click until the visitor agrees</p></li><li><i data-ic="tag" aria-hidden="true"></i><p><small></small>Carry the click into the form</p></li><li><i data-ic="data" aria-hidden="true"></i><p><small></small>Send the form to both CRMs</p></li><li><i data-ic="bars" aria-hidden="true"></i><p><small></small>Fleet size sets the stage and the queue</p></li><li class="p"><i data-ic="people" aria-hidden="true"></i><p><small>Person</small>No fleet size: a person decides</p></li><li><i data-ic="search" aria-hidden="true"></i><p><small></small>A known company goes to its owner</p></li><li><i data-ic="chat" aria-hidden="true"></i><p><small></small>Under 20 vehicles: nurture, no call</p></li><li><i data-ic="bell" aria-hidden="true"></i><p><small></small>Nobody took it in time: flag it</p></li><li class="p"><i data-ic="warn" aria-hidden="true"></i><p><small>Person</small>Routing failed: one person owns the fix</p></li><li><i data-ic="target" aria-hidden="true"></i><p><small></small>Keep the click on the deal</p></li><li><i data-ic="eye" aria-hidden="true"></i><p><small></small>Test the real form every hour</p></li></ol><div class="real-n"><div><b>1</b><span>line, the way the job is described</span></div><div><b>12</b><span>steps once it is mapped</span></div><div><b>2</b><span>wait for a person, where a wrong guess costs more than a short wait</span></div></div></div>
+      <h2 class="cs-h" id="takes">It sounds like one step. It takes twelve.</h2>
+      <div class="figure" data-steps="[[&quot;A form fill&quot;, &quot;How it sounds: someone fills in a form and sales calls them.&quot;], [&quot;Ask first&quot;, &quot;Every consent signal starts as denied, before any tag loads.&quot;], [&quot;Hold the ad click&quot;, &quot;The ad click ID waits in memory. It is stored only after the visitor accepts.&quot;], [&quot;Fill the form fields&quot;, &quot;Hidden fields carry the click ID and the campaign values with the form.&quot;], [&quot;Send the lead&quot;, &quot;The same lead goes to HubSpot and to Salesforce.&quot;], [&quot;Read fleet size&quot;, &quot;Fleet size sets the segment, the stage, the queue and the expected value.&quot;], [&quot;No fleet size&quot;, &quot;An unknown size is not a small company. The lead waits in a review queue for a person.&quot;], [&quot;Known company&quot;, &quot;A lead from a company already in the CRM goes to that account&#x27;s owner.&quot;], [&quot;Under 20 vehicles&quot;, &quot;A fleet under 20 gets the nurture emails, not a sales call.&quot;], [&quot;Nobody took it&quot;, &quot;An MQL that nobody took in time is flagged.&quot;], [&quot;Routing failed&quot;, &quot;When routing fails, one named person owns the fix.&quot;], [&quot;Lead becomes a deal&quot;, &quot;When the lead becomes a deal, the click ID and the campaign values stay on the record.&quot;], [&quot;Test lead every hour&quot;, &quot;Every hour a test lead goes through the real form, and a check confirms it reached Salesforce.&quot;]]">
+<svg class="dia" viewBox="0 0 782 394" role="img" aria-labelledby="takes-gtm-t takes-gtm-d" xmlns="http://www.w3.org/2000/svg">
+<title id="takes-gtm-t">One line as described, twelve steps once mapped</title>
+<desc id="takes-gtm-d">A demo request sounds like one step. Mapped, it is twelve, and two of them wait for a person.</desc>
+<defs><marker id="takes-gtm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<text x="8" y="20" class="dia-label">How it sounds</text>
+<rect x="8" y="32" width="172" height="58" rx="8" class="dia-box m"/>
+<text x="94" y="57" text-anchor="middle" class="dia-text">A form fill</text>
+<text x="94" y="75" text-anchor="middle" class="dia-sub">Someone asks for a demo</text>
+<rect x="206" y="32" width="172" height="58" rx="8" class="dia-box m"/>
+<text x="292" y="57" text-anchor="middle" class="dia-text">A sales call</text>
+<text x="292" y="75" text-anchor="middle" class="dia-sub">Sales calls them</text>
+<path d="M180 61 L206 61" class="dia-line dia-dash" marker-end="url(#takes-gtm-a)"/>
+<text x="8" y="130" class="dia-label">What it takes</text>
+<path d="M180 171 L206 171" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M378 171 L404 171" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M576 171 L602 171" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M688 200 L688 234" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M602 263 L576 263" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M404 263 L378 263" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M206 263 L180 263" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M94 292 L94 326" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M180 355 L206 355" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M378 355 L404 355" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M576 355 L602 355" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<rect x="8" y="142" width="172" height="58" rx="8" class="dia-box "/>
+<text x="94" y="167" text-anchor="middle" class="dia-text">Ask first</text>
+<text x="94" y="185" text-anchor="middle" class="dia-sub">Nothing stored before yes</text>
+<rect x="206" y="142" width="172" height="58" rx="8" class="dia-box "/>
+<text x="292" y="167" text-anchor="middle" class="dia-text">Hold the ad click</text>
+<text x="292" y="185" text-anchor="middle" class="dia-sub">In memory, until yes</text>
+<rect x="404" y="142" width="172" height="58" rx="8" class="dia-box "/>
+<text x="490" y="167" text-anchor="middle" class="dia-text">Fill the form fields</text>
+<text x="490" y="185" text-anchor="middle" class="dia-sub">Click ID and campaign</text>
+<rect x="602" y="142" width="172" height="58" rx="8" class="dia-box "/>
+<text x="688" y="167" text-anchor="middle" class="dia-text">Send the lead</text>
+<text x="688" y="185" text-anchor="middle" class="dia-sub">HubSpot and Salesforce</text>
+<rect x="602" y="234" width="172" height="58" rx="8" class="dia-box "/>
+<text x="688" y="259" text-anchor="middle" class="dia-text">Read fleet size</text>
+<text x="688" y="277" text-anchor="middle" class="dia-sub">Stage, queue, value</text>
+<rect x="404" y="234" width="172" height="58" rx="8" class="dia-box k"/>
+<text x="490" y="259" text-anchor="middle" class="dia-text">No fleet size</text>
+<text x="490" y="277" text-anchor="middle" class="dia-sub k">A person decides</text>
+<rect x="206" y="234" width="172" height="58" rx="8" class="dia-box "/>
+<text x="292" y="259" text-anchor="middle" class="dia-text">Known company</text>
+<text x="292" y="277" text-anchor="middle" class="dia-sub">Goes to its owner</text>
+<rect x="8" y="234" width="172" height="58" rx="8" class="dia-box "/>
+<text x="94" y="259" text-anchor="middle" class="dia-text">Under 20 vehicles</text>
+<text x="94" y="277" text-anchor="middle" class="dia-sub">Nurture, no sales call</text>
+<rect x="8" y="326" width="172" height="58" rx="8" class="dia-box "/>
+<text x="94" y="351" text-anchor="middle" class="dia-text">Nobody took it</text>
+<text x="94" y="369" text-anchor="middle" class="dia-sub">Flagged after the limit</text>
+<rect x="206" y="326" width="172" height="58" rx="8" class="dia-box k"/>
+<text x="292" y="351" text-anchor="middle" class="dia-text">Routing failed</text>
+<text x="292" y="369" text-anchor="middle" class="dia-sub k">One person owns the fix</text>
+<rect x="404" y="326" width="172" height="58" rx="8" class="dia-box "/>
+<text x="490" y="351" text-anchor="middle" class="dia-text">Lead becomes a deal</text>
+<text x="490" y="369" text-anchor="middle" class="dia-sub">The click stays on it</text>
+<rect x="602" y="326" width="172" height="58" rx="8" class="dia-box "/>
+<text x="688" y="351" text-anchor="middle" class="dia-text">Test lead every hour</text>
+<text x="688" y="369" text-anchor="middle" class="dia-sub">Through the real form</text>
+</svg>
+</div>
     </div>
 
     <div class="cs-block">
@@ -2225,21 +2238,6 @@
         }
       }, { threshold: 0.25 });
       grids.forEach((g) => io.observe(g));
-    })();
-
-    // "What it takes" steps: they come in one after another the first time the block is on screen.
-    (() => {
-      const blocks = document.querySelectorAll(".real");
-      if (!blocks.length || !("IntersectionObserver" in window)) return;
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--n", i));
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
-        }
-      }, { threshold: 0.2 });
-      blocks.forEach((b) => io.observe(b));
     })();
   </script>
 </body>

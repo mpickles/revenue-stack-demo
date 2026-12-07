@@ -885,18 +885,3 @@
   }, { threshold: 0.25 });
   grids.forEach((g) => io.observe(g));
 })();
-
-// "What it takes" steps: they come in one after another the first time the block is on screen.
-(() => {
-  const blocks = document.querySelectorAll(".real");
-  if (!blocks.length || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      e.target.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--n", i));
-      e.target.classList.add("is-in");
-      io.unobserve(e.target);
-    }
-  }, { threshold: 0.2 });
-  blocks.forEach((b) => io.observe(b));
-})();

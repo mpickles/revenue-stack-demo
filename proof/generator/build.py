@@ -126,6 +126,30 @@ def template(name):
 
 # Each build diagram can be walked step by step: the box a step is about (the start of its title), and what happens there.
 DIAGRAM_STEPS = {
+    "takes-gtm": [
+        ("A form fill", "How it sounds: someone fills in a form and sales calls them."),
+        ("Ask first", "Every consent signal starts as denied, before any tag loads."),
+        ("Hold the ad click", "The ad click ID waits in memory. It is stored only after the visitor accepts."),
+        ("Fill the form fields", "Hidden fields carry the click ID and the campaign values with the form."),
+        ("Send the lead", "The same lead goes to HubSpot and to Salesforce."),
+        ("Read fleet size", "Fleet size sets the segment, the stage, the queue and the expected value."),
+        ("No fleet size", "An unknown size is not a small company. The lead waits in a review queue for a person."),
+        ("Known company", "A lead from a company already in the CRM goes to that account's owner."),
+        ("Under 20 vehicles", "A fleet under 20 gets the nurture emails, not a sales call."),
+        ("Nobody took it", "An MQL that nobody took in time is flagged."),
+        ("Routing failed", "When routing fails, one named person owns the fix."),
+        ("Lead becomes a deal", "When the lead becomes a deal, the click ID and the campaign values stay on the record."),
+        ("Test lead every hour", "Every hour a test lead goes through the real form, and a check confirms it reached Salesforce.")],
+    "takes-search-terms": [
+        ("Review the terms", "How it sounds: review the search terms and add the bad ones as negatives."),
+        ("Set the window", "The window starts where the last review ended, so no day is skipped or read twice."),
+        ("Pull every term", "Every term comes in with its spend, clicks and conversions."),
+        ("Drop what is handled", "Terms that are already a keyword, blocked or decided are dropped. Most terms need no judgment."),
+        ("Label each term", "The one judgment. The model labels each term that is left: exclude, add, watch, your call or no action."),
+        ("Protect converters", "Code checks every label. A term that converted is never excluded."),
+        ("Build the sheet", "The labels are counted and laid out as a review sheet, in the layout the team already used."),
+        ("Nothing to review", "An empty run sends no email."),
+        ("Add the negatives", "The lead reads the sheet and adds the negatives in the ad platform.")],
     "tracked-site": [
         ("Landing with", "A visitor lands from an ad. The click ID and the UTM values arrive in the address."),
         ("Consent banner", "Every consent signal starts as denied, before any tag loads. The click ID waits in memory."),
@@ -769,6 +793,8 @@ def build_pages():
 
     for path, text in pages.items():  # a record card placed by hand in a template: $$REC:name$$
         pages[path] = re.sub(r"\$\$?REC:([\w-]+)\$\$?", lambda m: record_html(m.group(1)), text)
+    for path, text in pages.items():  # a stepped diagram placed by hand in a template: $$FIG:name$$
+        pages[path] = re.sub(r"\$\$?FIG:([\w-]+)\$\$?", lambda m: f'<div class="figure" data-steps="{html.escape(json.dumps(DIAGRAM_STEPS[m.group(1)]))}">\n' + diagram(m.group(1)) + "\n</div>", pages[path])
     for path, text in pages.items():  # an explainer placed by hand in a template: $$FLOW:name$$
         pages[path] = re.sub(r"\$\$FLOW:([\w-]+)\$\$", lambda m: flow_html(m.group(1)), text)
     # Each page gets the Hairline kernel and host, and the figure files for the stages it holds, once each.
