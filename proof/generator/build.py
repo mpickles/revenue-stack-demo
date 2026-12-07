@@ -138,6 +138,18 @@ DIAGRAM_STEPS = {
         ("Judge", "The one judgment. The model labels each term that is left: exclude, add, watch, your call or no action."),
         ("Check", "Rules again. A term that converted is never excluded, the labels become a review sheet, and an empty run sends nothing."),
         ("Act", "The lead reads the sheet and adds the negatives in the ad platform.")],
+    "takes-report": [
+        ("A monthly report", "How it sounds: pull the numbers and build the deck. Mapped, it is twelve steps in four groups."),
+        ("Draft", "Run day starts it. Code works out every number, the model picks the slides and writes, and code refuses any number that is not in the data."),
+        ("Approve", "A period on hold gets no draft. The lead edits and approves the story. No deck builds until then."),
+        ("Build", "Code gathers the story, the numbers and the look. The model writes a build script, code runs it and checks every slide, and a deck that never passes is never saved."),
+        ("Send", "The lead polishes the deck and sends it. The platform never sends to a client.")],
+    "takes-audit": [
+        ("A tracking audit", "How it sounds: check that the tags fire. Mapped, it is eleven steps in four groups."),
+        ("Read", "Every night code reads each client's ad accounts, tag containers and site."),
+        ("Check", "The checks run in a fixed order, from settings to click IDs, then lead counts within 10%. A finding needs proof, and paused tags are skipped."),
+        ("Report", "One row per client per rule. A fix arrives as an import file plus written steps."),
+        ("Decide", "A person marks each finding, starts any test that touches a live site, and makes every fix. The auditor never publishes.")],
     "tracked-site": [
         ("Landing with", "A visitor lands from an ad. The click ID and the UTM values arrive in the address."),
         ("Consent banner", "Every consent signal starts as denied, before any tag loads. The click ID waits in memory."),

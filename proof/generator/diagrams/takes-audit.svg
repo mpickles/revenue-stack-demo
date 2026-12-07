@@ -1,0 +1,80 @@
+<svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-audit-t takes-audit-d" xmlns="http://www.w3.org/2000/svg">
+<title id="takes-audit-t">One tracking audit, broken into four groups and eleven steps</title>
+<desc id="takes-audit-d">A tracking audit sounds like one step. Mapped, it is eleven steps in four groups. Code reads, checks and reports. A person makes every call.</desc>
+<defs><marker id="takes-audit-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<path d="M391 68 V93 H94 V118" class="dia-line"/>
+<path d="M180 147 H206" class="dia-line" marker-end="url(#takes-audit-a)"/>
+<path d="M26 176 V301" class="dia-line"/>
+<path d="M26 205 H38" class="dia-line"/>
+<path d="M26 253 H38" class="dia-line"/>
+<path d="M26 301 H38" class="dia-line"/>
+<path d="M391 68 V93 H292 V118" class="dia-line"/>
+<path d="M378 147 H404" class="dia-line" marker-end="url(#takes-audit-a)"/>
+<path d="M224 176 V301" class="dia-line"/>
+<path d="M224 205 H236" class="dia-line"/>
+<path d="M224 253 H236" class="dia-line"/>
+<path d="M224 301 H236" class="dia-line"/>
+<path d="M391 68 V93 H490 V118" class="dia-line"/>
+<path d="M576 147 H602" class="dia-line" marker-end="url(#takes-audit-a)"/>
+<path d="M422 176 V253" class="dia-line"/>
+<path d="M422 205 H434" class="dia-line"/>
+<path d="M422 253 H434" class="dia-line"/>
+<path d="M391 68 V93 H688 V118" class="dia-line"/>
+<path d="M620 176 V301" class="dia-line"/>
+<path d="M620 205 H632" class="dia-line"/>
+<path d="M620 253 H632" class="dia-line"/>
+<path d="M620 301 H632" class="dia-line"/>
+<rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
+<text x="391" y="35" text-anchor="middle" class="dia-text">A tracking audit</text>
+<text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: check the tags fire</text>
+<rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
+<text x="94" y="143" text-anchor="middle" class="dia-text">Read</text>
+<text x="94" y="161" text-anchor="middle" class="dia-sub">3 reads, run by code</text>
+<rect x="206" y="118" width="172" height="58" rx="8" class="dia-box "/>
+<text x="292" y="143" text-anchor="middle" class="dia-text">Check</text>
+<text x="292" y="161" text-anchor="middle" class="dia-sub">3 rules, run by code</text>
+<rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
+<text x="490" y="143" text-anchor="middle" class="dia-text">Report</text>
+<text x="490" y="161" text-anchor="middle" class="dia-sub">2 outputs, by code</text>
+<rect x="602" y="118" width="172" height="58" rx="8" class="dia-box k"/>
+<text x="688" y="143" text-anchor="middle" class="dia-text">Decide</text>
+<text x="688" y="161" text-anchor="middle" class="dia-sub">3 calls, a person</text>
+<text x="42" y="210" class="dia-sub">1</text>
+<text x="64" y="210" class="dia-text">Ad accounts</text>
+<text x="64" y="227" class="dia-sub">Every client</text>
+<text x="42" y="258" class="dia-sub">2</text>
+<text x="64" y="258" class="dia-text">Tag containers</text>
+<text x="64" y="275" class="dia-sub">Every client</text>
+<text x="42" y="306" class="dia-sub">3</text>
+<text x="64" y="306" class="dia-text">The site</text>
+<text x="64" y="323" class="dia-sub">Its tags and forms</text>
+<text x="240" y="210" class="dia-sub">4</text>
+<text x="262" y="210" class="dia-text">A fixed order</text>
+<text x="262" y="227" class="dia-sub">Settings to click IDs</text>
+<text x="240" y="258" class="dia-sub">5</text>
+<text x="262" y="258" class="dia-text">Lead counts</text>
+<text x="262" y="275" class="dia-sub">Within 10%</text>
+<text x="240" y="306" class="dia-sub">6</text>
+<text x="262" y="306" class="dia-text">Proof first</text>
+<text x="262" y="323" class="dia-sub">Paused tags skipped</text>
+<text x="438" y="210" class="dia-sub">7</text>
+<text x="460" y="210" class="dia-text">One row per rule</text>
+<text x="460" y="227" class="dia-sub">For each client</text>
+<text x="438" y="258" class="dia-sub">8</text>
+<text x="460" y="258" class="dia-text">A fix file</text>
+<text x="460" y="275" class="dia-sub">Import file and steps</text>
+<text x="636" y="210" class="dia-sub">9</text>
+<text x="658" y="210" class="dia-text">Mark each finding</text>
+<text x="658" y="227" class="dia-sub">Relevant or not</text>
+<text x="636" y="258" class="dia-sub">10</text>
+<text x="658" y="258" class="dia-text">Start live tests</text>
+<text x="658" y="275" class="dia-sub">Forms, conversions</text>
+<text x="636" y="306" class="dia-sub">11</text>
+<text x="658" y="306" class="dia-text">Make the fix</text>
+<text x="658" y="323" class="dia-sub">A person publishes</text>
+<circle cx="620" cy="205" r="4" class="dia-dot"/>
+<circle cx="620" cy="253" r="4" class="dia-dot"/>
+<circle cx="620" cy="301" r="4" class="dia-dot"/>
+<circle cx="14" cy="345" r="4" class="dia-dot"/>
+<text x="26" y="349" class="dia-label">A person or the model decides here. Everything else is a rule that code runs.</text>
+</svg>
