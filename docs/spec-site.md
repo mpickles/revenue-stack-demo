@@ -142,6 +142,10 @@ Lead payload (the JSON body the /demo form posts to /api/lead)
  only when the payload has a consent timestamp. A lead sent before any banner
  choice leaves the consent already on the contact alone.
 - Nothing is sent to Salesforce from the site. That sync is a later build.
+- Added Dec 6, 2026: when both CRMs are set up and exactly one took the lead,
+ the answer is still ok and delivered, with partial: true added. The visitor
+ sees thanks either way. The flag is for the hourly form monitor, which fails
+ on it. It does not say which CRM refused; the log line does.
 
 Tests
 - Unit tests for the click ID parser and the consent gate.
