@@ -886,14 +886,14 @@
   grids.forEach((g) => io.observe(g));
 })();
 
-// Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+// Step maps: the group icons fade in once, the first time the figure is on screen.
 (() => {
-  const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+  const blocks = document.querySelectorAll(".figure:has(.dia-ic)");
   if (!blocks.length || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+      e.target.querySelectorAll(".dia-ic").forEach((el, i) => el.style.setProperty("--n", i));
       e.target.classList.add("is-in");
       io.unobserve(e.target);
     }
