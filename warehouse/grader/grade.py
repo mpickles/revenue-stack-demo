@@ -11,6 +11,7 @@ Running a .sql file needs the bq command (Google Cloud SDK) signed in to your pr
 
 import argparse
 import csv
+import io
 import json
 import os
 import re
@@ -87,14 +88,15 @@ def run_bigquery(sql):
         sys.exit("The bq command is not installed. Install the Google Cloud SDK, or save the result as CSV and use --csv.")
     # The query goes in on stdin. On Windows bq is a .cmd file, and a query passed
     # as an argument is cut at the first line break and trips on > < | and &.
-    done = subprocess.run([bq, "query", "--nouse_legacy_sql", "--format=json", "--max_rows=100000"],
+    # CSV, not JSON: bq writes JSON with the column names sorted A to Z, which
+    # loses the order the query asked for. CSV keeps it.
+    done = subprocess.run([bq, "--quiet", "--format=csv", "query", "--nouse_legacy_sql", "--max_rows=100000"],
                           input=sql, capture_output=True, text=True, encoding="utf-8")
     if done.returncode != 0:
         # bq prints its reason on stdout and library warnings on stderr. Show both.
         sys.exit(f"BigQuery said:\n{done.stdout}\n{done.stderr}")
-    out = done.stdout
-    data = json.loads(out[out.index("["):]) if "[" in out else []
-    return [list(r.values()) for r in data]
+    rows = list(csv.reader(io.StringIO(done.stdout.lstrip("\r\n"), newline="")))
+    return rows[1:]
 
 
 def read_csv(path):
