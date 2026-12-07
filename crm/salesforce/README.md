@@ -157,6 +157,12 @@ Roadwren Integration was built by hand in Setup and pulled into this folder. Lea
 ```
 sf project deploy start --metadata PermissionSet:Lead_Manager
 ```
+A field deployed from these files is not visible to your own admin user until a permission set that lists it is assigned to you. If a query fails with "No such column" on a field you just deployed (this happened with `Heard_From__c`), run:
+
+```
+sf org assign permset -n Lead_Manager -o roadwren-dev
+```
+
 
 Set by hand in each account, because the files do not carry them: the Integration user and its Salesforce API Integration license, the assignment of each permission set, the External Client App and its Run As user. The key and the secret are never in this repo. Their names are in `.env.example`.
 
