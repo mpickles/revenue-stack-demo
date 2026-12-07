@@ -1155,6 +1155,28 @@
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    /* The jobs weighed before building: an icon, a bar for the hours, and what a mistake costs. */
+    .ba.weigh>div{padding:22px 0;align-items:start}
+    @media (min-width:860px){.ba.weigh>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba.weigh b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+    .ba.weigh b em{font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--bg);background:var(--accent);border-radius:999px;padding:2px 9px;white-space:nowrap}
+    .ba.weigh p{color:var(--ink)}
+    .ba.weigh p:nth-of-type(1){color:var(--muted)}
+    .ba.weigh .hrs i{display:block;height:6px;border-radius:3px;background:var(--accent);width:calc(var(--h,0)/8*100%);margin:8px 0 10px;max-width:14rem}
+    @media (max-width:859px){.ba.weigh p:nth-of-type(1)::before{content:none}.ba.weigh p:nth-of-type(2)::before{content:none}.ba.weigh p:nth-of-type(3)::before{content:"If it goes wrong: ";color:var(--muted)}}
+    /* In a diagram, a box where a person or the model makes the call. */
+    :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
+    :root .dia-dot{fill:var(--accent)}
+    /* Icons on a diagram's group boxes, in the site's own icon set. They pop in once, when the figure is first on screen. */
+    :root .dia-ic{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    @keyframes dia-ic-in{from{opacity:0}}
+    @keyframes bar-in{from{transform:scaleX(0)}}
+    .ba.weigh .hrs i{transform-origin:left center}
+    @media (prefers-reduced-motion:no-preference){
+      .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
+      .ba.weigh.is-in .hrs i{animation:bar-in .9s var(--ease) both;animation-delay:calc(var(--n,0)*140ms + 150ms)}
+      .ba.weigh>div:not(.ba-h):hover b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+    }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2965,6 +2987,21 @@ document.getElementById("lrun").addEventListener("click",function(){
         }
       }, { threshold: 0.25 });
       grids.forEach((g) => io.observe(g));
+    })();
+
+    // Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+    (() => {
+      const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+      if (!blocks.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.3 });
+      blocks.forEach((b) => io.observe(b));
     })();
   </script>
 </body>

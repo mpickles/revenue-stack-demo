@@ -1,0 +1,71 @@
+<svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-search-terms-t takes-search-terms-d" xmlns="http://www.w3.org/2000/svg">
+<title id="takes-search-terms-t">One search terms review, broken into four groups and eight steps</title>
+<desc id="takes-search-terms-d">A search terms review sounds like one step. Mapped, it is eight steps in four groups. The model makes one call and the lead makes one.</desc>
+<path d="M391 68 V93 H94 V118" class="dia-line"/>
+<path d="M26 176 V301" class="dia-line"/>
+<path d="M26 205 H38" class="dia-line"/>
+<path d="M26 253 H38" class="dia-line"/>
+<path d="M26 301 H38" class="dia-line"/>
+<path d="M391 68 V93 H292 V118" class="dia-line"/>
+<path d="M224 176 V205" class="dia-line"/>
+<path d="M224 205 H236" class="dia-line"/>
+<path d="M391 68 V93 H490 V118" class="dia-line"/>
+<path d="M422 176 V301" class="dia-line"/>
+<path d="M422 205 H434" class="dia-line"/>
+<path d="M422 253 H434" class="dia-line"/>
+<path d="M422 301 H434" class="dia-line"/>
+<path d="M391 68 V93 H688 V118" class="dia-line"/>
+<path d="M620 176 V205" class="dia-line"/>
+<path d="M620 205 H632" class="dia-line"/>
+<defs><marker id="takes-search-terms-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<path d="M180 147 H206" class="dia-line" marker-end="url(#takes-search-terms-a)"/>
+<path d="M378 147 H404" class="dia-line" marker-end="url(#takes-search-terms-a)"/>
+<path d="M576 147 H602" class="dia-line" marker-end="url(#takes-search-terms-a)"/>
+<rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
+<text x="391" y="35" text-anchor="middle" class="dia-text">A search terms review</text>
+<text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: review, then add negatives</text>
+<rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
+<g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="58" y="143" class="dia-text">Gather</text>
+<text x="58" y="161" class="dia-sub">3 rules, run by code</text>
+<rect x="206" y="118" width="172" height="58" rx="8" class="dia-box k"/>
+<g class="dia-ic" transform="translate(220 135)"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></g>
+<text x="256" y="143" class="dia-text">Judge</text>
+<text x="256" y="161" class="dia-sub">1 judgment</text>
+<rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
+<g class="dia-ic" transform="translate(418 135)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4"/></g>
+<text x="454" y="143" class="dia-text">Check</text>
+<text x="454" y="161" class="dia-sub">3 rules, run by code</text>
+<rect x="602" y="118" width="172" height="58" rx="8" class="dia-box k"/>
+<g class="dia-ic" transform="translate(616 135)"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></g>
+<text x="652" y="143" class="dia-text">Act</text>
+<text x="652" y="161" class="dia-sub">1 person</text>
+<text x="42" y="210" class="dia-sub">1</text>
+<text x="64" y="210" class="dia-text">Set the window</text>
+<text x="64" y="227" class="dia-sub">From the last review</text>
+<text x="42" y="258" class="dia-sub">2</text>
+<text x="64" y="258" class="dia-text">Pull every term</text>
+<text x="64" y="275" class="dia-sub">Spend, conversions</text>
+<text x="42" y="306" class="dia-sub">3</text>
+<text x="64" y="306" class="dia-text">Drop what is handled</text>
+<text x="64" y="323" class="dia-sub">Already decided</text>
+<text x="240" y="210" class="dia-sub">4</text>
+<text x="262" y="210" class="dia-text">Label each term</text>
+<text x="262" y="227" class="dia-sub">The model decides</text>
+<text x="438" y="210" class="dia-sub">5</text>
+<text x="460" y="210" class="dia-text">Protect converters</text>
+<text x="460" y="227" class="dia-sub">Never excluded</text>
+<text x="438" y="258" class="dia-sub">6</text>
+<text x="460" y="258" class="dia-text">Build the sheet</text>
+<text x="460" y="275" class="dia-sub">Counts and reasons</text>
+<text x="438" y="306" class="dia-sub">7</text>
+<text x="460" y="306" class="dia-text">Nothing to review</text>
+<text x="460" y="323" class="dia-sub">Send nothing</text>
+<text x="636" y="210" class="dia-sub">8</text>
+<text x="658" y="210" class="dia-text">Add the negatives</text>
+<text x="658" y="227" class="dia-sub">The lead decides</text>
+<circle cx="224" cy="205" r="4" class="dia-dot"/>
+<circle cx="620" cy="205" r="4" class="dia-dot"/>
+<circle cx="14" cy="345" r="4" class="dia-dot"/>
+<text x="26" y="349" class="dia-label">A person or the model decides here. Everything else is a rule that code runs.</text>
+</svg>

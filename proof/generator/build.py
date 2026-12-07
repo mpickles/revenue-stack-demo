@@ -126,6 +126,30 @@ def template(name):
 
 # Each build diagram can be walked step by step: the box a step is about (the start of its title), and what happens there.
 DIAGRAM_STEPS = {
+    "takes-gtm": [
+        ("A demo request", "How it sounds: someone fills in a form and sales calls them. Mapped, it is twelve steps in four groups."),
+        ("On the site", "Before a lead exists. Consent is asked first, the ad click waits in memory until the visitor agrees, and the form carries it to both CRMs."),
+        ("Routing the lead", "Fleet size sets the stage, the queue and the value. A missing size waits for a person, a known company goes to its owner, and a fleet under 20 goes to nurture."),
+        ("When it stalls", "An MQL that nobody took in time is flagged. A routing failure has one named owner."),
+        ("Checks", "The click stays on the record when the lead becomes a deal. Every hour a test lead goes through the real form.")],
+    "takes-search-terms": [
+        ("A search terms review", "How it sounds: review the search terms and add the bad ones as negatives. Mapped, it is eight steps in four groups."),
+        ("Gather", "Rules, run by code. The window starts where the last review ended, every term comes in with its numbers, and terms already handled are dropped."),
+        ("Judge", "The one judgment. The model labels each term that is left: exclude, add, watch, your call or no action."),
+        ("Check", "Rules again. A term that converted is never excluded, the labels become a review sheet, and an empty run sends nothing."),
+        ("Act", "The lead reads the sheet and adds the negatives in the ad platform.")],
+    "takes-report": [
+        ("A monthly report", "How it sounds: pull the numbers and build the deck. Mapped, it is twelve steps in four groups."),
+        ("Draft", "Run day starts it. Code works out every number, the model picks the slides and writes, and code refuses any number that is not in the data."),
+        ("Approve", "A period on hold gets no draft. The lead edits and approves the story. No deck builds until then."),
+        ("Build", "Code gathers the story, the numbers and the look. The model writes a build script, code runs it and checks every slide, and a deck that never passes is never saved."),
+        ("Send", "The lead polishes the deck and sends it. The platform never sends to a client.")],
+    "takes-audit": [
+        ("A tracking audit", "How it sounds: check that the tags fire. Mapped, it is eleven steps in four groups."),
+        ("Read", "Every night code reads each client's ad accounts, tag containers and site."),
+        ("Check", "The checks run in a fixed order, from settings to click IDs, then lead counts within 10%. A finding needs proof, and paused tags are skipped."),
+        ("Report", "One row per client per rule. A fix arrives as an import file plus written steps."),
+        ("Decide", "A person marks each finding, starts any test that touches a live site, and makes every fix. The auditor never publishes.")],
     "tracked-site": [
         ("Landing with", "A visitor lands from an ad. The click ID and the UTM values arrive in the address."),
         ("Consent banner", "Every consent signal starts as denied, before any tag loads. The click ID waits in memory."),
@@ -769,6 +793,8 @@ def build_pages():
 
     for path, text in pages.items():  # a record card placed by hand in a template: $$REC:name$$
         pages[path] = re.sub(r"\$\$?REC:([\w-]+)\$\$?", lambda m: record_html(m.group(1)), text)
+    for path, text in pages.items():  # a stepped diagram placed by hand in a template: $$FIG:name$$
+        pages[path] = re.sub(r"\$\$?FIG:([\w-]+)\$\$?", lambda m: f'<div class="figure" data-steps="{html.escape(json.dumps(DIAGRAM_STEPS[m.group(1)]))}">\n' + diagram(m.group(1)) + "\n</div>", pages[path])
     for path, text in pages.items():  # an explainer placed by hand in a template: $$FLOW:name$$
         pages[path] = re.sub(r"\$\$FLOW:([\w-]+)\$\$", lambda m: flow_html(m.group(1)), text)
     # Each page gets the Hairline kernel and host, and the figure files for the stages it holds, once each.
