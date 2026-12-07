@@ -1148,6 +1148,8 @@
     @keyframes ic-pop2{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
     /* A "what runs itself" table labels its two columns on a phone, not Before and Now. */
     @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
+    /* A table of kinds has no before and now, so its rows carry no labels on a phone. */
+    @media (max-width:859px){.ba.kinds p:nth-of-type(1)::before,.ba.kinds p:nth-of-type(2)::before{content:none}}
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2050,6 +2052,17 @@
         <div><b data-ic="bars">Budget pacing</b><p>Projects month-end spend and recommends a daily budget for every client.</p><p>Approves any budget change. Nothing is pushed to an ad account.</p></div>
         <div><b data-ic="shield">Tracking audit</b><p>Checks every client&#8217;s tags, forms and conversion settings each morning, and shows what is broken with the evidence.</p><p>Makes every fix.</p></div>
         <div><b data-ic="target">Alerts</b><p>Runs 18 rules against each account&#8217;s own normal, and holds back anything a known cause already explains.</p><p>Decides what to do. Only critical alerts send an email.</p></div>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="agents">Three agents, nine AI tools, nine automations</h2>
+      <p class="sub">An agent here means all of this: it starts on a schedule or a click, it gathers its own data, a model makes a judgment and returns it in a fixed shape, code picks the next step from that answer, and it can decide to do nothing. Counted from the code on December 6, 2026.</p>
+      <div class="ba kinds">
+        <div class="ba-h"><span>Kind</span><span>What makes it that</span><span>On the platform</span></div>
+        <div><b>3 agents</b><p>A model makes the judgment. Code acts on its answer. Each one can stay quiet.</p><p>The <a href="platform-reports.html">monthly and quarterly report draft</a>, the deck build, and the <a href="platform-spend.html">search terms review</a>.</p></div>
+        <div><b>9 AI tools</b><p>A model does one job inside a workflow or a chat. Code or a person decides what happens next.</p><p>Meeting notes, the CRM export reader, the task matcher, plain-English alert rules, the Claude connector and its draft tools, the landing page builder.</p></div>
+        <div><b>9 automations</b><p>Code only, on a schedule. No model.</p><p>Alerts, the tracking audit, budget pacing, the daily digest and the scheduled checks.</p></div>
       </div>
     </div>
 
