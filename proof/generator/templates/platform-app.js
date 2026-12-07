@@ -1,7 +1,7 @@
 // The app replica on the platform pages. Made-up clients; the layout and labels follow the real app.
 (function () {
   // The screenshot switcher on the platform page.
-  [document.getElementById("shots"), document.getElementById("shots2")].forEach(function (shots) {
+  [document.getElementById("shots")].forEach(function (shots) {
     if (shots) shots.querySelectorAll("[data-shot]").forEach(function (b) {
       b.addEventListener("click", function () {
         shots.querySelectorAll("[data-shot]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
