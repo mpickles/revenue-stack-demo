@@ -32,7 +32,7 @@
           "parameters": [
             {
               "name": "q",
-              "value": "SELECT Id, Company, CreatedDate, Latest_Form_Fill_Date__c, Form_Fill_Count__c FROM Lead WHERE Email = 'monitor@roadwren-monitor.example' AND IsConverted = false ORDER BY CreatedDate ASC LIMIT 1"
+              "value": "SELECT Id, Company, CreatedDate, Latest_Form_Fill_Date__c, Form_Fill_Count__c FROM Lead WHERE Email = 'monitor@roadwren-monitor.example.com' AND IsConverted = false ORDER BY CreatedDate ASC LIMIT 1"
             }
           ]
         },

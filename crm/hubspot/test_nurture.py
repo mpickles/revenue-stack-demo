@@ -94,7 +94,7 @@ class KeyFile(unittest.TestCase):
                 self.assertEqual(row["expected_nurture_status"], "")
 
     def test_no_real_monitor_address(self):
-        self.assertNotIn("monitor@roadwren-monitor.example", [x["email"] for x in self.rows])
+        self.assertNotIn("monitor@roadwren-monitor.example.com", [x["email"] for x in self.rows])
 
 
 WORKFLOWS = Path(__file__).resolve().parent / "workflows"

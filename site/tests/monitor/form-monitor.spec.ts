@@ -16,7 +16,7 @@ export const MONITOR = {
   firstName: "Form",
   lastName: "Monitor",
   company: "Roadwren Monitor",
-  email: "monitor@roadwren-monitor.example",
+  email: "monitor@roadwren-monitor.example.com",
   fleetSize: "1-19",
 } as const;
 
@@ -60,7 +60,11 @@ test("demo form on the live site takes a lead and shows thanks", async ({ page }
   // The site answers ok to a bot too, so check the lead was really delivered:
   // delivered false means the send was dropped (bot check) or no CRM is set up.
   expect(res.status(), "the lead API status").toBe(200);
-  expect(await res.json(), "the lead API answer").toMatchObject({ ok: true, delivered: true });
+  const body = await res.json();
+  expect(body, "the lead API answer").toMatchObject({ ok: true, delivered: true });
+  // partial means one CRM refused the lead while the other took it. The visitor
+  // still sees thanks, so this is the only place that failure shows.
+  expect(body.partial, "one CRM refused the lead: see the Vercel log").toBeUndefined();
 
   await expect(page).toHaveURL(/\/thanks$/);
   await expect(page.getByRole("heading", { name: "Thanks, your demo request is in" })).toBeVisible();

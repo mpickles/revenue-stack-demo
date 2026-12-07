@@ -41,7 +41,8 @@ flowchart LR
 **Half A, the browser (GitHub Actions, every hour at :05).** Playwright opens
 `/demo` on the live site in Chrome, waits 4 seconds, fills the real form and
 clicks "Book my demo". It passes only when `/api/lead` answers
-`{ ok: true, delivered: true }` and the visitor lands on `/thanks` with its
+`{ ok: true, delivered: true }` with no `partial` flag (so every CRM that is
+set up took the lead) and the visitor lands on `/thanks` with its
 heading. One retry before failing. A failed scheduled run makes GitHub email
 the repo owner. Runs in the cloud, so the laptop can be off.
 
@@ -59,13 +60,15 @@ the site's answer.
 
 **Reading an alert.** n8n alert and GitHub run failed: the site or form is
 broken. n8n alert and GitHub run passed: the site took the lead but Salesforce
-did not get it (HubSpot did).
+did not get it (HubSpot did). GitHub run failed on `partial` and no n8n alert:
+HubSpot refused the contact. The Vercel log line `[lead] HubSpot upsert failed`
+has the status.
 
 ### The test lead
 
 | Field | Value | Why |
 |---|---|---|
-| Email | `monitor@roadwren-monitor.example` | Fixed, so each fill updates one lead (Part G repeat logic) instead of making a new one every hour |
+| Email | `monitor@roadwren-monitor.example.com` | Fixed, so each fill updates one lead (Part G repeat logic) instead of making a new one every hour. It ends in `.example.com` because HubSpot refuses an address ending in `.example` or `.test` (see below) |
 | Fleet size | 1-19 | Flow 1 makes it Nurture: no MQL Slack post, no response timer, no rep queue |
 | Company | Roadwren Monitor | So reports and queries can leave it out |
 | Name | Form Monitor | |
@@ -87,6 +90,14 @@ did not get it (HubSpot did).
   Opportunity reports need nothing: the lead is never converted.
 - **grade_leads.py** fails on any lead not in its key files. If you grade
   again, delete the test lead first, or expect that one extra.
+- **Found Dec 6, 2026: HubSpot was refusing the test lead every hour.** The
+  first address ended in `.example`. HubSpot answers 400 `INVALID_EMAIL` to an
+  address ending in `.example` or `.test`; Salesforce takes both. The site says
+  thanks when either CRM has the lead and half B only reads Salesforce, so
+  nothing alerted. It was found by hand, when a test contact was missing in
+  HubSpot. Two fixes: the address now ends in `.example.com`, and `/api/lead`
+  adds `partial: true` when one CRM that is set up refused, which fails half A.
+  Rule for every test address in this repo: end it in `.example.com`.
 - **HubSpot.** The form also updates one HubSpot contact every hour. The
   HubSpot nurture build must leave out company "Roadwren Monitor" in its
   enrollment rules, or that contact gets the emails.
