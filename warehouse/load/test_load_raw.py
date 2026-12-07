@@ -31,6 +31,10 @@ if cmd == "load":
         n = sum(1 for _ in csv.reader(open(data, newline=""))) - 1
     tables[name] = n - int(os.environ.get("FAKE_BQ_DROP", "0"))
     json.dump(tables, open(state, "w"))
+    if os.environ.get("FAKE_BQ_REFUSE"):
+        print("BigQuery error in load operation: the reason")
+        sys.stderr.write("a library warning\n")
+        sys.exit(1)
 elif cmd == "show":
     print(json.dumps({"numRows": str(tables.get(args[-1], 0))}))
 '''
@@ -80,6 +84,17 @@ class TestLoad(unittest.TestCase):
         self.fake_bq(drop=1)
         with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
             load_raw.main(["--project", "p", "--data-dir", self.data])
+
+    @unittest.skipIf(os.name == "nt", "the fake bq is a shell script")
+    def test_a_refusal_shows_the_reason_even_with_a_warning(self):
+        self.fake_bq()
+        os.environ["FAKE_BQ_REFUSE"] = "1"
+        try:
+            with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as stop:
+                load_raw.main(["--project", "p", "--data-dir", self.data])
+        finally:
+            del os.environ["FAKE_BQ_REFUSE"]
+        self.assertIn("the reason", str(stop.exception))
 
     def test_counts_match_the_tables(self):
         import make_data

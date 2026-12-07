@@ -72,6 +72,26 @@ class TestGenerator(Base):
         for r in self.leads + self.opps:
             self.assertTrue("2025-12-01" <= r["CreatedDate"][:10] <= "2026-12-01")
 
+    def test_every_value_fits_its_schema_type(self):
+        """BigQuery refuses a whole table when one value does not fit its column type."""
+        import re
+        fits = {"INTEGER": r"-?\d+", "FLOAT": r"-?\d+(\.\d+)?", "BOOLEAN": r"true|false",
+                "DATE": r"\d{4}-\d\d-\d\d",
+                "TIMESTAMP": r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z"}
+        for table, rows in self.t.items():
+            if table == "events":
+                continue
+            for col in m.schema_for(table, rows):
+                pattern = fits.get(col["type"])
+                if not pattern:
+                    continue
+                for r in rows:
+                    v = m._cell(r[col["name"]])
+                    if v == "":
+                        continue
+                    self.assertTrue(re.fullmatch(pattern, str(v)),
+                                    f"{table}.{col['name']} is {col['type']} but holds {v!r}")
+
     def test_files_and_schemas_match(self):
         with tempfile.TemporaryDirectory() as out:
             written = m.write(self.t, out)

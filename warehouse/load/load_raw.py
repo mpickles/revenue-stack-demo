@@ -98,7 +98,8 @@ def main(argv=None):
         print(f"... {label}")
         done = subprocess.run(c, capture_output=True, text=True)
         if done.returncode != 0:
-            sys.exit(f"BigQuery refused {label}:\n{done.stderr or done.stdout}")
+            # bq prints its reason on stdout and library warnings on stderr. Show both.
+            sys.exit(f"BigQuery refused {label}:\n{done.stdout}\n{done.stderr}")
 
     print("\nChecking row counts")
     bad = 0
