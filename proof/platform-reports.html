@@ -2031,6 +2031,13 @@
     @media (min-width:860px){.agd>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:4.6rem}}
     .agd p{margin:0;font-size:.9375rem;line-height:1.5}
     .agd p i{display:block;font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:2px}
+    /* A still and its short recording sit side by side on a wide screen, so the pair fits one screen. */
+    @media (min-width:980px){
+      .rshot:has(.rshot-frame.second){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+      .rshot:has(.rshot-frame.second) .rshot-frame{max-width:none}
+      .rshot:has(.rshot-frame.second) .rshot-frame.second{margin-top:0}
+      .rshot:has(.rshot-frame.second) .ops-note{grid-column:1/-1;margin-top:0}
+    }
   </style>
 </head>
 <body>
@@ -2060,7 +2067,7 @@
       <p class="sub">From the run log, October 2 to December 4, 2026: 19 of 20 monthly decks passed the number check on the first try, 29 of 31 builds ended with a deck, and a monthly deck cost about $1.46 in model time.</p>
     </div>
     <div class="cs-block"><h2 class="cs-h" id="the-real-screen">The real screen</h2><div class="rshot"><figure class="rshot-frame"><div class="rshot-pane" data-pane="3"><img src="img/platform/07-report-review-numbers-look-off-light.webp" class="l" alt="The report review screen. A slide-by-slide outline, with one slide flagged because its numbers look off." width="1440" height="900" loading="lazy"><img src="img/platform/07-report-review-numbers-look-off-dark.webp" class="d" alt="The report review screen. A slide-by-slide outline, with one slide flagged because its numbers look off. Dark mode." width="1440" height="900" loading="lazy"><figcaption>Report review, an earlier version. The lead now approves the story, and code checks every number when the deck builds.</figcaption></div></figure><p class="ops-note">A real screenshot of the app, running on made-up clients, people and numbers.</p></div></div>
-<div class="cs-block"><h2 class="cs-h" id="what-it-takes">It sounds like one step. It takes twelve.</h2><div class="figure" data-steps="[[&quot;A monthly report&quot;, &quot;How it sounds: pull the numbers and build the deck. Mapped, it is twelve steps in four groups.&quot;], [&quot;Draft&quot;, &quot;Run day starts it. Code works out every number, the model picks the slides and writes, and code refuses any number that is not in the data.&quot;], [&quot;Approve&quot;, &quot;A period on hold gets no draft. The lead edits and approves the story. No deck builds until then.&quot;], [&quot;Build&quot;, &quot;Code gathers the story, the numbers and the look. The model writes a build script, code runs it and checks every slide, and a deck that never passes is never saved.&quot;], [&quot;Send&quot;, &quot;The lead polishes the deck and sends it. The platform never sends to a client.&quot;]]">
+<div class="cs-block"><h2 class="cs-h" id="what-it-takes">A monthly report sounds like one step. It takes twelve.</h2><div class="figure" data-steps="[[&quot;A monthly report&quot;, &quot;How it sounds: pull the numbers and build the deck. Mapped, it is twelve steps in four groups.&quot;], [&quot;Draft&quot;, &quot;Run day starts it. Code works out every number, the model picks the slides and writes, and code refuses any number that is not in the data.&quot;], [&quot;Approve&quot;, &quot;A period on hold gets no draft. The lead edits and approves the story. No deck builds until then.&quot;], [&quot;Build&quot;, &quot;Code gathers the story, the numbers and the look. The model writes a build script, code runs it and checks every slide, and a deck that never passes is never saved.&quot;], [&quot;Send&quot;, &quot;The lead polishes the deck and sends it. The platform never sends to a client.&quot;]]">
 <svg class="dia" viewBox="0 0 782 409" role="img" aria-labelledby="takes-report-t takes-report-d" xmlns="http://www.w3.org/2000/svg">
 <title id="takes-report-t">One monthly report, broken into four groups and twelve steps</title>
 <desc id="takes-report-d">A monthly report sounds like one step. Mapped, it is twelve steps in four groups. The model makes two calls and the lead makes two.</desc>

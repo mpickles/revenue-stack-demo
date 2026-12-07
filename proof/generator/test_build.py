@@ -910,7 +910,8 @@ class CommittedPages(unittest.TestCase):
             ("platform-web-app.html", "How the database decides"),
             ("platform-reports.html", "How one report gets made"),
             ("platform-audit.html", "How a sweep runs"),
-            ("platform-spend.html", "How each one decides"),
+            ("platform-spend.html", "How pacing decides"),
+            ("platform-spend.html", "How the review runs"),
         ):
             page = self.pages[file]
             self.assertIn(label, page, file)
