@@ -1,4 +1,4 @@
-<svg class="dia" viewBox="0 0 782 385" role="img" aria-labelledby="takes-gtm-t takes-gtm-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="0 0 782 409" role="img" aria-labelledby="takes-gtm-t takes-gtm-d" xmlns="http://www.w3.org/2000/svg">
 <title id="takes-gtm-t">One demo request, broken into four groups and twelve steps</title>
 <desc id="takes-gtm-d">A demo request sounds like one step. Mapped, it is twelve steps in four groups, and two of them wait for a person.</desc>
 <path d="M391 68 V93 H94 V118" class="dia-line"/>
@@ -21,6 +21,10 @@
 <path d="M620 176 V253" class="dia-line"/>
 <path d="M620 205 H632" class="dia-line"/>
 <path d="M620 253 H632" class="dia-line"/>
+<defs><marker id="takes-gtm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+<path d="M180 147 H206" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M378 147 H404" class="dia-line" marker-end="url(#takes-gtm-a)"/>
+<path d="M576 147 H602" class="dia-line" marker-end="url(#takes-gtm-a)"/>
 <rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
 <text x="391" y="35" text-anchor="middle" class="dia-text">A demo request</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: a form, then a sales call</text>
@@ -36,28 +40,44 @@
 <rect x="602" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <text x="688" y="143" text-anchor="middle" class="dia-text">Checks</text>
 <text x="688" y="161" text-anchor="middle" class="dia-sub">2 steps</text>
-<text x="46" y="210" class="dia-text">Ask first</text>
-<text x="46" y="227" class="dia-sub">Nothing stored yet</text>
-<text x="46" y="258" class="dia-text">Hold the ad click</text>
-<text x="46" y="275" class="dia-sub">In memory until yes</text>
-<text x="46" y="306" class="dia-text">Fill the form fields</text>
-<text x="46" y="323" class="dia-sub">Click ID, campaign</text>
-<text x="46" y="354" class="dia-text">Send the lead</text>
-<text x="46" y="371" class="dia-sub">To both CRMs</text>
-<text x="244" y="210" class="dia-text">Read fleet size</text>
-<text x="244" y="227" class="dia-sub">Stage, queue, value</text>
-<text x="244" y="258" class="dia-text">No fleet size</text>
-<text x="244" y="275" class="dia-sub k">A person decides</text>
-<text x="244" y="306" class="dia-text">Known company</text>
-<text x="244" y="323" class="dia-sub">Goes to its owner</text>
-<text x="244" y="354" class="dia-text">Under 20 vehicles</text>
-<text x="244" y="371" class="dia-sub">Nurture, no call</text>
-<text x="442" y="210" class="dia-text">Nobody took it</text>
-<text x="442" y="227" class="dia-sub">Flagged at the limit</text>
-<text x="442" y="258" class="dia-text">Routing failed</text>
-<text x="442" y="275" class="dia-sub k">One person owns it</text>
-<text x="640" y="210" class="dia-text">Lead becomes a deal</text>
-<text x="640" y="227" class="dia-sub">The click stays on it</text>
-<text x="640" y="258" class="dia-text">Test lead every hour</text>
-<text x="640" y="275" class="dia-sub">Through the real form</text>
+<text x="42" y="210" class="dia-sub">1</text>
+<text x="64" y="210" class="dia-text">Ask first</text>
+<text x="64" y="227" class="dia-sub">Nothing stored yet</text>
+<text x="42" y="258" class="dia-sub">2</text>
+<text x="64" y="258" class="dia-text">Hold the ad click</text>
+<text x="64" y="275" class="dia-sub">In memory until yes</text>
+<text x="42" y="306" class="dia-sub">3</text>
+<text x="64" y="306" class="dia-text">Fill the form fields</text>
+<text x="64" y="323" class="dia-sub">Click ID, campaign</text>
+<text x="42" y="354" class="dia-sub">4</text>
+<text x="64" y="354" class="dia-text">Send the lead</text>
+<text x="64" y="371" class="dia-sub">To both CRMs</text>
+<text x="240" y="210" class="dia-sub">5</text>
+<text x="262" y="210" class="dia-text">Read fleet size</text>
+<text x="262" y="227" class="dia-sub">Stage, queue, value</text>
+<text x="240" y="258" class="dia-sub">6</text>
+<text x="262" y="258" class="dia-text">No fleet size</text>
+<text x="262" y="275" class="dia-sub">A person decides</text>
+<text x="240" y="306" class="dia-sub">7</text>
+<text x="262" y="306" class="dia-text">Known company</text>
+<text x="262" y="323" class="dia-sub">Goes to its owner</text>
+<text x="240" y="354" class="dia-sub">8</text>
+<text x="262" y="354" class="dia-text">Under 20 vehicles</text>
+<text x="262" y="371" class="dia-sub">Nurture, no call</text>
+<text x="438" y="210" class="dia-sub">9</text>
+<text x="460" y="210" class="dia-text">Nobody took it</text>
+<text x="460" y="227" class="dia-sub">Flagged at the limit</text>
+<text x="438" y="258" class="dia-sub">10</text>
+<text x="460" y="258" class="dia-text">Routing failed</text>
+<text x="460" y="275" class="dia-sub">One person owns it</text>
+<text x="636" y="210" class="dia-sub">11</text>
+<text x="658" y="210" class="dia-text">Becomes a deal</text>
+<text x="658" y="227" class="dia-sub">Click stays on it</text>
+<text x="636" y="258" class="dia-sub">12</text>
+<text x="658" y="258" class="dia-text">Hourly test lead</text>
+<text x="658" y="275" class="dia-sub">On the real form</text>
+<circle cx="224" cy="253" r="4" class="dia-dot"/>
+<circle cx="422" cy="253" r="4" class="dia-dot"/>
+<circle cx="14" cy="393" r="4" class="dia-dot"/>
+<text x="26" y="397" class="dia-label">A person or the model decides here. Everything else is a rule that code runs.</text>
 </svg>
