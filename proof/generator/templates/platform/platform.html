@@ -23,6 +23,15 @@
     </div>
 
     <div class="cs-block">
+      <h2 class="cs-h" id="problem">The request, and the real problem</h2>
+      <div class="why" data-stagger>
+        <article><div class="c"><small>The request</small><b>Reports take too long.</b></div><div class="d"><small>The real problem</small><b data-ic="clock">Every new client meant more hours from the same people.</b><p>I asked the team how long each repeat job takes for one client. Their own estimates add up to about 13 hours a client, every month: search term reviews about 8, budget pacing about 3 and the monthly report about 2. Quarterly reviews and meeting prep come on top.</p></div></article>
+        <article><div class="c"><small>The question behind it</small><b>Can we take on five to ten more clients without hiring?</b></div><div class="d"><small>So I designed for that</small><b data-ic="target">The repeat work runs on a schedule. People start at the part that needs judgment.</b><p>Pulling, cleaning and checking is the same every time, so it does not need a person.</p></div></article>
+        <article><div class="c"><small>Before any code</small><b>What does the finished client slide need?</b></div><div class="d"><small>So I worked backward</small><b data-ic="pen">From the slide, to the numbers, to the data that fills them.</b><p>I wrote the design and the system map first. Claude wrote code from that.</p></div></article>
+      </div>
+    </div>
+
+    <div class="cs-block">
       <h2 class="cs-h" id="history">How it got here</h2>
       <p class="sub">I picked what to build by how often a job comes up, how long it takes and what it costs when it goes wrong. Reports came first: every client, every month, and one wrong number costs trust. Each version then broke in a way that showed me the next one.</p>
       <div class="how-w"><ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Jul</small><b>Sheet scripts</b><p>Ads pulled into one workbook per client. LinkedIn and the CRM were still pasted by hand.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Jul</small><b>A model in sheets</b><p>It hit the limits: 10 million cells, 6-minute scripts, no way to ask across all 15 clients.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Aug</small><b>A warehouse</b><p>BigQuery and dbt. &#8220;No databases&#8221; was the rule, so I showed a working version at no cost.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Sept to Oct</small><b>A control sheet, then the app</b><p>Leads could not run anything themselves. Now they sign in and run it.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>Alerts, pacing and Claude</b><p>Alerts in three levels, one pacing number on every screen, and a Claude connector that drafts changes for a person to approve. Monthly reports now start from the lead&#8217;s story.</p></li></ol></div>
@@ -39,6 +48,17 @@
         <div><b data-ic="bars">Budget pacing</b><p>Projects month-end spend and recommends a daily budget for every client.</p><p>Approves any budget change. Nothing is pushed to an ad account.</p></div>
         <div><b data-ic="shield">Tracking audit</b><p>Checks every client&#8217;s tags, forms and conversion settings each morning, and shows what is broken with the evidence.</p><p>Makes every fix.</p></div>
         <div><b data-ic="target">Alerts</b><p>Runs 18 rules against each account&#8217;s own normal, and holds back anything a known cause already explains.</p><p>Decides what to do. Only critical alerts send an email.</p></div>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="agents">Three agents, nine AI tools, nine automations</h2>
+      <p class="sub">An agent here means all of this: it starts on a schedule or a click, it gathers its own data, a model makes a judgment and returns it in a fixed shape, code picks the next step from that answer, and it can decide to do nothing. Counted from the code on December 6, 2026.</p>
+      <div class="ba kinds">
+        <div class="ba-h"><span>Kind</span><span>What makes it that</span><span>On the platform</span></div>
+        <div><b>3 agents</b><p>A model makes the judgment. Code acts on its answer. Each one can stay quiet.</p><p>The <a href="platform-reports.html">monthly and quarterly report draft</a>, the deck build, and the <a href="platform-spend.html">search terms review</a>.</p></div>
+        <div><b>9 AI tools</b><p>A model does one job inside a workflow or a chat. Code or a person decides what happens next.</p><p>Meeting notes, the CRM export reader, the task matcher, plain-English alert rules, the Claude connector and its draft tools, the landing page builder.</p></div>
+        <div><b>9 automations</b><p>Code only, on a schedule. No model.</p><p>Alerts, the tracking audit, budget pacing, the daily digest and the scheduled checks.</p></div>
       </div>
     </div>
 
