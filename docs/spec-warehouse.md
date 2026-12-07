@@ -70,6 +70,14 @@ in a model, and write one line on how.
 13. AI search hidden in other channels: AI referrals land in HubSpot as
   plain Referral, and some arrive with no referrer at all, so they look like
   Direct. Counting AI search means reclassifying by the GA4 source.
+14. What the buyer says against what tracking recorded. The demo form asks
+  "How did you hear about us?" (heard_from in HubSpot, Heard_From__c in
+  Salesforce; optional, so about half the demo leads leave it blank, and
+  the calculator form does not ask). More leads answer "AI assistant" than
+  tracking files under AI search: most of them sit under Direct, Organic
+  Search and Paid Search, because the buyer met Roadwren in an AI answer and
+  came back later by typing or searching the name. Reclassifying by source
+  (planted 13) does not find these. Only the answer does.
 
 ## How every query is done, from Stage 1 on
 Four steps, said out loud, the way a live coding round is graded:
@@ -184,6 +192,9 @@ data cannot tell you. Saved in warehouse/analyses/.
 11. Is AI search a revenue channel? Its leads, pipeline, won revenue and
   sales cycle against organic search, and whether weeks with more AI answers
   naming Roadwren bring more AI search leads.
+12. How much AI search does tracking miss? Leads that answered "AI
+  assistant" against leads tracked as AI search: how many are in both, in
+  one only, and which tracked channels the answer-only leads sit under.
 
 Then a 6-slide deck on question 1, and a page for the build on the
 portfolio site as the fifth part of the GTM system. The page says the data
@@ -193,7 +204,7 @@ is made up.
 | Check | Pass bar |
 |---|---|
 | Generator | Same seed, same data. Its own unit tests pass |
-| Planted problems | The owner's count for each of the 13 matches the answer key |
+| Planted problems | The owner's count for each of the 14 matches the answer key |
 | Stage 1 and 2 drills | Each saved query returns the answer key's figure |
 | Time bars | All three met, blank editor, no AI |
 | Unseen tables | 20 DataLemur problems solved inside 15 minutes each, no AI |
@@ -204,13 +215,18 @@ is made up.
 | Hand-written tests | All five pass, and each fails when its bug is put back |
 | Funnel | Lead, opportunity and won counts by channel match the answer key |
 | AI search | AI search sessions, leads and won deals, and the weekly share of answers naming Roadwren, match the answer key |
+| Self-reported source | Leads that answered, leads that said AI assistant, and the split of those by tracked channel match the answer key |
 | Attribution | 100 percent of opportunities credited under each model |
-| Eleven questions | Each has a query, an answer and a stated limit |
+| Twelve questions | Each has a query, an answer and a stated limit |
 | Explain it | Each mart explained aloud without notes: grain, joins, tests |
 
 ## Limits
 - The data is made up, so every finding is one the generator planted. The
  build proves the modelling is right. It proves nothing about a real market.
+- The self-reported answer is the buyer's memory, not a record. It is
+ optional, so the leads that answer are not a random sample, and one choice
+ per lead hides buyers who used several channels. It is read next to
+ tracking, never in place of it.
 - Two attribution models only. Nothing here settles which one is right.
 
 ## Open questions for the owner
