@@ -766,7 +766,7 @@
     svg._steps = { start: st.start, paint: function () { paint(st.now()); } };
   });
 
-  // The platform map: the sources, then the six parts in order. Each step lights its boxes and the lines into them.
+  // The platform map: the sources, then the parts in order. Each step lights its boxes and the lines into them.
   Array.prototype.forEach.call(document.querySelectorAll(".amap-w[data-steps]"), function (wrap) {
     var svg = wrap.querySelector("svg.amap"), steps = JSON.parse(wrap.getAttribute("data-steps"));
     if (!svg) return;

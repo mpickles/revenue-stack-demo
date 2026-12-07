@@ -381,7 +381,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_each_parts_list_stands_beside_a_record_each_part_writes_to(self):
         # Owner's call, Dec 5 (option B of three mockups): one made-up record, and each part lights the fields it writes.
-        for page, n in (("project.html", 4), ("platform.html", 6)):
+        for page, n in (("project.html", 4), ("platform.html", 7)):  # Dec 7: the search terms review and budget pacing became two parts
             text = self.pages[page]
             self.assertEqual(text.count('<div class="rec" aria-hidden="true">'), 1, page)
             writers = {int(x) for x in re.findall(r'class="rec-f[^"]*" data-by="(\d+)"', text)}
@@ -910,7 +910,8 @@ class CommittedPages(unittest.TestCase):
             ("platform-web-app.html", "How the database decides"),
             ("platform-reports.html", "How one report gets made"),
             ("platform-audit.html", "How a sweep runs"),
-            ("platform-spend.html", "How each one decides"),
+            ("platform-spend.html", "How pacing decides"),
+            ("platform-search-terms.html", "How the review runs"),
         ):
             page = self.pages[file]
             self.assertIn(label, page, file)
@@ -1099,9 +1100,9 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("Eighteen rules", alerts)
         counts = [int(n) for n in re.findall(r"<dt>(?:Critical|Warning|Trend), (\d+) rules</dt>", alerts)]
         self.assertEqual(sum(counts), 18)
-        for file in ("platform-clean.html", "platform-web-app.html", "platform-audit.html", "platform-spend.html", "platform-data-in.html", "platform-reports.html"):
+        for file in ("platform-clean.html", "platform-web-app.html", "platform-audit.html", "platform-spend.html", "platform-search-terms.html", "platform-data-in.html", "platform-reports.html"):
             page = self.pages[file]
-            said = int(re.search(r"<summary>(\d+) more choices</summary>", page).group(1))
+            said = int(re.search(r"<summary>(\d+) more choices?</summary>", page).group(1))
             hidden = page[page.index('<details class="more-rows">'):page.index("</details>")]
             self.assertEqual(hidden.count("<small>Chose</small>"), said, file)
 

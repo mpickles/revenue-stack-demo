@@ -968,7 +968,7 @@
       .dline-dot{position:absolute;left:-3.5px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
     }
 
-    /* Hairline figures away from the hero: covers, the platform's six parts, the 404 tray. */
+    /* Hairline figures away from the hero: covers, the platform's parts, the 404 tray. */
     .hl-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em;margin:6px 0 0}
     .hl-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
     .hero-read.hl-read{margin:0}
@@ -1165,6 +1165,9 @@
       .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
     }
     @media (max-width:859px){.ba.hand p:nth-of-type(1)::before{content:"By hand: "}}
+    /* Seven platform tiles: the first is two columns wide, so every row is full at every width. */
+    @media (min-width:700px){.covers.ptiles>a:first-child{grid-column:span 2}.covers.ptiles>a:first-child .art{aspect-ratio:3.3/1}}
+    @media (min-width:1080px){.covers.ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2002,8 +2005,8 @@
     /* Before, and now: one row per job, the job, then before and now side by side. */
 
 
-    /* Phone: the map would need dragging sideways. The six tiles under it are the same six parts, so the map is left out. */
-    /* The map needs 900px to be readable. Below that the six tiles under it say the same thing, so it is hidden, not scrolled sideways. */
+    /* Phone: the map would need dragging sideways. The tiles under it are the same parts, so the map is left out. */
+    /* The map needs 900px to be readable. Below that the tiles under it say the same thing, so it is hidden, not scrolled sideways. */
     @media (max-width:1019px){.amap-w,.map-hint{display:none}}
     /* The ownership statement and the three facts sit side by side on a wide screen, so the right half is not empty. */
     .own-row{display:grid;gap:0 64px;align-items:start;margin-top:36px}
@@ -2031,6 +2034,13 @@
     @media (min-width:860px){.agd>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:4.6rem}}
     .agd p{margin:0;font-size:.9375rem;line-height:1.5}
     .agd p i{display:block;font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:2px}
+    /* A still and its short recording sit side by side on a wide screen, so the pair fits one screen. */
+    @media (min-width:980px){
+      .rshot:has(.rshot-frame.second){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+      .rshot:has(.rshot-frame.second) .rshot-frame{max-width:none}
+      .rshot:has(.rshot-frame.second) .rshot-frame.second{margin-top:0}
+      .rshot:has(.rshot-frame.second) .ops-note{grid-column:1/-1;margin-top:0}
+    }
   </style>
 </head>
 <body>
@@ -2040,8 +2050,8 @@
     <div><a href="index.html#work">Work</a><a href="platform.html">Platform</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Light</button></div>
   </nav>
 <main class="writeup"><div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><a href="platform.html#hub">Upgrow operations platform</a><span aria-hidden="true">/</span><span aria-current="page">Part 2 of 6</span></nav>
-<div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-clean" viewBox="0 0 400 250" role="img" aria-label="Uneven bars reach a gate. Four come out aligned and in colour. One is stopped" xmlns="http://www.w3.org/2000/svg"><rect class="c-bar" x="58" y="60" width="96" height="12" rx="4"/><rect class="c-bar" x="74" y="92" width="70" height="12" rx="4"/><rect class="c-bar" x="50" y="124" width="110" height="12" rx="4"/><rect class="c-bar" x="82" y="156" width="84" height="12" rx="4"/><rect class="c-bar" x="62" y="188" width="100" height="12" rx="4"/><rect class="c-gate" x="196" y="44" width="4" height="170" rx="2"/><rect class="c-on m-pass" style="--i:0;--d:70" x="240" y="60" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:3;--d:70" x="240" y="92" width="96" height="12" rx="4"/><rect class="c-on m-pass" style="--i:6;--d:70" x="240" y="124" width="96" height="12" rx="4"/><rect class="c-hollow m-pop" style="--i:9" x="212" y="156" width="26" height="12" rx="4"/><rect class="c-on m-pass" style="--i:12;--d:70" x="240" y="188" width="96" height="12" rx="4"/></svg></div>
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><a href="platform.html#hub">Upgrow operations platform</a><span aria-hidden="true">/</span><span aria-current="page">Part 2 of 7</span></nav>
+<div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-clean" viewBox="0 0 400 250" role="img" aria-label="Uneven numbers reach a test gate. Four pass onto a page with a tick. One is stopped at the gate" xmlns="http://www.w3.org/2000/svg"><rect class="c-bar" x="46" y="60" width="96" height="12" rx="4"/><rect class="c-bar" x="62" y="92" width="70" height="12" rx="4"/><rect class="c-bar" x="38" y="124" width="110" height="12" rx="4"/><rect class="c-bar" x="70" y="156" width="84" height="12" rx="4"/><rect class="c-bar" x="50" y="188" width="100" height="12" rx="4"/><rect class="c-gate" x="180" y="40" width="4" height="178" rx="2"/><rect class="c-box" x="226" y="40" width="128" height="178" rx="8"/><rect class="c-on m-pass" style="--i:0;--d:70" x="244" y="60" width="92" height="12" rx="4"/><rect class="c-on m-pass" style="--i:3;--d:70" x="244" y="92" width="92" height="12" rx="4"/><rect class="c-on m-pass" style="--i:6;--d:70" x="244" y="124" width="92" height="12" rx="4"/><rect class="c-hollow m-pop" style="--i:9" x="192" y="156" width="24" height="12" rx="4"/><rect class="c-on m-pass" style="--i:12;--d:70" x="244" y="188" width="92" height="12" rx="4"/><circle class="c-on m-pop" style="--i:15" cx="354" cy="40" r="15"/><path class="c-tick m-draw" style="--i:17" pathLength="1" d="M346 40l6 6 10-12"/></svg></div>
 <header class="writeup-head"><h1>Numbers the team can put in front of a client</h1><p class="status is-live">Live at Upgrow</p></header>
 <dl class="tldr"><div><dt>Problem</dt><dd>One wrong number in a client report costs more trust than a late report.</dd></div><div><dt>What I built</dt><dd>236 models and about 950 tests. A test that fails stops everything after it.</dd></div><div><dt>Result</dt><dd>A bad number never reaches a report or a screen.</dd></div></dl>
 <div class="nums" style="margin-top:0"><div><b>About 950</b><span>tests in the warehouse, on 236 models</span></div><div><b>236</b><span>models: 78 staging, 72 marts, 73 audit, 9 watch, 4 ops</span></div><div><b>0</b><span>reports built on data that failed a test</span></div></div><nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#try-it-break-a-load"><i>1</i>Try it: break a load</a></li><li><a href="#the-teams-claude-reads-these-tables"><i>2</i>The team's Claude reads these tables</a></li><li><a href="#what-i-chose"><i>3</i>What I chose</a></li><li><a href="#what-went-wrong"><i>4</i>What went wrong</a></li></ol></nav><div class="cs-block"><h2 class="cs-h" id="try-it-break-a-load">Try it: break a load</h2><p class="sub">A test that fails stops everything after it. Nobody sees a bad number.</p><div class="app"><div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span>A build run, with made-up tables.</span></div><div class="app-body"><div class="app-main solo"><div class="pick" id="lp" role="group" aria-label="What gets loaded"><button type="button" aria-pressed="true" data-k="ok">A clean load</button><button type="button" aria-pressed="false" data-k="dup">A load with duplicate rows</button><button type="button" aria-pressed="false" data-k="gap">A load with a day missing</button></div><ul class="rows2" id="dag"><li><span><b>Raw spend</b><small>The load, kept untouched</small></span><span class="tag2">Waiting</span></li><li><span><b>Cleaned spend</b><small>A model</small></span><span class="tag2">Waiting</span></li><li><span><b>Test: one row per campaign per day</b><small>A test</small></span><span class="tag2">Waiting</span></li><li><span><b>Test: no day is missing</b><small>A test</small></span><span class="tag2">Waiting</span></li><li><span><b>Daily performance</b><small>A model that reports read</small></span><span class="tag2">Waiting</span></li><li><span><b>Report tables</b><small>What the app and the decks use</small></span><span class="tag2">Waiting</span></li></ul><div class="act"><button type="button" class="go" id="lrun">Run the build</button><span id="lsay">Pick a load, then run it.</span></div></div></div></div><div class="snip"><p>A test, written next to the table it guards. Not the real file. Same shape.</p><pre>models:
@@ -2053,7 +2063,7 @@
       - name: day
         tests: [not_null, <b>no_missing_days</b>]   <i># a gap stops the build</i></pre></div></div><div class="cs-block"><h2 class="cs-h" id="the-teams-claude-reads-these-tables">The team's Claude reads these tables</h2><div class="more" style="margin-top:32px"><article id="claude"><svg class="art" viewBox="0 0 400 250" role="img" aria-label="A dot connected by a dashed line to a table" xmlns="http://www.w3.org/2000/svg"><circle class="c-on m-pop" style="--i:0" cx="104" cy="125" r="18"/><path class="c-rule" d="M126 125H220"/><rect class="c-box" x="224" y="70" width="96" height="110" rx="10"/><rect class="c-bar" x="240" y="92" width="64" height="8" rx="4"/><rect class="c-bar" x="240" y="112" width="64" height="8" rx="4"/><rect class="c-bar" x="240" y="132" width="64" height="8" rx="4"/><rect class="c-bar" x="240" y="152" width="40" height="8" rx="4"/></svg><div><h3>The Claude connection</h3><p>The team's Claude reads these tables through the app's own connector, as the person who signed in.</p><p class="d">It can read, make small notes, start a workflow and draft bigger changes for a person to approve. It can never change an ad account.</p></div></article></div></div><div class="cs-block"><h2 class="cs-h" id="what-i-chose">What I chose, and what I turned down</h2><div class="chose"><div><p><small>Chose</small>dbt for the models and tests.</p><p><small>Turned down</small>Dataform.</p><p><small>Why</small>A failed test blocks everything after it by default.</p></div><div><p><small>Chose</small>Rebuild recent days only. Look back 35 days for late conversions. Full refresh on Sundays.</p><p><small>Turned down</small>Rebuilding all of history every morning.</p><p><small>Why</small>About 30 GB a day became about 13.5. Cost: 369 ad statuses changed.</p></div><div><p><small>Chose</small>Saved copies of the tested tables for every screen.</p><p><small>Turned down</small>A live query per page, or a paid cache at about $30 a month per GiB.</p><p><small>Why</small>Pages load fast and cost nothing. Cost: data is as fresh as the last build.</p></div><details class="more-rows"><summary>3 more choices</summary><div><p><small>Chose</small>A spending account with no client only warns.</p><p><small>Turned down</small>A test that stops the build.</p><p><small>Why</small>One missing account would have blocked every client's report.</p></div><div><p><small>Chose</small>The team's Claude can read, make small notes and draft. It never changes an ad account.</p><p><small>Turned down</small>Letting an assistant change an account.</p><p><small>Why</small>Small notes are safe to apply. Anything that moves money waits for a person.</p></div><div><p><small>Chose</small>Every push builds the changed models, and the ones that depend on them, in a throwaway dataset and runs their tests. It deploys only if they pass.</p><p><small>Turned down</small>Editing production by hand.</p><p><small>Why</small>A broken model is caught before the morning build reads it.</p></div></details></div></div><div class="cs-block"><h2 class="cs-h" id="what-went-wrong">What went wrong, and what I do now</h2><dl class="shows learn"><div><dt><b>The first scheduled run was refused.</b>The account the job runs as was not allowed to start it.</dt><dd><i>Fix</i>Gave that account the one role it needed.</dd></div><div><dt><b>New models doubled the daily read before I noticed.</b></dt><dd><i>Next time</i>Any new model over a set size rebuilds only recent days by default.</dd></div><div><dt><b>One day finished at 33.99 of 34.6 GB.</b>My own test builds counted against the same daily limit as production.</dt><dd><i>Next time</i>Give development its own limit.</dd></div><div><dt><b>Weekday test runs got expensive.</b>Every test was its own query.</dt><dd><i>Fix</i>On weekdays each model's small tests run as one combined query. The separate tests run on Sundays.</dd></div></dl></div>
 
-<nav class="pager" aria-label="Other parts"><a class="prev" href="platform-data-in.html"><span>Previous</span>1. Getting the data in</a><a class="all" href="platform.html#hub"><span>Map</span>All six parts</a><a class="next" href="platform-web-app.html"><span>Next</span>3. The web app</a></nav>
+<nav class="pager" aria-label="Other parts"><a class="prev" href="platform-data-in.html"><span>Previous</span>1. Getting the data in</a><a class="all" href="platform.html#hub"><span>Map</span>All seven parts</a><a class="next" href="platform-web-app.html"><span>Next</span>3. The web app</a></nav>
 </div></main>
 <script>(function(){
 var kind="ok",busy=false,rows=document.querySelectorAll("#dag li"),say=document.getElementById("lsay");
@@ -2857,7 +2867,7 @@ document.getElementById("lrun").addEventListener("click",function(){
         svg._steps = { start: st.start, paint: function () { paint(st.now()); } };
       });
 
-      // The platform map: the sources, then the six parts in order. Each step lights its boxes and the lines into them.
+      // The platform map: the sources, then the parts in order. Each step lights its boxes and the lines into them.
       Array.prototype.forEach.call(document.querySelectorAll(".amap-w[data-steps]"), function (wrap) {
         var svg = wrap.querySelector("svg.amap"), steps = JSON.parse(wrap.getAttribute("data-steps"));
         if (!svg) return;

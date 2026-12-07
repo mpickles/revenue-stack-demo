@@ -250,8 +250,12 @@
         "title": "Tracking audit"
       },
       {
+        "file": "platform-search-terms.html",
+        "title": "Search terms review"
+      },
+      {
         "file": "platform-spend.html",
-        "title": "Search terms and budgets"
+        "title": "Budget pacing"
       }
     ],
     "parts": [
@@ -297,8 +301,15 @@
         "screen_alt": "The tracking audit for one made-up client"
       },
       {
+        "slug": "search-terms",
+        "name": "Search terms review",
+        "line": "A review that drafts itself, for the lead to approve",
+        "tools": "Claude API",
+        "file": "platform-search-terms.html"
+      },
+      {
         "slug": "spend",
-        "name": "Search terms and budgets",
+        "name": "Budget pacing",
         "line": "Budget recommendations that keep accounts on pace",
         "tools": "Google Ads",
         "file": "platform-spend.html",

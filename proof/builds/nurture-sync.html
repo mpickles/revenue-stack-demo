@@ -968,7 +968,7 @@
       .dline-dot{position:absolute;left:-3.5px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
     }
 
-    /* Hairline figures away from the hero: covers, the platform's six parts, the 404 tray. */
+    /* Hairline figures away from the hero: covers, the platform's parts, the 404 tray. */
     .hl-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em;margin:6px 0 0}
     .hl-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
     .hero-read.hl-read{margin:0}
@@ -1165,6 +1165,9 @@
       .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
     }
     @media (max-width:859px){.ba.hand p:nth-of-type(1)::before{content:"By hand: "}}
+    /* Seven platform tiles: the first is two columns wide, so every row is full at every width. */
+    @media (min-width:700px){.covers.ptiles>a:first-child{grid-column:span 2}.covers.ptiles>a:first-child .art{aspect-ratio:3.3/1}}
+    @media (min-width:1080px){.covers.ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -1175,7 +1178,7 @@
   </nav>
   <main class="writeup"><div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 3 of 4</span></nav>
-    <div class="page-cover"><svg class="art" style="view-transition-name:cover-nurture-sync" viewBox="0 0 400 250" role="img" aria-label="Two boxes pass a dot back and forth; three envelopes follow, then one turns to colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="48" y="46" width="64" height="44" rx="6"/><rect class="c-box" x="288" y="46" width="64" height="44" rx="6"/><path class="c-line" d="M112 60H288M288 76H112"/><path class="c-on-line m-draw" style="--i:0" pathLength="1" d="M112 60H280m-8-6 8 6-8 6"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M288 76H120m8-6-8 6 8 6"/><path class="c-line" d="M80 90V170H320"/><rect class="c-box" x="112" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M112 152l24 18 24-18"/><rect class="c-box" x="184" y="150" width="48" height="36" rx="4"/><path class="c-line" d="M184 152l24 18 24-18"/><rect class="c-on-box m-fill" style="--i:12" x="256" y="150" width="48" height="36" rx="4"/><circle class="c-on m-pop" style="--i:14" cx="336" cy="168" r="7"/></svg></div>
+    <div class="page-cover"><svg class="art" style="view-transition-name:cover-nurture-sync" viewBox="0 0 400 250" role="img" aria-label="Three emails go out. A tick marks the day the lead qualifies, and the next two emails are never sent" xmlns="http://www.w3.org/2000/svg"><path class="c-line" d="M30 125H370"/><rect class="c-box m-pop" style="--i:0" x="38" y="107" width="48" height="36" rx="4"/><path class="c-line" d="M38 109l24 18 24-18"/><rect class="c-box m-pop" style="--i:2" x="104" y="107" width="48" height="36" rx="4"/><path class="c-line" d="M104 109l24 18 24-18"/><rect class="c-box m-pop" style="--i:4" x="170" y="107" width="48" height="36" rx="4"/><path class="c-line" d="M170 109l24 18 24-18"/><rect class="c-on m-fill" style="--i:7" x="242" y="72" width="5" height="106" rx="2.5"/><circle class="c-on m-pop" style="--i:9" cx="244.5" cy="56" r="15"/><path class="c-tick m-draw" style="--i:11" pathLength="1" d="M236.5 56l6 6 10-12"/><g opacity=".45"><rect class="c-hollow" stroke-dasharray="4 4" x="272" y="107" width="48" height="36" rx="4"/><path class="c-hollow" stroke-dasharray="4 4" d="M272 109l24 18 24-18"/></g><g opacity=".45"><rect class="c-hollow" stroke-dasharray="4 4" x="326" y="107" width="48" height="36" rx="4"/><path class="c-hollow" stroke-dasharray="4 4" d="M326 109l24 18 24-18"/></g></svg></div>
     <header class="writeup-head">
       <h1 data-rise>A nurture that stops the day the lead qualifies</h1>
       <p class="status is-live">Live</p>
@@ -2064,7 +2067,7 @@
         svg._steps = { start: st.start, paint: function () { paint(st.now()); } };
       });
 
-      // The platform map: the sources, then the six parts in order. Each step lights its boxes and the lines into them.
+      // The platform map: the sources, then the parts in order. Each step lights its boxes and the lines into them.
       Array.prototype.forEach.call(document.querySelectorAll(".amap-w[data-steps]"), function (wrap) {
         var svg = wrap.querySelector("svg.amap"), steps = JSON.parse(wrap.getAttribute("data-steps"));
         if (!svg) return;
