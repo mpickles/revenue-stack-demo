@@ -8,7 +8,8 @@ the same as before, because the data comes from a fixed seed.
     python warehouse/load/load_raw.py --dry-run            # print the bq commands, run nothing
 
 Needs the bq command (Google Cloud SDK), signed in with `gcloud auth login`.
-Makes the data first if warehouse/data/ has none. Ends by checking that every
+Makes the data first if warehouse/data/ has none or holds an older data
+version. Ends by checking that every
 table in BigQuery has the same number of rows as its file.
 """
 
@@ -81,8 +82,10 @@ def main(argv=None):
         sys.exit("No project. Pass --project roadwren-warehouse, or run: gcloud config set project roadwren-warehouse")
 
     missing = [d for _, d, _ in table_files(args.data_dir) if not os.path.exists(d)]
-    if missing:
-        print("No data yet. Making it (about 30 seconds)...")
+    stale = make_data.saved_version(args.data_dir) != make_data.DATA_VERSION
+    if missing or stale:
+        print("No data yet. Making it (about 30 seconds)..." if missing else
+              "The saved data is from an older version. Making it again (about 30 seconds)...")
         make_data.write(make_data.World(make_data.SEED).build(), args.data_dir)
 
     cmds = load_commands(bq, project, args.dataset, args.data_dir)
