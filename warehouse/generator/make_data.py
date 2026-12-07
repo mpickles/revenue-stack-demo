@@ -132,6 +132,7 @@ DARK_AI_SHARE = 0.4
 
 # Bump when the data changes, so a saved answer key is rebuilt.
 DATA_VERSION = 3
+VERSION_FILE = "data_version.txt"
 
 # ---------------------------------------------------------------- AI answer check
 
@@ -1415,7 +1416,18 @@ def write(tables, out):
                 for r in rows:
                     w.writerow({k: _cell(v) for k, v in r.items()})
         written.append((path, len(rows)))
+    with open(os.path.join(out, VERSION_FILE), "w", newline="\n") as fh:
+        fh.write(f"{DATA_VERSION}\n")
     return written
+
+
+def saved_version(out):
+    """The DATA_VERSION the files in `out` were made with. None if unknown."""
+    try:
+        with open(os.path.join(out, VERSION_FILE)) as fh:
+            return int(fh.read().strip())
+    except (OSError, ValueError):
+        return None
 
 
 def main(argv=None):

@@ -81,6 +81,31 @@ class TestLoad(unittest.TestCase):
         with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
             load_raw.main(["--project", "p", "--data-dir", self.data])
 
+    def test_old_data_version_is_rebuilt(self):
+        import make_data
+        d = tempfile.mkdtemp()
+        make_data.write(make_data.World(make_data.SEED).build(), d)
+        lead = os.path.join(d, "salesforce__lead.csv")
+        for stamp in ("2\n", None):  # an older version, then a copy from before the stamp existed
+            with open(lead, "w") as fh:
+                fh.write("old\n")
+            stamp_path = os.path.join(d, make_data.VERSION_FILE)
+            if stamp is None:
+                os.remove(stamp_path)
+            else:
+                with open(stamp_path, "w") as fh:
+                    fh.write(stamp)
+            with redirect_stdout(io.StringIO()) as out:
+                load_raw.main(["--project", "p", "--data-dir", d, "--dry-run"])
+            self.assertIn("older version", out.getvalue())
+            self.assertEqual(load_raw.count_rows(lead), load_raw.count_rows(os.path.join(self.data, "salesforce__lead.csv")))
+            self.assertEqual(make_data.saved_version(d), make_data.DATA_VERSION)
+
+    def test_current_data_is_not_rebuilt(self):
+        with redirect_stdout(io.StringIO()) as out:
+            load_raw.main(["--project", "p", "--data-dir", self.data, "--dry-run"])
+        self.assertNotIn("Making it", out.getvalue())
+
     def test_counts_match_the_tables(self):
         import make_data
         t = make_data.World(make_data.SEED).build()
