@@ -65,7 +65,7 @@ class TestAnswerKey(unittest.TestCase):
 
     def test_every_planted_problem_has_a_count(self):
         ids = set(self.key["planted"])
-        for n in range(1, 14):
+        for n in range(1, 15):
             self.assertTrue(any(i.startswith(f"p{n:02d}") for i in ids), n)
         for item in self.key["planted"].values():
             self.assertGreater(item["value"], 0, item["what"])
@@ -75,6 +75,18 @@ class TestAnswerKey(unittest.TestCase):
         self.assertEqual(self.key["stage1"]["q08"]["rows"], [[24]])
         self.assertEqual(self.key["stage1"]["q10"]["rows"][0][0], self.key["planted"]["p08a"]["value"])
         self.assertGreater(self.key["planted"]["p12a"]["value"], self.key["planted"]["p12b"]["value"])
+
+    def test_self_reported_block(self):
+        k, p = self.key["self_reported"], self.key["planted"]
+        self.assertEqual(k["answered"], p["p14a"]["value"])
+        self.assertEqual(k["said_ai"], p["p14b"]["value"])
+        self.assertEqual(k["said_only"], p["p14c"]["value"])
+        self.assertEqual(k["tracked_ai"], self.key["ai_search"]["leads"])
+        self.assertEqual(k["both"] + k["said_only"], k["said_ai"])
+        self.assertEqual(k["both"] + k["tracked_only"], k["tracked_ai"])
+        self.assertEqual(sum(n for _, n in k["said_only_by_lead_source"]["rows"]), k["said_only"])
+        self.assertGreater(k["said_ai"], k["tracked_ai"])   # tracking under-counts
+        self.assertGreater(k["tracked_only"], 0)            # and the answer misses some too
 
     def test_ai_search_block(self):
         a = self.key["ai_search"]

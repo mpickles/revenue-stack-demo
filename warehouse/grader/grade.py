@@ -110,7 +110,7 @@ def find_sql(qid):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("id", help="q01 to q10, or p01a to p13c")
+    ap.add_argument("id", help="q01 to q10, or p01a to p14c")
     ap.add_argument("value", nargs="?", help="your count, for a planted problem")
     ap.add_argument("--csv", help="a result saved from the BigQuery console")
     args = ap.parse_args(argv)

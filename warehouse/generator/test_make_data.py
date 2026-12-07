@@ -354,5 +354,58 @@ class TestAISearch(Base):
         self.assertGreater(correlation(vis, [visits[w] for w in weeks]), 0.5)
 
 
+class TestSelfReportedSource(Base):
+    """docs/spec-warehouse.md planted 14: what the buyer says against what tracking recorded."""
+
+    def test_14_only_the_listed_answers(self):
+        allowed = set(m.HEARD_FROM) | {""}
+        for r in self.t["form_submissions"]:
+            self.assertIn(r["heard_from"], allowed)
+        for r in self.leads:
+            self.assertIn(r["Heard_From__c"], allowed)
+        for c in self.t["contacts"]:
+            self.assertIn(c["heard_from"], allowed)
+
+    def test_14_only_the_demo_form_asks(self):
+        subs = self.t["form_submissions"]
+        forms = {r["form_name"] for r in subs if r["heard_from"]}
+        self.assertEqual(forms, {"Demo request"})
+        demo = [r for r in subs if r["form_name"] == "Demo request"]
+        share = sum(1 for r in demo if r["heard_from"]) / len(demo)
+        self.assertTrue(0.45 < share < 0.65, share)   # optional: about half leave it blank
+
+    def test_14_more_say_ai_than_tracking_shows(self):
+        said = [r for r in self.leads if r["Heard_From__c"] == "ai_assistant"]
+        tracked = lambda r: r["LeadSource"] == "AI Search" or r["UTM_Source__c"] in AI
+        hidden = [r for r in said if not tracked(r)]
+        self.assertGreater(len(said), 150)
+        self.assertGreater(len(hidden), len(said) / 2)
+        by_source = Counter(r["LeadSource"] for r in hidden)
+        for source in ("Direct", "Organic Search", "Paid Search"):
+            self.assertGreater(by_source[source], 20, source)
+        self.assertEqual(by_source.most_common(1)[0][0], "Direct")
+
+    def test_14_the_answer_is_not_the_truth_either(self):
+        # Some leads tracking ties to AI search gave another answer, or none.
+        tracked = [r for r in self.leads if r["LeadSource"] == "AI Search" or r["UTM_Source__c"] in AI]
+        self.assertGreater(sum(1 for r in tracked if r["Heard_From__c"] not in ("", "ai_assistant")), 0)
+        self.assertGreater(sum(1 for r in tracked if r["Heard_From__c"] == ""), 0)
+
+    def test_14_a_blank_answer_never_wipes_a_stored_one(self):
+        answered = defaultdict(set)
+        for r in self.t["form_submissions"]:
+            if r["heard_from"]:
+                answered[r["contact_id"]].add(r["heard_from"])
+        for c in self.t["contacts"]:
+            if c["hs_object_id"] in answered:
+                self.assertIn(c["heard_from"], answered[c["hs_object_id"]])
+            else:
+                self.assertEqual(c["heard_from"], "")
+
+    def test_14_schema_has_the_column(self):
+        cols = [f["name"] for f in m.schema_for("lead", self.leads)]
+        self.assertIn("Heard_From__c", cols)
+
+
 if __name__ == "__main__":
     unittest.main()

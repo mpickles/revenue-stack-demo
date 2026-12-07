@@ -186,7 +186,21 @@ def planted(t):
     put("p13c", len(ai_sessions(events)),
         "GA4 sessions (user_pseudo_id and ga_session_id) from AI search: a session_start whose page_referrer "
         "host or collected_traffic_source.manual_source is an AI engine domain")
+
+    # 14
+    said_ai = [r for r in leads if r["Heard_From__c"] == "ai_assistant"]
+    put("p14a", sum(1 for r in leads if r["Heard_From__c"]),
+        "Salesforce leads with an answer in Heard_From__c")
+    put("p14b", len(said_ai), "Salesforce leads whose Heard_From__c is ai_assistant")
+    put("p14c", sum(1 for r in said_ai if not tracked_ai(r)),
+        "Leads that answered ai_assistant but are not tracked as AI search: LeadSource is not AI Search "
+        "and UTM_Source__c is not an AI engine domain")
     return out
+
+
+def tracked_ai(lead):
+    """A lead tracking can tie to AI search, after the planted 13 fix."""
+    return lead["LeadSource"] == "AI Search" or is_ai(lead["UTM_Source__c"].lower())
 
 
 def host(url):
@@ -220,7 +234,7 @@ def ai_search(t):
     is an AI engine domain (planted 13). Weekly metrics are per engine, from
     runs with status ok only, never blended (docs/spec-ai-search.md).
     """
-    leads = [r for r in t["lead"] if r["LeadSource"] == "AI Search" or is_ai(r["UTM_Source__c"].lower())]
+    leads = [r for r in t["lead"] if tracked_ai(r)]
     opp_ids = {r["ConvertedOpportunityId"] for r in leads if r["IsConverted"]}
     won = [o for o in t["opportunity"] if o["Id"] in opp_ids and o["IsWon"]]
     weeks = defaultdict(lambda: [0, 0, 0, 0, 0, 0])   # answers, named, rw mentions, mentions, rw cites, cites
@@ -249,6 +263,31 @@ def ai_search(t):
         "unreachable_runs": sorted([e, w] for e, w in unreachable),
         "weekly": table([("engine", "str"), ("run_week", "str"), ("visibility_score", "num4"),
                          ("share_of_voice", "num4"), ("citation_share", "num4")], rows),
+    }
+
+
+def self_reported(t):
+    """What Stage 4 question 12 is checked against (planted 14).
+
+    Every Salesforce lead is counted, test records included, the same as the
+    planted counts. "Tracked" is LeadSource AI Search or an AI engine domain
+    in UTM_Source__c.
+    """
+    leads = t["lead"]
+    said = [r for r in leads if r["Heard_From__c"] == "ai_assistant"]
+    tracked = [r for r in leads if tracked_ai(r)]
+    both = sum(1 for r in said if tracked_ai(r))
+    by_channel = Counter(r["LeadSource"] or "(none)" for r in said if not tracked_ai(r))
+    return {
+        "leads": len(leads),
+        "answered": sum(1 for r in leads if r["Heard_From__c"]),
+        "said_ai": len(said),
+        "tracked_ai": len(tracked),
+        "both": both,
+        "said_only": len(said) - both,
+        "tracked_only": len(tracked) - both,
+        "said_only_by_lead_source": table([("lead_source", "str"), ("leads", "int")],
+                                          sorted(by_channel.items())),
     }
 
 
@@ -319,7 +358,7 @@ def stage1(t):
 def build(seed=m.SEED, tables=None):
     t = tables or m.World(seed).build()
     return {"seed": seed, "data_version": m.DATA_VERSION, "planted": planted(t), "stage1": stage1(t),
-            "ai_search": ai_search(t)}
+            "ai_search": ai_search(t), "self_reported": self_reported(t)}
 
 
 def load(path=KEY_PATH, seed=m.SEED):

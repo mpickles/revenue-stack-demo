@@ -4,7 +4,7 @@ Plain Python, standard library only. Same seed, same files.
 
 Each table copies the layout of the real export it stands in for:
 Google Ads, Microsoft Ads, GA4, HubSpot and Salesforce, plus a weekly check of
-what AI engines answer to 20 buyer questions. Thirteen problems are planted on
+what AI engines answer to 20 buyer questions. Fourteen problems are planted on
 purpose (docs/spec-warehouse.md). Everything is made up.
 
     python warehouse/generator/make_data.py --out warehouse/data
@@ -131,7 +131,7 @@ SEARCH_WORDS = ["google", "bing", "duckduckgo", "yahoo", "ecosia", "brave"]
 DARK_AI_SHARE = 0.4
 
 # Bump when the data changes, so a saved answer key is rebuilt.
-DATA_VERSION = 2
+DATA_VERSION = 3
 
 # ---------------------------------------------------------------- AI answer check
 
@@ -174,6 +174,46 @@ OTHER_SITES = ["fleetopsforum.example.com", "lastmilejournal.example.com",
                "www.reddit.example.com", "fleetbuyersguide.example.com"]
 # A week an engine could not be reached: the run is logged, not counted as 0.
 UNREACHABLE = [("Gemini", date(2026, 4, 13)), ("Perplexity", date(2026, 9, 7))]
+
+
+# "How did you hear about us?" on the demo form (site/lib/heardFrom.ts).
+# Planted 14: what the buyer says and what tracking recorded disagree. Tracking
+# only sees the visit that carried a label. A buyer who first met Roadwren in an
+# AI answer often comes back later by typing the name (Direct) or by searching
+# for it (Organic or Paid Search). So more leads say "AI assistant" than
+# tracking files under AI Search. The field is optional, so many leave it blank.
+HEARD_FROM = ["search_engine", "ai_assistant", "word_of_mouth", "social_media",
+              "review_site", "event_webinar", "podcast_newsletter", "other"]
+HEARD_ANSWER_RATE = 0.55
+# Weights in HEARD_FROM order, by the channel of the visitor's first visit.
+HEARD_WEIGHTS = {
+    "paid_search": [0.62, 0.10, 0.10, 0.03, 0.06, 0.02, 0.02, 0.05],
+    "organic":     [0.58, 0.14, 0.12, 0.02, 0.07, 0.01, 0.03, 0.03],
+    "ai":          [0.08, 0.78, 0.06, 0.01, 0.02, 0.00, 0.01, 0.04],
+    "direct":      [0.12, 0.22, 0.34, 0.04, 0.06, 0.08, 0.08, 0.06],
+    "referral":    [0.10, 0.06, 0.18, 0.02, 0.40, 0.14, 0.05, 0.05],
+    "paid_social": [0.08, 0.05, 0.10, 0.66, 0.02, 0.02, 0.03, 0.04],
+    "email":       [0.08, 0.04, 0.22, 0.04, 0.02, 0.20, 0.12, 0.28],
+    "other":       [0.10, 0.05, 0.15, 0.40, 0.02, 0.03, 0.05, 0.20],
+}
+
+
+def heard_from_for(fill_id, form, first_channel, day):
+    """The buyer's own answer for one form fill, or "" when left blank.
+
+    Uses its own random stream, seeded from the fill ID, so adding this column
+    changes no other value in the data.
+    """
+    if form != "demo_request":
+        return ""   # only the demo form asks
+    rng = random.Random(hash_str("heard:" + fill_id))
+    if rng.random() >= HEARD_ANSWER_RATE:
+        return ""
+    weights = list(HEARD_WEIGHTS[first_channel])
+    # AI assistants are named more often as the year goes on.
+    progress = clamp((day - START).days / (END - START).days, 0, 1)
+    weights[1] *= 0.6 + 0.9 * progress
+    return pick(rng, HEARD_FROM, weights)
 
 
 def channel_for(utm_medium, referring_domain):
@@ -554,6 +594,8 @@ class World:
                 "gclid": s["gclid"] if has_utm else None,
                 "msclkid": s["msclkid"] if has_utm else None,
                 "referring_domain": s["referrer"] if has_utm else None}
+        # Not behind consent: it is the visitor's typed answer, not tracking.
+        fill["heard_from"] = heard_from_for(fill["id"], form, v["first_touch"]["channel"], at.date())
         s["fill"] = fill
         self.fills.append(fill)
 
@@ -768,13 +810,15 @@ class World:
                      "hs_analytics_source_data_2": (ft["campaign"] or "")
                      if f["session"]["visitor"]["consent"] else "",
                      "num_conversion_events": 0, "first_conversion_date": iso_utc(f["at"]),
-                     "recent_conversion_date": ""}
+                     "recent_conversion_date": "", "heard_from": ""}
                 by_email[key] = c
                 contacts.append(c)
             c["num_conversion_events"] += 1
             c["recent_conversion_date"] = iso_utc(f["at"])
             c["lastmodifieddate"] = iso_utc(f["at"])
             c["fleet_size"] = f["band"]
+            if f["heard_from"]:   # a blank answer never wipes a stored one
+                c["heard_from"] = f["heard_from"]
             v = f["session"]["visitor"]
             subs.append({
                 "conversion_id": f["id"],
@@ -788,7 +832,7 @@ class World:
                 "ga_client_id": v["uid"] or "",
                 "email": f["email"], "firstname": f["person"]["first"],
                 "lastname": f["person"]["last"], "company": f["person"]["company"]["name"],
-                "fleet_size": f["band"],
+                "fleet_size": f["band"], "heard_from": f["heard_from"],
                 "utm_source": f["utm_source"] or "", "utm_medium": f["utm_medium"] or "",
                 "utm_campaign": f["utm_campaign"] or "", "gclid": f["gclid"] or "",
                 "msclkid": f["msclkid"] or "", "referring_domain": f["referring_domain"] or "",
@@ -883,6 +927,7 @@ class World:
             "UTM_Campaign__c": source_fields.get("utm_campaign") or "",
             "GCLID__c": source_fields.get("gclid") or "",
             "MSCLKID__c": source_fields.get("msclkid") or "",
+            "Heard_From__c": source_fields.get("heard_from") or "",
             "Form_Fill_Count__c": 1 if kind == "web" else 0,
             "Latest_Form_Fill_Date__c": iso_utc(created) if kind == "web" else "",
             "First_MQL_Date__c": "", "Latest_MQL_Date__c": "", "MQL_Count__c": 0,
@@ -902,6 +947,7 @@ class World:
         fields = {k: f[k] for k in ("utm_source", "utm_medium", "utm_campaign", "gclid",
                                     "msclkid", "referring_domain")}
         fields["landing"] = SITE + ("/demo" if f["form"] == "demo_request" else "/tools/fleet-cost")
+        fields["heard_from"] = f["heard_from"]
         if lead is None or lead["IsConverted"]:
             person = dict(f["person"], typed_email=f["email"])
             channel = channel_for(f["utm_medium"], f["referring_domain"])
@@ -919,6 +965,8 @@ class World:
                        ("msclkid", "MSCLKID__c"), ("referring_domain", "Referring_Domain__c")):
             if f[k]:
                 lead[col] = f[k]
+        if f["heard_from"]:
+            lead["Heard_From__c"] = f["heard_from"]
         lead["LeadSource"] = channel_for(lead["UTM_Medium__c"], lead["Referring_Domain__c"])
         changed = f["band"] != lead["Fleet_Size__c"]
         if changed:
