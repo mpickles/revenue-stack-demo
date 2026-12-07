@@ -76,6 +76,9 @@ export async function POST(request: Request): Promise<Response> {
 
   const inHubSpot = await sendToHubSpot(lead, token);
   // The visitor sees thanks when either CRM has them. The failure is in the log.
-  if (inHubSpot || inSalesforce) return Response.json({ ok: true, delivered: true });
+  // partial marks one CRM that is set up refusing, so the hourly monitor fails
+  // on it. Salesforce not being set up (null) is not a refusal.
+  if (inHubSpot && inSalesforce !== false) return Response.json({ ok: true, delivered: true });
+  if (inHubSpot || inSalesforce) return Response.json({ ok: true, delivered: true, partial: true });
   return Response.json({ ok: false, delivered: false, reason: "crm_error" }, { status: 502 });
 }

@@ -94,7 +94,7 @@ test("no leads: posts nothing", () => {
 test("the watchdog query leaves out the monitor's test lead", () => {
   const wf = JSON.parse(readFileSync(new URL("tracking_watchdog.json", n8nDir), "utf8"));
   const q = wf.nodes.find((n) => n.name === "New leads").parameters.queryParameters.parameters[0].value;
-  assert.match(q, /Email != 'monitor@roadwren-monitor\.example'/);
+  assert.match(q, /Email != 'monitor@roadwren-monitor\.example\.com'/);
 });
 
 test("the watchdog query only reads leads that came through the form", () => {

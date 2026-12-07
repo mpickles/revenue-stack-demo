@@ -429,7 +429,7 @@ describe("POST /api/lead with Salesforce configured", () => {
     answer({ lead: json([{ message: `Duplicate of ${EMAIL}`, errorCode: "DUPLICATES_DETECTED" }], 400) });
     const res = await post(validLead());
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(await res.json()).toEqual({ ok: true, delivered: true, partial: true });
     expect(urls().some((url) => url.includes("hubapi.com"))).toBe(true);
     expect(logged).toEqual(["[lead] Salesforce create failed: status=400, form_id=demo"]);
   });
@@ -458,7 +458,7 @@ describe("POST /api/lead with Salesforce configured", () => {
     answer({ hubspot: json({ message: "down" }, 500) });
     const res = await post(validLead());
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true, delivered: true });
+    expect(await res.json()).toEqual({ ok: true, delivered: true, partial: true });
     expect(logged).toHaveLength(1);
     expect(logged[0]).toContain("HubSpot");
   });
