@@ -885,3 +885,18 @@
   }, { threshold: 0.25 });
   grids.forEach((g) => io.observe(g));
 })();
+
+// Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+(() => {
+  const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+  if (!blocks.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.3 });
+  blocks.forEach((b) => io.observe(b));
+})();

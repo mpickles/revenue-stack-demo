@@ -1137,3 +1137,13 @@ svg.draw-wait > *{opacity:0}
 /* In a diagram, a box where a person or the model makes the call. */
 :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
 :root .dia-dot{fill:var(--accent)}
+/* Icons on a diagram's group boxes, in the site's own icon set. They pop in once, when the figure is first on screen. */
+:root .dia-ic{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@keyframes dia-ic-in{from{opacity:0}}
+@keyframes bar-in{from{transform:scaleX(0)}}
+.ba.weigh .hrs i{transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+  .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
+  .ba.weigh.is-in .hrs i{animation:bar-in .9s var(--ease) both;animation-delay:calc(var(--n,0)*140ms + 150ms)}
+  .ba.weigh>div:not(.ba-h):hover b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+}

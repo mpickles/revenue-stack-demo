@@ -28,17 +28,21 @@
 <text x="391" y="35" text-anchor="middle" class="dia-text">A tracking audit</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: check the tags fire</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="94" y="143" text-anchor="middle" class="dia-text">Read</text>
-<text x="94" y="161" text-anchor="middle" class="dia-sub">3 reads, run by code</text>
+<g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="58" y="143" class="dia-text">Read</text>
+<text x="58" y="161" class="dia-sub">3 reads, run by code</text>
 <rect x="206" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="292" y="143" text-anchor="middle" class="dia-text">Check</text>
-<text x="292" y="161" text-anchor="middle" class="dia-sub">3 rules, run by code</text>
+<g class="dia-ic" transform="translate(220 135)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4"/></g>
+<text x="256" y="143" class="dia-text">Check</text>
+<text x="256" y="161" class="dia-sub">3 rules, run by code</text>
 <rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="490" y="143" text-anchor="middle" class="dia-text">Report</text>
-<text x="490" y="161" text-anchor="middle" class="dia-sub">2 outputs, by code</text>
+<g class="dia-ic" transform="translate(418 135)"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 13h6M9 17h6"/></g>
+<text x="454" y="143" class="dia-text">Report</text>
+<text x="454" y="161" class="dia-sub">2 outputs, by code</text>
 <rect x="602" y="118" width="172" height="58" rx="8" class="dia-box k"/>
-<text x="688" y="143" text-anchor="middle" class="dia-text">Decide</text>
-<text x="688" y="161" text-anchor="middle" class="dia-sub">3 calls, a person</text>
+<g class="dia-ic" transform="translate(616 135)"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></g>
+<text x="652" y="143" class="dia-text">Decide</text>
+<text x="652" y="161" class="dia-sub">3 calls, a person</text>
 <text x="42" y="210" class="dia-sub">1</text>
 <text x="64" y="210" class="dia-text">Ad accounts</text>
 <text x="64" y="227" class="dia-sub">Every client</text>

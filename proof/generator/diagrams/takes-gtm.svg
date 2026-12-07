@@ -29,17 +29,21 @@
 <text x="391" y="35" text-anchor="middle" class="dia-text">A demo request</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: a form, then a sales call</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="94" y="143" text-anchor="middle" class="dia-text">On the site</text>
-<text x="94" y="161" text-anchor="middle" class="dia-sub">4 steps</text>
+<g class="dia-ic" transform="translate(22 135)"><path d="M3 4h18v16H3V4ZM3 9h18M9 9v11"/></g>
+<text x="58" y="143" class="dia-text">On the site</text>
+<text x="58" y="161" class="dia-sub">4 steps</text>
 <rect x="206" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="292" y="143" text-anchor="middle" class="dia-text">Routing the lead</text>
-<text x="292" y="161" text-anchor="middle" class="dia-sub">4 steps</text>
+<g class="dia-ic" transform="translate(220 135)"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></g>
+<text x="256" y="143" class="dia-text">Routing the lead</text>
+<text x="256" y="161" class="dia-sub">4 steps</text>
 <rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="490" y="143" text-anchor="middle" class="dia-text">When it stalls</text>
-<text x="490" y="161" text-anchor="middle" class="dia-sub">2 steps</text>
+<g class="dia-ic" transform="translate(418 135)"><path d="M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.4v.1"/></g>
+<text x="454" y="143" class="dia-text">When it stalls</text>
+<text x="454" y="161" class="dia-sub">2 steps</text>
 <rect x="602" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="688" y="143" text-anchor="middle" class="dia-text">Checks</text>
-<text x="688" y="161" text-anchor="middle" class="dia-sub">2 steps</text>
+<g class="dia-ic" transform="translate(616 135)"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></g>
+<text x="652" y="143" class="dia-text">Checks</text>
+<text x="652" y="161" class="dia-sub">2 steps</text>
 <text x="42" y="210" class="dia-sub">1</text>
 <text x="64" y="210" class="dia-text">Ask first</text>
 <text x="64" y="227" class="dia-sub">Nothing stored yet</text>

@@ -1167,6 +1167,16 @@
     /* In a diagram, a box where a person or the model makes the call. */
     :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
     :root .dia-dot{fill:var(--accent)}
+    /* Icons on a diagram's group boxes, in the site's own icon set. They pop in once, when the figure is first on screen. */
+    :root .dia-ic{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    @keyframes dia-ic-in{from{opacity:0}}
+    @keyframes bar-in{from{transform:scaleX(0)}}
+    .ba.weigh .hrs i{transform-origin:left center}
+    @media (prefers-reduced-motion:no-preference){
+      .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
+      .ba.weigh.is-in .hrs i{animation:bar-in .9s var(--ease) both;animation-delay:calc(var(--n,0)*140ms + 150ms)}
+      .ba.weigh>div:not(.ba-h):hover b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+    }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2094,17 +2104,21 @@
 <text x="391" y="35" text-anchor="middle" class="dia-text">A monthly report</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: pull numbers, build a deck</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="94" y="143" text-anchor="middle" class="dia-text">Draft</text>
-<text x="94" y="161" text-anchor="middle" class="dia-sub">4 steps</text>
+<g class="dia-ic" transform="translate(22 135)"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3"/></g>
+<text x="58" y="143" class="dia-text">Draft</text>
+<text x="58" y="161" class="dia-sub">4 steps</text>
 <rect x="206" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="292" y="143" text-anchor="middle" class="dia-text">Approve</text>
-<text x="292" y="161" text-anchor="middle" class="dia-sub">3 steps</text>
+<g class="dia-ic" transform="translate(220 135)"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></g>
+<text x="256" y="143" class="dia-text">Approve</text>
+<text x="256" y="161" class="dia-sub">3 steps</text>
 <rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="490" y="143" text-anchor="middle" class="dia-text">Build</text>
-<text x="490" y="161" text-anchor="middle" class="dia-sub">4 steps</text>
+<g class="dia-ic" transform="translate(418 135)"><path d="M3 4h18v12H3V4ZM12 16v4M8 20h8M7 12l3-3 3 2 4-4"/></g>
+<text x="454" y="143" class="dia-text">Build</text>
+<text x="454" y="161" class="dia-sub">4 steps</text>
 <rect x="602" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="688" y="143" text-anchor="middle" class="dia-text">Send</text>
-<text x="688" y="161" text-anchor="middle" class="dia-sub">1 step</text>
+<g class="dia-ic" transform="translate(616 135)"><path d="M4 5h16v11H9l-5 4V5ZM8 9h8M8 12h5"/></g>
+<text x="652" y="143" class="dia-text">Send</text>
+<text x="652" y="161" class="dia-sub">1 step</text>
 <text x="42" y="210" class="dia-sub">1</text>
 <text x="64" y="210" class="dia-text">Start on run day</text>
 <text x="64" y="227" class="dia-sub">Set per client</text>
@@ -3063,6 +3077,21 @@
         }
       }, { threshold: 0.25 });
       grids.forEach((g) => io.observe(g));
+    })();
+
+    // Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+    (() => {
+      const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+      if (!blocks.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.3 });
+      blocks.forEach((b) => io.observe(b));
     })();
   </script>
 </body>

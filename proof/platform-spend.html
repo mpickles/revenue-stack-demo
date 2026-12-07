@@ -1167,6 +1167,16 @@
     /* In a diagram, a box where a person or the model makes the call. */
     :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
     :root .dia-dot{fill:var(--accent)}
+    /* Icons on a diagram's group boxes, in the site's own icon set. They pop in once, when the figure is first on screen. */
+    :root .dia-ic{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    @keyframes dia-ic-in{from{opacity:0}}
+    @keyframes bar-in{from{transform:scaleX(0)}}
+    .ba.weigh .hrs i{transform-origin:left center}
+    @media (prefers-reduced-motion:no-preference){
+      .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
+      .ba.weigh.is-in .hrs i{animation:bar-in .9s var(--ease) both;animation-delay:calc(var(--n,0)*140ms + 150ms)}
+      .ba.weigh>div:not(.ba-h):hover b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
+    }
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2074,17 +2084,21 @@
 <text x="391" y="35" text-anchor="middle" class="dia-text">A search terms review</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: review, then add negatives</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="94" y="143" text-anchor="middle" class="dia-text">Gather</text>
-<text x="94" y="161" text-anchor="middle" class="dia-sub">3 rules, run by code</text>
+<g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="58" y="143" class="dia-text">Gather</text>
+<text x="58" y="161" class="dia-sub">3 rules, run by code</text>
 <rect x="206" y="118" width="172" height="58" rx="8" class="dia-box k"/>
-<text x="292" y="143" text-anchor="middle" class="dia-text">Judge</text>
-<text x="292" y="161" text-anchor="middle" class="dia-sub">1 judgment</text>
+<g class="dia-ic" transform="translate(220 135)"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></g>
+<text x="256" y="143" class="dia-text">Judge</text>
+<text x="256" y="161" class="dia-sub">1 judgment</text>
 <rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
-<text x="490" y="143" text-anchor="middle" class="dia-text">Check</text>
-<text x="490" y="161" text-anchor="middle" class="dia-sub">3 rules, run by code</text>
+<g class="dia-ic" transform="translate(418 135)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4"/></g>
+<text x="454" y="143" class="dia-text">Check</text>
+<text x="454" y="161" class="dia-sub">3 rules, run by code</text>
 <rect x="602" y="118" width="172" height="58" rx="8" class="dia-box k"/>
-<text x="688" y="143" text-anchor="middle" class="dia-text">Act</text>
-<text x="688" y="161" text-anchor="middle" class="dia-sub">1 person</text>
+<g class="dia-ic" transform="translate(616 135)"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></g>
+<text x="652" y="143" class="dia-text">Act</text>
+<text x="652" y="161" class="dia-sub">1 person</text>
 <text x="42" y="210" class="dia-sub">1</text>
 <text x="64" y="210" class="dia-text">Set the window</text>
 <text x="64" y="227" class="dia-sub">From the last review</text>
@@ -3020,6 +3034,21 @@
         }
       }, { threshold: 0.25 });
       grids.forEach((g) => io.observe(g));
+    })();
+
+    // Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+    (() => {
+      const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+      if (!blocks.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.3 });
+      blocks.forEach((b) => io.observe(b));
     })();
   </script>
 </body>
