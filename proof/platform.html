@@ -1150,6 +1150,8 @@
     @media (max-width:859px){.ba.split p:nth-of-type(1)::before{content:"Runs itself: "}.ba.split p:nth-of-type(2)::before{content:"A person: "}}
     /* A table of kinds has no before and now, so its rows carry no labels on a phone. */
     @media (max-width:859px){.ba.kinds p:nth-of-type(1)::before,.ba.kinds p:nth-of-type(2)::before{content:none}}
+    /* A plan beside what was built labels its two columns that way on a phone. */
+    @media (max-width:859px){.ba.plan p:nth-of-type(1)::before{content:"On paper: "}.ba.plan p:nth-of-type(2)::before{content:"Built: "}}
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2049,6 +2051,15 @@
       <h2 class="cs-h" id="numbers">The numbers</h2>
       <div class="nums" style="margin-top:0"><div><b>15</b><span>client ad accounts in one warehouse, loaded every night and tested every morning</span></div><div><b>6</b><span>workflows: reports, quarterly reviews, search terms, meeting notes, pacing and the tracking audit</span></div><div><b><i>5 apps →</i>1 screen</b><span>To see how a whole account is doing</span></div></div>
       <p class="sub" style="margin-top:16px">From the platform&#8217;s own run log, October to early December 2026: 57 search term reviews, 31 report decks (19 of 20 monthly decks passed the number check on the first try), and 15 meeting notes runs with 537 numbers checked.</p>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="problem">The request, and the real problem</h2>
+      <div class="why" data-stagger>
+        <article><div class="c"><small>The request</small><b>Reports take too long.</b></div><div class="d"><small>The real problem</small><b data-ic="clock">Every new client meant more hours from the same people.</b><p>I asked the team how long each repeat job takes for one client. Their own estimate: about 13 hours a client, every month. Search term reviews, reports and meeting prep took most of it.</p></div></article>
+        <article><div class="c"><small>The question behind it</small><b>Can we take on five to ten more clients without hiring?</b></div><div class="d"><small>So I designed for that</small><b data-ic="target">The repeat work runs on a schedule. People start at the part that needs judgment.</b><p>Pulling, cleaning and checking is the same every time, so it does not need a person.</p></div></article>
+        <article><div class="c"><small>Before any code</small><b>What does the finished client slide need?</b></div><div class="d"><small>So I worked backward</small><b data-ic="pen">From the slide, to the numbers, to the data that fills them.</b><p>I wrote the design and the system map first. Claude wrote code from that.</p></div></article>
+      </div>
     </div>
 
     <div class="cs-block">
