@@ -1384,7 +1384,13 @@ TYPE_OF = {col: t for t, cols in _TYPES.items() for col in cols}
 def schema_for(table, rows):
     if table == "events":
         return EVENTS_SCHEMA
-    return [{"name": c, "type": TYPE_OF.get(c, "STRING"), "mode": "NULLABLE"} for c in rows[0]]
+    # Salesforce Ids are 18-character text. Microsoft Ads uses the same column
+    # names (AccountId, CampaignId) for numbers, so the name alone is not enough.
+    def kind(c):
+        if SOURCES[table] == "salesforce" and c.endswith("Id"):
+            return "STRING"
+        return TYPE_OF.get(c, "STRING")
+    return [{"name": c, "type": kind(c), "mode": "NULLABLE"} for c in rows[0]]
 
 
 def _cell(v):
