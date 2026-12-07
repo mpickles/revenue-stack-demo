@@ -968,7 +968,7 @@
       .dline-dot{position:absolute;left:-3.5px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
     }
 
-    /* Hairline figures away from the hero: covers, the platform's six parts, the 404 tray. */
+    /* Hairline figures away from the hero: covers, the platform's parts, the 404 tray. */
     .hl-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em;margin:6px 0 0}
     .hl-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
     .hero-read.hl-read{margin:0}
@@ -1165,6 +1165,9 @@
       .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
     }
     @media (max-width:859px){.ba.hand p:nth-of-type(1)::before{content:"By hand: "}}
+    /* Seven platform tiles: the first is two columns wide, so every row is full at every width. */
+    @media (min-width:700px){.covers.ptiles>a:first-child{grid-column:span 2}.covers.ptiles>a:first-child .art{aspect-ratio:3.3/1}}
+    @media (min-width:1080px){.covers.ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -2143,7 +2146,7 @@
         svg._steps = { start: st.start, paint: function () { paint(st.now()); } };
       });
 
-      // The platform map: the sources, then the six parts in order. Each step lights its boxes and the lines into them.
+      // The platform map: the sources, then the parts in order. Each step lights its boxes and the lines into them.
       Array.prototype.forEach.call(document.querySelectorAll(".amap-w[data-steps]"), function (wrap) {
         var svg = wrap.querySelector("svg.amap"), steps = JSON.parse(wrap.getAttribute("data-steps"));
         if (!svg) return;

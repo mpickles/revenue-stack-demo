@@ -208,10 +208,14 @@ RECORDS = {
             ("client page", "one screen, not five apps", 3), ("rating", "Good", 3),
             ("monthly deck", "draft ready to review", 4),
             ("tracking", "leads stopped 9 days", 5, "alert"), ("alert", "sent 07:00", 5),
-            ("month-end spend", "104% of budget", 6), ("daily budget", "recommended, waits for a yes", 6),
+            ("search terms", "review sheet ready", 6),
+            ("month-end spend", "104% of budget", 7), ("daily budget", "recommended, waits for a yes", 7),
         ],
     },
 }
+
+
+NUMBER_WORDS = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 
 def record_html(name):
@@ -680,7 +684,7 @@ def build_pages():
             links = []
             if at > 0:
                 links.append(f'<a class="prev" href="{e(parts[at - 1]["file"])}"><span>Previous</span>{at}. {e(parts[at - 1]["name"])}</a>')
-            links.append('<a class="all" href="platform.html#hub"><span>Map</span>All six parts</a>')
+            links.append(f'<a class="all" href="platform.html#hub"><span>Map</span>All {NUMBER_WORDS[len(parts)]} parts</a>')
             if at < len(parts) - 1:
                 links.append(f'<a class="next" href="{e(parts[at + 1]["file"])}"><span>Next</span>{at + 2}. {e(parts[at + 1]["name"])}</a>')
             tail = "</div></main>"
