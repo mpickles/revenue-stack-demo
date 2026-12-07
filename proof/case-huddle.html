@@ -2003,6 +2003,18 @@
     .flow-stage.hl-flow{height:auto;padding:8px 12px 14px;display:flex;flex-direction:column;justify-content:center}
     .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
     .hl-flow .hl-read{margin:0 0 0 6px}
+
+    /* An agent, step by step: who does each step, what it passes on, and why it is built that way. */
+    .ag{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+    @media (min-width:860px){.ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .ag li{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+    .ag li.model{border-color:var(--accent)}
+    .ag small{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+    .ag li.model small{color:var(--accent)}
+    .ag b{font-size:1.0625rem;font-weight:500;line-height:1.3}
+    .ag p{margin:0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+    .ag p i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--ink);margin-right:6px}
+    .ag .tags{margin:2px 0 0}
   </style>
 </head>
 <body>
