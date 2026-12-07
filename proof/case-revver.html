@@ -1155,6 +1155,29 @@
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    /* How a job sounds, and the steps it really takes. Each step says who makes the call. */
+    .real{margin-top:28px}
+    .real-said{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px 20px;font-size:1.125rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+    .real small{display:block;font-family:var(--mono);font-size:.6875rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-bottom:6px}
+    .real ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;counter-reset:rs}
+    @media (min-width:640px){.real ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.real ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .real li{counter-increment:rs;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9375rem;line-height:1.4;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+    .real li small::before{content:counter(rs,decimal-leading-zero) "\00a0\00a0"}
+    .real li.p,.real li.j{border-color:var(--accent)}
+    .real li.p small,.real li.j small{color:var(--accent)}
+    .real li.j{background:var(--panel)}
+    .real li:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .real-sum{margin:16px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+    @media (prefers-reduced-motion:no-preference){.real.is-in li{animation:real-in .45s var(--ease) both;animation-delay:calc(var(--n,0)*55ms)}}
+    @keyframes real-in{from{opacity:0;transform:translateY(8px)}}
+    /* The jobs weighed before building: four columns. */
+    @media (min-width:860px){.ba.weigh>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.7fr) minmax(0,1.3fr)}}
+    .ba.weigh p{color:var(--ink)}
+    .ba.weigh p:nth-of-type(1),.ba.weigh p:nth-of-type(2){color:var(--muted)}
+    .ba.weigh b i{font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-left:8px;white-space:nowrap}
+    @media (max-width:859px){.ba.weigh p:nth-of-type(1)::before{content:"How often: ";color:inherit}.ba.weigh p:nth-of-type(2)::before{content:"By hand: ";color:inherit}.ba.weigh p:nth-of-type(3)::before{content:"If it goes wrong: ";color:var(--muted)}}
+    @media (max-width:639px){.real ol{gap:0;border-top:1px solid var(--line)}.real li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 10px;align-items:baseline;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;background:none}.real li small{margin:0}.real li.j,.real li.p{background:none}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2958,6 +2981,21 @@
         }
       }, { threshold: 0.25 });
       grids.forEach((g) => io.observe(g));
+    })();
+
+    // "What it takes" steps: they come in one after another the first time the block is on screen.
+    (() => {
+      const blocks = document.querySelectorAll(".real");
+      if (!blocks.length || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--n", i));
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.2 });
+      blocks.forEach((b) => io.observe(b));
     })();
   </script>
 </body>
