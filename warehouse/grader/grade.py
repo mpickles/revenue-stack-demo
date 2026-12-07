@@ -85,10 +85,13 @@ def run_bigquery(sql):
     bq = shutil.which("bq")
     if not bq:
         sys.exit("The bq command is not installed. Install the Google Cloud SDK, or save the result as CSV and use --csv.")
-    done = subprocess.run([bq, "query", "--nouse_legacy_sql", "--format=json", "--max_rows=100000", sql],
-                          capture_output=True, text=True)
+    # The query goes in on stdin. On Windows bq is a .cmd file, and a query passed
+    # as an argument is cut at the first line break and trips on > < | and &.
+    done = subprocess.run([bq, "query", "--nouse_legacy_sql", "--format=json", "--max_rows=100000"],
+                          input=sql, capture_output=True, text=True, encoding="utf-8")
     if done.returncode != 0:
-        sys.exit("BigQuery said:\n" + (done.stderr or done.stdout))
+        # bq prints its reason on stdout and library warnings on stderr. Show both.
+        sys.exit(f"BigQuery said:\n{done.stdout}\n{done.stderr}")
     out = done.stdout
     data = json.loads(out[out.index("["):]) if "[" in out else []
     return [list(r.values()) for r in data]
@@ -137,7 +140,7 @@ def main(argv=None):
         expected = key.get(stage, {}).get(qid) or expected
     if expected is None:
         sys.exit(f"No drill {qid}.")
-    rows = read_csv(args.csv) if args.csv else run_bigquery(open(find_sql(qid), encoding="utf-8").read())
+    rows = read_csv(args.csv) if args.csv else run_bigquery(open(find_sql(qid), encoding="utf-8-sig").read())
     passed, notes = compare(expected, rows)
     print(f"{qid}: {'PASS' if passed else 'FAIL'}")
     for n in notes:

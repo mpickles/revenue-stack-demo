@@ -144,5 +144,46 @@ class TestAnswerKey(unittest.TestCase):
             grade.answer_key.load = old
 
 
+FAKE_BQ = r'''#!/usr/bin/env python3
+import json, os, sys
+sql = sys.stdin.read()
+json.dump({"args": sys.argv[1:], "sql": sql}, open(os.environ["FAKE_BQ_SEEN"], "w"))
+if "refuse" in sql:
+    print("Error in query string: the reason")
+    sys.stderr.write("a library warning\\n")
+    sys.exit(1)
+print(json.dumps([{"Id": "1", "Email": "a@b.example.com"}]))
+'''
+
+
+@unittest.skipIf(os.name == "nt", "the fake bq is a shell script")
+class TestRunBigQuery(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.mkdtemp()
+        path = os.path.join(d, "bq")
+        with open(path, "w") as fh:
+            fh.write(FAKE_BQ)
+        os.chmod(path, 0o755)
+        self.old_path = os.environ["PATH"]
+        os.environ["PATH"] = d + os.pathsep + self.old_path
+        os.environ["FAKE_BQ_SEEN"] = self.seen = os.path.join(d, "seen.json")
+
+    def tearDown(self):
+        os.environ["PATH"] = self.old_path
+
+    def test_the_whole_query_reaches_bq_on_stdin(self):
+        import json
+        sql = "SELECT Id, Email\nFROM raw.salesforce__lead\nWHERE Lead_Score__c > 5 AND Id < 'z'\n"
+        self.assertEqual(grade.run_bigquery(sql), [["1", "a@b.example.com"]])
+        seen = json.load(open(self.seen))
+        self.assertEqual(seen["sql"], sql)
+        self.assertNotIn(sql, seen["args"])
+
+    def test_a_refusal_shows_the_reason_even_with_a_warning(self):
+        with self.assertRaises(SystemExit) as stop:
+            grade.run_bigquery("refuse")
+        self.assertIn("the reason", str(stop.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
