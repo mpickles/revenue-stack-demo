@@ -152,7 +152,14 @@ if "refuse" in sql:
     print("Error in query string: the reason")
     sys.stderr.write("a library warning\\n")
     sys.exit(1)
-print(json.dumps([{"Id": "1", "Email": "a@b.example.com"}]))
+if "--format=csv" not in sys.argv:
+    print(json.dumps([{"Id": "1", "Email": "a@b.example.com"}], sort_keys=True))  # what bq really does
+else:
+    print()
+    print("Id,Email")
+    print('1,a@b.example.com')
+    print('2,"Smith, Jo"')
+    print('3,')
 '''
 
 
@@ -174,7 +181,8 @@ class TestRunBigQuery(unittest.TestCase):
     def test_the_whole_query_reaches_bq_on_stdin(self):
         import json
         sql = "SELECT Id, Email\nFROM raw.salesforce__lead\nWHERE Lead_Score__c > 5 AND Id < 'z'\n"
-        self.assertEqual(grade.run_bigquery(sql), [["1", "a@b.example.com"]])
+        # columns come back in the order the query asked for, not A to Z
+        self.assertEqual(grade.run_bigquery(sql), [["1", "a@b.example.com"], ["2", "Smith, Jo"], ["3", ""]])
         seen = json.load(open(self.seen))
         self.assertEqual(seen["sql"], sql)
         self.assertNotIn(sql, seen["args"])
