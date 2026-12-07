@@ -1101,8 +1101,8 @@
 
     /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
     .ba{margin-top:28px;border-top:2px solid var(--accent)}
-    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
-    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba>div,.ba .more-rows>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div,.ba .more-rows>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
     .ba b{font-weight:500}
     .ba p{margin:0;font-size:.9375rem;line-height:1.45}
     .ba p:nth-of-type(1){color:var(--muted)}
@@ -1155,28 +1155,16 @@
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    /* The jobs weighed before building: an icon, a bar for the hours, and what a mistake costs. */
-    .ba.weigh>div{padding:22px 0;align-items:start}
-    @media (min-width:860px){.ba.weigh>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
-    .ba.weigh b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-    .ba.weigh b em{font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--bg);background:var(--accent);border-radius:999px;padding:2px 9px;white-space:nowrap}
-    .ba.weigh p{color:var(--ink)}
-    .ba.weigh p:nth-of-type(1){color:var(--muted)}
-    .ba.weigh .hrs i{display:block;height:6px;border-radius:3px;background:var(--accent);width:calc(var(--h,0)/8*100%);margin:8px 0 10px;max-width:14rem}
-    @media (max-width:859px){.ba.weigh p:nth-of-type(1)::before{content:none}.ba.weigh p:nth-of-type(2)::before{content:none}.ba.weigh p:nth-of-type(3)::before{content:"If it goes wrong: ";color:var(--muted)}}
     /* In a diagram, a box where a person or the model makes the call. */
     :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
     :root .dia-dot{fill:var(--accent)}
     /* Icons on a diagram's group boxes, in the site's own icon set. They pop in once, when the figure is first on screen. */
     :root .dia-ic{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
     @keyframes dia-ic-in{from{opacity:0}}
-    @keyframes bar-in{from{transform:scaleX(0)}}
-    .ba.weigh .hrs i{transform-origin:left center}
     @media (prefers-reduced-motion:no-preference){
       .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
-      .ba.weigh.is-in .hrs i{animation:bar-in .9s var(--ease) both;animation-delay:calc(var(--n,0)*140ms + 150ms)}
-      .ba.weigh>div:not(.ba-h):hover b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
     }
+    @media (max-width:859px){.ba.hand p:nth-of-type(1)::before{content:"By hand: "}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2067,7 +2055,7 @@
       <div><dt>Team</dt><dd>One. Me</dd></div>
       <div><dt>Running cost</dt><dd>Under $20 a month, plus model cost when a workflow runs</dd></div>
     </dl></div>
-    <nav class="toc" data-n="9" aria-label="On this page"><small>On this page</small><ol><li><a href="#numbers"><i>1</i>The numbers</a></li><li><a href="#weighed"><i>2</i>What I weighed</a></li><li><a href="#history"><i>3</i>How it got here</a></li><li><a href="#split"><i>4</i>What runs itself</a></li><li><a href="#why"><i>5</i>Why it is built this way</a></li><li><a href="#before-after"><i>6</i>Before and now</a></li><li><a href="#parts"><i>7</i>How it is put together</a></li><li><a href="#screens"><i>8</i>The screens</a></li><li><a href="#learned"><i>9</i>What I learned</a></li></ol></nav>
+    <nav class="toc" data-n="9" aria-label="On this page"><small>On this page</small><ol><li><a href="#numbers"><i>1</i>The numbers</a></li><li><a href="#before-after"><i>2</i>By hand, and now</a></li><li><a href="#split"><i>3</i>What runs itself</a></li><li><a href="#agents"><i>4</i>Where a model decides</a></li><li><a href="#why"><i>5</i>Why it is built this way</a></li><li><a href="#parts"><i>6</i>How it is put together</a></li><li><a href="#screens"><i>7</i>The screens</a></li><li><a href="#history"><i>8</i>How it got here</a></li><li><a href="#learned"><i>9</i>What I learned</a></li></ol></nav>
 
     <div class="cs-block">
       <h2 class="cs-h" id="numbers">The numbers</h2>
@@ -2085,17 +2073,24 @@
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h" id="weighed">The jobs I weighed</h2>
-      <p class="sub">I picked what to build by how often a job comes up, how long it takes and what it costs when it goes wrong. Hours are the team&#8217;s own estimates.</p>
-      <div class="ba weigh"><div class="ba-h"><span>The job</span><span>How often</span><span>By hand, per client</span><span>If it goes wrong</span></div><div><b data-ic="search">Search terms review</b><p>A few times a week</p><p class="hrs"><i style="--h:8"></i>About 8 hrs a month</p><p>Money keeps going to searches that will not convert.</p></div><div><b data-ic="trend">Budget pacing</b><p>A few times a week</p><p class="hrs"><i style="--h:3"></i>About 3 hrs a month</p><p>A month ends over or under budget.</p></div><div><b data-ic="report">Monthly report<em>Built first</em></b><p>Every client, every month</p><p class="hrs"><i style="--h:2"></i>About 2 hrs a month</p><p>A wrong number in front of a client.</p></div><div><b data-ic="deck">Quarterly review</b><p>Every quarter</p><p class="hrs">2 to 8 hrs each</p><p>The same, in a bigger meeting.</p></div><div><b data-ic="chat">Meeting prep</b><p>Before every client call</p><p class="hrs">1 to 2 hrs a call</p><p>A change or a task gets missed.</p></div></div>
-      <p class="sub" style="margin-top:16px">Reports came first. They take the fewest hours, but a wrong number there costs the most.</p>
+      <h2 class="cs-h" id="before-after">By hand, and now</h2>
+      <p class="sub">I picked what to build by how often a job comes up, how long it takes and what it costs when it goes wrong. Reports came first: every client, every month, and one wrong number costs trust. By hand is the team&#8217;s own estimate. Now is from the platform&#8217;s run log.</p>
+      <div class="ba hand">
+        <div class="ba-h"><span>The job</span><span>By hand</span><span>Now</span></div>
+        <div><b data-ic="report">Monthly reports</b><p>About 2 hours each: pulling data, building the deck, checking it.</p><p>Drafted on run day. After the lead approves, the deck builds in about 7 minutes. Several clients’ reports done in a day, each approved by the account lead.</p></div>
+        <div><b data-ic="search">Search term reviews</b><p>About 8 hours a client each month, in a spreadsheet.</p><p>One scheduled run. Exclusions suggested for the lead to approve.</p></div>
+        <div><b data-ic="bars">Budget pacing</b><p>About 3 hours a client each month, worked out platform by platform.</p><p>Month-end spend projected for every client, with a recommended daily budget.</p></div>
+        <div><b data-ic="deck">Quarterly review decks</b><p>Spread over weeks: pulling three months of data, cleaning it, building the deck.</p><p>Built from the warehouse. A lead-approved draft, like the monthly one, is next.</p></div>
+        <div><b data-ic="eye">Seeing how an account is doing</b><p>Switching between Google Ads, Microsoft Ads, Google Analytics, Tag Manager and HubSpot, downloading and piecing it together.</p><p>One page per client with the whole account in one place.</p></div>
+        <details class="more-rows"><summary>4 more jobs</summary>
+        <div><b data-ic="clock">What happened on an account</b><p>Spread across the task tool, the ad platforms, the CRM and call notes.</p><p>One timeline per client, so you can read a change in the numbers against what the team did.</p></div>
+        <div><b data-ic="shield">Catching tracking problems</b><p>Found when a client asked why leads dropped.</p><p>Checked every night, so we catch it early.</p></div>
+        <div><b data-ic="target">Finding why tracking broke</b><p>2 to 3 hours digging through the pipeline.</p><p>Start at the stage that broke, with its evidence, on the platform's conversion and tracking map.</p></div>
+        <div><b data-ic="layout">Landing pages</b><p>Sent to a contractor. Weeks.</p><p>A couple of hours, with the landing page skill I built for the team.</p></div>
+        </details>
+      </div>
     </div>
 
-    <div class="cs-block">
-      <h2 class="cs-h" id="history">How it got here</h2>
-      <p class="sub">Reports came first: every client, every month, and one wrong number costs trust. Each version then broke in a way that showed me the next one.</p>
-      <div class="how-w"><ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Jul</small><b>Sheet scripts</b><p>Ads pulled into one workbook per client. LinkedIn and the CRM were still pasted by hand.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Jul</small><b>A model in sheets</b><p>It hit the limits: 10 million cells, 6-minute scripts, no way to ask across all 15 clients.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Aug</small><b>A warehouse</b><p>BigQuery and dbt. &#8220;No databases&#8221; was the rule, so I showed a working version at no cost.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Sept to Oct</small><b>A control sheet, then the app</b><p>Leads could not run anything themselves. Now they sign in and run it.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>Alerts, pacing and Claude</b><p>Alerts in three levels, one pacing number on every screen, and a Claude connector that drafts changes for a person to approve. Monthly reports now start from the lead&#8217;s story.</p></li></ol></div>
-    </div>
 
     <div class="cs-block">
       <h2 class="cs-h" id="split">What runs itself, and what people keep</h2>
@@ -2112,7 +2107,7 @@
     </div>
 
     <div class="cs-block">
-      <h2 class="cs-h" id="agents">Three agents, nine AI tools, nine automations</h2>
+      <h2 class="cs-h" id="agents">Where a model makes the call</h2>
       <p class="sub">An agent here means all of this: it starts on a schedule or a click, it gathers its own data, a model makes a judgment and returns it in a fixed shape, code picks the next step from that answer, and it can decide to do nothing. Counted from the code on December 6, 2026.</p>
       <div class="ba kinds">
         <div class="ba-h"><span>Kind</span><span>What makes it that</span><span>On the platform</span></div>
@@ -2136,24 +2131,6 @@
         <article><div class="c"><small>Because</small><b>Nobody watches a schedule at 6 AM.</b></div><div class="d"><small>So</small><b data-ic="warn">The platform reports its own failures.</b><p>A failed run, a late data feed or a missed morning job emails me, and a missed schedule catches up on its own.</p></div></article>
       </div>
     </div>
-    <div class="cs-block">
-      <h2 class="cs-h" id="before-after">Before, and now</h2>
-      <p class="sub">Before: the team&#8217;s own time estimates, from a survey in October 2026. Now: the platform&#8217;s own run log, October to early December 2026.</p>
-      <div class="ba">
-        <div class="ba-h"><span>The job</span><span>Before</span><span>Now</span></div>
-        <div><b data-ic="eye">Seeing how an account is doing</b><p>Switching between Google Ads, Microsoft Ads, Google Analytics, Tag Manager and HubSpot, downloading and piecing it together.</p><p>One page per client with the whole account in one place.</p></div>
-        <div><b data-ic="report">Monthly reports</b><p>About 2 hours each: pulling data, building the deck, checking it.</p><p>Drafted on run day. After the lead approves, the deck builds in about 7 minutes. Several clients’ reports done in a day, each approved by the account lead.</p></div>
-        <div><b data-ic="deck">Quarterly review decks</b><p>Spread over weeks: pulling three months of data, cleaning it, building the deck.</p><p>Built from the warehouse. A lead-approved draft, like the monthly one, is next.</p></div>
-        <div><b data-ic="clock">What happened on an account</b><p>Spread across the task tool, the ad platforms, the CRM and call notes.</p><p>One timeline per client, so you can read a change in the numbers against what the team did.</p></div>
-        <div><b data-ic="shield">Catching tracking problems</b><p>Found when a client asked why leads dropped.</p><p>Checked every night, so we catch it early.</p></div>
-        <div><b data-ic="search">Search term reviews</b><p>By hand, in a spreadsheet.</p><p>Exclusions suggested for the lead to approve.</p></div>
-        <div><b data-ic="bars">Budget pacing</b><p>Worked out by hand, platform by platform.</p><p>Month-end spend projected for every client, with a recommended daily budget.</p></div>
-        <div><b data-ic="target">Finding why tracking broke</b><p>2 to 3 hours digging through the pipeline.</p><p>Start at the stage that broke, with its evidence, on the platform's conversion and tracking map.</p></div>
-        <div><b data-ic="layout">Landing pages</b><p>Sent to a contractor. Weeks.</p><p>A couple of hours, with the landing page skill I built for the team.</p></div>
-      </div>
-    </div>
-
-
     <div class="cs-block tight">
       <h2 class="cs-h" id="parts">How it is put together</h2>
       <figure class="hl-row"><ol class="hl-legend"><li data-k="data in">Getting the data in</li><li data-k="cleaning">Cleaning and testing</li><li data-k="web app">The web app</li><li data-k="reports">Reports and notes</li><li data-k="audit">Tracking audit</li><li data-k="budgets">Search terms and budgets</li></ol><div class="rec" aria-hidden="true"><div class="rec-h"><b>Client 07, Tuesday 06:00</b><span>made-up client</span></div><div class="rec-f" data-by="1"><span>spend yesterday</span><span class="v">$1,284</span><span class="by">1</span></div><div class="rec-f" data-by="1"><span>account changes</span><span class="v">3 logged</span><span class="by">1</span></div><div class="rec-f" data-by="2"><span>tests</span><span class="v">950 passed</span><span class="by">2</span></div><div class="rec-f" data-by="2"><span>numbers</span><span class="v">safe to show</span><span class="by">2</span></div><div class="rec-f" data-by="3"><span>client page</span><span class="v">one screen, not five apps</span><span class="by">3</span></div><div class="rec-f" data-by="3"><span>rating</span><span class="v">Good</span><span class="by">3</span></div><div class="rec-f" data-by="4"><span>monthly deck</span><span class="v">draft ready to review</span><span class="by">4</span></div><div class="rec-f rec-alert" data-by="5"><span>tracking</span><span class="v">leads stopped 9 days</span><span class="by">5</span></div><div class="rec-f" data-by="5"><span>alert</span><span class="v">sent 07:00</span><span class="by">5</span></div><div class="rec-f" data-by="6"><span>month-end spend</span><span class="v">104% of budget</span><span class="by">6</span></div><div class="rec-f" data-by="6"><span>daily budget</span><span class="v">recommended, waits for a yes</span><span class="by">6</span></div><p class="rec-say"></p></div></figure>
@@ -2207,6 +2184,12 @@
       </div>
     </div>
 
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="history">How it got here</h2>
+      <p class="sub">Each version broke in a way that showed me the next one.</p>
+      <div class="how-w"><ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Jul</small><b>Sheet scripts</b><p>Ads pulled into one workbook per client. LinkedIn and the CRM were still pasted by hand.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Jul</small><b>A model in sheets</b><p>It hit the limits: 10 million cells, 6-minute scripts, no way to ask across all 15 clients.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Aug</small><b>A warehouse</b><p>BigQuery and dbt. &#8220;No databases&#8221; was the rule, so I showed a working version at no cost.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Sept to Oct</small><b>A control sheet, then the app</b><p>Leads could not run anything themselves. Now they sign in and run it.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>Alerts, pacing and Claude</b><p>Alerts in three levels, one pacing number on every screen, and a Claude connector that drafts changes for a person to approve. Monthly reports now start from the lead&#8217;s story.</p></li></ol></div>
+    </div>
 
     <div class="cs-block"><h2 class="cs-h" id="learned">What I learned</h2><p class="sub">In July I had never shipped a production app. In October I ran the go-live. Three things I had to learn to get there.</p><div class="themes"><article><small>1</small><h3>Moving data cheaply</h3><p>Every query costs money, so the design has to read less.</p><ul><li>Rebuild only what changed. The morning build went from about 30 GB a day to about 13.</li><li>A quota refuses a query. An alert only tells you after.</li><li>Measure before cutting. My one guess missed.</li></ul></article><article><small>2</small><h3>Designing for the person using it</h3><p>I had to think like a product manager: what will they really do, and what happens at the edges.</p><ul><li>119 pages became 46 after the first pilot on real data.</li><li>A form for rerun requests was too technical. It became one button with plain names.</li><li>I assumed sane inputs. A budget was saved at 403% of its parent. Now it cannot be.</li></ul></article><article><small>3</small><h3>Directing an AI, strictly</h3><p>Claude wrote the code. My job was the specs, the rules and the checks it could not skip.</p><ul><li>Plan first, then build. A test for every behaviour.</li><li>Hooks, reviewers and branch rules, each added after something went wrong.</li><li>Never guess at a cause. Read the logs first.</li></ul></article></div><div class="how-w"><p class="how-l">How the way I work with Claude Code got stricter</p><ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Aug to Sept</small><b>Chat and file drops</b><p>One file overwrote another. Rule: a patch must match the old text exactly once.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Early Oct</small><b>Specs before code</b><p>A plan I approve, a test for every behaviour.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Mid Oct</small><b>Hooks and guardrails</b><p>Hooks block destructive commands and secret reads. No session ends on a failing check.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Mid Oct</small><b>Parallel sessions</b><p>Branches collided. Rule: nothing merges without my go. A test fixer may never weaken a test.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>Release branches</b><p>Main only moves forward. I found the checks had been stopping before the real tests ran.</p></li></ol></div></div>
     <nav class="pager" aria-label="Where next"><a class="prev" href="index.html#work"><span>Back</span>All work</a><a class="all" href="case-conversion-stopped.html"><span>Client story</span>A conversion that stopped counting</a><a class="next" href="platform-data-in.html"><span>Start the six parts</span>1. Getting the data in</a></nav>
@@ -3232,14 +3215,14 @@
       grids.forEach((g) => io.observe(g));
     })();
 
-    // Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+    // Step maps: the group icons fade in once, the first time the figure is on screen.
     (() => {
-      const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+      const blocks = document.querySelectorAll(".figure:has(.dia-ic)");
       if (!blocks.length || !("IntersectionObserver" in window)) return;
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+          e.target.querySelectorAll(".dia-ic").forEach((el, i) => el.style.setProperty("--n", i));
           e.target.classList.add("is-in");
           io.unobserve(e.target);
         }

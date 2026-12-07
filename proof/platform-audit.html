@@ -1101,8 +1101,8 @@
 
     /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
     .ba{margin-top:28px;border-top:2px solid var(--accent)}
-    .ba>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
-    @media (min-width:860px){.ba>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
+    .ba>div,.ba .more-rows>div{display:grid;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+    @media (min-width:860px){.ba>div,.ba .more-rows>div{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
     .ba b{font-weight:500}
     .ba p{margin:0;font-size:.9375rem;line-height:1.45}
     .ba p:nth-of-type(1){color:var(--muted)}
@@ -1155,28 +1155,16 @@
     @media (min-width:980px){.toc[data-n="5"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="6"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (min-width:1180px){.why.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (min-width:980px){.toc[data-n="9"] ol,.toc[data-n="10"] ol{grid-template-columns:repeat(5,minmax(0,1fr))}.toc[data-n="3"] ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    /* The jobs weighed before building: an icon, a bar for the hours, and what a mistake costs. */
-    .ba.weigh>div{padding:22px 0;align-items:start}
-    @media (min-width:860px){.ba.weigh>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}}
-    .ba.weigh b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-    .ba.weigh b em{font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--bg);background:var(--accent);border-radius:999px;padding:2px 9px;white-space:nowrap}
-    .ba.weigh p{color:var(--ink)}
-    .ba.weigh p:nth-of-type(1){color:var(--muted)}
-    .ba.weigh .hrs i{display:block;height:6px;border-radius:3px;background:var(--accent);width:calc(var(--h,0)/8*100%);margin:8px 0 10px;max-width:14rem}
-    @media (max-width:859px){.ba.weigh p:nth-of-type(1)::before{content:none}.ba.weigh p:nth-of-type(2)::before{content:none}.ba.weigh p:nth-of-type(3)::before{content:"If it goes wrong: ";color:var(--muted)}}
     /* In a diagram, a box where a person or the model makes the call. */
     :root .dia-box.k{stroke:var(--accent);stroke-width:1.4}
     :root .dia-dot{fill:var(--accent)}
     /* Icons on a diagram's group boxes, in the site's own icon set. They pop in once, when the figure is first on screen. */
     :root .dia-ic{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
     @keyframes dia-ic-in{from{opacity:0}}
-    @keyframes bar-in{from{transform:scaleX(0)}}
-    .ba.weigh .hrs i{transform-origin:left center}
     @media (prefers-reduced-motion:no-preference){
       .figure.is-in .dia-ic{animation:dia-ic-in .7s var(--ease) both;animation-delay:calc(var(--n,0)*160ms + 500ms)}
-      .ba.weigh.is-in .hrs i{animation:bar-in .9s var(--ease) both;animation-delay:calc(var(--n,0)*140ms + 150ms)}
-      .ba.weigh>div:not(.ba-h):hover b[data-ic]::before{animation:ic-pop .6s var(--ease) both}
     }
+    @media (max-width:859px){.ba.hand p:nth-of-type(1)::before{content:"By hand: "}}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2089,15 +2077,15 @@
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
 <text x="58" y="143" class="dia-text">Read</text>
-<text x="58" y="161" class="dia-sub">3 reads, run by code</text>
+<text x="58" y="161" class="dia-sub">3 reads, by code</text>
 <rect x="206" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(220 135)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4"/></g>
 <text x="256" y="143" class="dia-text">Check</text>
-<text x="256" y="161" class="dia-sub">3 rules, run by code</text>
+<text x="256" y="161" class="dia-sub">3 rules, by code</text>
 <rect x="404" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(418 135)"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 13h6M9 17h6"/></g>
 <text x="454" y="143" class="dia-text">Report</text>
-<text x="454" y="161" class="dia-sub">2 outputs, by code</text>
+<text x="454" y="161" class="dia-sub">2 outputs</text>
 <rect x="602" y="118" width="172" height="58" rx="8" class="dia-box k"/>
 <g class="dia-ic" transform="translate(616 135)"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></g>
 <text x="652" y="143" class="dia-text">Decide</text>
@@ -3062,14 +3050,14 @@ draw();
       grids.forEach((g) => io.observe(g));
     })();
 
-    // Step maps and the jobs table: icons fade in and bars grow once, the first time the block is on screen.
+    // Step maps: the group icons fade in once, the first time the figure is on screen.
     (() => {
-      const blocks = document.querySelectorAll(".figure:has(.dia-ic), .ba.weigh");
+      const blocks = document.querySelectorAll(".figure:has(.dia-ic)");
       if (!blocks.length || !("IntersectionObserver" in window)) return;
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          e.target.querySelectorAll(".dia-ic, .hrs i").forEach((el, i) => el.style.setProperty("--n", i));
+          e.target.querySelectorAll(".dia-ic").forEach((el, i) => el.style.setProperty("--n", i));
           e.target.classList.add("is-in");
           io.unobserve(e.target);
         }
