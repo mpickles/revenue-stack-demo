@@ -2003,18 +2003,22 @@
     .flow-stage.hl-flow{height:auto;padding:8px 12px 14px;display:flex;flex-direction:column;justify-content:center}
     .hl-flow [data-hl-stage]{width:100%;max-width:36rem;margin:0 auto;outline:none}
     .hl-flow .hl-read{margin:0 0 0 6px}
-
-    /* An agent, step by step: who does each step, what it passes on, and why it is built that way. */
-    .ag{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-    @media (min-width:860px){.ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    .ag li{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
-    .ag li.model{border-color:var(--accent)}
-    .ag small{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-    .ag li.model small{color:var(--accent)}
-    .ag b{font-size:1.0625rem;font-weight:500;line-height:1.3}
-    .ag p{margin:0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
-    .ag p i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--ink);margin-right:6px}
-    .ag .tags{margin:2px 0 0}
+    /* An agent, step by step. A row of six steps with who does each one, and under it a panel for the step in front:
+       what it passes on and why it is built that way. */
+    @media (min-width:860px){.flow.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.flow.n6 li{padding-right:14px}}
+    .flow.who small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:4px}
+    .flow.who small.m{color:var(--accent)}
+    @media (max-width:859px){.flow.who li{grid-template-rows:auto auto auto}.flow.who svg{grid-row:1 / span 3}.flow.who small,.flow.who b,.flow.who p{grid-column:2}}
+    .agx{display:flex;flex-direction:column}
+    .agx .agd{order:2;margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 20px}
+    .agx .dsteps{order:3}
+    .agd>div{display:none;gap:8px 32px}
+    .agx:not(:has(ol.stepping)) .agd>div,.agx:has(ol.stepping):not(:has(li.now)) .agd>div{display:grid}
+    .agx:not(:has(ol.stepping)) .agd>div+div{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+    .agx:has(li:nth-child(1).now) .agd>div:nth-child(1),.agx:has(li:nth-child(2).now) .agd>div:nth-child(2),.agx:has(li:nth-child(3).now) .agd>div:nth-child(3),.agx:has(li:nth-child(4).now) .agd>div:nth-child(4),.agx:has(li:nth-child(5).now) .agd>div:nth-child(5),.agx:has(li:nth-child(6).now) .agd>div:nth-child(6){display:grid}
+    @media (min-width:860px){.agd>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:4.6rem}}
+    .agd p{margin:0;font-size:.9375rem;line-height:1.5}
+    .agd p i{display:block;font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:2px}
   </style>
 </head>
 <body>
