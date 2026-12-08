@@ -240,6 +240,10 @@ def brief_extras(body):
     return body
 
 
+# The brief page carries the doc's first four sections. The rest go on the rulebook page.
+BRIEF_SPLIT = 4
+
+
 def diagram(name):
     return (GENERATOR / "diagrams" / f"{name}.svg").read_text(encoding="utf-8").strip()
 
@@ -485,7 +489,9 @@ def with_preview(path, text, config):
     elif path in builds:
         line = (builds[path].get("card_title") or builds[path]["tile"]).rstrip(".") + ". Part of a GTM system I built end to end, from ad click to nurtured lead."
     elif path == "roadwren-brief.html":
-        line = "Roadwren, the made-up fleet software company my GTM system runs for: who it sells to, how a lead is judged, and the rules every part follows."
+        line = "Roadwren, the made-up fleet software company my GTM system runs for: who it sells to and how a lead is judged."
+    elif path == "roadwren-rules.html":
+        line = "The detailed rules every part of my GTM system follows for Roadwren, a made-up company: odd cases, channels, consent and who may write what."
     elif path == "colophon.html":
         line = "How this site was made: the type, the colour, the drawings and the build."
     elif path in {c["file"]: c for c in config.get("cases", [])}:
@@ -702,25 +708,43 @@ def build_pages():
             style=style, platform_style=platform_style, script=script, title=e(case["title"]), file="cases/" + case["file"], body=body, app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
         )
 
-    # The company brief, the rules every part follows, as a page of its own. Rendered from the doc, so they never drift.
+    # The company brief and its rulebook: one doc, two pages, so each page has one job. Sections up to BRIEF_SPLIT
+    # say who the company is and how a lead is judged; the rest are the detailed rules. Rendered from the doc, so they never drift.
     brief_title, brief_body = render_readme((REPO_ROOT / "docs/roadwren-brief.md").read_text(encoding="utf-8"), "docs/roadwren-brief.md", repo)
+    brief_parts = re.split(r"(?=<h2>)", brief_extras(brief_body))
+    brief_intro, brief_sections = brief_parts[0], brief_parts[1:]
+    doc_link = f'<a class="see" href="{e(github_url(repo, "docs/roadwren-brief.md"))}">See it in the repo</a>'
+    crumb_start = ('<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span>'
+                   '<a href="project.html">GTM system</a><span aria-hidden="true">/</span>')
+    rule_names = ", ".join(re.sub(r"^\d+\. ", "", h).lower() for h in re.findall(r"<h2>(.*?)</h2>", "".join(brief_sections[BRIEF_SPLIT:])))
     brief = (
         '<main class="writeup"><div class="wrap">\n'
-        '<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span>'
-        '<a href="project.html">GTM system</a><span aria-hidden="true">/</span><span aria-current="page">Company brief</span></nav>\n'
+        + crumb_start + '<span aria-current="page">Company brief</span></nav>\n'
         f'    <h1>{e(brief_title)}</h1>\n'
-        '    <p class="status">The made-up company the GTM system runs for. Every part reads its rules from this page.</p>\n'
+        '    <p class="status">The made-up company the GTM system runs for: who it is, who it sells to and how a lead is judged.</p>\n'
         '    <p class="acts" style="margin-top:24px"><a class="see" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> '
-        f'<a class="see" href="{e(github_url(repo, "docs/roadwren-brief.md"))}">See it in the repo</a></p>\n'
-        '    <div class="prose brief">\n' + indent(brief_extras(brief_body).strip(), 6) + '\n    </div>\n'
+        f'{doc_link}</p>\n'
+        '    <div class="prose brief">\n' + indent((brief_intro + "".join(brief_sections[:BRIEF_SPLIT])).strip(), 6) + '\n    </div>\n'
         '    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a>'
+        f'<a class="next" href="roadwren-rules.html"><span>The detailed rules</span>Roadwren rulebook</a></nav>\n'
+        '  </div></main>'
+    )
+    rules = (
+        '<main class="writeup"><div class="wrap">\n'
+        + crumb_start + '<a href="roadwren-brief.html">Company brief</a><span aria-hidden="true">/</span><span aria-current="page">Rulebook</span></nav>\n'
+        '    <h1>Roadwren rulebook</h1>\n'
+        f'    <p class="status">The detailed rules every part follows for the made-up company: {rule_names}.</p>\n'
+        f'    <p class="acts" style="margin-top:24px"><a class="see" href="roadwren-brief.html">Read the company brief first</a> {doc_link}</p>\n'
+        '    <div class="prose brief">\n' + indent("".join(brief_sections[BRIEF_SPLIT:]).strip(), 6) + '\n    </div>\n'
+        '    <nav class="pager" aria-label="Where next"><a class="prev" href="roadwren-brief.html"><span>Back</span>Company brief</a>'
         f'<a class="next" href="builds/{e(builds[0]["slug"])}.html"><span>Start with part 1</span>1. {e(builds[0]["tile"])}</a></nav>\n'
         '  </div></main>'
     )
-    pages["roadwren-brief.html"] = template("platform-shell.html").substitute(
-        style=style, platform_style=platform_style, script=script, title=e(brief_title), file="roadwren-brief.html", body=brief,
-        app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
-    )
+    for file, title, body in (("roadwren-brief.html", brief_title, brief), ("roadwren-rules.html", "Roadwren rulebook", rules)):
+        pages[file] = template("platform-shell.html").substitute(
+            style=style, platform_style=platform_style, script=script, title=e(title), file=file, body=body,
+            app_script="", contact=inner_contact, contact_nav=inner_nav, hairline=HL_MARK,
+        )
 
     stops, journey = journey_html(project, builds, status_of)
     by_slug = {b["slug"]: b for b in builds}

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Roadwren company brief | Max Pickard</title>
-  <meta name="description" content="Roadwren, the made-up fleet software company my GTM system runs for: who it sells to, how a lead is judged, and the rules every part follows.">
+  <meta name="description" content="Roadwren, the made-up fleet software company my GTM system runs for: who it sells to and how a lead is judged.">
   <meta property="og:title" content="Roadwren company brief | Max Pickard">
-  <meta property="og:description" content="Roadwren, the made-up fleet software company my GTM system runs for: who it sells to, how a lead is judged, and the rules every part follows.">
+  <meta property="og:description" content="Roadwren, the made-up fleet software company my GTM system runs for: who it sells to and how a lead is judged.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/roadwren-brief.html">
   <meta property="og:image" content="https://maxpickard-revenue-stack.vercel.app/img/og.png">
@@ -2056,7 +2056,7 @@
 <main class="writeup"><div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><a href="project.html">GTM system</a><span aria-hidden="true">/</span><span aria-current="page">Company brief</span></nav>
     <h1>Roadwren company brief</h1>
-    <p class="status">The made-up company the GTM system runs for. Every part reads its rules from this page.</p>
+    <p class="status">The made-up company the GTM system runs for: who it is, who it sells to and how a lead is judged.</p>
     <p class="acts" style="margin-top:24px"><a class="see" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> <a class="see" href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/roadwren-brief.md">See it in the repo</a></p>
     <div class="prose brief">
       <p>Version 4, November 25, 2026. Roadwren is made up. This page is the one place that says who it sells to and how a lead is judged. Every build in this repo reads its rules from here. If a rule changes, it changes here first, then in the build.</p>
@@ -2333,239 +2333,8 @@
       <p><strong>Reasons</strong> (required on Nurture and Disqualified, and set by the Flow on New when it applies): Below fleet threshold, Not a fleet operator, Competitor, Student or personal, Spam or test, Duplicate, Existing customer, No response, No budget or timing, Free email needs review, Other.</p>
       <p><strong>Dates the Flow stamps:</strong> First MQL Date (never overwritten), Latest MQL Date, MQL Count, SQL Date, Disqualified Date, First Response Date (when the stage first becomes Working).</p>
       <p><strong>Response target:</strong> a rep replies to an MQL within one business day. It is measured from Latest MQL Date to First Response Date. A lead still in MQL one day after its Latest MQL Date gets Response Overdue ticked and an alert is sent. The tick is never removed, so it stays as a record of the miss.</p>
-      <h2>5. Rules for odd cases</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Case</th>
-      <th>Rule</th>
-      <th>Why</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Free email address (gmail, yahoo, hotmail, outlook) with 20 or more vehicles</td>
-      <td>Saved. Stage New, reason &quot;Free email needs review&quot;, Needs Review Queue. A person who decides the lead is real sets the stage to MQL by hand. The Flow then clears the reason and sends the lead to its segment's queue</td>
-      <td>Small fleet owners often use personal email. Blocking would lose real buyers, and a blocked web lead is never created at all</td>
-      </tr>
-      <tr>
-      <td>The visitor rejected cookies</td>
-      <td>Saved and judged like any other lead. Click IDs and UTM values are blank. Never sent to an ad platform</td>
-      <td>Cookie consent is permission to track and to share data for ads. It is not permission to be a lead</td>
-      </tr>
-      <tr>
-      <td>The same person sends the form again</td>
-      <td>One lead. The repeat is logged, not saved as a second lead. Before it creates a lead, the site looks for one with the same email that is not converted. If it finds one it updates that lead with the latest values, adds 1 to Form Fill Count and stamps Latest Form Fill Date. A click ID or UTM value is only replaced when the new form fill carries one</td>
-      <td>Two records for one person split their history</td>
-      </tr>
-      <tr>
-      <td>Someone at a company that is already a customer</td>
-      <td>Saved and judged like any other lead. The person who spots it sets the stage to New with the reason &quot;Existing customer&quot;. The Flow then moves it to the Needs Review Queue</td>
-      <td>Their account owner should answer, not a new-business rep. In New it is not counted against the response target. Nothing detects this automatically yet</td>
-      </tr>
-      <tr>
-      <td>UTM medium that matches no channel</td>
-      <td>Channel &quot;Other&quot;</td>
-      <td>A typo should be visible, not hidden inside a real channel</td>
-      </tr>
-      <tr>
-      <td>Free email address with under 20 vehicles</td>
-      <td>The fleet size rule wins. Stage Nurture, reason &quot;Below fleet threshold&quot;, Nurture Queue</td>
-      <td>The lead is too small whatever its email address, so nobody needs to review it</td>
-      </tr>
-      <tr>
-      <td>Free email address with no fleet size</td>
-      <td>Stage New, Needs Review Queue, no reason</td>
-      <td>The free email rule needs 20 or more vehicles, and a blank is not 20 or more. The lead is already waiting for a person</td>
-      </tr>
-      <tr>
-      <td>No fleet size</td>
-      <td>Stage New, Needs Review Queue, no reason</td>
-      <td>The reason list has none for a missing answer, and the blank field says it already</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <p>When more than one rule applies, the order is: no fleet size first, then under 20 vehicles, then a free email address. A free email address is one that ends in @gmail.com, @yahoo.com, @hotmail.com or @outlook.com, compared in lower case.</p>
-      <p>The free email check runs every time the Flow judges the stage: when the lead is created, and when its Fleet Size changes. The one exception is a lead that is already MQL. A free email lead can only be MQL because a person released it, so correcting its Fleet Size does not send it back to review. A lead still held in New stays held when the same person sends the form again with a different fleet size, because the site made that change and nobody has looked at the lead yet.</p>
-      <p>Segment and expected annual value follow fleet size whatever the stage. A free email lead held in New still has both.</p>
-      <h2>6. Channels</h2>
-      <p>One list, used by the Salesforce Flow, the campaign QA tool and the funnel model.</p>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Channel</th>
-      <th>A lead is in it when</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Paid Search</td>
-      <td>utm_medium is cpc or ppc</td>
-      </tr>
-      <tr>
-      <td>Paid Social</td>
-      <td>utm_medium is paid_social</td>
-      </tr>
-      <tr>
-      <td>Email</td>
-      <td>utm_medium is email</td>
-      </tr>
-      <tr>
-      <td>Referral</td>
-      <td>utm_medium is referral, or there is no UTM and the visitor came from another website</td>
-      </tr>
-      <tr>
-      <td>Organic Search</td>
-      <td>no UTM, and the visitor came from a search engine</td>
-      </tr>
-      <tr>
-      <td>AI Search</td>
-      <td>no UTM, and the visitor came from an AI assistant's site</td>
-      </tr>
-      <tr>
-      <td>Direct</td>
-      <td>no UTM and no referring site</td>
-      </tr>
-      <tr>
-      <td>Other</td>
-      <td>a utm_medium that is none of the above</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <p>UTM values are compared in lower case. &quot;No UTM&quot; means utm_medium is blank. The channel is read from utm_medium alone, so a lead with a utm_source and no utm_medium is judged by where it came from. When there is a utm_medium, it decides the channel and the Referring Domain is ignored.</p>
-      <p>Where the visitor came from is the Referring Domain field on the lead. The site form fills it with the domain of the page the visitor came from, and leaves it blank for a direct visit. It is compared in lower case. It only decides the channel when there is no UTM.</p>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Referring Domain</th>
-      <th>Counts as</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Is one of chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com or claude.ai, or ends with a dot and one of them</td>
-      <td>An AI assistant</td>
-      </tr>
-      <tr>
-      <td>Has google, bing, duckduckgo, yahoo, ecosia or brave as one whole part between dots, as in www.google.com or search.brave.com</td>
-      <td>A search engine</td>
-      </tr>
-      <tr>
-      <td>Anything else that is not blank</td>
-      <td>Another website</td>
-      </tr>
-      <tr>
-      <td>Blank</td>
-      <td>No referring site</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <p>The AI assistant list is checked first, because gemini.google.com also has google in it.</p>
-      <p>The channel is written to the standard Lead Source field. In Salesforce the campaigns sit in two levels. Each channel is a parent campaign that holds no members. Under it sits one campaign per marketing effort, named exactly as its utm_campaign value, plus one catch-all per channel for leads whose utm_campaign matches nothing. A lead is added to one campaign, once, with the status Responded.</p>
-      <p>Every campaign has a Type, a Status and a Start Date. The Type of a channel campaign and of the campaigns under it is the channel's name, so a report can group by channel without the hierarchy. Cost fields are left blank until ad spend is loaded in the warehouse build.</p>
-      <p>The campaigns are always on. There is no level for the year and no new set each January, because an ad campaign keeps its utm_campaign value across years and the Flow finds a campaign by that name. A question about a period is answered with a date filter on the report, using the date the lead joined the campaign. A one-off effort, such as a single newsletter issue, has an End Date.</p>
-      <p>The catch-all is named after its channel and the word Other, as in &quot;Paid Search - Other&quot;. A campaign is found by its name alone, using the utm_campaign value in lower case. Only a campaign that has a parent can be found this way, so a utm_campaign of email or direct never puts a lead on a channel campaign. It goes to the catch-all. So a lead with a mistyped utm_medium still lands in its real campaign, while its Lead Source says Other. A lead with no utm_campaign goes to its channel's catch-all.</p>
-      <h2>7. Consent</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Field</th>
-      <th>Means</th>
-      <th>Used for</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Ad User Data Consent</td>
-      <td>The visitor accepted the banner, which covers sending their data to ad platforms</td>
-      <td>The conversion upload leaves out anyone without it</td>
-      </tr>
-      <tr>
-      <td>Ad Personalization Consent</td>
-      <td>The visitor accepted ad personalization</td>
-      <td>Sent with the upload</td>
-      </tr>
-      <tr>
-      <td>Ad Consent Timestamp</td>
-      <td>When the choice was made</td>
-      <td>Proof, and handling a later change of mind</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <p>All three travel with the click IDs onto the opportunity when a lead converts.</p>
-      <h2>8. Conversions sent back to ad platforms</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Conversion</th>
-      <th>When</th>
-      <th>Role</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Qualified lead</td>
-      <td>Stage becomes MQL</td>
-      <td>Primary. It is frequent and close to the click, so bidding can learn from it</td>
-      </tr>
-      <tr>
-      <td>Closed deal</td>
-      <td>The opportunity is won</td>
-      <td>Secondary. For reporting only. It is too rare and too late to bid on</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <p>The qualified lead's value is its expected annual value. A row is only written inside the upload window: 63 days from the click when matching on a hashed email, 90 days when matching on a click ID alone.</p>
-      <p>The click is dated from the lead's Created Date. When a lead has sent the form more than once, it is dated from Latest Form Fill Date, because the click ID on the lead is then the latest one. A conversion that happened before that click is not written.</p>
-      <h2>9. Who may write what</h2>
-      <div class="tw"><table>
-      <thead>
-      <tr>
-      <th>Writer</th>
-      <th>May write</th>
-      <th>Never writes</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>The site form, through the Salesforce API as the integration user</td>
-      <td>Name, email, company, fleet size, Referring Domain, Landing Page, UTM values, click IDs, the three consent fields, Form Fill Count, Latest Form Fill Date</td>
-      <td>Stage, segment, owner</td>
-      </tr>
-      <tr>
-      <td>The Salesforce Flow</td>
-      <td>Lifecycle Stage, Stage Reason, Segment, Expected Annual Value, Lead Source, the stage dates, Response Overdue, Lead Email Copy, Owner (a queue)</td>
-      <td>The AI score fields</td>
-      </tr>
-      <tr>
-      <td>A rep</td>
-      <td>Stage (Working, SQL, Nurture, Disqualified, MQL only to release a lead held in New, and New only to hand an existing customer to review), Stage Reason, Owner (a person), Lead Status</td>
-      <td>The click ID, UTM and consent fields</td>
-      </tr>
-      <tr>
-      <td>The AI lead qualifier</td>
-      <td>Its own four score fields. It may move the owner off a queue</td>
-      <td>Lifecycle Stage. A field a person edited</td>
-      </tr>
-      </tbody>
-      </table></div>
-      <h2>10. Known limits</h2>
-      <ul>
-      <li>One set of UTM and click ID fields per lead: the latest values. A larger setup keeps first touch and latest touch apart.</li>
-      <li>MQL is a rule, not a score. There is no behavior scoring because the only thing a visitor can do is ask for a demo.</li>
-      <li>No lookup of whether a lead's company is already an account. The &quot;Existing customer&quot; reason is set by a person.</li>
-      <li>Expected annual value uses the bottom of the band and the cheapest plan.</li>
-      <li>A repeat is matched on the exact email. The same person using a second address becomes a second lead, and only the duplicate report catches it.</li>
-      <li>A lead joins a campaign once, when it is created. After a repeat form fill from a different ad, UTM Campaign shows the new campaign and Campaign History still shows the first.</li>
-      <li>A visitor who rejects cookies sends no UTM values and no referring domain, so the lead's channel is Direct even when it came from an ad.</li>
-      <li>Form Fill Count is raised by the site only. A repeat that arrives through an import does not raise it.</li>
-      <li>The site writes each lead to HubSpot and to Salesforce separately. A larger setup would sync the two.</li>
-      <li>Every user can see and edit every lead until lead sharing is set to Private, which is done last, with made-up users to test it.</li>
-      <li>The response alert counts one day as 24 hours by the clock, weekends included. The target itself is one business day.</li>
-      <li>The 20-vehicle floor and the 500-vehicle Enterprise line are choices. Real vendors draw both lines in different places.</li>
-      </ul>
     </div>
-    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a><a class="next" href="builds/tracked-site.html"><span>Start with part 1</span>1. Tracked site</a></nav>
+    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a><a class="next" href="roadwren-rules.html"><span>The detailed rules</span>Roadwren rulebook</a></nav>
   </div></main>
 
     <section class="contact slim" id="contact"><div class="wrap">
