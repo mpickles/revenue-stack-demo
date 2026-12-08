@@ -225,14 +225,14 @@
     .art{display:block;width:100%;aspect-ratio:16/10;background:var(--panel)}
     .art .c-line{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.55}
     .art .c-rule{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 5;opacity:.5}
-    .art .c-dot,.art .c-bar,.art .c-cell{fill:var(--muted);opacity:.35}
+    .art .c-dot,.art .c-bar{fill:var(--muted);opacity:.35}
     .art .c-hollow{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.7}
     .art .c-box{fill:var(--bg);stroke:var(--muted);stroke-width:1.5;opacity:.8}
     .art .c-gate{fill:var(--ink)}
     .art .c-on{fill:var(--accent)}
     .art .c-on-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
     .art .c-on-box{fill:var(--accent)}
-    .art .c-node{fill:var(--bg);stroke:var(--muted);stroke-width:1.5}
+
     .art .c-tick{fill:none;stroke:var(--on-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
     .covers{display:grid;gap:24px;margin-top:28px}
     @media (min-width:700px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -248,8 +248,7 @@
     .cover-card .line{display:block;margin-top:6px;color:var(--muted);font-size:.9375rem;line-height:1.4}
     .cover-card.off .art{opacity:.55}
     .cover-card.off b{color:var(--muted)}
-    .sys-cover{margin:56px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-    .sys-cover .art{aspect-ratio:16/6}
+
     .notes-list{list-style:none;margin:56px 0 0;padding:0;border-top:2px solid var(--accent)}
     .notes-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
     .notes-list b{font-weight:500;font-size:clamp(1.125rem,1rem + .6vw,1.5rem);letter-spacing:-.025em}
@@ -282,16 +281,15 @@
     .cs-cols .repo-links li::before{display:none}
     .cs-cols .repo-links li{padding-left:0}
     /* Drawings move once when you point at them, and once when they first scroll into view. Never with "reduce motion". */
-    .art .m-pop,.art .m-grow,.art .m-growc,.art .m-slide,.art .m-tint,.art .m-lead,.art .m-fall,.art .m-pass,.art .m-score{transform-box:fill-box;transform-origin:center}
-    .art .m-fall{opacity:0}
-    .art .m-score{transform-origin:left center}
+    .art .m-pop,.art .m-grow,.art .m-tint,.art .m-lead,.art .m-pass{transform-box:fill-box;transform-origin:center}
+
     .art .m-grow{transform-origin:left center}
     .art .m-draw{stroke-dasharray:1}
     @media (prefers-reduced-motion:no-preference){
       :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-draw,.art.play .m-draw{animation:m-draw 1.4s var(--ease) both;animation-delay:calc(var(--i,0)*130ms)}
       :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-pop,.art.play .m-pop{animation:m-pop .9s var(--ease) both;animation-delay:calc(var(--i,0)*130ms)}
       :is(.cover-card,.sys-cover,.proj-cover,.stop):hover :is(.m-grow,.m-growc),.art.play :is(.m-grow,.m-growc){animation:m-grow 1.2s var(--ease) both;animation-delay:calc(var(--i,0)*130ms)}
-      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-slide,.art.play .m-slide{animation:m-slide 1.3s var(--ease) both;animation-delay:calc(var(--i,0)*200ms)}
+      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-slide{animation:m-slide 1.3s var(--ease) both;animation-delay:calc(var(--i,0)*200ms)}
       /* A bar that grows in, then takes the colour for a moment as the lead passes it (--t says when). */
       :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-tint,.art.play .m-tint{animation:m-grow 1.2s var(--ease) both,m-tint .8s ease-in-out both;animation-delay:calc(var(--i,0)*130ms),calc(var(--t,0)*130ms)}
       /* The lead: starts as one grey dot in the crowd, steps forward, then takes the colour. */
@@ -301,12 +299,12 @@
       /* A dot that starts grey, travels --d to its place, and takes the colour on the way. */
       :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-pass,.art.play .m-pass{animation:m-pass 1.3s var(--ease) both;animation-delay:calc(var(--i,0)*130ms)}
       /* A cell the check passes over: it takes the colour for a moment. A flagged cell keeps it. */
-      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-blink,.art.play .m-blink{animation:m-tint .6s ease-in-out both;animation-delay:calc(var(--i,0)*130ms)}
-      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-mark,.art.play .m-mark{animation:m-mark .4s var(--ease) both;animation-delay:calc(var(--i,0)*130ms)}
+      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-blink{animation:m-tint .6s ease-in-out both;animation-delay:calc(var(--i,0)*130ms)}
+      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-mark{animation:m-mark .4s var(--ease) both;animation-delay:calc(var(--i,0)*130ms)}
       /* A score bar that grows grey and takes the colour once it is past the line. */
-      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-score,.art.play .m-score{animation:m-grow 1.2s var(--ease) both,m-mark .4s var(--ease) both;animation-delay:calc(var(--i,0)*130ms),calc(var(--i,0)*130ms + 700ms)}
+      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-score{animation:m-grow 1.2s var(--ease) both,m-mark .4s var(--ease) both;animation-delay:calc(var(--i,0)*130ms),calc(var(--i,0)*130ms + 700ms)}
       /* The lead falling through the funnel: --d is how far, in drawing units. */
-      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-fall,.art.play .m-fall{animation:m-fall 1.6s ease-in-out both;animation-delay:calc(var(--i,0)*130ms)}
+      :is(.cover-card,.sys-cover,.proj-cover,.stop):hover .m-fall{animation:m-fall 1.6s ease-in-out both;animation-delay:calc(var(--i,0)*130ms)}
     }
     @keyframes m-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
     @keyframes m-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
@@ -367,7 +365,7 @@
     .why .d b{font-weight:500;font-size:1.125rem;letter-spacing:-.02em;line-height:1.3;display:block}
     .why .d p{margin:10px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
     @supports (grid-template-rows:subgrid){@media (min-width:861px){.why{grid-template-rows:auto auto;row-gap:0}.why article{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:20px}}}
-    .cs-slot{margin:32px 0 0}
+
     .shows{margin:32px 0 0;border-top:2px solid var(--accent)}
     .shows div{display:grid;gap:6px 40px;padding:18px 0;border-bottom:1px solid var(--line)}
     @media (min-width:860px){.shows div{grid-template-columns:16rem 1fr}}
@@ -375,16 +373,8 @@
 
     /* On a part's write-up: all the parts in order, this one marked. */
     .sits{margin:32px 0 56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:18px 20px 20px}
-    .sits-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
-    .sits-h b{color:var(--ink);font-weight:500}
-    .mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
-    .mini a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:none;color:var(--muted);font-size:.75rem;line-height:1.25;transition:border-color .3s,transform .3s var(--ease)}
-    .mini a:hover{transform:translateY(-2px);border-color:var(--muted)}
-    .mini a .art{aspect-ratio:16/9;border-bottom:1px solid var(--line)}
-    .mini a span{display:block;padding:7px 9px 8px}
-    .mini a[aria-current]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--ink)}
+
     .mini a:not([aria-current]) .art{opacity:.6}
-    @media (max-width:700px){.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
     /* The project on the home page: its drawing on one side, the words and three buttons on the other. */
     .sys.lead-in{align-items:center}
@@ -497,12 +487,7 @@
     .hw-pic .art{display:block;width:100%;height:100%}
     .hw b{display:block;padding:13px 14px 0;font-weight:500;font-size:1rem;letter-spacing:-.015em;line-height:1.25}
     .hw-s{display:block;padding:6px 14px 14px}
-    .hw-row{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;transition:border-color .2s var(--ease)}
-    .hw-row:hover{border-color:var(--muted)}
-    .hw-row small{font-family:var(--mono);font-size:.6875rem;color:var(--accent)}
-    .hw-row b{font-weight:500;font-size:.9375rem;letter-spacing:-.01em}
-    .hw-row i{font-style:normal;font-size:.875rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-    @media (max-width:520px){.hw-row{grid-template-columns:1fr auto}.hw-row small{grid-column:1 / -1}}
+
     .hero.v2 h1.role{font-size:clamp(2.75rem,1rem + 5.2vw,5.25rem)}
     .hero.v2 h1.name{font-size:clamp(3.25rem,1rem + 7.6vw,7.25rem);line-height:.88;letter-spacing:-.04em;max-width:none;white-space:nowrap}
     .role-line{margin:26px 0 0;font-family:var(--mono);font-size:.8125rem;font-weight:400;color:var(--accent);line-height:1.3;display:flex;align-items:center;gap:10px}
@@ -571,7 +556,6 @@
     .about.two div p:first-of-type{font-size:1.125rem;line-height:1.5;letter-spacing:-.005em}
     .about.two img.portrait{margin-bottom:24px}
 
-
     /* Print and save-as-PDF: the words and pictures only, on white, with nothing left hidden by an animation. */
     @media print{
       :root,.band{--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--panel:#f4f4f4;color-scheme:light}
@@ -595,8 +579,6 @@
     .lenis.lenis-smooth iframe{pointer-events:none}
 
     /* Headings arrive a letter at a time, each word behind its own mask. */
-    h2 .w-mask{padding-bottom:.14em;margin-bottom:-.14em}
-
 
     /* The client work note on the first screen lists each story as its own link. */
     div.hw.note{gap:0}
@@ -614,7 +596,7 @@
     .cs-hero .h-s2{fill:color-mix(in srgb,var(--ink) 11%,transparent)}
     .cs-hero .h-k{fill:var(--ink)}
     .cs-hero .h-on{fill:var(--accent)}
-    .cs-hero .h-onbar{fill:var(--on-accent)}
+
     .cs-hero .h-hot{fill:color-mix(in srgb,var(--accent) 9%,var(--bg));stroke:var(--accent);stroke-width:1.5}
     .cs-hero .h-mg,.cs-hero .h-ar{fill:none;stroke:var(--muted);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
     .cs-hero .h-tag{fill:var(--on-accent);font:600 11px var(--sans)}
@@ -628,9 +610,7 @@
     .cs-hero .h-n1{fill:var(--ink);font:500 30px var(--sans);letter-spacing:-.02em}
     .cs-hero .h-n1.sm{font-size:22px}
     .cs-hero .h-ghost{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 5;opacity:.75}
-    .cs-hero .h-ghostbar{fill:var(--accent);opacity:.45}
-    .cs-hero .h-cut{stroke:var(--coral);stroke-width:3;stroke-linecap:round}
-    .cs-hero .h-drop,.cs-hero .h-drop5{transform-box:fill-box;transform-origin:bottom}
+
     .cs-hero .h-t{fill:var(--muted);font:12.5px var(--sans)}
     .cs-hero .h-t.ink{fill:var(--ink);font-size:13.5px}
     .cs-hero .h-t.bad{fill:var(--coral)}
@@ -648,10 +628,8 @@
     @media (max-width:700px){.cs-hero .h-t{display:none}.cs-key{display:block}}
     .cs-hero.thumb .h-t{display:none}
     .cs-hero.armed .draw{stroke-dasharray:1;stroke-dashoffset:1}
-    .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1,.cs-hero.armed .h-more,.cs-hero.armed .h-cut{opacity:0}
-    .cs-hero.armed .h-btn{transform:translateY(-88px)}
-    .cs-hero.armed .h-drop{transform:scaleY(2.5)}
-    .cs-hero.armed .h-drop5{transform:scaleY(.2)}
+    .cs-hero.armed .h-area,.cs-hero.armed .h-d1,.cs-hero.armed .h-n1{opacity:0}
+
     /* Bars grow up from the baseline, one after another. */
     .cs-hero .h-grow{transform-box:fill-box;transform-origin:bottom}
     .cs-hero.armed .h-grow{transform:scaleY(0)}
@@ -659,11 +637,7 @@
     .cs-hero.seen .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease) .2s}
     .cs-hero.seen .h-area{opacity:1;transition:opacity .6s var(--ease) 1s}
     .cs-hero.seen .h-d1,.cs-hero.seen .h-n1{opacity:1;transition:opacity .4s var(--ease) 1.2s}
-    .cs-hero.seen .h-more{opacity:1;transition:opacity .4s var(--ease) .5s}
-    .cs-hero.seen .h-btn{transform:none;transition:transform .7s var(--ease) .5s}
-    .cs-hero.seen .h-cut{opacity:1;transition:opacity .3s var(--ease) 1.1s}
-    .cs-hero.seen .h-drop{transform:none;transition:transform .8s var(--ease) 1.2s}
-    .cs-hero.seen .h-drop5{transform:none;transition:transform 1s var(--ease) .4s}
+
     /* Projects: one at a time, side by side. Named tabs and arrows move between them; a swipe works too. */
     .pcar{margin-top:8px}
     .pcar-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:20px}
@@ -695,14 +669,14 @@
     .hero-sys [data-hl-stage]{width:100%;max-width:40rem;outline:none}
     @media (min-width:1000px){.hero-sys{position:relative}.hero-sys [data-hl-stage]{width:128%;max-width:none;margin:-16px -14% -8px -14%}.hero-sys .hero-read{position:absolute;left:0;bottom:4%}}
     /* Hairline's palette, set to the site's: ground-colour plates, ink edges, lime for the one bright stroke. */
-    [data-hairline] .fault .sil,[data-hairline] .fault path{stroke:var(--coral)}
+
     .cs-hero [data-hl-stage]{width:min(100%,44rem);margin:-9% auto -11%;outline:none}
     .cs-hero .hl-read{margin:0 0 10px}
     .cs-hero{position:relative;overflow:hidden}
-    .cs-big{position:absolute;right:4%;top:8%;font-size:clamp(2.5rem,1.5rem + 3vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+
     .cs-hero.thumb.hl-card{aspect-ratio:720/250;padding:0;margin:0;border:0;border-radius:0}
     .cs-hero.thumb.hl-card [data-hl-stage]{left:4%;right:4%;width:auto;margin:0}
-    .ic-fig{display:block;width:100%;max-width:17rem;outline:none;margin:-6% 0 -10%}
+
     [data-hairline] .mk{stroke:var(--accent);stroke-width:1.6}
     [data-hairline] .band{stroke:var(--hairline-edge);stroke-width:2.4}
     [data-hairline] .city,[data-hairline] .glow{display:none}
@@ -724,8 +698,7 @@
     .pen{stroke-dasharray:1;stroke-dashoffset:0}
     @media (prefers-reduced-motion:no-preference){
       .pen{animation:pen var(--d) linear calc(var(--t) + .1s) both}
-      .pen-done{animation:pen-done .3s linear 1.6s both}
-      .boil{filter:url(#boil)}
+
     }
     @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
     @keyframes pen-done{from{opacity:0}to{opacity:1}}
@@ -973,10 +946,7 @@
     .hl-read{font-family:var(--mono);font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:1.5em;margin:6px 0 0}
     .hl-read::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
     .hero-read.hl-read{margin:0}
-    .hl-pic{display:flex;align-items:center;justify-content:center}
-    .hl-pic [data-hl-stage]{width:min(100%,15rem)}
-    .hl-cover{margin:0;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;background:var(--bg)}
-    .hl-cover [data-hl-stage]{width:min(100%,26rem);outline:none}
+
     .hl-side{margin:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;max-width:24rem}
     .hl-side [data-hl-stage]{width:100%;outline:none}
     .flow-fig .hl-legend li{display:grid;grid-template-columns:1.5em minmax(0,1fr);column-gap:14px;cursor:default}
@@ -1029,7 +999,7 @@
     :root .amap .rg:hover .rg-b,:root .amap .rg:focus-visible .rg-b{fill:none;stroke:var(--accent);stroke-dasharray:none}
     :root .amap .nd.ink rect{fill:none;stroke:var(--accent)}:root .amap .nd.ink text{fill:var(--ink)}
     :root .amap .src.on rect{fill:none;stroke:var(--accent)}:root .amap .src.on text{fill:var(--ink)}
-    :root .art .c-box,:root .art .c-node{stroke-width:1}
+    :root .art .c-box{stroke-width:1}
     .lean-dot{fill:var(--accent)}
     /* Step by step under a diagram */
     .dsteps{margin:18px auto 0;max-width:780px}
@@ -1098,7 +1068,6 @@
     .dia-line.m{stroke-dasharray:4 3}
     .prose .brief-shot{margin-top:20px}
     .prose .figure{margin-top:20px}
-
 
     /* Shared by the platform and GTM pages: the job table, the contents list, reason cards and choice rows. */
     .ba{margin-top:28px;border-top:2px solid var(--accent)}
