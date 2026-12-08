@@ -369,12 +369,23 @@ class CommittedPages(unittest.TestCase):
 
     def test_the_company_brief_is_a_page_rendered_from_the_doc(self):
         # Owner's call, Dec 5: the brief is a page on the site, not only a file on GitHub.
+        # Owner's call, Dec 7: the doc is one file but two pages, so each page has one job. The brief carries the first
+        # sections (who the company is, how a lead is judged) and the rulebook carries the rest. Every heading of the doc
+        # is on exactly one of the two, in the doc's order, and each page leads to the other.
         page = self.pages["roadwren-brief.html"]
+        rules = self.pages["roadwren-rules.html"]
         doc = (build.REPO_ROOT / "docs" / "roadwren-brief.md").read_text(encoding="utf-8")
-        for heading in re.findall(r"^## (.+)$", doc, re.M):
-            self.assertIn(f"<h2>{html.escape(heading)}</h2>", page, heading)
-        self.assertIn('href="project.html"', page)
-        self.assertIn("made-up", page)
+        headings = re.findall(r"^## (.+)$", doc, re.M)
+        self.assertGreater(len(headings), build.BRIEF_SPLIT)
+        for n, heading in enumerate(headings):
+            home, other = (page, rules) if n < build.BRIEF_SPLIT else (rules, page)
+            self.assertEqual(home.count(f"<h2>{html.escape(heading)}</h2>"), 1, heading)
+            self.assertNotIn(f"<h2>{html.escape(heading)}</h2>", other, heading)
+        self.assertIn('href="roadwren-rules.html"', page)
+        self.assertIn('href="roadwren-brief.html"', rules)
+        for text in (page, rules):
+            self.assertIn('href="project.html"', text)
+            self.assertIn("made-up", text)
         for name in ("brief-bands", "brief-stages"):
             self.assertIn(f"{name}-t", page, f"{name} diagram is on the page")
         self.assertEqual(page.count('src="img/roadwren-site/home-light.webp"'), 1)
