@@ -1167,7 +1167,7 @@
     }
     @media (max-width:859px){.ba.hand p:nth-of-type(1)::before{content:"By hand: "}}
     /* Seven platform tiles: the first is two columns wide, so every row is full at every width. */
-    @media (min-width:700px){.covers.ptiles>a:first-child{grid-column:span 2}.covers.ptiles>a:first-child .art{aspect-ratio:3.3/1}}
+    @media (min-width:700px){.covers.ptiles:has(>:nth-child(7))>a:first-child{grid-column:span 2}.covers.ptiles:has(>:nth-child(7))>a:first-child .art{aspect-ratio:3.3/1}}
     @media (min-width:1080px){.covers.ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
   </style>
 </head>
