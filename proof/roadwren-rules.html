@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-ec590ec190.css">
+  <link rel="stylesheet" href="assets/site-8ce9aa5d01.css">
   <link rel="stylesheet" href="assets/platform-90094e801a.css">
 </head>
 <body>
@@ -61,7 +61,7 @@
       <tbody>
       <tr>
       <td>Free email address (gmail, yahoo, hotmail, outlook) with 20 or more vehicles</td>
-      <td>Saved. Stage New, reason &quot;Free email needs review&quot;, Needs Review Queue. A person who decides the lead is real sets the stage to MQL by hand. The Flow then clears the reason and sends the lead to its segment's queue</td>
+      <td>Saved. Stage New, reason “Free email needs review”, Needs Review Queue. A person who decides the lead is real sets the stage to MQL by hand. The Flow then clears the reason and sends the lead to its segment’s queue</td>
       <td>Small fleet owners often use personal email. Blocking would lose real buyers, and a blocked web lead is never created at all</td>
       </tr>
       <tr>
@@ -76,17 +76,17 @@
       </tr>
       <tr>
       <td>Someone at a company that is already a customer</td>
-      <td>Saved and judged like any other lead. The person who spots it sets the stage to New with the reason &quot;Existing customer&quot;. The Flow then moves it to the Needs Review Queue</td>
+      <td>Saved and judged like any other lead. The person who spots it sets the stage to New with the reason “Existing customer”. The Flow then moves it to the Needs Review Queue</td>
       <td>Their account owner should answer, not a new-business rep. In New it is not counted against the response target. Nothing detects this automatically yet</td>
       </tr>
       <tr>
       <td>UTM medium that matches no channel</td>
-      <td>Channel &quot;Other&quot;</td>
+      <td>Channel “Other”</td>
       <td>A typo should be visible, not hidden inside a real channel</td>
       </tr>
       <tr>
       <td>Free email address with under 20 vehicles</td>
-      <td>The fleet size rule wins. Stage Nurture, reason &quot;Below fleet threshold&quot;, Nurture Queue</td>
+      <td>The fleet size rule wins. Stage Nurture, reason “Below fleet threshold”, Nurture Queue</td>
       <td>The lead is too small whatever its email address, so nobody needs to review it</td>
       </tr>
       <tr>
@@ -136,7 +136,7 @@
       </tr>
       <tr>
       <td>AI Search</td>
-      <td>no UTM, and the visitor came from an AI assistant's site</td>
+      <td>no UTM, and the visitor came from an AI assistant’s site</td>
       </tr>
       <tr>
       <td>Direct</td>
@@ -148,7 +148,7 @@
       </tr>
       </tbody>
       </table></div>
-      <p>UTM values are compared in lower case. &quot;No UTM&quot; means utm_medium is blank. The channel is read from utm_medium alone, so a lead with a utm_source and no utm_medium is judged by where it came from. When there is a utm_medium, it decides the channel and the Referring Domain is ignored.</p>
+      <p>UTM values are compared in lower case. “No UTM” means utm_medium is blank. The channel is read from utm_medium alone, so a lead with a utm_source and no utm_medium is judged by where it came from. When there is a utm_medium, it decides the channel and the Referring Domain is ignored.</p>
       <p>Where the visitor came from is the Referring Domain field on the lead. The site form fills it with the domain of the page the visitor came from, and leaves it blank for a direct visit. It is compared in lower case. It only decides the channel when there is no UTM.</p>
       <div class="tw"><table>
       <thead>
@@ -178,9 +178,9 @@
       </table></div>
       <p>The AI assistant list is checked first, because gemini.google.com also has google in it.</p>
       <p>The channel is written to the standard Lead Source field. In Salesforce the campaigns sit in two levels. Each channel is a parent campaign that holds no members. Under it sits one campaign per marketing effort, named exactly as its utm_campaign value, plus one catch-all per channel for leads whose utm_campaign matches nothing. A lead is added to one campaign, once, with the status Responded.</p>
-      <p>Every campaign has a Type, a Status and a Start Date. The Type of a channel campaign and of the campaigns under it is the channel's name, so a report can group by channel without the hierarchy. Cost fields are left blank until ad spend is loaded in the warehouse build.</p>
+      <p>Every campaign has a Type, a Status and a Start Date. The Type of a channel campaign and of the campaigns under it is the channel’s name, so a report can group by channel without the hierarchy. Cost fields are left blank until ad spend is loaded in the warehouse build.</p>
       <p>The campaigns are always on. There is no level for the year and no new set each January, because an ad campaign keeps its utm_campaign value across years and the Flow finds a campaign by that name. A question about a period is answered with a date filter on the report, using the date the lead joined the campaign. A one-off effort, such as a single newsletter issue, has an End Date.</p>
-      <p>The catch-all is named after its channel and the word Other, as in &quot;Paid Search - Other&quot;. A campaign is found by its name alone, using the utm_campaign value in lower case. Only a campaign that has a parent can be found this way, so a utm_campaign of email or direct never puts a lead on a channel campaign. It goes to the catch-all. So a lead with a mistyped utm_medium still lands in its real campaign, while its Lead Source says Other. A lead with no utm_campaign goes to its channel's catch-all.</p>
+      <p>The catch-all is named after its channel and the word Other, as in “Paid Search - Other”. A campaign is found by its name alone, using the utm_campaign value in lower case. Only a campaign that has a parent can be found this way, so a utm_campaign of email or direct never puts a lead on a channel campaign. It goes to the catch-all. So a lead with a mistyped utm_medium still lands in its real campaign, while its Lead Source says Other. A lead with no utm_campaign goes to its channel’s catch-all.</p>
       <h2>7. Consent</h2>
       <div class="tw"><table>
       <thead>
@@ -231,8 +231,8 @@
       </tr>
       </tbody>
       </table></div>
-      <p>The qualified lead's value is its expected annual value. A row is only written inside the upload window: 63 days from the click when matching on a hashed email, 90 days when matching on a click ID alone.</p>
-      <p>The click is dated from the lead's Created Date. When a lead has sent the form more than once, it is dated from Latest Form Fill Date, because the click ID on the lead is then the latest one. A conversion that happened before that click is not written.</p>
+      <p>The qualified lead’s value is its expected annual value. A row is only written inside the upload window: 63 days from the click when matching on a hashed email, 90 days when matching on a click ID alone.</p>
+      <p>The click is dated from the lead’s Created Date. When a lead has sent the form more than once, it is dated from Latest Form Fill Date, because the click ID on the lead is then the latest one. A conversion that happened before that click is not written.</p>
       <h2>9. Who may write what</h2>
       <div class="tw"><table>
       <thead>
@@ -269,11 +269,11 @@
       <ul>
       <li>One set of UTM and click ID fields per lead: the latest values. A larger setup keeps first touch and latest touch apart.</li>
       <li>MQL is a rule, not a score. There is no behavior scoring because the only thing a visitor can do is ask for a demo.</li>
-      <li>No lookup of whether a lead's company is already an account. The &quot;Existing customer&quot; reason is set by a person.</li>
+      <li>No lookup of whether a lead’s company is already an account. The “Existing customer” reason is set by a person.</li>
       <li>Expected annual value uses the bottom of the band and the cheapest plan.</li>
       <li>A repeat is matched on the exact email. The same person using a second address becomes a second lead, and only the duplicate report catches it.</li>
       <li>A lead joins a campaign once, when it is created. After a repeat form fill from a different ad, UTM Campaign shows the new campaign and Campaign History still shows the first.</li>
-      <li>A visitor who rejects cookies sends no UTM values and no referring domain, so the lead's channel is Direct even when it came from an ad.</li>
+      <li>A visitor who rejects cookies sends no UTM values and no referring domain, so the lead’s channel is Direct even when it came from an ad.</li>
       <li>Form Fill Count is raised by the site only. A repeat that arrives through an import does not raise it.</li>
       <li>The site writes each lead to HubSpot and to Salesforce separately. A larger setup would sync the two.</li>
       <li>Every user can see and edit every lead until lead sharing is set to Private, which is done last, with made-up users to test it.</li>

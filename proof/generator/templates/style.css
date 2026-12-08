@@ -1120,7 +1120,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 @media (pointer:coarse){
   :root .nav button,:root main button,:root dialog button{min-height:44px;min-width:44px}
   .nav div a{padding-inline:6px}
-  .crumb a,.hero-links a,.hero-links button,.copy,.go,.mail,.see,.toc a,.pager a,.src-link a,.acts a{display:inline-flex;align-items:center;min-height:44px}
+  .crumb a,.hero-links a,.hero-links button,.copy,.go,.mail,.see,.toc a,.pager a,.src-link a,.acts a,.foot a,.hero-acts a,.company-links a{display:inline-flex;align-items:center;min-height:44px}
   .nav .nav-name,.nav div a{padding-block:12px}
 }
 /* Home, wide screens: the name is smaller and the desk is tighter, so the work cards are on the first screen. */

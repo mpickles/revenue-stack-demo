@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-ec590ec190.css">
+  <link rel="stylesheet" href="../assets/site-8ce9aa5d01.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -113,7 +113,7 @@
         <tr><th></th><th>Visitor rejects</th><th>Visitor accepts</th></tr>
         <tr><td>Cookies</td><td>None set</td><td>Analytics and the click ID</td></tr>
         <tr><td>What Google receives</td><td>A request marked as denied, with no cookies</td><td>The page view and the lead event</td></tr>
-        <tr><td>The lead in the CRM</td><td>Saved and routed like any other, with no click ID and consent "no"</td><td>Saved with the click ID, the campaign values and consent "yes", with the time</td></tr>
+        <tr><td>The lead in the CRM</td><td>Saved and routed like any other, with no click ID and consent “no”</td><td>Saved with the click ID, the campaign values and consent “yes”, with the time</td></tr>
       </table></div>
       <p>A rejection never blocks the lead. The person still asked for a demo. They are just not followed.</p>
 
@@ -124,7 +124,7 @@
       <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own. That would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
 
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</b></div><div class="d"><small>So</small><b data-ic="shield">Google's tags load with everything denied and send requests with no cookies</b><p>Instead of: Loading no tag at all until Accept.</p></div></article><article><div class="c"><small>Because</small><b>It is the one an ad platform can match</b></div><div class="d"><small>So</small><b data-ic="target">The latest ad click</b><p>Instead of: The first one.</p></div></article><article><div class="c"><small>Because</small><b>Browser storage is storage too, and needs the same consent</b></div><div class="d"><small>So</small><b data-ic="flask">Memory before consent</b><p>Instead of: Browser storage.</p></div></article></div>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</b></div><div class="d"><small>So</small><b data-ic="shield">Google’s tags load with everything denied and send requests with no cookies</b><p>Instead of: Loading no tag at all until Accept.</p></div></article><article><div class="c"><small>Because</small><b>It is the one an ad platform can match</b></div><div class="d"><small>So</small><b data-ic="target">The latest ad click</b><p>Instead of: The first one.</p></div></article><article><div class="c"><small>Because</small><b>Browser storage is storage too, and needs the same consent</b></div><div class="d"><small>So</small><b data-ic="flask">Memory before consent</b><p>Instead of: Browser storage.</p></div></article></div>
 
       <h2 id="proof">It was tested</h2>
       <p><b>A lead who accepts cookies reaches Salesforce with the ad click attached. A lead who rejects them arrives with no ad click and no cookies set.</b> I checked both in a real browser. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/tagging/README.md">the repo</a>.</p>
