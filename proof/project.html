@@ -1168,6 +1168,18 @@
     /* Seven platform tiles: the first is two columns wide, so every row is full at every width. */
     @media (min-width:700px){.covers.ptiles>a:first-child{grid-column:span 2}.covers.ptiles>a:first-child .art{aspect-ratio:3.3/1}}
     @media (min-width:1080px){.covers.ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    /* Folds: detail behind a click. Shared by the platform pages and the project page. */
+    .more-rows summary{cursor:pointer;padding:16px 0;font-size:.875rem;color:var(--muted);border-bottom:1px solid var(--line);list-style:none}
+    .more-rows summary::-webkit-details-marker{display:none}
+    .more-rows summary::before{content:"+";font-family:var(--mono);color:var(--accent);margin-right:10px}
+    .more-rows[open] summary::before{content:"\2212"}
+    .more-rows summary:hover{color:var(--ink)}
+    .more-rows.fold{margin-top:20px;border-top:1px solid var(--line)}
+    .more-rows.fold>summary{font-size:.9375rem;color:var(--ink);padding:18px 0}
+    .more-rows.fold[open]>summary{border-bottom:0}
+    .more-rows.fold>.sub{margin-top:4px}
+    .more-rows.fold>.why,.more-rows.fold>.ba,.more-rows.fold>.how-w,.more-rows.fold>.app,.more-rows.fold>.hl-row,.more-rows.fold>.flowfig{margin-top:16px}
+    @media (max-width:699px){.covers.ptiles{gap:12px;margin-top:32px}.covers.ptiles>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}.covers.ptiles .cover-card .art{width:104px;height:100%;min-height:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.covers.ptiles .cover-card .body{padding:14px 16px}.covers.ptiles .cover-card b{font-size:1rem}.covers.ptiles .cover-card .line{font-size:.875rem}.covers.ptiles .cover-card .meta{margin-top:10px}}
   </style>
 </head>
 <body>
@@ -1322,10 +1334,14 @@
         <article><div class="c"><small>Because</small><b>A visitor can say no to tracking.</b></div><div class="d"><small>So</small><b data-ic="shield">Nothing is stored until they agree.</b><p>Click IDs wait in memory until consent. Browser storage is storage too.</p></div></article>
         <article><div class="c"><small>Because</small><b>Google and Meta match a sale to the most recent ad click.</b></div><div class="d"><small>So</small><b data-ic="target">A new ad click replaces the stored one.</b><p>Earlier touches are lost. That is the cost, and it is written down.</p></div></article>
         <article><div class="c"><small>Because</small><b>An unknown company size is not a small company.</b></div><div class="d"><small>So</small><b data-ic="people">Leads with no fleet size go to a review queue.</b><p>A wrong owner costs more than a short wait.</p></div></article>
+      </div>
+      <details class="more-rows fold"><summary>3 more reasons</summary>
+      <div class="why">
         <article><div class="c"><small>Because</small><b>A page can load while its form is broken.</b></div><div class="d"><small>So</small><b data-ic="warn">A real browser fills the real form every hour.</b><p>A second check confirms the lead reached Salesforce, not just that the site said thanks.</p></div></article>
         <article><div class="c"><small>Because</small><b>A system can look right and still route wrong.</b></div><div class="d"><small>So</small><b data-ic="flask">Every part is graded against an answer key.</b><p>The key is written before the test runs, and the answer columns never go into the import.</p></div></article>
         <article><div class="c"><small>Because</small><b>A lead nobody takes goes cold.</b></div><div class="d"><small>So</small><b data-ic="bell">An MQL left too long raises an alert.</b><p>It flags the lead and emails the team. A lead a rep took raises nothing.</p></div></article>
       </div>
+      </details>
     </div>
     <div class="cs-block">
       <h2 class="cs-h" id="parts">The four parts</h2>

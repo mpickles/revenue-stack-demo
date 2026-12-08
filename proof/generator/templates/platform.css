@@ -627,11 +627,6 @@ details.whole dd b{font-size:.9375rem}
 /* No highlight on "myself". The sentence says it. */
 .own b{font-weight:inherit;background:none}
 .chart .vl{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4}
-.more-rows summary{cursor:pointer;padding:16px 0;font-size:.875rem;color:var(--muted);border-bottom:1px solid var(--line);list-style:none}
-.more-rows summary::-webkit-details-marker{display:none}
-.more-rows summary::before{content:"+";font-family:var(--mono);color:var(--accent);margin-right:10px}
-.more-rows[open] summary::before{content:"\2212"}
-.more-rows summary:hover{color:var(--ink)}
 
 /* Flow: the steps as a drawn line of small pictures. A short name carries each step; the sentence is optional. */
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:28px 0}
@@ -872,11 +867,5 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
   .rshot:has(.rshot-frame.second) .ops-note{grid-column:1/-1;margin-top:0}
 }
 /* A fold that holds a whole block (a table, cards, a timeline): detail one click away, off the main read. */
-.more-rows.fold{margin-top:20px;border-top:1px solid var(--line)}
-.more-rows.fold>summary{font-size:.9375rem;color:var(--ink);padding:18px 0}
-.more-rows.fold[open]>summary{border-bottom:0}
-.more-rows.fold>.sub{margin-top:4px}
-.more-rows.fold>.why,.more-rows.fold>.ba,.more-rows.fold>.how-w,.more-rows.fold>.app,.more-rows.fold>.hl-row,.more-rows.fold>.flowfig{margin-top:16px}
 /* Parts section on small screens. The map is hidden there, so its player goes too; the tiles become short rows. */
 @media (max-width:1019px){.amap-w + .dsteps{display:none}.hub .archnote{margin-top:0}}
-@media (max-width:699px){.covers.ptiles{gap:12px;margin-top:32px}.covers.ptiles>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}.covers.ptiles .cover-card .art{width:104px;height:100%;min-height:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.covers.ptiles .cover-card .body{padding:14px 16px}.covers.ptiles .cover-card b{font-size:1rem}.covers.ptiles .cover-card .line{font-size:.875rem}.covers.ptiles .cover-card .meta{margin-top:10px}}

@@ -519,6 +519,21 @@ def with_preview(path, text, config):
     return head + sep + tags + "\n" + rest
 
 
+
+def why_card(ch):
+    """One reason on a project page: because, so, and one line of detail."""
+    e = html.escape
+    return f'<article><div class="c"><small>Because</small><b>{e(ch[0])}</b></div><div class="d"><small>So</small><b{f' data-ic="{e(ch[3])}"' if len(ch) > 3 else ""}>{e(ch[1])}</b><p>{e(ch[2])}</p></div></article>'
+
+
+def more_reasons(rest):
+    """Reasons after the first three sit behind a click, so the section fits one screen."""
+    if not rest:
+        return ""
+    cards = indent("\n".join(why_card(ch) for ch in rest), 8)
+    return f'      <details class="more-rows fold"><summary>{len(rest)} more reason{"s" if len(rest) != 1 else ""}</summary>\n      <div class="why">\n{cards}\n      </div>\n      </details>'
+
+
 def build_pages():
     """Returns every page as {path inside proof/: HTML text}. Writes nothing."""
     config = load_config()
@@ -773,10 +788,8 @@ def build_pages():
         first_tile=e(builds[0]["tile"]),
         first_gets=e(first["gets"]),
         first_out=e(first["hands_on"]),
-        choices=indent("\n".join(
-            f'<article><div class="c"><small>Because</small><b>{e(ch[0])}</b></div><div class="d"><small>So</small><b{f' data-ic="{e(ch[3])}"' if len(ch) > 3 else ""}>{e(ch[1])}</b><p>{e(ch[2])}</p></div></article>'
-            for ch in project["choices"]
-        ), 8),
+        choices=indent("\n".join(why_card(ch) for ch in project["choices"][:3]), 8),
+        more_choices=more_reasons(project["choices"][3:]),
     )
 
     pages["colophon.html"] = template("colophon.html").substitute(style=style, script=script, contact=inner_contact, contact_nav=inner_nav)
