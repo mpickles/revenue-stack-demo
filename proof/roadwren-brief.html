@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-ec590ec190.css">
+  <link rel="stylesheet" href="assets/site-e81a3fa9fe.css">
   <link rel="stylesheet" href="assets/platform-90094e801a.css">
 </head>
 <body>
@@ -95,12 +95,12 @@
       <tr>
       <td>Fleets under 20 vehicles</td>
       <td>Too small for a sales conversation at these prices</td>
-      <td>Saved, never blocked. Stage Nurture, reason &quot;Below fleet threshold&quot;</td>
+      <td>Saved, never blocked. Stage Nurture, reason “Below fleet threshold”</td>
       </tr>
       <tr>
       <td>Long-haul trucking that mainly needs hours-of-service compliance</td>
       <td>Roadwren has no such product</td>
-      <td>Disqualified, reason &quot;Other&quot;</td>
+      <td>Disqualified, reason “Other”</td>
       </tr>
       <tr>
       <td>Students, personal use, competitors, spam</td>
@@ -220,8 +220,8 @@
       </tbody>
       </table></div>
       <p><strong>Expected annual value</strong> is the lowest fleet size in the band, times $19, times 12. It is the lowest the deal could be, on the cheapest plan. The midpoint of the band is the other defensible rule. The floor was chosen because a value that is too low is safer to bid on than one that is too high.</p>
-      <p>In Salesforce this table is six records of a custom metadata type, Fleet Band, one for each fleet size on the form. The Flows look a lead's band up there. A threshold, a queue or a value is changed in a record, not in a Flow.</p>
-      <p>Employee count stays as Salesforce's standard field. Nothing on the form fills it. An enrichment step can.</p>
+      <p>In Salesforce this table is six records of a custom metadata type, Fleet Band, one for each fleet size on the form. The Flows look a lead’s band up there. A threshold, a queue or a value is changed in a record, not in a Flow.</p>
+      <p>Employee count stays as Salesforce’s standard field. Nothing on the form fills it. An enrichment step can.</p>
       <h2>4. Lead stages</h2>
       <div class="figure" data-steps="[[&quot;New&quot;, &quot;Saved but not judged yet: no fleet size, or a free email address that needs a person to look.&quot;], [&quot;MQL&quot;, &quot;Asked for a demo, runs 20 or more vehicles and used a business email. The Flow sets it.&quot;], [&quot;Working&quot;, &quot;A rep took it from the queue and replied. The reply has to land within one business day.&quot;], [&quot;SQL&quot;, &quot;A rep confirmed it on a call: the fleet fits, the problem is real, a next step is agreed.&quot;], [&quot;Opportunity&quot;, &quot;Only an SQL can convert, so every deal has passed through Working and SQL.&quot;], [&quot;Nurture&quot;, &quot;Real but too small, or not now. Emails, not calls. If they ask again and fit, they come back as MQL.&quot;], [&quot;Disqualified&quot;, &quot;Will never be a customer: spam, a competitor, a student. A reason is required, and it never leaves.&quot;]]">
       <svg class="dia" viewBox="0 0 756 300" role="img" aria-labelledby="brief-stages-t brief-stages-d" xmlns="http://www.w3.org/2000/svg">
@@ -261,7 +261,7 @@
       <text x="560" y="251" text-anchor="middle" class="dia-sub">never leaves</text>
       </svg>
       </div>
-      <p>One custom field on the Lead, Lifecycle Stage, holds marketing's view of the lead. The standard Lead Status field is left to the rep as a follow-up worklist. The two are never mixed.</p>
+      <p>One custom field on the Lead, Lifecycle Stage, holds marketing’s view of the lead. The standard Lead Status field is left to the rep as a follow-up worklist. The two are never mixed.</p>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -317,7 +317,7 @@
       </tr>
       </tbody>
       </table></div>
-      <p>Every form lead is a demo request, which is the strongest signal of interest there is. So the MQL rule is &quot;asked for a demo and fits&quot;, not a score.</p>
+      <p>Every form lead is a demo request, which is the strongest signal of interest there is. So the MQL rule is “asked for a demo and fits”, not a score.</p>
       <p>A Nurture lead who sends the demo form again is judged again, even when the fleet size is the same. The Flow sees Form Fill Count go up and runs the stage rules. A lead held in New for a free email address stays held, because the free email check runs on every judgment.</p>
       <p>A lead is converted to an opportunity only from SQL. A rule refuses the conversion from any other stage, so every deal has passed through Working and SQL and has both dates.</p>
       <p><strong>Reasons</strong> (required on Nurture and Disqualified, and set by the Flow on New when it applies): Below fleet threshold, Not a fleet operator, Competitor, Student or personal, Spam or test, Duplicate, Existing customer, No response, No budget or timing, Free email needs review, Other.</p>

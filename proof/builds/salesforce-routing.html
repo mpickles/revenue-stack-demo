@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-ec590ec190.css">
+  <link rel="stylesheet" href="../assets/site-e81a3fa9fe.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -91,7 +91,7 @@
       <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle. So that one answer sets the stage, the sales queue and the likely deal size.</p>
       <div class="tw"><table>
         <tr><th>Vehicles</th><th>Stage</th><th>Queue</th><th>Expected yearly value</th></tr>
-        <tr><td>1 to 19</td><td>Nurture, reason "Below fleet threshold"</td><td>Nurture</td><td>none</td></tr>
+        <tr><td>1 to 19</td><td>Nurture, reason “Below fleet threshold”</td><td>Nurture</td><td>none</td></tr>
         <tr><td>20 to 49</td><td>MQL</td><td>Small Business</td><td>$4,560</td></tr>
         <tr><td>50 to 199</td><td>MQL</td><td>Mid-market</td><td>$11,400</td></tr>
         <tr><td>200 to 499</td><td>MQL</td><td>Mid-market</td><td>$45,600</td></tr>
@@ -118,9 +118,9 @@
         <tr><td>The five UTM values</td><td>Arrived on 3 of 3</td></tr>
         <tr><td>Ad consent, and when it was given</td><td>Arrived on 3 of 3</td></tr>
         <tr><td>Fleet size, segment, expected value, first qualified date</td><td>Arrived on 3 of 3</td></tr>
-        <tr><td>The campaign the lead came from</td><td>Set as the deal's primary campaign on 3 of 3</td></tr>
+        <tr><td>The campaign the lead came from</td><td>Set as the deal’s primary campaign on 3 of 3</td></tr>
       </table></div>
-      <p>The deal record holds everything Google's Salesforce connector reads.</p>
+      <p>The deal record holds everything Google’s Salesforce connector reads.</p>
 
       <h2 id="a-dashboard-where-every-number-was-check">A dashboard where every number was checked</h2>
     </div>
@@ -135,7 +135,7 @@
       <summary><span>Two more parts<small>Leads from companies we already know, and what happens when routing fails</small></span></summary>
     <div class="prose">
       <h2 id="a-lead-from-a-company-we-already-know-go">A lead from a company we already know goes to its owner</h2>
-      <p>A new lead from an existing customer should not land in the new-business queue as if nobody knew them. A fourth Flow matches the lead's email domain to an account's website. Free email addresses are never matched.</p>
+      <p>A new lead from an existing customer should not land in the new-business queue as if nobody knew them. A fourth Flow matches the lead’s email domain to an account’s website. Free email addresses are never matched.</p>
       <div class="tw"><table>
         <tr><th>The company is</th><th>What happens to the lead</th></tr>
         <tr><td>Already a customer</td><td>Goes to the account owner</td></tr>
@@ -157,7 +157,7 @@
     <div class="prose">
 
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>The site is told whether the lead saved, and a repeat from the same person updates their lead</b></div><div class="d"><small>So</small><b data-ic="shield">The site creates the lead through the Salesforce API</b><p>Instead of: Salesforce's built-in web form.</p></div></article><article><div class="c"><small>Because</small><b>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</b></div><div class="d"><small>So</small><b data-ic="target">Two Flows: one sets the stage before the save, one sets the owner after</b><p>Instead of: One Flow that does both.</p></div></article><article><div class="c"><small>Because</small><b>Moving a threshold is an edit to one record, not a change to the automation</b></div><div class="d"><small>So</small><b data-ic="flask">Fleet thresholds held in a lookup table</b><p>Instead of: Typing them into the Flow.</p></div></article></div>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>The site is told whether the lead saved, and a repeat from the same person updates their lead</b></div><div class="d"><small>So</small><b data-ic="shield">The site creates the lead through the Salesforce API</b><p>Instead of: Salesforce’s built-in web form.</p></div></article><article><div class="c"><small>Because</small><b>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</b></div><div class="d"><small>So</small><b data-ic="target">Two Flows: one sets the stage before the save, one sets the owner after</b><p>Instead of: One Flow that does both.</p></div></article><article><div class="c"><small>Because</small><b>Moving a threshold is an edit to one record, not a change to the automation</b></div><div class="d"><small>So</small><b data-ic="flask">Fleet thresholds held in a lookup table</b><p>Instead of: Typing them into the Flow.</p></div></article></div>
 
       <h2 id="what-i-would-do-differently-at-a-real-co">What I would do differently at a real company</h2>
       <div class="tw"><table>

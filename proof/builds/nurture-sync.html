@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-ec590ec190.css">
+  <link rel="stylesheet" href="../assets/site-e81a3fa9fe.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -94,7 +94,7 @@
     </div>
     <div class="prose">
       <h2>What it is</h2>
-      <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead's stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>
+      <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead’s stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>
 
       <h2 id="a-gate-before-every-email">A gate before every email</h2>
       <p>Before emails 2 to 5, the workflow checks three things in order. Has the fleet grown? Has the stage changed in Salesforce? Has the person unsubscribed? The first match ends the run and records the reason. So the scorecard can say why people left, not only that they left.</p>
@@ -123,7 +123,7 @@
     </div>
     <div class="prose">
       <h2 id="one-re-entry-through-a-segment">One re-entry, through a segment</h2>
-      <p>A date in a workflow trigger only re-enrolls a lead when the date itself changes. So a lead back in Nurture before day 90 would never return by time alone. A segment is rechecked as the days pass, so the nurture enrolls on membership of "Nurture re-entry due" instead. Same rule, different timing.</p>
+      <p>A date in a workflow trigger only re-enrolls a lead when the date itself changes. So a lead back in Nurture before day 90 would never return by time alone. A segment is rechecked as the days pass, so the nurture enrolls on membership of “Nurture re-entry due” instead. Same rule, different timing.</p>
     </div>
     <div class="shots n2">
       <a href="../img/roadwren/nurture-reentry-segment-trigger.webp"><img src="../img/roadwren/nurture-reentry-segment-trigger.webp" width="1568" height="661" loading="lazy" alt="The nurture's trigger with two groups: first time in, or member of the segment Nurture re-entry due."></a>
@@ -138,7 +138,7 @@
     </div>
     <div class="prose">
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why n4" data-stagger><article><div class="c"><small>Because</small><b>Two copies of one rule drift apart</b></div><div class="d"><small>So</small><b data-ic="shield">Salesforce decides the stage and HubSpot reads it</b><p>Instead of: A fleet rule inside HubSpot too.</p></div></article><article><div class="c"><small>Because</small><b>Mail scanners follow links, so a click alone cannot qualify anyone</b></div><div class="d"><small>So</small><b data-ic="target">The day 90 answer ends in a form submit</b><p>Instead of: Changing the lead on a link click.</p></div></article><article><div class="c"><small>Because</small><b>The trigger never rechecks a date that does not change</b></div><div class="d"><small>So</small><b data-ic="flask">Re-entry through a segment</b><p>Instead of: A date filter in the trigger.</p></div></article><article><div class="c"><small>Because</small><b>All three live in one place. Checked by comparing exports: same trigger, same 32 steps in the same order</b></div><div class="d"><small>So</small><b data-ic="people">The hand-built workflow moved to HubSpot's new builder</b><p>Instead of: Leaving one workflow in the old builder.</p></div></article></div>
+      <div class="why n4" data-stagger><article><div class="c"><small>Because</small><b>Two copies of one rule drift apart</b></div><div class="d"><small>So</small><b data-ic="shield">Salesforce decides the stage and HubSpot reads it</b><p>Instead of: A fleet rule inside HubSpot too.</p></div></article><article><div class="c"><small>Because</small><b>Mail scanners follow links, so a click alone cannot qualify anyone</b></div><div class="d"><small>So</small><b data-ic="target">The day 90 answer ends in a form submit</b><p>Instead of: Changing the lead on a link click.</p></div></article><article><div class="c"><small>Because</small><b>The trigger never rechecks a date that does not change</b></div><div class="d"><small>So</small><b data-ic="flask">Re-entry through a segment</b><p>Instead of: A date filter in the trigger.</p></div></article><article><div class="c"><small>Because</small><b>All three live in one place. Checked by comparing exports: same trigger, same 32 steps in the same order</b></div><div class="d"><small>So</small><b data-ic="people">The hand-built workflow moved to HubSpot’s new builder</b><p>Instead of: Leaving one workflow in the old builder.</p></div></article></div>
     </div>
     <div class="shots n2">
       <a href="../img/roadwren/nurture-legacy-builder.webp"><img src="../img/roadwren/nurture-legacy-builder.webp" width="1568" height="718" loading="lazy" alt="The nurture in HubSpot's legacy workflow builder, before the conversion."></a>

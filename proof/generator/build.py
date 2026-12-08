@@ -535,6 +535,32 @@ def first_screen(path, text):
     return re.sub(r"(<body[^>]*>\n)", lambda m: m.group(1) + skip, text, count=1)
 
 
+
+# Typography: the copy is typed with straight quotes and apostrophes; the pages show curly ones.
+# Only text between tags is touched. Code, scripts, styles and drawings are left exactly as written.
+KEEP_RAW = re.compile(r"(<(script|style|code|pre|svg|title)\b.*?</\2>|<[^>]+>)", re.S)
+
+
+def curly(text):
+    """Returns the page with curly quotes and apostrophes in its running text."""
+    def fix(chunk):
+        chunk = chunk.replace("&#x27;", "'").replace("&#39;", "'").replace("&quot;", '"')
+        chunk = re.sub(r"(?<=\w)'(?=\w)", "\u2019", chunk)            # don't, Men's
+        chunk = re.sub(r'(^|[\s(\[\u2014-])"', "\\1\u201c", chunk)       # opening double
+        chunk = chunk.replace('"', "\u201d")                              # the rest close
+        chunk = re.sub(r"(^|[\s(\[])'", "\\1\u2018", chunk)               # opening single
+        return chunk.replace("'", "\u2019")
+    parts = KEEP_RAW.split(text)
+    out = []
+    i = 0
+    while i < len(parts):
+        out.append(fix(parts[i]))
+        if i + 1 < len(parts):
+            out.append(parts[i + 1])
+        i += 3
+    return "".join(out)
+
+
 def build_pages():
     """Returns every page as {path inside proof/: HTML text}. Writes nothing."""
     config = load_config()
@@ -832,7 +858,7 @@ def build_pages():
         pages[path] = text.replace(HL_MARK, hairline(*dict.fromkeys(re.findall(r'data-hl-stage="([\w-]+)"', text))))
     # Shared files sit in proof/assets. A page one folder down reaches them with "../"; 404.html has a base of "/".
     for path, text in pages.items():
-        pages[path] = first_screen(path, text).replace(ASSET_MARK, "../" * path.count("/") + "assets/")
+        pages[path] = curly(first_screen(path, text)).replace(ASSET_MARK, "../" * path.count("/") + "assets/")
     return {path: with_preview(path, text, config).rstrip() + "\n" for path, text in pages.items()}
 
 

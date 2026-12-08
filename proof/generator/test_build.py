@@ -125,6 +125,17 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("@media (pointer:coarse)", css, "fingers get 44px targets")
         self.assertIn(".nav div a:first-of-type,.nav div a:last-of-type{display:inline}", css, "phones keep two nav links")
 
+    def test_running_text_has_curly_quotes_and_code_is_left_alone(self):
+        # Owner's call, Dec 8: the copy showed a mix of straight and curly quote marks. The build now curls them
+        # in running text and leaves code, scripts, styles, drawings and attributes exactly as written.
+        self.assertEqual(build.curly('<p>It\'s "done", he said.</p>'), "<p>It\u2019s \u201cdone\u201d, he said.</p>")
+        self.assertEqual(build.curly('<code>x = "a"</code><a title="it\'s">b</a>'), '<code>x = "a"</code><a title="it\'s">b</a>')
+        for path, text in self.files.items():
+            body = text[text.index("<main"):text.index("</main>")]
+            prose = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|code|pre|svg)\b.*?</\1>", " ", body, flags=re.S))
+            self.assertNotIn("'", prose, f"{path} has a straight apostrophe in its text")
+            self.assertNotIn('"', prose, f"{path} has a straight quote mark in its text")
+
     def test_committed_pages_match_a_fresh_build(self):
         self.assertEqual(build.out_of_date(self.files), [])
 
@@ -706,7 +717,7 @@ class CommittedPages(unittest.TestCase):
             # Owner's call, Dec 4: the chain diagram is replaced by a row of steps with icons, and "My part" by story cards under "What I did".
             self.assertEqual(body.count('<ol data-reveal class="wk'), 1, "how the work ran is drawn")
             self.assertIn("published by Upgrow", body)
-            self.assertIn(case["client"], body)
+            self.assertIn(build.curly(case["client"]), body)  # Dec 8: running text shows curly apostrophes
             self.assertIn("Published by Upgrow", body)
             for label in ("<dt>Problem</dt>", "<dt>What I did</dt>", "<dt>Result</dt>"):
                 self.assertEqual(body.count(label), 1, f'{case["file"]} {label}')
