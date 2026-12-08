@@ -237,7 +237,23 @@ def brief_extras(body):
     for heading, extra in after.items():
         assert body.count(heading) == 1, heading
         body = body.replace(heading, heading + extra)
-    return body
+    return fold_sections(body, BRIEF_OPEN_SECTIONS)
+
+
+# The brief is a reference page. The sections that say who the company is and how a lead is judged stay open;
+# the rest keep their headings and open on a click, so the page is a few screens and nothing is cut.
+BRIEF_OPEN_SECTIONS = 4
+
+
+def fold_sections(body, keep_open):
+    """Wrap every h2 section after the first keep_open in a fold whose summary is the heading."""
+    parts = re.split(r"(?=<h2>)", body)
+    head, sections = parts[0], parts[1:]
+    out = [head] + sections[:keep_open]
+    for section in sections[keep_open:]:
+        heading, rest = re.match(r"<h2>(.*?)</h2>\n?(.*)", section, re.S).groups()
+        out.append(f'<details class="more-rows fold"><summary><h2>{heading}</h2></summary>\n{rest.rstrip()}\n</details>\n')
+    return "".join(out)
 
 
 def diagram(name):

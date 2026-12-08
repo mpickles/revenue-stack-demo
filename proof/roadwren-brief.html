@@ -1180,6 +1180,10 @@
     .more-rows.fold>.sub{margin-top:4px}
     .more-rows.fold>.why,.more-rows.fold>.ba,.more-rows.fold>.how-w,.more-rows.fold>.app,.more-rows.fold>.hl-row,.more-rows.fold>.flowfig{margin-top:16px}
     @media (max-width:699px){.covers.ptiles{gap:12px;margin-top:32px}.covers.ptiles>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}.covers.ptiles .cover-card .art{width:104px;height:100%;min-height:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.covers.ptiles .cover-card .body{padding:14px 16px}.covers.ptiles .cover-card b{font-size:1rem}.covers.ptiles .cover-card .line{font-size:.875rem}.covers.ptiles .cover-card .meta{margin-top:10px}}
+    .more-rows.fold>summary h2{display:inline;margin:0;padding:0;border:0;font:inherit;letter-spacing:inherit;color:inherit}
+    .prose .more-rows.fold{margin-top:0}
+    .prose .more-rows.fold:first-of-type{margin-top:48px}
+    .prose .more-rows.fold[open]{padding-bottom:32px}
     /* Styles for the platform pages only. Loaded after style.css. */
     "
 
@@ -2339,7 +2343,7 @@
       <p><strong>Reasons</strong> (required on Nurture and Disqualified, and set by the Flow on New when it applies): Below fleet threshold, Not a fleet operator, Competitor, Student or personal, Spam or test, Duplicate, Existing customer, No response, No budget or timing, Free email needs review, Other.</p>
       <p><strong>Dates the Flow stamps:</strong> First MQL Date (never overwritten), Latest MQL Date, MQL Count, SQL Date, Disqualified Date, First Response Date (when the stage first becomes Working).</p>
       <p><strong>Response target:</strong> a rep replies to an MQL within one business day. It is measured from Latest MQL Date to First Response Date. A lead still in MQL one day after its Latest MQL Date gets Response Overdue ticked and an alert is sent. The tick is never removed, so it stays as a record of the miss.</p>
-      <h2>5. Rules for odd cases</h2>
+      <details class="more-rows fold"><summary><h2>5. Rules for odd cases</h2></summary>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -2394,7 +2398,8 @@
       <p>When more than one rule applies, the order is: no fleet size first, then under 20 vehicles, then a free email address. A free email address is one that ends in @gmail.com, @yahoo.com, @hotmail.com or @outlook.com, compared in lower case.</p>
       <p>The free email check runs every time the Flow judges the stage: when the lead is created, and when its Fleet Size changes. The one exception is a lead that is already MQL. A free email lead can only be MQL because a person released it, so correcting its Fleet Size does not send it back to review. A lead still held in New stays held when the same person sends the form again with a different fleet size, because the site made that change and nobody has looked at the lead yet.</p>
       <p>Segment and expected annual value follow fleet size whatever the stage. A free email lead held in New still has both.</p>
-      <h2>6. Channels</h2>
+      </details>
+      <details class="more-rows fold"><summary><h2>6. Channels</h2></summary>
       <p>One list, used by the Salesforce Flow, the campaign QA tool and the funnel model.</p>
       <div class="tw"><table>
       <thead>
@@ -2471,7 +2476,8 @@
       <p>Every campaign has a Type, a Status and a Start Date. The Type of a channel campaign and of the campaigns under it is the channel's name, so a report can group by channel without the hierarchy. Cost fields are left blank until ad spend is loaded in the warehouse build.</p>
       <p>The campaigns are always on. There is no level for the year and no new set each January, because an ad campaign keeps its utm_campaign value across years and the Flow finds a campaign by that name. A question about a period is answered with a date filter on the report, using the date the lead joined the campaign. A one-off effort, such as a single newsletter issue, has an End Date.</p>
       <p>The catch-all is named after its channel and the word Other, as in &quot;Paid Search - Other&quot;. A campaign is found by its name alone, using the utm_campaign value in lower case. Only a campaign that has a parent can be found this way, so a utm_campaign of email or direct never puts a lead on a channel campaign. It goes to the catch-all. So a lead with a mistyped utm_medium still lands in its real campaign, while its Lead Source says Other. A lead with no utm_campaign goes to its channel's catch-all.</p>
-      <h2>7. Consent</h2>
+      </details>
+      <details class="more-rows fold"><summary><h2>7. Consent</h2></summary>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -2499,7 +2505,8 @@
       </tbody>
       </table></div>
       <p>All three travel with the click IDs onto the opportunity when a lead converts.</p>
-      <h2>8. Conversions sent back to ad platforms</h2>
+      </details>
+      <details class="more-rows fold"><summary><h2>8. Conversions sent back to ad platforms</h2></summary>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -2523,7 +2530,8 @@
       </table></div>
       <p>The qualified lead's value is its expected annual value. A row is only written inside the upload window: 63 days from the click when matching on a hashed email, 90 days when matching on a click ID alone.</p>
       <p>The click is dated from the lead's Created Date. When a lead has sent the form more than once, it is dated from Latest Form Fill Date, because the click ID on the lead is then the latest one. A conversion that happened before that click is not written.</p>
-      <h2>9. Who may write what</h2>
+      </details>
+      <details class="more-rows fold"><summary><h2>9. Who may write what</h2></summary>
       <div class="tw"><table>
       <thead>
       <tr>
@@ -2555,7 +2563,8 @@
       </tr>
       </tbody>
       </table></div>
-      <h2>10. Known limits</h2>
+      </details>
+      <details class="more-rows fold"><summary><h2>10. Known limits</h2></summary>
       <ul>
       <li>One set of UTM and click ID fields per lead: the latest values. A larger setup keeps first touch and latest touch apart.</li>
       <li>MQL is a rule, not a score. There is no behavior scoring because the only thing a visitor can do is ask for a demo.</li>
@@ -2570,6 +2579,7 @@
       <li>The response alert counts one day as 24 hours by the clock, weekends included. The target itself is one business day.</li>
       <li>The 20-vehicle floor and the 500-vehicle Enterprise line are choices. Real vendors draw both lines in different places.</li>
       </ul>
+      </details>
     </div>
     <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a><a class="next" href="builds/tracked-site.html"><span>Start with part 1</span>1. Tracked site</a></nav>
   </div></main>

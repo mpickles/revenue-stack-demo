@@ -1150,3 +1150,7 @@ svg.draw-wait > *{opacity:0}
 .more-rows.fold>.sub{margin-top:4px}
 .more-rows.fold>.why,.more-rows.fold>.ba,.more-rows.fold>.how-w,.more-rows.fold>.app,.more-rows.fold>.hl-row,.more-rows.fold>.flowfig{margin-top:16px}
 @media (max-width:699px){.covers.ptiles{gap:12px;margin-top:32px}.covers.ptiles>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}.covers.ptiles .cover-card .art{width:104px;height:100%;min-height:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.covers.ptiles .cover-card .body{padding:14px 16px}.covers.ptiles .cover-card b{font-size:1rem}.covers.ptiles .cover-card .line{font-size:.875rem}.covers.ptiles .cover-card .meta{margin-top:10px}}
+.more-rows.fold>summary h2{display:inline;margin:0;padding:0;border:0;font:inherit;letter-spacing:inherit;color:inherit}
+.prose .more-rows.fold{margin-top:0}
+.prose .more-rows.fold:first-of-type{margin-top:48px}
+.prose .more-rows.fold[open]{padding-bottom:32px}
