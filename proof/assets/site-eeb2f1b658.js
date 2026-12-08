@@ -108,6 +108,7 @@
     box.innerHTML = '<div class="zoom-bar"><button type="button" data-size>Full size</button><button type="button" data-close>Close</button></div><div class="zoom-box"></div>';
     document.body.appendChild(box);
     var big = document.createElement("img"), size = box.querySelector("[data-size]");
+    big.alt = "";
     box.querySelector(".zoom-box").appendChild(big);
     function fit(full) { box.classList.toggle("full", full); size.textContent = full ? "Fit to screen" : "Full size"; if (!full) box.scrollTo(0, 0); }
     function open(img) {

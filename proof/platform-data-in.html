@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0F0C" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Getting the data in | Max Pickard</title>
@@ -31,19 +33,22 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-48919c4c67.css">
+  <link rel="stylesheet" href="assets/site-ec590ec190.css">
   <link rel="stylesheet" href="assets/platform-90094e801a.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the content</a>
   <div class="progress" aria-hidden="true"></div>
   <nav class="nav" aria-label="Site">
     <a class="nav-name" href="index.html">Max Pickard</a>
     <div><a href="index.html#work">Work</a><a href="platform.html">Platform</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Light</button></div>
   </nav>
-<main class="writeup"><div class="wrap">
+<main id="main" class="writeup"><div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><a href="platform.html#hub">Upgrow operations platform</a><span aria-hidden="true">/</span><span aria-current="page">Part 1 of 7</span></nav>
-<div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg></div>
-<header class="writeup-head"><h1>Every client's data in one place, every morning</h1><p class="status is-live">Live at Upgrow</p></header>
+<div class="hero-split">
+    <div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-data-in" viewBox="0 0 400 250" role="img" aria-label="Four sources feed one table. One source is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="56" y="50" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="92" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="134" width="52" height="24" rx="6"/><rect class="c-box" x="56" y="176" width="52" height="24" rx="6"/><path class="c-line" d="M108 62C170 62 170 125 232 125"/><path class="c-line" d="M108 146C170 146 170 125 232 125"/><path class="c-line" d="M108 188C170 188 170 125 232 125"/><rect class="c-box" x="244" y="66" width="100" height="118" rx="10"/><rect class="c-bar m-tint" style="--i:2;--t:12" x="260" y="88" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:3;--t:14" x="260" y="114" width="68" height="12" rx="4"/><rect class="c-bar m-tint" style="--i:4;--t:16" x="260" y="140" width="68" height="12" rx="4"/><path class="c-on-line m-draw" style="--i:5" pathLength="1" d="M108 104C170 104 170 125 232 125H244"/><rect class="c-on-box m-fill" style="--i:0" x="56" y="92" width="52" height="24" rx="6"/></svg></div>
+    <header class="writeup-head"><h1>Every client's data in one place, every morning</h1><p class="status is-live">Live at Upgrow</p></header>
+    </div>
 <dl class="tldr"><div><dt>Problem</dt><dd>Every report and every check started with someone downloading numbers by hand, client by client.</dd></div><div><dt>What I built</dt><dd>Scheduled loads that bring every client's data into one warehouse. Plus a daily record of every change made in the ad accounts.</dd></div><div><dt>Result</dt><dd>The data is there every morning. Nobody downloads anything.</dd></div></dl>
 <div class="nums" style="margin-top:0"><div><b>Every morning</b><span>every client's data is loaded and ready</span></div><div><b>10</b><span>sources loading every day, with 5 more built</span></div><div><b>Every change</b><span>to an ad account is on record</span></div></div><nav class="toc" data-n="7" aria-label="On this page"><small>On this page</small><ol><li><a href="#before-five-apps-now-one-warehouse"><i>1</i>Before: five apps. Now: one warehouse</a></li><li><a href="#one-night"><i>2</i>Follow one night of data</a></li><li><a href="#change-history-before-the-api-was-open-t"><i>3</i>Change history, before the API was open to me</a></li><li><a href="#what-loads-today"><i>4</i>What loads today</a></li><li><a href="#it-runs-for-under-20-a-month"><i>5</i>It runs for under $20 a month</a></li><li><a href="#what-i-chose"><i>6</i>What I chose</a></li><li><a href="#what-went-wrong"><i>7</i>What went wrong</a></li></ol></nav><div class="cs-block"><h2 class="cs-h" id="before-five-apps-now-one-warehouse">Before: five apps. Now: one warehouse</h2>
 <div class="whub">
@@ -62,7 +67,7 @@
     <section class="contact slim" id="contact"><div class="wrap">
       <h2>Say hello</h2>
       <a class="mail" href="mailto:maxapickard@gmail.com">maxapickard@gmail.com</a>
-      <small><button type="button" class="copy" data-copy="maxapickard@gmail.com">Copy the address</button> <span id="copied" aria-live="polite"></span></small>
+      <small><button type="button" class="copy" data-copy="maxapickard@gmail.com">Copy email</button> <span id="copied" aria-live="polite"></span></small>
       <div class="foot"><a href="https://www.linkedin.com/in/maxwellapickard/">LinkedIn</a><span>Chicago</span></div>
     </div></section>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -71,6 +76,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
 
-  <script src="assets/site-cf6426b9df.js"></script>
+  <script src="assets/site-eeb2f1b658.js"></script>
 </body>
 </html>

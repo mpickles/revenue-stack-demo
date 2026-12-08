@@ -400,7 +400,7 @@ def contact_html(contact, slim=False):
     lines = ['', f'    <section class="contact{" slim" if slim else ""}" id="contact"><div class="wrap">', "      <h2>Say hello</h2>"]
     if contact.get("email"):
         lines.append(f'      <a class="mail" href="mailto:{e(contact["email"])}">{e(contact["email"])}</a>')
-        lines.append(f'      <small><button type="button" class="copy" data-copy="{e(contact["email"])}">Copy the address</button> <span id="copied" aria-live="polite"></span></small>')
+        lines.append(f'      <small><button type="button" class="copy" data-copy="{e(contact["email"])}">Copy email</button> <span id="copied" aria-live="polite"></span></small>')
     foot = []
     if contact.get("linkedin"):
         foot.append(f'<a href="{e(contact["linkedin"])}">LinkedIn</a>')
@@ -431,8 +431,8 @@ def contact_links_html(contact):
 # The platform's banner is the same real screen as its card on the home page, so the card grows into it.
 PLATFORM_SHOT = (
     '<span class="shot-frame" style="view-transition-name:cover-platform">'
-    '<img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform\'s client overview screen, shown with made-up clients" width="1600" height="1000">'
-    '<img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform\'s client overview screen in dark mode, shown with made-up clients" width="1600" height="1000">'
+    '<img class="l" src="img/platform/04-client-overview-light.webp" alt="The platform\'s client overview screen, shown with made-up clients" width="1600" height="1000" loading="lazy" fetchpriority="high" decoding="async">'
+    '<img class="d" src="img/platform/04-client-overview-dark.webp" alt="The platform\'s client overview screen in dark mode, shown with made-up clients" width="1600" height="1000" loading="lazy" fetchpriority="high" decoding="async">'
     "</span>"
 )
 
@@ -512,6 +512,27 @@ def asset_tag(name):
     path = next(p for p in build_assets() if p.startswith(f"assets/{stem}-") and p.endswith("." + ext))
     href = ASSET_MARK + path.split("/", 1)[1]
     return f'  <link rel="stylesheet" href="{href}">' if ext == "css" else f'  <script src="{href}"></script>'
+
+
+
+# One first screen for every case page: the headline on the left and the picture on the right, the way the
+# platform overview has it. The headline, the summary and the numbers then fit the first screen.
+ART_COVER = re.compile(r'(<div class="page-cover"><svg.*?</svg></div>)\s*(<header class="writeup-head">.*?</header>)', re.S)
+CLIENT_HEAD = re.compile(r'(<h1>.*?</h1>\s*<p class="status[^"]*">.*?</p>(?:\s*<p class="src-link">.*?</p>)?)\s*(<figure class="cs-hero".*?</figure>)', re.S)
+
+
+def first_screen(path, text):
+    """Pairs each page's headline with its picture, adds a skip link and names the main region."""
+    if '<div class="hero-split">' not in text.split("</header>")[0]:
+        text = ART_COVER.sub(lambda m: f'<div class="hero-split">\n    {m.group(1)}\n    {m.group(2)}\n    </div>', text, count=1)
+    if path.startswith("case-"):
+        text = CLIENT_HEAD.sub(lambda m: f'<div class="hero-split case-split">\n<header class="writeup-head">{m.group(1)}</header>\n{m.group(2)}\n</div>', text, count=1)
+    main = re.search(r"<main([^>]*)>", text)
+    target = re.search(r'id="([^"]+)"', main.group(1))
+    if not target:
+        text = text.replace(main.group(0), f'<main id="main"{main.group(1)}>', 1)
+    skip = f'  <a class="skip" href="#{target.group(1) if target else "main"}">Skip to the content</a>\n'
+    return re.sub(r"(<body[^>]*>\n)", lambda m: m.group(1) + skip, text, count=1)
 
 
 def build_pages():
@@ -811,7 +832,7 @@ def build_pages():
         pages[path] = text.replace(HL_MARK, hairline(*dict.fromkeys(re.findall(r'data-hl-stage="([\w-]+)"', text))))
     # Shared files sit in proof/assets. A page one folder down reaches them with "../"; 404.html has a base of "/".
     for path, text in pages.items():
-        pages[path] = text.replace(ASSET_MARK, "../" * path.count("/") + "assets/")
+        pages[path] = first_screen(path, text).replace(ASSET_MARK, "../" * path.count("/") + "assets/")
     return {path: with_preview(path, text, config).rstrip() + "\n" for path, text in pages.items()}
 
 
