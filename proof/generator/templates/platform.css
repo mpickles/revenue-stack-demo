@@ -698,3 +698,21 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 /* A fold that holds a whole block (a table, cards, a timeline): detail one click away, off the main read. */
 /* Parts section on small screens. The map is hidden there, so its player goes too; the tiles become short rows. */
 @media (max-width:1019px){.amap-w + .dsteps{display:none}.hub .archnote{margin-top:0}}
+/* On the overview the tiles come first and the map sits under them. */
+.first-parts{margin-top:56px}
+.first-parts .ptiles{margin-top:28px}
+.first-parts + .own-row{margin-top:64px}
+.nums-note{margin:14px 0 0;max-width:46rem;font-size:.875rem;line-height:1.5;color:var(--muted)}
+/* The walkthrough video. Until it is recorded the frame is empty and says so. */
+.walk{margin-top:64px}
+.walk-row{display:grid;gap:24px 48px;margin-top:28px;align-items:center}
+@media (min-width:860px){.walk-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.walk-frame{position:relative;aspect-ratio:16/9;border:1px dashed var(--muted);border-radius:10px;background:var(--panel);display:grid;place-items:center}
+.walk-play{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--accent);position:relative}
+.walk-play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--accent);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.walk-soon{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.walk-notes p{margin:0;color:var(--muted)}
+.walk-notes ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:w;border-top:1px solid var(--line)}
+.walk-notes li{counter-increment:w;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.walk-notes li::before{content:counter(w);font-family:var(--mono);font-size:.8125rem;color:var(--accent);width:1.2em}
+.walk + .own-row{margin-top:64px}

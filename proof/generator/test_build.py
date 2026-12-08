@@ -548,12 +548,16 @@ class CommittedPages(unittest.TestCase):
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         self.assertIn('aria-label="Max Pickard"', hero[hero.index("<h1"):hero.index("</h1>")])
         # Owner's wording, Nov 27: his title, then what he builds in the words job posts use, then his three years.
-        self.assertIn('<p class="role-line">Marketing Operations Specialist<span>Chicago</span></p>', hero)
+        # Owner's call, Dec 7: the first line names the work, marketing engineering, which is the word the people he wants
+        # to reach use for it. It is the field, not a job title he has held. His real title stays on the same screen.
+        self.assertIn('<p class="role-line">Marketing engineering<span>Chicago</span></p>', hero)
+        self.assertIn("<dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd>", hero)
+        self.assertNotIn("Marketing Engineer at", home, "no job is given a title he did not hold")
         self.assertIn('<p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>', hero)
         # Owner's call, Dec 4: shorter, and the hero does not name the employer. The strip under it does.
         self.assertIn('<p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>', hero)
         self.assertLess(hero.index('<p class="pitch">'), hero.index('<p class="pitch2">'))
-        self.assertIn('<meta name="description" content="Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.">', home)
+        self.assertIn('<meta name="description" content="Marketing engineering in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams. Marketing Operations Specialist at Upgrow.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
         # Owner's call, Dec 4: the title is an eyebrow above the name, to give the text under the name more room.
@@ -985,8 +989,11 @@ class CommittedPages(unittest.TestCase):
     def test_the_platform_map_comes_before_the_reasons_and_the_failures(self):
         page = self.pages["platform.html"]
         # Owner's call, Dec 7: the map and the seven tiles come first. Where a model makes the call and the reasons sit under the tiles.
-        self.assertLess(page.index('id="hub"'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
-        self.assertLess(page.index("Where a model makes the call</h2>"), page.index("Why it is built the way it is</h2>"))
+        # then: the tiles are their own section near the top, and where a model makes the call comes before the map,
+        # because the people this page is for grade that judgment hardest.
+        self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
+        self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="hub"'))
+        self.assertLess(page.index('id="hub"'), page.index("Why it is built the way it is</h2>"))
         self.assertLess(page.index("Why it is built the way it is</h2>"), page.index("What I learned</h2>"))
         # Nov 27: the platform page ends on what I learned. The failures and the next steps live on the six part pages.
         self.assertNotIn("What went wrong, and what I do now</h2>", page)
@@ -1043,8 +1050,15 @@ class CommittedPages(unittest.TestCase):
     def test_real_screenshots_carry_the_platform_and_no_page_has_a_rebuilt_replica(self):
         page = self.pages["platform.html"]
         # Owner's call, Dec 7: most important first. The real screens come right after the numbers, before the story of the build.
-        self.assertLess(page.index("The numbers</h2>"), page.index('id="shots"'))
-        self.assertLess(page.index('id="shots"'), page.index("The request, and"))
+        # Owner's call, Dec 7 (later): the three numbers are a strip under the summary, as on the part pages, then the seven tiles.
+        self.assertLess(page.index('<div class="nums" id="numbers"'), page.index('<div class="covers ptiles'))
+        self.assertLess(page.index('<div class="covers ptiles'), page.index('id="shots"'))
+        # Dec 7, after reading how case studies get read: the hero screenshot shows the end result, so the gallery
+        # follows the problem and the before and after, and comes before how it is put together.
+        # then (same night, after the deeper research): the gallery goes near the end. The hero screenshot is the
+        # proof up top, and the judgment sections come first.
+        self.assertLess(page.index("Why it is built the way it is</h2>"), page.index('id="shots"'))
+        self.assertLess(page.index('id="shots"'), page.index("What I learned</h2>"))
         self.assertIn("data-shot", page)
         self.assertIn('getElementById("shots")', page)
         self.assertNotIn('id="app"', page)
@@ -1082,7 +1096,7 @@ class CommittedPages(unittest.TestCase):
         for shot in shots:
             self.assertIn(f'<img src="{shot}-dark.webp" class="d"', page)
             self.assertTrue((build.PROOF / f"{shot}-dark.webp").is_file(), shot)
-        self.assertIn("made-up", page[page.index('id="shots"'):page.index("The request, and")])
+        self.assertIn("made-up", page[page.index('id="shots"'):page.index("What I learned</h2>")])
         for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html", "platform-audit.html"):
             self.assertIn('class="rshot-frame"', self.pages[file], file)
 
@@ -1092,7 +1106,7 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn('id="shots2"', page)
         self.assertNotIn("The whole system on one page", page)
         self.assertNotIn("img/platform/00-architecture.webp", page)
-        block = page[page.index('id="shots"'):page.index("The request, and")]
+        block = page[page.index('id="shots"'):page.index("What I learned</h2>")]
         shots = re.findall(r'<img src="(img/platform/[^"]+\.webp)" class="[ld]" alt="[^"]+"', block)
         self.assertEqual(len(shots), 20, "ten screens, each in light and dark")
         self.assertEqual(sum(1 for shot in shots if shot.endswith("-dark.webp")), 10)
