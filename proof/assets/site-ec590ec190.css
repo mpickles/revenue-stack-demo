@@ -519,7 +519,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
 /* Print and save-as-PDF: the words and pictures only, on white, with nothing left hidden by an animation. */
 @media print{
   :root,.band{--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--panel:#f4f4f4;color-scheme:light}
-  .nav,.progress,.cursor,canvas.grid,.pager,.contact,.ops-ctl,.ctl,.crumb,[data-theme-toggle],.more-rows>summary{display:none!important}
+  .nav,.skip,body::before,.progress,.cursor,canvas.grid,.pager,.contact,.ops-ctl,.ctl,.crumb,[data-theme-toggle],.more-rows>summary{display:none!important}
   *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;box-shadow:none!important;clip-path:none!important}
   body{background:#fff}
   .writeup{padding:0}
@@ -1097,3 +1097,53 @@ svg.draw-wait > *{opacity:0}
 }
 /* Part tiles on phones: short rows, drawing on the left. Shared by the platform overview and the project page. */
 @media (max-width:699px){.covers.ptiles{gap:12px;margin-top:32px}.covers.ptiles>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}.covers.ptiles .cover-card .art{width:104px;height:100%;min-height:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.covers.ptiles .cover-card .body{padding:14px 16px}.covers.ptiles .cover-card b{font-size:1rem}.covers.ptiles .cover-card .line{font-size:.875rem}.covers.ptiles .cover-card .meta{margin-top:10px}.covers.ptiles .cover-card .proof-line{font-size:.875rem}}
+
+/* Design review, Dec 8. */
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip{position:fixed;left:16px;top:-80px;z-index:40;padding:12px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:.9375rem}
+.skip:focus{top:16px}
+/* Text fades out under the floating nav. */
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;pointer-events:none;background:linear-gradient(var(--bg) 35%,transparent)}
+/* Phones keep the first and last nav links. */
+.nav .nav-name{white-space:nowrap}
+@media (max-width:560px){.nav{padding-left:14px;gap:8px 10px}.nav div{gap:6px 14px}.nav div a:first-of-type,.nav div a:last-of-type{display:inline}}
+/* Every case page: picture beside the headline on wide screens, one headline size. */
+@media (min-width:900px){
+  .hero-split .page-cover{order:2;margin:0;max-width:none}
+  .hero-split .page-cover .art{aspect-ratio:16/10;max-height:none}
+  .hero-split.case-split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .hero-split.case-split .cs-hero{order:2;margin:0;max-width:none}
+}
+.case-split .writeup-head h1{font-size:clamp(2rem,.9rem + 2.5vw,3.25rem);line-height:1;text-wrap:balance}
+@media (max-width:899px){.hero-split .page-cover{margin-bottom:0}.hero-split.case-split .cs-hero{margin:0}.hero-split:has(.art),.hero-split.case-split{gap:28px;margin-bottom:36px}}
+/* Fingers get 44px targets; a mouse keeps the compact sizes. */
+@media (pointer:coarse){
+  :root .nav button,:root main button,:root dialog button{min-height:44px;min-width:44px}
+  .nav div a{padding-inline:6px}
+  .crumb a,.hero-links a,.hero-links button,.copy,.go,.mail,.see,.toc a,.pager a,.src-link a,.acts a{display:inline-flex;align-items:center;min-height:44px}
+  .nav .nav-name,.nav div a{padding-block:12px}
+}
+/* Home, wide screens: the name is smaller and the desk is tighter, so the work cards are on the first screen. */
+@media (min-width:1000px){
+  .hero.v2{padding-top:clamp(96px,8vw,116px)}
+  .hero.v2 h1.name{font-size:clamp(3.25rem,1rem + 5.2vw,5.5rem)}
+  .hero-sys [data-hl-stage]{width:104%;margin:-8px -2% -8px -2%}
+  .hero-work{margin-top:28px}
+}
+.hw-n{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 14px 0;font-family:var(--mono);font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.hw-n i{font-style:normal;color:var(--accent)}
+.wrap:has(.tiles) .writeup-head h1,.hero-split .writeup-head h1{font-size:clamp(2rem,.9rem + 2.5vw,3.25rem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:1000px){
+  .hero.v2 .pitch{max-width:36rem}
+  .hero-work{margin-top:20px}
+  .hero-work .hw-pic,.hero-work .hw.big .hw-pic{aspect-ratio:16/7.4}
+}
+/* Home, narrow screens: the work cards come before the desk drawing. */
+@media (max-width:999px){
+  .hero.v2>.wrap{display:flex;flex-direction:column}
+  .hero.v2 .hero-split{display:contents}
+  .hero.v2 .hero-work{order:2;margin-top:36px}
+  .hero.v2 .hero-sys{order:3;margin-top:36px}
+  .hero.v2 .spec{order:4}
+}

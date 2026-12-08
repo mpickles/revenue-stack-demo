@@ -95,6 +95,36 @@ class CommittedPages(unittest.TestCase):
         text = re.sub(r'  <link rel="stylesheet" href="(?:\.\./)*assets/([\w.-]+)">', css, text)
         return re.sub(r'  <script src="(?:\.\./)*assets/([\w.-]+)"></script>', js, text)
 
+    def test_design_review_rules_hold_on_every_page(self):
+        # Owner's call, Dec 8, after a design and accessibility review of the site.
+        for path, text in self.files.items():
+            # A keyboard user can skip the nav, and the link lands on the page's main region.
+            skip = re.search(r'<body[^>]*>\n  <a class="skip" href="#([^"]+)">Skip to the content</a>', text)
+            self.assertTrue(skip, f"{path} opens with a skip link")
+            self.assertIn(f'<main id="{skip.group(1)}"', text, path)
+            self.assertEqual(text.count('name="theme-color"'), 2, f"{path} colours the phone's browser bar in both themes")
+        # Every case page pairs its headline with its picture, so the summary and numbers fit the first screen.
+        case_pages = [p for p in self.files if p.startswith(("platform", "case-", "builds/")) or p == "project.html"]
+        self.assertGreater(len(case_pages), 15)
+        for path in case_pages:
+            text = self.files[path]
+            head = text[text.index("<main"):text.index('<dl class="tldr">')]
+            self.assertEqual(head.count('<div class="hero-split'), 1, path)
+            split = head[head.index('<div class="hero-split'):]
+            self.assertEqual(split.count("<h1"), 1, f"{path}: the headline is inside the pair")
+            self.assertTrue('class="page-cover"' in split or 'class="cs-hero"' in split, f"{path}: so is the picture")
+        home = self.files["index.html"]
+        self.assertIn("<title>Max Pickard | Marketing engineering, Chicago</title>", home)
+        # The platform's own headline numbers sit on its card on the first screen. No other work numbers there.
+        card = home[home.index('<a class="hw big"'):home.index("</a>", home.index('<a class="hw big"'))]
+        for number in ("7 min", "15 client accounts", "1 screen"):
+            self.assertIn(number, card)
+        for number in ("7 min", "15", "1 screen"):
+            self.assertIn(number, self.files["platform.html"])
+        css = next(body for name, body in self.assets.items() if name.startswith("assets/site-") and name.endswith(".css"))
+        self.assertIn("@media (pointer:coarse)", css, "fingers get 44px targets")
+        self.assertIn(".nav div a:first-of-type,.nav div a:last-of-type{display:inline}", css, "phones keep two nav links")
+
     def test_committed_pages_match_a_fresh_build(self):
         self.assertEqual(build.out_of_date(self.files), [])
 

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0F0C" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Tracking audit | Max Pickard</title>
@@ -31,19 +33,22 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-48919c4c67.css">
+  <link rel="stylesheet" href="assets/site-ec590ec190.css">
   <link rel="stylesheet" href="assets/platform-90094e801a.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the content</a>
   <div class="progress" aria-hidden="true"></div>
   <nav class="nav" aria-label="Site">
     <a class="nav-name" href="index.html">Max Pickard</a>
     <div><a href="index.html#work">Work</a><a href="platform.html">Platform</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Light</button></div>
   </nav>
-<main class="writeup"><div class="wrap">
+<main id="main" class="writeup"><div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><a href="platform.html#hub">Upgrow operations platform</a><span aria-hidden="true">/</span><span aria-current="page">Part 5 of 7</span></nav>
-<div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-audit" viewBox="0 0 400 250" role="img" aria-label="A chain of tracking steps. One link is broken, circled and flagged" xmlns="http://www.w3.org/2000/svg"><path class="c-line m-draw" style="--i:1" pathLength="1" d="M74 150H102"/><path class="c-line m-draw" style="--i:3" pathLength="1" d="M148 150H176"/><path class="c-rule" d="M222 150H250"/><path class="c-line m-draw" style="--i:7" pathLength="1" d="M296 150H324"/><rect class="c-box m-pop" style="--i:0" x="28" y="133" width="46" height="34" rx="6"/><rect class="c-box m-pop" style="--i:2" x="102" y="133" width="46" height="34" rx="6"/><rect class="c-box m-pop" style="--i:4" x="176" y="133" width="46" height="34" rx="6"/><rect class="c-hollow m-pop" style="--i:6" x="250" y="133" width="46" height="34" rx="6"/><rect class="c-hollow m-pop" style="--i:8" x="324" y="133" width="46" height="34" rx="6"/><circle class="c-on-line m-pop" style="--i:8" cx="236" cy="150" r="20"/><path class="c-on-line m-draw" style="--i:10" pathLength="1" d="M236 130V92"/><rect class="c-on-box m-fill" style="--i:13" x="206" y="52" width="60" height="40" rx="6"/><path class="c-tick m-draw" style="--i:15" pathLength="1" d="M236 61v14m0 8v.5"/></svg></div>
-<header class="writeup-head"><h1>Tracking problems caught early, not when a client asks</h1><p class="status is-live">Live at Upgrow</p></header>
+<div class="hero-split">
+    <div class="page-cover"><svg class="art" style="view-transition-name:cover-pf-audit" viewBox="0 0 400 250" role="img" aria-label="A chain of tracking steps. One link is broken, circled and flagged" xmlns="http://www.w3.org/2000/svg"><path class="c-line m-draw" style="--i:1" pathLength="1" d="M74 150H102"/><path class="c-line m-draw" style="--i:3" pathLength="1" d="M148 150H176"/><path class="c-rule" d="M222 150H250"/><path class="c-line m-draw" style="--i:7" pathLength="1" d="M296 150H324"/><rect class="c-box m-pop" style="--i:0" x="28" y="133" width="46" height="34" rx="6"/><rect class="c-box m-pop" style="--i:2" x="102" y="133" width="46" height="34" rx="6"/><rect class="c-box m-pop" style="--i:4" x="176" y="133" width="46" height="34" rx="6"/><rect class="c-hollow m-pop" style="--i:6" x="250" y="133" width="46" height="34" rx="6"/><rect class="c-hollow m-pop" style="--i:8" x="324" y="133" width="46" height="34" rx="6"/><circle class="c-on-line m-pop" style="--i:8" cx="236" cy="150" r="20"/><path class="c-on-line m-draw" style="--i:10" pathLength="1" d="M236 130V92"/><rect class="c-on-box m-fill" style="--i:13" x="206" y="52" width="60" height="40" rx="6"/><path class="c-tick m-draw" style="--i:15" pathLength="1" d="M236 61v14m0 8v.5"/></svg></div>
+    <header class="writeup-head"><h1>Tracking problems caught early, not when a client asks</h1><p class="status is-live">Live at Upgrow</p></header>
+    </div>
 <dl class="tldr"><div><dt>Problem</dt><dd>Tracking breaks quietly. Nobody notices until the leads look low, and by then the ads have been learning from bad data.</dd></div><div><dt>What I built</dt><dd>An audit that checks every client's tracking every night, and alerts every morning.</dd></div><div><dt>Result</dt><dd>We catch tracking problems early, before a client has to ask.</dd></div></dl>
 <div class="nums" style="margin-top:0"><div><b>Every night</b><span>every client's ad accounts and tags are checked</span></div><div><b>Every morning</b><span>alerts say what is wrong and what to do next</span></div><div><b>0</b><span>things it can change. It reads, and a person decides</span></div></div><nav class="toc" data-n="8" aria-label="On this page"><small>On this page</small><ol><li><a href="#the-real-screens"><i>1</i>The real screens</a></li><li><a href="#what-it-takes"><i>2</i>What it takes</a></li><li><a href="#what-runs-itself"><i>3</i>What runs itself</a></li><li><a href="#try-it-answer-the-cookie-banner"><i>4</i>Try it: answer the cookie banner</a></li><li><a href="#how-a-sweep-runs"><i>5</i>The sweep, step by step</a></li><li><a href="#alerts-every-morning"><i>6</i>Alerts, every morning</a></li><li><a href="#what-i-chose"><i>7</i>What I chose</a></li><li><a href="#what-went-wrong"><i>8</i>What went wrong</a></li></ol></nav><div class="cs-block"><h2 class="cs-h" id="the-real-screens">The real screens</h2><div class="rshot"><figure class="rshot-frame"><div class="rshot-pane" data-pane="4"><img src="img/platform/09-audit-is-it-working-menu-light.webp" class="l" alt="The audit screen. Each conversion action has a status, and the row menu offers Not Relevant or Checked, It Works." width="1440" height="900" loading="lazy"><img src="img/platform/09-audit-is-it-working-menu-dark.webp" class="d" alt="The audit screen. Each conversion action has a status, and the row menu offers Not Relevant or Checked, It Works. Dark mode." width="1440" height="900" loading="lazy"><figcaption>The audit. Each conversion action gets a status, and a person marks what it means.</figcaption></div></figure><figure class="rshot-frame second"><div class="rshot-pane" data-pane="5"><img src="img/platform/10-audit-tracking-qa-mid-run-light.webp" class="l" alt="A tracking QA run part of the way through: eleven of forty items done and three failing." width="1440" height="900" loading="lazy"><img src="img/platform/10-audit-tracking-qa-mid-run-dark.webp" class="d" alt="A tracking QA run part of the way through: eleven of forty items done and three failing. Dark mode." width="1440" height="900" loading="lazy"><figcaption>Tracking QA, mid-run. Nothing goes live until every item is green, ticked or excused with a reason.</figcaption></div></figure><p class="ops-note">A real screenshot of the app, running on made-up clients, people and numbers.</p></div></div><div class="cs-block"><h2 class="cs-h" id="what-it-takes">A tracking audit sounds like one step. It takes eleven.</h2><div class="figure" data-steps="[[&quot;A tracking audit&quot;, &quot;How it sounds: check that the tags fire. Mapped, it is eleven steps in four groups.&quot;], [&quot;Read&quot;, &quot;Every night code reads each client&#x27;s ad accounts, tag containers and site.&quot;], [&quot;Check&quot;, &quot;The checks run in a fixed order, from settings to click IDs, then lead counts within 10%. A finding needs proof, and paused tags are skipped.&quot;], [&quot;Report&quot;, &quot;One row per client per rule. A fix arrives as an import file plus written steps.&quot;], [&quot;Decide&quot;, &quot;A person marks each finding, starts any test that touches a live site, and makes every fix. The auditor never publishes.&quot;]]">
 <svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-audit-t takes-audit-d" xmlns="http://www.w3.org/2000/svg">
@@ -151,7 +156,7 @@ draw();
     <section class="contact slim" id="contact"><div class="wrap">
       <h2>Say hello</h2>
       <a class="mail" href="mailto:maxapickard@gmail.com">maxapickard@gmail.com</a>
-      <small><button type="button" class="copy" data-copy="maxapickard@gmail.com">Copy the address</button> <span id="copied" aria-live="polite"></span></small>
+      <small><button type="button" class="copy" data-copy="maxapickard@gmail.com">Copy email</button> <span id="copied" aria-live="polite"></span></small>
       <div class="foot"><a href="https://www.linkedin.com/in/maxwellapickard/">LinkedIn</a><span>Chicago</span></div>
     </div></section>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -160,6 +165,6 @@ draw();
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
 
-  <script src="assets/site-cf6426b9df.js"></script>
+  <script src="assets/site-eeb2f1b658.js"></script>
 </body>
 </html>
