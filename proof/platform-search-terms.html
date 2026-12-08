@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-e81a3fa9fe.css">
+  <link rel="stylesheet" href="assets/site-deaee0d6c8.css">
   <link rel="stylesheet" href="assets/platform-90094e801a.css">
 </head>
 <body>
@@ -51,10 +51,10 @@
     </div>
 <dl class="tldr"><div><dt>Problem</dt><dd>Search terms were reviewed by hand in a spreadsheet, a few times a week, for every client.</dd></div><div><dt>What I built</dt><dd>A review that pulls every term, drops what is already handled, has the model judge the rest and re-checks every answer in code.</dd></div><div><dt>Result</dt><dd>The lead opens a finished review sheet and decides what to exclude. A term that converted is never excluded.</dd></div></dl>
 <div class="nums" style="margin-top:0"><div><b>13,326</b><span>search terms reviewed in the 30 days to Dec 5</span></div><div><b>57</b><span>reviews run, October to early December</span></div><div><b>0</b><span>changes made without a person&#8217;s yes</span></div></div><nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#what-it-takes"><i>1</i>What it takes</a></li><li><a href="#how-the-review-runs"><i>2</i>The review, step by step</a></li><li><a href="#what-i-chose"><i>3</i>What I chose</a></li><li><a href="#what-went-wrong"><i>4</i>What went wrong</a></li></ol></nav>
-<div class="cs-block"><h2 class="cs-h" id="what-it-takes">A search terms review sounds like one step. It takes eight.</h2><div class="figure" data-steps="[[&quot;A search terms review&quot;, &quot;How it sounds: review the search terms and add the bad ones as negatives. Mapped, it is eight steps in four groups.&quot;], [&quot;Gather&quot;, &quot;Rules, run by code. The window starts where the last review ended, every term comes in with its numbers, and terms already handled are dropped.&quot;], [&quot;Judge&quot;, &quot;The one judgment. The model labels each term that is left: exclude, add, watch, your call or no action.&quot;], [&quot;Check&quot;, &quot;Rules again. A term that converted is never excluded, the labels become a review sheet, and an empty run sends nothing.&quot;], [&quot;Act&quot;, &quot;The lead reads the sheet and adds the negatives in the ad platform.&quot;]]">
+<div class="cs-block"><h2 class="cs-h" id="what-it-takes">The eight steps in one search terms review</h2><div class="figure" data-steps="[[&quot;A search terms review&quot;, &quot;Review the search terms and add the bad ones as negatives. That is eight steps in four groups.&quot;], [&quot;Gather&quot;, &quot;Rules, run by code. The window starts where the last review ended, every term comes in with its numbers, and terms already handled are dropped.&quot;], [&quot;Judge&quot;, &quot;The one judgment. The model labels each term that is left: exclude, add, watch, your call or no action.&quot;], [&quot;Check&quot;, &quot;Rules again. A term that converted is never excluded, the labels become a review sheet, and an empty run sends nothing.&quot;], [&quot;Act&quot;, &quot;The lead reads the sheet and adds the negatives in the ad platform.&quot;]]">
 <svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-search-terms-t takes-search-terms-d" xmlns="http://www.w3.org/2000/svg">
 <title id="takes-search-terms-t">One search terms review, broken into four groups and eight steps</title>
-<desc id="takes-search-terms-d">A search terms review sounds like one step. Mapped, it is eight steps in four groups. The model makes one call and the lead makes one.</desc>
+<desc id="takes-search-terms-d">A search terms review is eight steps in four groups. The model makes one call and the lead makes one.</desc>
 <path d="M391 68 V93 H94 V118" class="dia-line"/>
 <path d="M26 176 V301" class="dia-line"/>
 <path d="M26 205 H38" class="dia-line"/>
@@ -77,7 +77,7 @@
 <path d="M576 147 H602" class="dia-line" marker-end="url(#takes-search-terms-a)"/>
 <rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
 <text x="391" y="35" text-anchor="middle" class="dia-text">A search terms review</text>
-<text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: review, then add negatives</text>
+<text x="391" y="53" text-anchor="middle" class="dia-sub">Eight steps in four groups</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
 <text x="58" y="143" class="dia-text">Gather</text>

@@ -128,19 +128,19 @@ def template(name):
 # Each build diagram can be walked step by step: the box a step is about (the start of its title), and what happens there.
 DIAGRAM_STEPS = {
     "takes-gtm": [
-        ("A demo request", "How it sounds: someone fills in a form and sales calls them. Mapped, it is twelve steps in four groups."),
+        ("A demo request", "Someone fills in a form and sales calls them. Between the two are twelve steps in four groups."),
         ("On the site", "Before a lead exists. Consent is asked first, the ad click waits in memory until the visitor agrees, and the form carries it to both CRMs."),
         ("Routing the lead", "Fleet size sets the stage, the queue and the value. A missing size waits for a person, a known company goes to its owner, and a fleet under 20 goes to nurture."),
         ("When it stalls", "An MQL that nobody took in time is flagged. A routing failure has one named owner."),
         ("Checks", "The click stays on the record when the lead becomes a deal. Every hour a test lead goes through the real form.")],
     "takes-search-terms": [
-        ("A search terms review", "How it sounds: review the search terms and add the bad ones as negatives. Mapped, it is eight steps in four groups."),
+        ("A search terms review", "Review the search terms and add the bad ones as negatives. That is eight steps in four groups."),
         ("Gather", "Rules, run by code. The window starts where the last review ended, every term comes in with its numbers, and terms already handled are dropped."),
         ("Judge", "The one judgment. The model labels each term that is left: exclude, add, watch, your call or no action."),
         ("Check", "Rules again. A term that converted is never excluded, the labels become a review sheet, and an empty run sends nothing."),
         ("Act", "The lead reads the sheet and adds the negatives in the ad platform.")],
     "takes-audit": [
-        ("A tracking audit", "How it sounds: check that the tags fire. Mapped, it is eleven steps in four groups."),
+        ("A tracking audit", "Checking that the tags fire is eleven steps in four groups."),
         ("Read", "Every night code reads each client's ad accounts, tag containers and site."),
         ("Check", "The checks run in a fixed order, from settings to click IDs, then lead counts within 10%. A finding needs proof, and paused tags are skipped."),
         ("Report", "One row per client per rule. A fix arrives as an import file plus written steps."),

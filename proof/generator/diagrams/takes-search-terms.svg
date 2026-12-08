@@ -1,6 +1,6 @@
 <svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-search-terms-t takes-search-terms-d" xmlns="http://www.w3.org/2000/svg">
 <title id="takes-search-terms-t">One search terms review, broken into four groups and eight steps</title>
-<desc id="takes-search-terms-d">A search terms review sounds like one step. Mapped, it is eight steps in four groups. The model makes one call and the lead makes one.</desc>
+<desc id="takes-search-terms-d">A search terms review is eight steps in four groups. The model makes one call and the lead makes one.</desc>
 <path d="M391 68 V93 H94 V118" class="dia-line"/>
 <path d="M26 176 V301" class="dia-line"/>
 <path d="M26 205 H38" class="dia-line"/>
@@ -23,7 +23,7 @@
 <path d="M576 147 H602" class="dia-line" marker-end="url(#takes-search-terms-a)"/>
 <rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
 <text x="391" y="35" text-anchor="middle" class="dia-text">A search terms review</text>
-<text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: review, then add negatives</text>
+<text x="391" y="53" text-anchor="middle" class="dia-sub">Eight steps in four groups</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
 <text x="58" y="143" class="dia-text">Gather</text>
