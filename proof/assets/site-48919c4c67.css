@@ -408,11 +408,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
 .pitch{margin:22px 0 0;max-width:34rem;font-size:clamp(1.1875rem,1rem + .8vw,1.5rem);line-height:1.3;letter-spacing:-.015em}
 .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:28px 0 0;font-size:1rem}
 .hero-acts .see{background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 18px 11px;text-decoration:none}
-.stats{display:grid;gap:0 40px;margin:clamp(36px,5vw,56px) 0 0;border-top:2px solid var(--accent)}
-@media (min-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.stats div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-.stats dd{margin:0;font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.stats dt{margin-top:10px;color:var(--muted);font-size:.9375rem;line-height:1.4;max-width:17rem}
+
 .hero.v2 .spec{margin-top:clamp(36px,5vw,56px)}
 @media (min-width:980px){.hero.v2 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.hero.v2 .spec div{display:block;border-bottom:0;padding:18px 0 0}.hero.v2 .spec dd{margin-top:4px}}
 .proj-cover.shot{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--lift)}
@@ -432,12 +428,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
 .case-card .cs-hero.thumb{display:block;margin:0;max-width:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px}
 .parts-h a{margin-left:10px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none}
 /* Every part, as plain links under the map. Works with no script. */
-.part-links{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0 32px;border-top:1px solid var(--line)}
-@media (min-width:760px){.part-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.part-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.part-links li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
-.part-links a{background:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.part-links a i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-right:10px}
+
 /* A real screen as a cover: the card on the home page and the banner on its page are the same picture. */
 .shot-frame{display:block;overflow:hidden}
 .shot-frame img{display:block;width:100%;height:auto}.shot-frame .d{display:none}
@@ -1016,24 +1007,12 @@ svg.draw-wait > *{opacity:0}
 @media (prefers-reduced-motion:reduce){.company-shot{transition:none}.company-shot:hover{transform:none}}
 
 /* The record beside a parts list (owner's call, Dec 5): one made-up record, each part lights the fields it writes. */
-.rec{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-family:var(--mono);font-size:.8125rem;overflow:hidden}
-.rec-h{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
-.rec-h b{color:var(--ink);font-family:inherit;font-weight:500}
-.rec-f{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 1.5rem;gap:12px;padding:7px 16px;border-bottom:1px solid var(--line);color:var(--muted);transition:opacity .35s var(--ease),background-color .35s var(--ease)}
-.rec-f .v{color:var(--ink)}
-.rec-f .by{text-align:right;font-size:.75rem}
-.rec-f.now{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.rec-f.now .v,.rec-f.now .by{color:var(--accent)}
-.rec-f.now .v{animation:rec-in .45s var(--ease)}
-.rec-f.later{opacity:.3}
-.rec-alert .v{color:var(--coral)}
-.rec-alert.now .v{color:var(--coral)}
-.rec-say{margin:0;padding:10px 16px;min-height:2.6em;color:var(--muted);font-family:"Inter Tight",sans-serif;font-size:.875rem}
+
 @keyframes rec-in{from{opacity:0;transform:translateX(-6px)}}
-.hl-row .rec{justify-self:stretch}
+
 @media (min-width:860px){.hl-row:has(.rec){grid-template-columns:minmax(0,1fr) minmax(0,30rem)}}
 .hl-legend li[tabindex]{cursor:pointer;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.rec-f,.rec-f.now .v{transition:none;animation:none}}
+
 .dia-line.m{stroke-dasharray:4 3}
 .prose .brief-shot{margin-top:20px}
 .prose .figure{margin-top:20px}

@@ -182,47 +182,9 @@ DIAGRAM_STEPS = {
 }
 
 
-# The record beside each "parts" list (owner's call, Dec 5): one made-up record, and each part lights the fields it writes.
-RECORDS = {
-    "gtm": {
-        "head": "Lead, 14 vans, pest control",
-        "note": "made-up",
-        "fields": [
-            ("fleet size", "1-19", 1), ("gclid", "Cj0KCQiA...", 1), ("consent", "granted 07:41", 1), ("channel", "Paid Search", 1),
-            ("stage", "Nurture", 2), ("reason", "Below fleet threshold", 2), ("queue", "Nurture Queue", 2),
-            ("in HubSpot", "synced 07:44", 3), ("email", "1 of 5 sent", 3),
-            ("form test", "passed 08:00", 4), ("click ID check", "present", 4),
-        ],
-    },
-    "platform": {
-        "head": "Client 07, Tuesday 06:00",
-        "note": "made-up client",
-        "fields": [
-            ("spend yesterday", "$1,284", 1), ("account changes", "3 logged", 1),
-            ("tests", "950 passed", 2), ("numbers", "safe to show", 2),
-            ("client page", "one screen, not five apps", 3), ("rating", "Good", 3),
-            ("monthly deck", "draft ready to review", 4),
-            ("tracking", "leads stopped 9 days", 5, "alert"), ("alert", "sent 07:00", 5),
-            ("search terms", "review sheet ready", 6),
-            ("month-end spend", "104% of budget", 7), ("daily budget", "recommended, waits for a yes", 7),
-        ],
-    },
-}
-
-
 NUMBER_WORDS = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 
-def record_html(name):
-    """A made-up record card. Each row carries the number of the part that writes it."""
-    e = html.escape
-    rec = RECORDS[name]
-    rows = "".join(
-        f'<div class="rec-f{" rec-alert" if len(f) > 3 else ""}" data-by="{f[2]}"><span>{e(f[0])}</span><span class="v">{e(f[1])}</span><span class="by">{f[2]}</span></div>'
-        for f in rec["fields"]
-    )
-    return (f'<div class="rec" aria-hidden="true"><div class="rec-h"><b>{e(rec["head"])}</b><span>{e(rec["note"])}</span></div>{rows}'
-            '<p class="rec-say"></p></div>')
 def brief_extras(body):
     """The brief's pictures: the live site under the company, and two stepped diagrams for the rules that decide a lead."""
     def fig(name):
@@ -840,8 +802,6 @@ def build_pages():
     )
     pages["404.html"] = missing.replace("<head>", '<head>\n  <base href="/">', 1)
 
-    for path, text in pages.items():  # a record card placed by hand in a template: $$REC:name$$
-        pages[path] = re.sub(r"\$\$?REC:([\w-]+)\$\$?", lambda m: record_html(m.group(1)), text)
     for path, text in pages.items():  # a stepped diagram placed by hand in a template: $$FIG:name$$
         pages[path] = re.sub(r"\$\$?FIG:([\w-]+)\$\$?", lambda m: f'<div class="figure" data-steps="{html.escape(json.dumps(DIAGRAM_STEPS[m.group(1)]))}">\n' + diagram(m.group(1)) + "\n</div>", pages[path])
     for path, text in pages.items():  # an explainer placed by hand in a template: $$FLOW:name$$
