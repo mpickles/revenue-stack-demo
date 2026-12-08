@@ -716,3 +716,8 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .walk-notes li{counter-increment:w;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
 .walk-notes li::before{content:counter(w);font-family:var(--mono);font-size:.8125rem;color:var(--accent);width:1.2em}
 .walk + .own-row{margin-top:64px}
+.brief{display:grid;gap:0 40px;margin:16px 0 0;border-top:2px solid var(--accent)}
+@media (min-width:860px){.brief{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.brief div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.brief dt{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.brief dd{margin:8px 0 0;font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}

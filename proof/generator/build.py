@@ -133,6 +133,12 @@ DIAGRAM_STEPS = {
         ("Routing the lead", "Fleet size sets the stage, the queue and the value. A missing size waits for a person, a known company goes to its owner, and a fleet under 20 goes to nurture."),
         ("When it stalls", "An MQL that nobody took in time is flagged. A routing failure has one named owner."),
         ("Checks", "The click stays on the record when the lead becomes a deal. Every hour a test lead goes through the real form.")],
+    "takes-by-hand": [
+        ("A monthly report", "One client's report as it was done by hand. Eleven steps in four groups."),
+        ("Pull", "Three exports: the campaign report from Google Ads, the same from Microsoft Ads, and the leads from HubSpot."),
+        ("Combine", "Everything goes into one sheet by month. Then each period is compared: month over month, quarter over quarter, year over year."),
+        ("Look back", "The task log and past meeting notes say what the team did and when. Then the numbers before and after each change are compared by eye."),
+        ("The deck", "The numbers go into slides. Then the story is written, and the deck goes through rounds of edits until it is right.")],
     "takes-search-terms": [
         ("A search terms review", "Review the search terms and add the bad ones as negatives. That is eight steps in four groups."),
         ("Gather", "Rules, run by code. The window starts where the last review ended, every term comes in with its numbers, and terms already handled are dropped."),
