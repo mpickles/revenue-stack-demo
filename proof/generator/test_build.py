@@ -426,18 +426,16 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f"{name}-t", page, f"{name} diagram is on the page")
         self.assertEqual(page.count('src="img/roadwren-site/home-light.webp"'), 1)
 
-    def test_each_parts_list_stands_beside_a_record_each_part_writes_to(self):
-        # Owner's call, Dec 5 (option B of three mockups): one made-up record, and each part lights the fields it writes.
-        # Owner's call, Dec 7: on the platform overview the list and the record said what the seven tiles already say,
-        # so the overview shows the map and the tiles only. The project page keeps its record.
-        self.assertNotIn('<div class="rec" aria-hidden="true">', self.pages["platform.html"])
-        self.assertNotIn('class="hl-legend"', self.pages["platform.html"])
-        for page, n in (("project.html", 4),):
+    def test_the_parts_are_shown_once_as_tiles_with_no_list_or_record_beside_them(self):
+        # Owner's call, Dec 5 (option B of three mockups): a parts list beside one made-up record.
+        # Owner's call, Dec 7: the list and the record said what the tiles already say, first on the platform
+        # overview and then on the project page. Both pages show the parts once, as tiles.
+        for page in ("project.html", "platform.html"):
             text = self.pages[page]
-            self.assertEqual(text.count('<div class="rec" aria-hidden="true">'), 1, page)
-            writers = {int(x) for x in re.findall(r'class="rec-f[^"]*" data-by="(\d+)"', text)}
-            self.assertEqual(writers, set(range(1, n + 1)), f"{page}: every part writes at least one field")
-            self.assertIn("made-up", text[text.index('<div class="rec"'):text.index('<div class="rec"') + 300], page)
+            self.assertNotIn('class="rec"', text, page)
+            self.assertNotIn('class="hl-legend"', text, page)
+            self.assertNotIn("$$REC", text, page)
+            self.assertEqual(text.count('<div class="covers ptiles'), 1, page)
             self.assertNotIn('data-hl-stage="keys"', text)
             self.assertNotIn('data-hl-stage="parts"', text)
 

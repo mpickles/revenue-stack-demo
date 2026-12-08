@@ -8,14 +8,12 @@
 .stage .art{aspect-ratio:16/6;border-bottom:1px solid var(--line)}
 
 .stage .swap{animation:swap .5s var(--ease) both}
-.rec dl div.empty dd{color:var(--muted)}
-.rec dl div.empty b{font-weight:400;font-size:.875rem;font-family:var(--mono);color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:1px 8px;display:inline-block}
-.rec dl div.new{animation:swap .6s var(--ease) both}
+
 details.whole{border-top:1px solid var(--line)}
 details.whole summary{cursor:pointer;padding:14px 20px;font-size:.875rem;color:var(--muted)}
 details.whole dl div{padding:9px 0}
 details.whole dd b{font-size:.9375rem}
-.rec dl div.new b{color:var(--accent)}
+
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
 .ctl button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 16px 10px;font-size:.9375rem}
 .ctl button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -102,7 +100,6 @@ details.whole dd b{font-size:.9375rem}
 .app-main{padding:26px clamp(18px,3vw,34px) 30px;min-height:25rem}
 .app-main>section[hidden]{display:none}
 
-.app .rec{box-shadow:none}
 .rows2{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows2 li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .rows2 b{font-weight:500}.rows2 small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
@@ -278,7 +275,6 @@ details.whole dd b{font-size:.9375rem}
 .app-main{padding:26px clamp(18px,3vw,34px) 30px;min-height:25rem}
 .app-main>section[hidden]{display:none}
 
-.app .rec{box-shadow:none}
 .rows2{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows2 li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .rows2 b{font-weight:500}.rows2 small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
@@ -336,21 +332,7 @@ details.whole dd b{font-size:.9375rem}
 .amap .rg-go{display:none}
 
 /* The stand-in app window on the platform page: its budget panel. */
-#app .rec{border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:var(--lift);overflow:hidden}
 
-#app .rec dl{margin:0;padding:4px 20px}
-#app .rec dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-#app .rec dl div:last-child{border-bottom:0}
-#app .rec dt{color:var(--muted);font-size:.875rem;padding-top:.15em}
-#app .rec dd{margin:0}
-#app .rec dd b{display:block;font-weight:500;font-size:1.125rem;letter-spacing:-.02em}
-#app .rec dd small{display:block;margin-top:3px;color:var(--muted);font-size:.8125rem;line-height:1.4}
-#app .rec .swap{animation:swap .45s var(--ease) both}
-
-#app .rec dl div.empty dd{color:var(--muted)}
-#app .rec dl div.empty b{font-weight:400;font-size:.875rem;font-family:var(--mono);color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:1px 8px;display:inline-block}
-#app .rec dl div.new{animation:swap .6s var(--ease) both}
-#app .rec dl div.new b{color:var(--accent)}
 #app .sums{font-family:var(--mono);font-size:.8125rem;margin:0;padding:0;list-style:none}
 #app .sums li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 #app .meter{position:relative;height:14px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
