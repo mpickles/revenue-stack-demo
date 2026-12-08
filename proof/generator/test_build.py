@@ -548,12 +548,16 @@ class CommittedPages(unittest.TestCase):
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         self.assertIn('aria-label="Max Pickard"', hero[hero.index("<h1"):hero.index("</h1>")])
         # Owner's wording, Nov 27: his title, then what he builds in the words job posts use, then his three years.
-        self.assertIn('<p class="role-line">Marketing Operations Specialist<span>Chicago</span></p>', hero)
+        # Owner's call, Dec 7: the first line names the work, marketing engineering, which is the word the people he wants
+        # to reach use for it. It is the field, not a job title he has held. His real title stays on the same screen.
+        self.assertIn('<p class="role-line">Marketing engineering<span>Chicago</span></p>', hero)
+        self.assertIn("<dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd>", hero)
+        self.assertNotIn("Marketing Engineer at", home, "no job is given a title he did not hold")
         self.assertIn('<p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>', hero)
         # Owner's call, Dec 4: shorter, and the hero does not name the employer. The strip under it does.
         self.assertIn('<p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>', hero)
         self.assertLess(hero.index('<p class="pitch">'), hero.index('<p class="pitch2">'))
-        self.assertIn('<meta name="description" content="Marketing Operations Specialist in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams.">', home)
+        self.assertIn('<meta name="description" content="Marketing engineering in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams. Marketing Operations Specialist at Upgrow.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
         # Owner's call, Dec 4: the title is an eyebrow above the name, to give the text under the name more room.
