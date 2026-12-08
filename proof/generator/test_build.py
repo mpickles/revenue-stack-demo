@@ -1039,7 +1039,7 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn('id="shots2"', page)
         self.assertNotIn("The whole system on one page", page)
         self.assertNotIn("img/platform/00-architecture.webp", page)
-        block = page[page.index('id="shots"'):page.index("How it got here</h2>")]
+        block = page[page.index('id="shots"'):page.index("What I learned</h2>")]
         shots = re.findall(r'<img src="(img/platform/[^"]+\.webp)" class="[ld]" alt="[^"]+"', block)
         self.assertEqual(len(shots), 20, "ten screens, each in light and dark")
         self.assertEqual(sum(1 for shot in shots if shot.endswith("-dark.webp")), 10)
@@ -1103,7 +1103,8 @@ class CommittedPages(unittest.TestCase):
         for file in ("platform-clean.html", "platform-web-app.html", "platform-audit.html", "platform-spend.html", "platform-search-terms.html", "platform-data-in.html", "platform-reports.html"):
             page = self.pages[file]
             said = int(re.search(r"<summary>(\d+) more choices?</summary>", page).group(1))
-            hidden = page[page.index('<details class="more-rows">'):page.index("</details>")]
+            hidden = page[page.index('<details class="more-rows">'):]  # the choices fold, not an earlier fold on the page
+            hidden = hidden[:hidden.index("</details>")]
             self.assertEqual(hidden.count("<small>Chose</small>"), said, file)
 
     def test_the_home_page_has_no_scroll_through_tour_of_the_six_parts(self):

@@ -2041,6 +2041,12 @@
       .rshot:has(.rshot-frame.second) .rshot-frame.second{margin-top:0}
       .rshot:has(.rshot-frame.second) .ops-note{grid-column:1/-1;margin-top:0}
     }
+    /* A fold that holds a whole block (a table, cards, a timeline): detail one click away, off the main read. */
+    .more-rows.fold{margin-top:20px;border-top:1px solid var(--line)}
+    .more-rows.fold>summary{font-size:.9375rem;color:var(--ink);padding:18px 0}
+    .more-rows.fold[open]>summary{border-bottom:0}
+    .more-rows.fold>.sub{margin-top:4px}
+    .more-rows.fold>.why,.more-rows.fold>.ba,.more-rows.fold>.how-w,.more-rows.fold>.app,.more-rows.fold>.hl-row,.more-rows.fold>.flowfig{margin-top:16px}
   </style>
 </head>
 <body>
