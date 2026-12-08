@@ -1116,3 +1116,5 @@ svg.draw-wait > *{opacity:0}
   .writeup :is(.wrap,.more-sec) > .prose.brief > :is(p,ul,ol,.brief-shot){max-width:46rem}
   .writeup :is(.wrap,.more-sec) > .prose.brief > .brief-shot + *{margin-top:32px}
 }
+/* Part tiles on phones: short rows, drawing on the left. Shared by the platform overview and the project page. */
+@media (max-width:699px){.covers.ptiles{gap:12px;margin-top:32px}.covers.ptiles>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}.covers.ptiles .cover-card .art{width:104px;height:100%;min-height:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.covers.ptiles .cover-card .body{padding:14px 16px}.covers.ptiles .cover-card b{font-size:1rem}.covers.ptiles .cover-card .line{font-size:.875rem}.covers.ptiles .cover-card .meta{margin-top:10px}.covers.ptiles .cover-card .proof-line{font-size:.875rem}}
