@@ -77,10 +77,44 @@ class CommittedPages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.config = build.load_config()
-        cls.pages = build.build_pages()
+        cls.files = build.build_pages()   # each page exactly as it is written to disk
+        cls.assets = build.build_assets()
+        # Owner's call, Dec 7: styles and scripts moved out of each page into shared files the browser caches.
+        # The rules below are about what a page ships, wherever it lives, so they read each page together with
+        # the shared files it links, put back in the place where the link stands.
+        cls.pages = {path: cls.with_shared_files(text) for path, text in cls.files.items()}
+
+    @classmethod
+    def with_shared_files(cls, text):
+        def css(match):
+            return "  <style>\n" + cls.assets["assets/" + match.group(1)] + "  </style>"
+
+        def js(match):
+            return "  <script>\n" + cls.assets["assets/" + match.group(1)] + "  </script>"
+
+        text = re.sub(r'  <link rel="stylesheet" href="(?:\.\./)*assets/([\w.-]+)">', css, text)
+        return re.sub(r'  <script src="(?:\.\./)*assets/([\w.-]+)"></script>', js, text)
 
     def test_committed_pages_match_a_fresh_build(self):
-        self.assertEqual(build.out_of_date(self.pages), [])
+        self.assertEqual(build.out_of_date(self.files), [])
+
+    def test_styles_and_scripts_are_shared_files_every_page_links(self):
+        # Owner's call, Dec 7: no page carries its own copy of the stylesheet or the site script.
+        self.assertEqual(sorted(name.split("-")[0].split("/")[1] + "." + name.rsplit(".", 1)[1] for name in self.assets),
+                         ["app.js", "platform.css", "site.css", "site.js"])
+        for name, body in self.assets.items():
+            self.assertRegex(name, r"^assets/[a-z]+-[0-9a-f]{10}\.(css|js)$", "the name holds a hash of the contents")
+            self.assertTrue((build.PROOF / name).is_file(), name)
+        site_css = next(n for n in self.assets if n.startswith("assets/site-") and n.endswith(".css"))
+        site_js = next(n for n in self.assets if n.startswith("assets/site-") and n.endswith(".js"))
+        for path, text in self.files.items():
+            up = "../" * path.count("/")
+            self.assertEqual(text.count(f'<link rel="stylesheet" href="{up}{site_css}">'), 1, path)
+            self.assertEqual(text.count(f'<script src="{up}{site_js}"></script>'), 1, path)
+            self.assertNotIn("<style>", text, f"{path} carries no stylesheet of its own")
+            for linked in re.findall(r'(?:href|src)="(?:\.\./)*(assets/[^"]+)"', text):
+                self.assertIn(linked, self.assets, f"{path} links a shared file that exists")
+            self.assertLess(len(text.encode("utf-8")), 120_000, f"{path} stays light")
 
     def test_every_build_has_a_page_a_readme_and_a_diagram(self):
         for item in self.config["builds"]:

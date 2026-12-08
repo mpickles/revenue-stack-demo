@@ -8,6 +8,7 @@ in diagrams/. The finished pages are plain HTML files and are committed.
     python proof/generator/build.py --check   changes nothing, fails if a page is out of date
 """
 
+import hashlib
 import html
 import json
 import posixpath
@@ -525,13 +526,39 @@ def with_preview(path, text, config):
     return head + sep + tags + "\n" + rest
 
 
+
+# Shared files. Every page links the same stylesheet and script instead of carrying its own copy, so a browser
+# downloads them once and reuses them on every other page. The name holds a hash of the contents, so a changed
+# file gets a new address and the old one can be cached for good.
+ASSET_SOURCES = {"site.css": "style.css", "platform.css": "platform.css", "site.js": "script.js", "app.js": "platform-app.js"}
+ASSET_MARK = "@@assets@@/"  # swapped for the right relative path once the page's own path is known
+
+
+def build_assets():
+    """Returns the shared files as {path inside proof/: text}. Writes nothing."""
+    out = {}
+    for name, source in ASSET_SOURCES.items():
+        text = (GENERATOR / "templates" / source).read_text(encoding="utf-8").strip() + "\n"
+        stem, ext = name.rsplit(".", 1)
+        out[f"assets/{stem}-{hashlib.sha256(text.encode('utf-8')).hexdigest()[:10]}.{ext}"] = text
+    return out
+
+
+def asset_tag(name):
+    """The link or script tag for one shared file."""
+    stem, ext = name.rsplit(".", 1)
+    path = next(p for p in build_assets() if p.startswith(f"assets/{stem}-") and p.endswith("." + ext))
+    href = ASSET_MARK + path.split("/", 1)[1]
+    return f'  <link rel="stylesheet" href="{href}">' if ext == "css" else f'  <script src="{href}"></script>'
+
+
 def build_pages():
     """Returns every page as {path inside proof/: HTML text}. Writes nothing."""
     config = load_config()
     repo = config["repo"]
     builds = config["builds"]
-    style = indent((GENERATOR / "templates" / "style.css").read_text(encoding="utf-8").strip(), 4)
-    script = indent((GENERATOR / "templates" / "script.js").read_text(encoding="utf-8").strip(), 4)
+    style = asset_tag("site.css")
+    script = asset_tag("site.js")
     # Hairline figures: the kernel (vendored, unchanged), the host that mounts them, then the figures a page uses.
     def hairline(*figures):
         if not figures:
@@ -665,9 +692,9 @@ def build_pages():
         )
 
     # The platform pages are written by hand in templates/platform/ and wrapped in the shared shell.
-    platform_style = indent((GENERATOR / "templates" / "platform.css").read_text(encoding="utf-8").strip(), 4)
+    platform_style = asset_tag("platform.css")
     app_demo = (GENERATOR / "templates" / "platform" / "_app.html").read_text(encoding="utf-8").rstrip()
-    app_script = indent((GENERATOR / "templates" / "platform-app.js").read_text(encoding="utf-8").strip(), 4)
+    app_script = asset_tag("app.js")
     for item in config["platform"]["pages"]:
         body = (GENERATOR / "templates" / "platform" / item["file"]).read_text(encoding="utf-8").rstrip()
         body = body.replace("$$COVER$$", PLATFORM_SHOT)
@@ -822,6 +849,9 @@ def build_pages():
     # Each page gets the Hairline kernel and host, and the figure files for the stages it holds, once each.
     for path, text in pages.items():
         pages[path] = text.replace(HL_MARK, hairline(*dict.fromkeys(re.findall(r'data-hl-stage="([\w-]+)"', text))))
+    # Shared files sit in proof/assets. A page one folder down reaches them with "../"; 404.html has a base of "/".
+    for path, text in pages.items():
+        pages[path] = text.replace(ASSET_MARK, "../" * path.count("/") + "assets/")
     return {path: with_preview(path, text, config).rstrip() + "\n" for path, text in pages.items()}
 
 
@@ -837,6 +867,16 @@ def out_of_date(pages):
     for file in sorted((PROOF / "builds").glob("*.html")):
         if f"builds/{file.name}" not in pages:
             problems.append(f"not in builds.json: proof/builds/{file.name}")
+    assets = build_assets()
+    for path, text in assets.items():
+        file = PROOF / path
+        if not file.exists():
+            problems.append(f"missing: proof/{path}")
+        elif file.read_text(encoding="utf-8") != text:
+            problems.append(f"out of date: proof/{path}")
+    for file in sorted((PROOF / "assets").glob("*")):
+        if f"assets/{file.name}" not in assets:
+            problems.append(f"stale shared file: proof/assets/{file.name}")
     return problems
 
 
@@ -851,11 +891,16 @@ def main(argv):
             return 1
         print(f"{len(pages)} pages are up to date")
         return 0
-    for path, text in pages.items():
+    assets = build_assets()
+    for path, text in {**pages, **assets}.items():
         file = PROOF / path
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, encoding="utf-8", newline="\n")
         print(f"wrote proof/{path}")
+    for file in sorted((PROOF / "assets").glob("*")):  # a changed file has a new name, so its old copy goes
+        if f"assets/{file.name}" not in assets:
+            file.unlink()
+            print(f"removed proof/assets/{file.name}")
     return 0
 
 
