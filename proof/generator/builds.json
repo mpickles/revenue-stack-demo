@@ -44,7 +44,7 @@
         "name": "The system checks itself",
         "gets": "Every lead, every hour",
         "hands_on": "An alert before anyone notices a gap",
-        "why": "A form that breaks quietly is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID."
+        "why": "A broken form nobody notices is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID."
       }
     ],
     "choices": [
