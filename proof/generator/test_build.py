@@ -426,7 +426,11 @@ class CommittedPages(unittest.TestCase):
 
     def test_each_parts_list_stands_beside_a_record_each_part_writes_to(self):
         # Owner's call, Dec 5 (option B of three mockups): one made-up record, and each part lights the fields it writes.
-        for page, n in (("project.html", 4), ("platform.html", 7)):  # Dec 7: the search terms review and budget pacing became two parts
+        # Owner's call, Dec 7: on the platform overview the list and the record said what the seven tiles already say,
+        # so the overview shows the map and the tiles only. The project page keeps its record.
+        self.assertNotIn('<div class="rec" aria-hidden="true">', self.pages["platform.html"])
+        self.assertNotIn('class="hl-legend"', self.pages["platform.html"])
+        for page, n in (("project.html", 4),):
             text = self.pages[page]
             self.assertEqual(text.count('<div class="rec" aria-hidden="true">'), 1, page)
             writers = {int(x) for x in re.findall(r'class="rec-f[^"]*" data-by="(\d+)"', text)}
@@ -980,8 +984,10 @@ class CommittedPages(unittest.TestCase):
 
     def test_the_platform_map_comes_before_the_reasons_and_the_failures(self):
         page = self.pages["platform.html"]
-        self.assertLess(page.index("Why it is built the way it is"), page.index('id="hub"'), "the reasons come right after what runs itself")
-        self.assertLess(page.index('id="hub"'), page.index("What I learned</h2>"))
+        # Owner's call, Dec 7: the map and the seven tiles come first. Where a model makes the call and the reasons sit under the tiles.
+        self.assertLess(page.index('id="hub"'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
+        self.assertLess(page.index("Where a model makes the call</h2>"), page.index("Why it is built the way it is</h2>"))
+        self.assertLess(page.index("Why it is built the way it is</h2>"), page.index("What I learned</h2>"))
         # Nov 27: the platform page ends on what I learned. The failures and the next steps live on the six part pages.
         self.assertNotIn("What went wrong, and what I do now</h2>", page)
         self.assertNotIn("What is next</h2>", page)
@@ -1036,7 +1042,9 @@ class CommittedPages(unittest.TestCase):
 
     def test_real_screenshots_carry_the_platform_and_no_page_has_a_rebuilt_replica(self):
         page = self.pages["platform.html"]
-        self.assertLess(page.index("Why it is built the way it is"), page.index('id="shots"'))
+        # Owner's call, Dec 7: most important first. The real screens come right after the numbers, before the story of the build.
+        self.assertLess(page.index("The numbers</h2>"), page.index('id="shots"'))
+        self.assertLess(page.index('id="shots"'), page.index("The request, and"))
         self.assertIn("data-shot", page)
         self.assertIn('getElementById("shots")', page)
         self.assertNotIn('id="app"', page)
@@ -1074,7 +1082,7 @@ class CommittedPages(unittest.TestCase):
         for shot in shots:
             self.assertIn(f'<img src="{shot}-dark.webp" class="d"', page)
             self.assertTrue((build.PROOF / f"{shot}-dark.webp").is_file(), shot)
-        self.assertIn("made-up", page[page.index('id="shots"'):page.index("What I learned</h2>")])
+        self.assertIn("made-up", page[page.index('id="shots"'):page.index("The request, and")])
         for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html", "platform-audit.html"):
             self.assertIn('class="rshot-frame"', self.pages[file], file)
 
@@ -1084,7 +1092,7 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn('id="shots2"', page)
         self.assertNotIn("The whole system on one page", page)
         self.assertNotIn("img/platform/00-architecture.webp", page)
-        block = page[page.index('id="shots"'):page.index("What I learned</h2>")]
+        block = page[page.index('id="shots"'):page.index("The request, and")]
         shots = re.findall(r'<img src="(img/platform/[^"]+\.webp)" class="[ld]" alt="[^"]+"', block)
         self.assertEqual(len(shots), 20, "ten screens, each in light and dark")
         self.assertEqual(sum(1 for shot in shots if shot.endswith("-dark.webp")), 10)
@@ -1172,9 +1180,11 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("form swap", self.pages["index.html"].lower())
 
     def test_the_animated_diagrams_have_their_controls_and_agree_with_the_pages(self):
-        page = self.pages["platform.html"]
+        # Owner's call, Dec 7: the one night walk-through belongs on the page about getting the data in, not the overview.
+        page = self.pages["platform-data-in.html"]
         self.assertEqual(page.count('<div class="flowfig" data-flow="route">'), 1)
-        fig = page[page.index('<div class="flowfig" data-flow="route">'):page.index("What it looks like</h2>")]
+        self.assertNotIn('<div class="flowfig" data-flow="route">', self.pages["platform.html"])
+        fig = page[page.index('<div class="flowfig" data-flow="route">'):page.index("Change history, before the API was open to me</h2>")]
         for part in ('class="flow-prev"', 'class="flow-play"', 'class="flow-next"', 'class="flow-dots"', 'aria-live="polite"', 'role="img" aria-label="'):
             self.assertEqual(fig.count(part), 1, part)
         app = self.pages["platform-web-app.html"]
