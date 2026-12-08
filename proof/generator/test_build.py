@@ -1043,7 +1043,9 @@ class CommittedPages(unittest.TestCase):
     def test_real_screenshots_carry_the_platform_and_no_page_has_a_rebuilt_replica(self):
         page = self.pages["platform.html"]
         # Owner's call, Dec 7: most important first. The real screens come right after the numbers, before the story of the build.
-        self.assertLess(page.index("The numbers</h2>"), page.index('id="shots"'))
+        # Owner's call, Dec 7 (later): the three numbers are a strip under the summary, as on the part pages, then the seven tiles.
+        self.assertLess(page.index('<div class="nums" id="numbers"'), page.index('<div class="covers ptiles'))
+        self.assertLess(page.index('<div class="covers ptiles'), page.index('id="shots"'))
         self.assertLess(page.index('id="shots"'), page.index("The request, and"))
         self.assertIn("data-shot", page)
         self.assertIn('getElementById("shots")', page)

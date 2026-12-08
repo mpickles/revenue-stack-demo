@@ -702,3 +702,4 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .first-parts{margin-top:56px}
 .first-parts .ptiles{margin-top:28px}
 .first-parts + .own-row{margin-top:64px}
+.nums-note{margin:14px 0 0;max-width:46rem;font-size:.875rem;line-height:1.5;color:var(--muted)}
