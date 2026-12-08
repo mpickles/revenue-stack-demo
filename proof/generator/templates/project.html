@@ -39,52 +39,8 @@ $style
     <dl class="plat">
 $facts
     </dl>
-    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#company"><i>1</i>The company it runs for</a></li><li><a href="#takes"><i>2</i>What it takes</a></li><li><a href="#split"><i>3</i>What runs itself</a></li><li><a href="#why"><i>4</i>Why it is built this way</a></li><li><a href="#parts"><i>5</i>The four parts</a></li><li><a href="#follow"><i>6</i>Follow one lead</a></li></ol></nav>
+    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#parts"><i>1</i>The four parts</a></li><li><a href="#follow"><i>2</i>Follow one lead</a></li><li><a href="#takes"><i>3</i>What it takes</a></li><li><a href="#split"><i>4</i>What runs itself</a></li><li><a href="#why"><i>5</i>Why it is built this way</a></li><li><a href="#company"><i>6</i>The company it runs for</a></li></ol></nav>
 
-    <div class="cs-block">
-      <h2 class="cs-h" id="company">The company it runs for</h2>
-      <div class="company">
-        <a class="company-shot frame" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site">
-          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span>
-          <img class="l" src="img/roadwren-site/home-light.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page: the headline Know where every van is, a fleet size picker, and a street map with vans on their routes">
-          <img class="d" src="img/roadwren-site/home-dark.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page in dark mode, with the same headline, fleet size picker and street map">
-        </a>
-        <div class="company-copy">
-          <p class="company-lead">Roadwren is a made-up fleet software company, built so every part of this system has a real job to do. It sells live van tracking, driver safety scores and maintenance alerts, at $$19 or $$29 per vehicle a month, to delivery and field service fleets of 20 to 2,000 vehicles.</p>
-          <p>There is no free signup. Every lead starts as a demo request on its website, and one question on that form, fleet size, decides where the lead goes and what it is worth. That is the scenario the four parts below are built around.</p>
-          <p class="company-links"><a class="go" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> <a href="roadwren-brief.html">Read the company brief</a></p>
-        </div>
-        <dl class="company-rules">
-          <div><dt>Who buys</dt><dd>The fleet manager or operations lead. The owner at smaller fleets.</dd></div>
-          <div><dt>The one question</dt><dd>Fleet size, in vehicles. It sets the segment, the sales queue and the expected annual value.</dd></div>
-          <div><dt>Under 20 vehicles</dt><dd>Saved, never blocked. No sales call: the lead goes to a nurture sequence instead.</dd></div>
-          <div><dt>Systems</dt><dd>The site with Tag Manager and GA4, HubSpot for marketing, Salesforce for leads and deals.</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="cs-block">
-      <h2 class="cs-h" id="takes">A demo request sounds like one step. It takes twelve.</h2>
-      $$FIG:takes-gtm$$
-    </div>
-
-    <div class="cs-block">
-      <h2 class="cs-h" id="split">What runs itself, and what people keep</h2>
-      <div class="ba split">
-        <div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div>
-        <div><b data-ic="layout">Tracked site</b><p>Waits for consent, then keeps the ad click ID and sends the form to both CRMs.</p><p>The visitor decides on tracking.</p></div>
-        <div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div>
-        <div><b data-ic="chat">Nurture and sync</b><p>Sends the nurture emails, scores each contact and keeps HubSpot and Salesforce in step.</p><p>A rep can disqualify a lead, and it leaves the nurture.</p></div>
-        <div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div>
-      </div>
-    </div>
-
-    <div class="cs-block">
-      <h2 class="cs-h" id="why">Why it is built the way it is</h2>
-      <div class="why" data-stagger>
-$choices
-      </div>
-    </div>
     <div class="cs-block">
       <h2 class="cs-h" id="parts">The four parts</h2>
       <figure class="hl-row"><ol class="hl-legend"><li data-k="site">Tracked site</li><li data-k="routing">Lead routing</li><li data-k="nurture">Nurture and sync</li><li data-k="monitors">Monitoring</li></ol>$$REC:gtm$$</figure>
@@ -113,6 +69,50 @@ $stops
         </dl>
       </section>
       <script type="application/json" id="journey">$journey</script>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="takes">A demo request sounds like one step. It takes twelve.</h2>
+      $$FIG:takes-gtm$$
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="split">What runs itself, and what people keep</h2>
+      <div class="ba split">
+        <div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div>
+        <div><b data-ic="layout">Tracked site</b><p>Waits for consent, then keeps the ad click ID and sends the form to both CRMs.</p><p>The visitor decides on tracking.</p></div>
+        <div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div>
+        <div><b data-ic="chat">Nurture and sync</b><p>Sends the nurture emails, scores each contact and keeps HubSpot and Salesforce in step.</p><p>A rep can disqualify a lead, and it leaves the nurture.</p></div>
+        <div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div>
+      </div>
+    </div>
+    <div class="cs-block">
+      <h2 class="cs-h" id="why">Why it is built the way it is</h2>
+      <div class="why" data-stagger>
+$choices
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-h" id="company">The company it runs for</h2>
+      <div class="company">
+        <a class="company-shot frame" href="https://roadwren-demo.vercel.app" aria-label="Open the Roadwren site">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>roadwren-demo.vercel.app</span></span>
+          <img class="l" src="img/roadwren-site/home-light.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page: the headline Know where every van is, a fleet size picker, and a street map with vans on their routes">
+          <img class="d" src="img/roadwren-site/home-dark.webp" width="1440" height="860" loading="lazy" alt="The Roadwren home page in dark mode, with the same headline, fleet size picker and street map">
+        </a>
+        <div class="company-copy">
+          <p class="company-lead">Roadwren is a made-up fleet software company, built so every part of this system has a real job to do. It sells live van tracking, driver safety scores and maintenance alerts, at $$19 or $$29 per vehicle a month, to delivery and field service fleets of 20 to 2,000 vehicles.</p>
+          <p>There is no free signup. Every lead starts as a demo request on its website, and one question on that form, fleet size, decides where the lead goes and what it is worth. That is the scenario the four parts below are built around.</p>
+          <p class="company-links"><a class="go" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> <a href="roadwren-brief.html">Read the company brief</a></p>
+        </div>
+        <dl class="company-rules">
+          <div><dt>Who buys</dt><dd>The fleet manager or operations lead. The owner at smaller fleets.</dd></div>
+          <div><dt>The one question</dt><dd>Fleet size, in vehicles. It sets the segment, the sales queue and the expected annual value.</dd></div>
+          <div><dt>Under 20 vehicles</dt><dd>Saved, never blocked. No sales call: the lead goes to a nurture sequence instead.</dd></div>
+          <div><dt>Systems</dt><dd>The site with Tag Manager and GA4, HubSpot for marketing, Salesforce for leads and deals.</dd></div>
+        </dl>
+      </div>
     </div>
 
     <nav class="pager" aria-label="Where next"><a class="prev" href="index.html#work"><span>Back</span>All work</a><a class="all" href="platform.html"><span>Other project</span>Operations platform</a><a class="next" href="builds/$first_slug.html"><span>Start with part 1</span>1. $first_tile</a></nav>

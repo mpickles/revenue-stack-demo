@@ -362,8 +362,9 @@ class CommittedPages(unittest.TestCase):
         page = self.pages["project.html"]
         body = page[page.index("<main"):page.index("</main>")]
         # Owner's call, Dec 4: the four planned parts are cut. Every part shown is live, in one section, in the order a lead moves.
-        # Owner's call, Dec 5: like the platform page, the reasons follow "what runs itself" and come before the parts.
-        order = ["What runs itself, and what people keep</h2>", "Why it is built the way it is</h2>", "The four parts</h2>", "Follow one lead</h2>", '<nav class="pager"']
+        # Owner's call, Dec 7: most important first, on this page and the platform page alike. What was built and the
+        # lead's path come first, then how it splits and why, and the made-up company it runs for comes last.
+        order = ["The four parts</h2>", "Follow one lead</h2>", "What runs itself, and what people keep</h2>", "Why it is built the way it is</h2>", "The company it runs for</h2>", '<nav class="pager"']
         marks = [body.index(mark) for mark in order]
         self.assertEqual(marks, sorted(marks), "the same sections in the same order as the platform page")
         self.assertNotIn("The rest of the system", body)
@@ -388,13 +389,14 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("made", html.unescape(self.config["project"]["title"]).lower(), "the title says what the system does")
         self.assertIn("made-up company", body, "and the page still says plainly that the company is made up")
 
-    def test_the_project_page_opens_on_the_company_it_runs_for(self):
+    def test_the_project_page_explains_the_company_it_runs_for(self):
         # Owner's call, Dec 5: Roadwren is the scenario everything revolves around, so the project
-        # page explains it first, links the live site and shows it in light and dark.
+        # page explains it, links the live site and shows it in light and dark.
+        # Owner's call, Dec 7: it is the last section now. What was built comes first.
         page = self.pages["project.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        self.assertLess(body.index("The company it runs for</h2>"), body.index("The four parts</h2>"))
-        block = body[body.index("The company it runs for</h2>"):body.index("The four parts</h2>")]
+        self.assertLess(body.index("The four parts</h2>"), body.index("The company it runs for</h2>"))
+        block = body[body.index("The company it runs for</h2>"):body.index('<nav class="pager"')]
         self.assertIn('href="https://roadwren-demo.vercel.app"', block)
         self.assertIn("made-up", block)
         for scheme in ("light", "dark"):
