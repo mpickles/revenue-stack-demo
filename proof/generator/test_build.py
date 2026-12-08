@@ -985,8 +985,11 @@ class CommittedPages(unittest.TestCase):
     def test_the_platform_map_comes_before_the_reasons_and_the_failures(self):
         page = self.pages["platform.html"]
         # Owner's call, Dec 7: the map and the seven tiles come first. Where a model makes the call and the reasons sit under the tiles.
-        self.assertLess(page.index('id="hub"'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
-        self.assertLess(page.index("Where a model makes the call</h2>"), page.index("Why it is built the way it is</h2>"))
+        # then: the tiles are their own section near the top, and where a model makes the call comes before the map,
+        # because the people this page is for grade that judgment hardest.
+        self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
+        self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="hub"'))
+        self.assertLess(page.index('id="hub"'), page.index("Why it is built the way it is</h2>"))
         self.assertLess(page.index("Why it is built the way it is</h2>"), page.index("What I learned</h2>"))
         # Nov 27: the platform page ends on what I learned. The failures and the next steps live on the six part pages.
         self.assertNotIn("What went wrong, and what I do now</h2>", page)
@@ -1048,8 +1051,10 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(page.index('<div class="covers ptiles'), page.index('id="shots"'))
         # Dec 7, after reading how case studies get read: the hero screenshot shows the end result, so the gallery
         # follows the problem and the before and after, and comes before how it is put together.
-        self.assertLess(page.index("By hand, and now</h2>"), page.index('id="shots"'))
-        self.assertLess(page.index('id="shots"'), page.index("How it is put together</h2>"))
+        # then (same night, after the deeper research): the gallery goes near the end. The hero screenshot is the
+        # proof up top, and the judgment sections come first.
+        self.assertLess(page.index("Why it is built the way it is</h2>"), page.index('id="shots"'))
+        self.assertLess(page.index('id="shots"'), page.index("What I learned</h2>"))
         self.assertIn("data-shot", page)
         self.assertIn('getElementById("shots")', page)
         self.assertNotIn('id="app"', page)
@@ -1087,7 +1092,7 @@ class CommittedPages(unittest.TestCase):
         for shot in shots:
             self.assertIn(f'<img src="{shot}-dark.webp" class="d"', page)
             self.assertTrue((build.PROOF / f"{shot}-dark.webp").is_file(), shot)
-        self.assertIn("made-up", page[page.index('id="shots"'):page.index("How it is put together</h2>")])
+        self.assertIn("made-up", page[page.index('id="shots"'):page.index("What I learned</h2>")])
         for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html", "platform-audit.html"):
             self.assertIn('class="rshot-frame"', self.pages[file], file)
 
@@ -1097,7 +1102,7 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn('id="shots2"', page)
         self.assertNotIn("The whole system on one page", page)
         self.assertNotIn("img/platform/00-architecture.webp", page)
-        block = page[page.index('id="shots"'):page.index("How it is put together</h2>")]
+        block = page[page.index('id="shots"'):page.index("What I learned</h2>")]
         shots = re.findall(r'<img src="(img/platform/[^"]+\.webp)" class="[ld]" alt="[^"]+"', block)
         self.assertEqual(len(shots), 20, "ten screens, each in light and dark")
         self.assertEqual(sum(1 for shot in shots if shot.endswith("-dark.webp")), 10)
