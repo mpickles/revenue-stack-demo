@@ -1,6 +1,6 @@
 <svg class="dia" viewBox="0 0 782 409" role="img" aria-labelledby="takes-gtm-t takes-gtm-d" xmlns="http://www.w3.org/2000/svg">
 <title id="takes-gtm-t">One demo request, broken into four groups and twelve steps</title>
-<desc id="takes-gtm-d">A demo request sounds like one step. Mapped, it is twelve steps in four groups, and two of them wait for a person.</desc>
+<desc id="takes-gtm-d">A demo request is twelve steps in four groups, and two of them wait for a person.</desc>
 <path d="M391 68 V93 H94 V118" class="dia-line"/>
 <path d="M26 176 V349" class="dia-line"/>
 <path d="M26 205 H38" class="dia-line"/>
@@ -27,7 +27,7 @@
 <path d="M576 147 H602" class="dia-line" marker-end="url(#takes-gtm-a)"/>
 <rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
 <text x="391" y="35" text-anchor="middle" class="dia-text">A demo request</text>
-<text x="391" y="53" text-anchor="middle" class="dia-sub">Sounds like: a form, then a sales call</text>
+<text x="391" y="53" text-anchor="middle" class="dia-sub">Twelve steps in four groups</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(22 135)"><path d="M3 4h18v16H3V4ZM3 9h18M9 9v11"/></g>
 <text x="58" y="143" class="dia-text">On the site</text>
