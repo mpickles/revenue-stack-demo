@@ -1,6 +1,6 @@
 # Spec: Part 5, AI search optimization (AEO)
 
-Status: draft for Max's OK. Nothing is built yet. Replaces the Dec 5 draft that had a paid weekly tracker.
+Status: partly built, then parked on Dec 8 2026 (owner's call). Built: the AI crawler log (part 1, tested, not collecting yet), robots rules and the sitemap, the attribute list, and the warehouse's AI search figures (parts 2 to 4, on made-up data). Not built: the gap agent and the control test. Replaces the Dec 5 draft that had a paid weekly tracker.
 
 ## Why
 Buyers now ask ChatGPT, Perplexity, Gemini and Google's AI Overview which fleet software to buy, and get a written answer that names a few brands. A lead that starts there never shows up as a normal search click, and often never clicks at all (zero-click). Part 5 makes Roadwren easy for those engines to read and quote, measures what they do with it, and ties that to revenue.
