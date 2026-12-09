@@ -1,6 +1,6 @@
 # Stage 1: ten questions on the raw tables
 
-Course first: SQLBolt lessons 1 to 12. Then these, by hand in the BigQuery console. No AI.
+Course first: SQLBolt lessons 1 to 12. The owner did q01 to q03 by hand in the BigQuery console. On Dec 8 2026 he handed the rest to Claude: `q01.sql` to `q10.sql` in this folder are Claude's, each with its grain and its check written at the top.
 
 Each question says what to find, which tables to use and what one row of the answer looks like. Save each query here as `q01.sql` to `q10.sql`, then check it:
 
