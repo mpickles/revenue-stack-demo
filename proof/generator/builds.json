@@ -246,6 +246,10 @@
         "title": "Reports and notes"
       },
       {
+        "file": "platform-deck-build.html",
+        "title": "Deck build"
+      },
+      {
         "file": "platform-audit.html",
         "title": "Tracking audit"
       },
