@@ -16,29 +16,28 @@ flowchart LR
   S -->|generate_lead event| T[Tag Manager and GA4]
   A --> H[HubSpot contact]
   A --> SF[Salesforce lead]
-  SF --> F[Flow: stage, campaign, owner]
-  F --> Q[Lead qualifier agent]
-  F --> O[Conversion upload file<br/>back to Google Ads]
-  SF --> W[Funnel and credit in SQL]
-  W --> R[Reporting agent<br/>with a number check]
-  D[CRM cleanup] -.merges duplicates.-> SF
-  S -.checked by.-> QA[Campaign QA agent]
+  SF --> F[Flows: stage, campaign, owner]
+  F -->|stage changes| H
+  H --> N[Nurture: five emails,<br/>stopped when the lead qualifies]
+  M[Monitors: a test lead every hour,<br/>a tracking check every day] -.checks.-> S
+  M -.checks.-> SF
+  SF --> W[Warehouse: revenue by channel in SQL]
+  T --> W
 ```
-
-Solid arrows that end at HubSpot are live today. The Salesforce, agent, SQL and upload parts are in progress or planned, as the table below says.
 
 ## Status
 
-Six builds, in the order a lead moves through them. Each has a write-up on [my portfolio](https://maxpickard-revenue-stack.vercel.app), made from the README in its folder.
+Five parts, in the order a lead moves through them. All five are live. Each has a write-up on [my portfolio](https://maxpickard-revenue-stack.vercel.app).
 
-| Build | Folders | Status |
+| Part | Folders | Result |
 |---|---|---|
-| Tracked site: consent, click IDs, hidden fields, lead API, Tag Manager and GA4 | `site/`, [`tagging/`](tagging) | In progress. The site code is live |
-| Salesforce routing: lead to campaign Flows, queues, one validation rule, and the conversion upload file for Google Ads | [`crm/salesforce/`](crm/salesforce), `pipelines/offline_conversions/` | In progress |
-| Campaign QA agent: checks pages for tags, events, UTMs and consent before launch | [`agents/tracking_qa/`](agents/tracking_qa) | Planned |
-| Lead qualifier agent: scores a lead, writes back to Salesforce, routes it | [`agents/lead_classifier/`](agents/lead_classifier) | Planned |
-| Funnel and attribution in SQL, and a reporting agent with a number check | `pipelines/synthetic/`, [`warehouse/`](warehouse), `agents/analyst/` | Planned |
-| CRM cleanup: duplicate accounts and contacts in Salesforce merged by script and graded | [`crm/salesforce_dedupe/`](crm/salesforce_dedupe) | Planned |
+| Tracked site: consent, click IDs, hidden fields, lead API, Tag Manager and GA4 | `site/`, [`tagging/`](tagging) | 2 of 2 live runs landed as designed: accept and reject |
+| Lead routing: Salesforce Flows for stage, campaign and owner, queues, duplicate rules | [`crm/salesforce/`](crm/salesforce) | 35 of 35 test leads landed in the right stage, campaign and queue |
+| Nurture and sync: five HubSpot emails over 90 days, stopped the day the lead qualifies | [`crm/hubspot/`](crm/hubspot), [`docs/hubspot-nurture.md`](docs/hubspot-nurture.md) | 11 of 11 planted contacts matched the answer key |
+| Monitoring: a test lead through the real form every hour, a tracking check every day | [`automation/monitors/`](automation/monitors), `automation/n8n/` | 5 planted failures, 5 alerts. A clean run stays silent |
+| Warehouse: leads, deals, ad spend and site visits modelled in SQL, to say which channels produce revenue | [`warehouse/`](warehouse) | 24 of 24 figures match an answer key written a different way |
+
+Also in the repo: an AI crawler log for the site ([`pipelines/ai_crawl/`](pipelines/ai_crawl)), built and tested, not collecting yet.
 
 ## What the site does today
 
