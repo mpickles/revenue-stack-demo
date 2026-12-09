@@ -1,0 +1,71 @@
+    <p class="eyebrow">Case study. Made-up company, made-up data, real SQL.</p>
+    <p class="lede">The two channels with the most leads win the fewest of them.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>A lead count says which channel is busy. It does not say which one pays.</dd></div>
+      <div><dt>What I built</dt><dd>Seven SQL models that turn 13 raw tables into one row per person, per deal and per channel, and four business questions answered from them.</dd></div>
+      <div><dt>Result</dt><dd>24 of 24 figures match an answer key written a different way. Tracking alone sees 52% of the leads that came from AI search.</dd></div>
+    </dl>
+    <dl class="tiles">
+      <div><dt>3%</dt><dd data-ic="warn">of Referral leads become a won deal. Paid Search, Organic Search, Direct and AI Search win 9% to 10%</dd></div>
+      <div><dt>52%</dt><dd data-ic="target">of the leads that came from AI search are tracked as AI search. The form answer finds the rest</dd></div>
+      <div><dt>24 of 24</dt><dd data-ic="shield">figures match a key worked out in Python, never from SQL</dd></div>
+    </dl>
+    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#which-channels-pay"><i>2</i>Which channels pay</a></li><li><a href="#what-tracking-misses"><i>3</i>What tracking misses</a></li><li><a href="#the-data-is-wrong-on-purpose"><i>4</i>The data is wrong on purpose</a></li><li><a href="#why-it-is-built-this-way"><i>5</i>Why it is built this way</a></li><li><a href="#proof"><i>6</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="bars">Warehouse</b><p>Removes duplicate people, test records and restated ad days, fixes the channel on AI search leads, and counts people, deals and revenue by channel.</p><p>A person decides what counts as a lead, reads the answer, and says what the data cannot show.</p></div></div></div>
+{{scene}}
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The last part of the system. The other four get a lead from an ad click to an owner. This one counts what came of it: leads, deals, ad spend, site visits and a weekly check of what AI engines say about the company, for one year.</p>
+      <p>I set the question and the scope. Claude wrote the SQL to the spec, and every figure is checked against a key written a different way.</p>
+
+      <h2 id="which-channels-pay">Which channels pay</h2>
+      <p>One row per channel. Read the people next to the revenue.</p>
+      <div class="tw"><table>
+        <tr><th>Channel</th><th>People</th><th>Won deals</th><th>Won revenue</th><th>Lead to won</th><th>Revenue per lead</th></tr>
+        <tr><td>Direct</td><td>1,394</td><td>127</td><td>$5,099,220</td><td>9.1%</td><td>$3,658</td></tr>
+        <tr><td>Paid Search</td><td>875</td><td>85</td><td>$3,572,096</td><td>9.7%</td><td>$4,082</td></tr>
+        <tr><td>No source</td><td>2,850</td><td>87</td><td>$3,261,560</td><td>3.1%</td><td>$1,144</td></tr>
+        <tr><td>Referral</td><td>2,462</td><td>68</td><td>$2,957,700</td><td>2.8%</td><td>$1,201</td></tr>
+        <tr><td>Organic Search</td><td>741</td><td>75</td><td>$2,693,080</td><td>10.1%</td><td>$3,634</td></tr>
+        <tr><td>AI Search</td><td>253</td><td>24</td><td>$1,105,264</td><td>9.5%</td><td>$4,369</td></tr>
+        <tr><td>Email</td><td>124</td><td>9</td><td>$360,924</td><td>7.3%</td><td>$2,911</td></tr>
+        <tr><td>Other</td><td>49</td><td>3</td><td>$218,436</td><td>6.1%</td><td>$4,458</td></tr>
+        <tr><td>Paid Social</td><td>85</td><td>5</td><td>$38,304</td><td>5.9%</td><td>$451</td></tr>
+      </table></div>
+      <p>Referral and &#8220;No source&#8221; bring 60% of the people and win about 3% of them. By lead count Referral is second. By revenue per lead it is seventh. Paid Search is the only channel with a cost here: $128,133 of spend, $1,507 for each won deal.</p>
+      <p><b>What this cannot tell you.</b> 2,850 people have no source at all, and they hold $3.3M of won revenue. Until that is fixed at the form, every channel&#8217;s share is understated by an unknown amount.</p>
+
+      <h2 id="what-tracking-misses">What tracking misses</h2>
+      <p>The demo form asks &#8220;How did you hear about us?&#8221;. 286 leads answered &#8220;AI assistant&#8221;. Tracking files 257 leads under AI Search. Only 48 are in both.</p>
+      <div class="tw"><table>
+        <tr><th>Said &#8220;AI assistant&#8221;, and tracking filed the lead under</th><th>Leads</th></tr>
+        <tr><td>Direct</td><td>99</td></tr>
+        <tr><td>Paid Search</td><td>54</td></tr>
+        <tr><td>Organic Search</td><td>53</td></tr>
+        <tr><td>AI Search (the overlap)</td><td>48</td></tr>
+        <tr><td>Referral</td><td>14</td></tr>
+        <tr><td>Email, Paid Social, Other</td><td>18</td></tr>
+      </table></div>
+      <p>The buyer met the company in an AI answer and came back later by typing or searching the name. By either signal 495 leads touched AI search, and tracking alone sees 52% of them.</p>
+      <p>Once the channel is fixed, AI Search wins at the same rate as Organic Search (9.5% against 10.1%) on a third of the people. Across the year the share of answers naming the company rose on each engine: 20% to 33% on ChatGPT, 17% to 28% on Gemini, 36% to 49% on Perplexity. Each engine is read alone, never blended.</p>
+      <p><b>What this cannot tell you.</b> The question is optional. 1,818 of 8,906 leads answered it, and they are not a random sample. And 24 won deals from AI search is a small number.</p>
+
+      <h2 id="the-data-is-wrong-on-purpose">The data is wrong on purpose</h2>
+      <p>14 problems are planted in the raw tables, each with a count in the answer key. A model that ignores one gets a wrong total.</p>
+      <div class="tw"><table>
+        <tr><th>What is wrong in raw</th><th>What the model does</th></tr>
+        <tr><td>The same person twice, with different capitals or spaces in the email</td><td>One row per cleaned email. 25 extra rows removed</td></tr>
+        <tr><td>Test records, internal emails</td><td>Labelled, then left out of the people count. 48 rows</td></tr>
+        <tr><td>Ad platforms restate the last seven days on a later load</td><td>Only the latest load of each campaign-day is kept. $113,241 of double-counted Google spend removed</td></tr>
+        <tr><td>AI search leads filed as Direct or Referral</td><td>Channel is fixed from the link the visitor arrived on. 51 leads moved out of Direct</td></tr>
+        <tr><td>Opportunities with no lead</td><td>Kept and flagged, never dropped. 118 rows</td></tr>
+        <tr><td>Campaign days with zero spend</td><td>Every rate divides safely, so a zero gives a blank, not an error</td></tr>
+        <tr><td>Google reports 926 conversions, the CRM has 662 leads with a click ID</td><td>Shown side by side by month. 40 lost click IDs can be counted. The other 224 cannot be explained from these tables, and the page says so</td></tr>
+      </table></div>
+
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">An answer key written in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
+
+      <h2 id="proof">It was tested</h2>
+      <p><b>24 of 24 figures match.</b> Every person is counted once. Won revenue in the model equals won revenue in raw, $19,306,584. Spend equals raw after the restated days are removed. The weekly AI figures match for all 154 engine-weeks. The models, the checks and the four answers are in <a href="{{readme_url}}">the repo</a>.</p>
+    </div>
