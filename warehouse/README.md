@@ -1,49 +1,47 @@
-# Funnel in SQL, and a reporting agent that cannot misquote
+# The warehouse: which channels produce revenue, not just leads
 
-Status: planned. Nothing in this folder is built yet. The plan below is replaced by [docs/spec-warehouse.md](../docs/spec-warehouse.md): BigQuery and dbt, SQL written by hand, and no reporting agent.
+Status: live. Seven models and four answered questions are built, in plain BigQuery SQL. The spec is [docs/spec-warehouse.md](../docs/spec-warehouse.md).
 
-Roadwren's leads, opportunities and ad spend modeled in SQL, plus a weekly summary written by Claude where code checks every number before anything is published. It is for a marketing lead who needs to trust a report they did not write.
+Roadwren's leads, opportunities, ad spend, site visits and AI answer checks, modelled so one question can be answered: which channels produce revenue, not just leads? The company and all data are made up, from a fixed seed.
 
-## What it will do
+## What is here
 
-1. Generate made-up leads, opportunities and daily ad spend from a fixed seed, so every run gives the same data.
-2. Pull the real test leads out of Salesforce as files and load them next to the made-up data.
-3. Model the funnel by source, and credit by channel under first touch and last touch, in dbt on DuckDB.
-4. Hand Claude a block of figures taken from the SQL output and ask for a weekly summary.
-5. Check every number in the summary against the figures block. One number that is not there and nothing is published.
-6. Push one field, a segment worked out in SQL, back onto the lead in Salesforce.
-
-## How it will be graded
-
-| Check | Pass bar |
+| Folder | What it holds |
 |---|---|
-| Funnel | Every lead is counted once |
-| Attribution | Each model hands out exactly 100 percent of opportunities |
-| Five funnel edge cases, as unit tests | All pass. Each is three to six rows that can be read aloud |
-| Three planted failures: a wrong number, a number only in the notes, no figures block | All three are rejected |
-| Number check on rounding, formats and numbers that are not metrics | Each case has a test and a written rule |
-| Score check | One query shows conversion by score band and names the group where the score misleads |
-| Salesforce in | The lead count in the warehouse matches Salesforce |
-| Salesforce out | The segment shows on the lead. A second run changes nothing |
-| Two made-up A/B tests | The first is called a real win. The second is called cannot tell yet |
+| `generator/` | Makes the 13 raw tables. Same seed, same data. 14 problems are planted on purpose |
+| `load/` | Loads the raw tables into BigQuery with one command |
+| `drills/stage1/` | Ten questions on the raw tables, with the queries |
+| `models/` | Seven models, one SELECT each, built as views in the `marts` dataset |
+| `analyses/` | Four business questions: the query, the answer and what the data cannot tell you |
+| `grader/` | The answer key, worked out in Python straight from the generator, never from SQL |
 
-## Planned files
+## The models
 
-- [`pipelines/synthetic/`](../pipelines/synthetic): `make_data.py`
-- `models/`: staging, funnel, attribution. The funnel model is written by hand
-- `tests/assert_attribution_reconciles.sql`
-- [`agents/analyst/`](../agents/analyst): `summary.py`, `verify_numbers.py` and their tests
+| Model | One row is |
+|---|---|
+| `stg_leads` | one Salesforce lead row, with a cleaned email, a test or internal label and a fixed channel |
+| `dim_leads` | one person, after dedupe, without test and internal records |
+| `fct_opportunities` | one opportunity, with the channel of the lead that became it |
+| `fct_ad_spend_daily` | one platform, campaign and day, latest load only |
+| `mart_funnel` | one channel: people, opportunities, won deals, won revenue, spend |
+| `mart_ai_search` | one engine and week: share of answers naming Roadwren, share of voice, citation share |
+| `stg_ai_sessions` | one site visit that came from an AI engine |
 
-## One choice already made
+## Run it
 
-dbt Core with DuckDB on my own machine, not a hosted warehouse. It is free, it runs in CI, and a reviewer can run the whole build in one command.
+```
+python warehouse/load/load_raw.py            # once: load the raw tables
+python warehouse/models/build.py --check     # build the views, then check 24 figures against the answer key
+```
 
-## Limits
+## How it is checked
 
-- Most of the data is made up, so the funnel shape is one I chose. The 37 real test leads are too few for a funnel. They prove the pipe works end to end.
-- Two attribution models only. Nothing here settles which model is right.
-- The number check proves each number is in the data. It does not prove the sentence around the number is fair.
+24 checks. Each one is a figure from the marts compared with the answer key, or a total compared with raw: every person counted once, won revenue in the mart equal to won revenue in raw, spend equal to raw after restated days are removed, and the weekly AI figures for each engine.
 
-## About the data
+## Who wrote what
 
-The systems are real. The records are made up from a fixed seed.
+The owner set the question, approved the spec and decided what to cut. Claude wrote the generator, the answer key and the SQL. The first three Stage 1 queries were first written by the owner by hand in the BigQuery console.
+
+## What was cut
+
+dbt, eight of the fifteen marts in the spec, both attribution models and eight of the twelve questions. Plain views and one script do what this size of project needs. The cut is recorded in [docs/decisions.md](../docs/decisions.md).

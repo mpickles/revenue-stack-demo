@@ -8,11 +8,11 @@
   "project": {
     "hidden": false,
     "title": "GTM system: from an ad click to an owned, nurtured lead",
-    "sentence": "One inbound go-to-market system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, and monitors watch the whole path. Four parts, all live, on a made-up company, Roadwren.",
-    "built_with": "Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, n8n, Playwright, Python",
+    "sentence": "One inbound go-to-market system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, monitors watch the whole path, and a warehouse counts what came of it. Five parts, all live, on a made-up company, Roadwren.",
+    "built_with": "Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, n8n, Playwright, BigQuery SQL, Python",
     "headline": null,
     "recording": null,
-    "own": "Proof of work on a made-up company, Roadwren, so every file is public. I designed the system and made every decision in it: the tracked site, the lead routing, the nurture and the monitoring.",
+    "own": "Proof of work on a made-up company, Roadwren, so every file is public. I designed the system and made every decision in it: the tracked site, the lead routing, the nurture, the monitoring and the warehouse.",
     "journey": [
       {
         "slug": "tracked-site",
@@ -45,6 +45,14 @@
         "gets": "Every lead, every hour",
         "hands_on": "An alert before anyone notices a gap",
         "why": "A broken form nobody notices is the most expensive failure in the system. A test lead goes through the real form every hour, and a daily check catches leads that lost their click ID."
+      },
+      {
+        "slug": "warehouse",
+        "short": "Warehouse",
+        "name": "The leads are counted, and the count is checked",
+        "gets": "Every lead, deal, ad day and site visit",
+        "hands_on": "Revenue by channel, with the leads tracking missed",
+        "why": "Leads are not revenue. The two channels with the most leads win the fewest of them, and half the leads that came from AI search are filed under something else."
       }
     ],
     "choices": [
@@ -94,7 +102,8 @@
       "tracked-site",
       "salesforce-routing",
       "nurture-sync",
-      "monitoring"
+      "monitoring",
+      "warehouse"
     ]
   },
   "builds": [
@@ -221,6 +230,41 @@
       "tools": "GitHub Actions, Playwright, n8n",
       "proof": "5 planted failures, 5 alerts. A clean run stays silent",
       "page": "monitoring.html"
+    },
+    {
+      "slug": "warehouse",
+      "tile": "Warehouse",
+      "readme": "warehouse/README.md",
+      "sentence": "Leads, deals, ad spend, site visits and AI answer checks modelled in SQL, to say which channels produce revenue and not just leads.",
+      "graded_on": "24 figures from the models match an answer key written in Python, straight from the data generator.",
+      "headline": null,
+      "recording": null,
+      "links": [
+        {
+          "label": "Build folder",
+          "path": "warehouse"
+        },
+        {
+          "label": "The models",
+          "path": "warehouse/models"
+        },
+        {
+          "label": "The four answers",
+          "path": "warehouse/analyses/answers.md"
+        },
+        {
+          "label": "Spec",
+          "path": "docs/spec-warehouse.md"
+        },
+        {
+          "label": "Decisions",
+          "path": "docs/decisions.md"
+        }
+      ],
+      "card_title": "A warehouse that says which channels produce revenue, not just leads",
+      "tools": "BigQuery SQL, Python",
+      "proof": "24 of 24 figures match an answer key written a different way",
+      "page": "warehouse.html"
     }
   ],
   "platform": {
