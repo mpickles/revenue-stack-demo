@@ -10,8 +10,10 @@ not just leads?
 
 ## Who writes what
 - Claude writes the data generator, the answer key and the grading script.
-- The owner writes every line of SQL: the drills, the dbt models and the
- tests. Claude reviews after, and never writes a model first.
+- Changed Dec 8 2026 (owner's call): Claude writes the SQL from here on, and
+ the owner reads it, runs it and explains it. Before that the owner wrote
+ Stage 1 q01 to q03 by hand in the console. The saved q01 to q10 files are
+ Claude's. Nothing in this build is described as hand-written by the owner.
 - Each stage starts with its course and ends with the owner explaining the
  work out loud, then naming the matching part of the platform he built at
  work.
