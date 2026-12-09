@@ -1,6 +1,9 @@
 # Warehouse spec: ad click to closed deal, in SQL
 
-Status: draft. Waiting on the owner's OK. Nothing is built.
+Status: built in a cut form, Dec 8 2026 (owner's call). What exists: the generator, the answer key, Stage 1,
+seven models in plain BigQuery SQL (warehouse/models/), four of the twelve questions (1, 9, 11, 12, in
+warehouse/analyses/) and the portfolio page. Cut: dbt, Stage 2, eight marts, both attribution models, eight
+questions and the deck. The rest of this file is the original plan, kept for the record.
 
 This is the fifth part of the GTM system. It replaces the plan in
 warehouse/README.md (DuckDB, plus a reporting agent). The agent stays cut.

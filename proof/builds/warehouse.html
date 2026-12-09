@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0F0C" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A warehouse that says which channels produce revenue, not just leads | Max Pickard</title>
+  <meta name="description" content="A warehouse that says which channels produce revenue, not just leads. Part of a GTM system I built end to end, from ad click to nurtured lead.">
+  <meta property="og:title" content="A warehouse that says which channels produce revenue, not just leads | Max Pickard">
+  <meta property="og:description" content="A warehouse that says which channels produce revenue, not just leads. Part of a GTM system I built end to end, from ad click to nurtured lead.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maxpickard-revenue-stack.vercel.app/builds/warehouse.html">
+  <meta property="og:image" content="https://maxpickard-revenue-stack.vercel.app/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://maxpickard-revenue-stack.vercel.app/builds/warehouse.html">
+  <!-- Made by proof/generator/build.py from warehouse/README.md. Do not edit by hand. -->
+  <script>
+    // Runs before the page paints. Dark unless the visitor picked light.
+    (function () {
+      var el = document.documentElement, theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      el.dataset.theme = theme || "dark";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site-f5b4d35297.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Site">
+    <a class="nav-name" href="../index.html">Max Pickard</a>
+    <div><a href="../index.html#work">All builds</a><a href="https://github.com/mpickles/revenue-stack-demo/tree/main/warehouse">GitHub</a><a href="#contact">Contact</a><button type="button" data-theme-toggle>Light</button></div>
+  </nav>
+  <main id="main" class="writeup"><div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../project.html">Revenue stack</a><span aria-hidden="true">/</span><span aria-current="page">Part 5 of 5</span></nav>
+    <div class="hero-split">
+    <div class="page-cover"><svg class="art" style="view-transition-name:cover-warehouse" viewBox="0 0 400 250" role="img" aria-label="Three grey tables feed one row of bars; the tallest bar is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="40" y="44" width="84" height="40" rx="6"/><rect class="c-box" x="40" y="104" width="84" height="40" rx="6"/><rect class="c-box" x="40" y="164" width="84" height="40" rx="6"/><path class="c-line" d="M124 64H170V124H200M124 124H200M124 184H170V124"/><line class="c-line" x1="214" y1="204" x2="366" y2="204"/><rect class="c-bar" x="222" y="150" width="22" height="54" rx="3"/><rect class="c-bar" x="254" y="122" width="22" height="82" rx="3"/><rect class="c-on-box m-fill" style="--i:6" x="286" y="64" width="22" height="140" rx="3"/><rect class="c-bar" x="318" y="134" width="22" height="70" rx="3"/></svg></div>
+    <header class="writeup-head">
+      <h1 data-rise>A warehouse that says which channels produce revenue, not just leads</h1>
+      <p class="status is-live">Live</p>
+    </header>
+    </div>
+    <p class="eyebrow">Case study. Made-up company, made-up data, real SQL.</p>
+    <p class="lede">The two channels with the most leads win the fewest of them.</p>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>A lead count says which channel is busy. It does not say which one pays.</dd></div>
+      <div><dt>What I built</dt><dd>Seven SQL models that turn 13 raw tables into one row per person, per deal and per channel, and four business questions answered from them.</dd></div>
+      <div><dt>Result</dt><dd>24 of 24 figures match an answer key written a different way. Tracking alone sees 52% of the leads that came from AI search.</dd></div>
+    </dl>
+    <dl class="tiles">
+      <div><dt>3%</dt><dd data-ic="warn">of Referral leads become a won deal. Paid Search, Organic Search, Direct and AI Search win 9% to 10%</dd></div>
+      <div><dt>52%</dt><dd data-ic="target">of the leads that came from AI search are tracked as AI search. The form answer finds the rest</dd></div>
+      <div><dt>24 of 24</dt><dd data-ic="shield">figures match a key worked out in Python, never from SQL</dd></div>
+    </dl>
+    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#which-channels-pay"><i>2</i>Which channels pay</a></li><li><a href="#what-tracking-misses"><i>3</i>What tracking misses</a></li><li><a href="#the-data-is-wrong-on-purpose"><i>4</i>The data is wrong on purpose</a></li><li><a href="#why-it-is-built-this-way"><i>5</i>Why it is built this way</a></li><li><a href="#proof"><i>6</i>It was tested</a></li></ol></nav>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="bars">Warehouse</b><p>Removes duplicate people, test records and restated ad days, fixes the channel on AI search leads, and counts people, deals and revenue by channel.</p><p>A person decides what counts as a lead, reads the answer, and says what the data cannot show.</p></div></div></div>
+    <div class="figure">
+      <svg class="dia" viewBox="0 0 756 574" role="img" aria-labelledby="warehouse-t warehouse-d" xmlns="http://www.w3.org/2000/svg">
+      <title id="warehouse-t">How the raw tables become checked answers</title>
+      <desc id="warehouse-d">Thirteen raw tables with fourteen planted problems are cleaned into one row per lead. From that come one row per person, per opportunity and per campaign-day. Those feed a funnel by channel and AI search by engine and week. Twenty-four checks compare the figures with an answer key written in Python.</desc>
+      <defs><marker id="warehouse-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
+      <rect x="228" y="14" width="300" height="66" rx="8" class="dia-box "/>
+      <text x="378" y="42" text-anchor="middle" class="dia-text">Raw tables</text>
+      <text x="378" y="62" text-anchor="middle" class="dia-sub">13 tables, 14 planted problems</text>
+      <path d="M378 80 L378 126" class="dia-line" marker-end="url(#warehouse-a)"/>
+      <rect x="228" y="126" width="300" height="66" rx="8" class="dia-box b"/>
+      <text x="378" y="154" text-anchor="middle" class="dia-text">Cleaned leads</text>
+      <text x="378" y="174" text-anchor="middle" class="dia-sub">Email, test label, channel fixed</text>
+      <path d="M378 192 L378 238" class="dia-line" marker-end="url(#warehouse-a)"/>
+      <rect x="228" y="238" width="300" height="66" rx="8" class="dia-box b"/>
+      <text x="378" y="266" text-anchor="middle" class="dia-text">People, deals, spend</text>
+      <text x="378" y="286" text-anchor="middle" class="dia-sub">One row per person, deal, campaign-day</text>
+      <path d="M378 304 L378 350" class="dia-line" marker-end="url(#warehouse-a)"/>
+      <rect x="228" y="350" width="300" height="66" rx="8" class="dia-box b"/>
+      <text x="378" y="378" text-anchor="middle" class="dia-text">Funnel and AI search</text>
+      <text x="378" y="398" text-anchor="middle" class="dia-sub">One row per channel, engine and week</text>
+      <path d="M378 416 L378 462" class="dia-line" marker-end="url(#warehouse-a)"/>
+      <rect x="228" y="462" width="300" height="66" rx="8" class="dia-box m"/>
+      <text x="378" y="490" text-anchor="middle" class="dia-text">24 checks</text>
+      <text x="378" y="510" text-anchor="middle" class="dia-sub">Against a key written in Python</text>
+      </svg>
+    </div>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The last part of the system. The other four get a lead from an ad click to an owner. This one counts what came of it: leads, deals, ad spend, site visits and a weekly check of what AI engines say about the company, for one year.</p>
+      <p>I set the question and the scope. Claude wrote the SQL to the spec, and every figure is checked against a key written a different way.</p>
+
+      <h2 id="which-channels-pay">Which channels pay</h2>
+      <p>One row per channel. Read the people next to the revenue.</p>
+      <div class="tw"><table>
+        <tr><th>Channel</th><th>People</th><th>Won deals</th><th>Won revenue</th><th>Lead to won</th><th>Revenue per lead</th></tr>
+        <tr><td>Direct</td><td>1,394</td><td>127</td><td>$5,099,220</td><td>9.1%</td><td>$3,658</td></tr>
+        <tr><td>Paid Search</td><td>875</td><td>85</td><td>$3,572,096</td><td>9.7%</td><td>$4,082</td></tr>
+        <tr><td>No source</td><td>2,850</td><td>87</td><td>$3,261,560</td><td>3.1%</td><td>$1,144</td></tr>
+        <tr><td>Referral</td><td>2,462</td><td>68</td><td>$2,957,700</td><td>2.8%</td><td>$1,201</td></tr>
+        <tr><td>Organic Search</td><td>741</td><td>75</td><td>$2,693,080</td><td>10.1%</td><td>$3,634</td></tr>
+        <tr><td>AI Search</td><td>253</td><td>24</td><td>$1,105,264</td><td>9.5%</td><td>$4,369</td></tr>
+        <tr><td>Email</td><td>124</td><td>9</td><td>$360,924</td><td>7.3%</td><td>$2,911</td></tr>
+        <tr><td>Other</td><td>49</td><td>3</td><td>$218,436</td><td>6.1%</td><td>$4,458</td></tr>
+        <tr><td>Paid Social</td><td>85</td><td>5</td><td>$38,304</td><td>5.9%</td><td>$451</td></tr>
+      </table></div>
+      <p>Referral and &#8220;No source&#8221; bring 60% of the people and win about 3% of them. By lead count Referral is second. By revenue per lead it is seventh. Paid Search is the only channel with a cost here: $128,133 of spend, $1,507 for each won deal.</p>
+      <p><b>What this cannot tell you.</b> 2,850 people have no source at all, and they hold $3.3M of won revenue. Until that is fixed at the form, every channel&#8217;s share is understated by an unknown amount.</p>
+
+      <h2 id="what-tracking-misses">What tracking misses</h2>
+      <p>The demo form asks &#8220;How did you hear about us?&#8221;. 286 leads answered &#8220;AI assistant&#8221;. Tracking files 257 leads under AI Search. Only 48 are in both.</p>
+      <div class="tw"><table>
+        <tr><th>Said &#8220;AI assistant&#8221;, and tracking filed the lead under</th><th>Leads</th></tr>
+        <tr><td>Direct</td><td>99</td></tr>
+        <tr><td>Paid Search</td><td>54</td></tr>
+        <tr><td>Organic Search</td><td>53</td></tr>
+        <tr><td>AI Search (the overlap)</td><td>48</td></tr>
+        <tr><td>Referral</td><td>14</td></tr>
+        <tr><td>Email, Paid Social, Other</td><td>18</td></tr>
+      </table></div>
+      <p>The buyer met the company in an AI answer and came back later by typing or searching the name. By either signal 495 leads touched AI search, and tracking alone sees 52% of them.</p>
+      <p>Once the channel is fixed, AI Search wins at the same rate as Organic Search (9.5% against 10.1%) on a third of the people. Across the year the share of answers naming the company rose on each engine: 20% to 33% on ChatGPT, 17% to 28% on Gemini, 36% to 49% on Perplexity. Each engine is read alone, never blended.</p>
+      <p><b>What this cannot tell you.</b> The question is optional. 1,818 of 8,906 leads answered it, and they are not a random sample. And 24 won deals from AI search is a small number.</p>
+
+      <h2 id="the-data-is-wrong-on-purpose">The data is wrong on purpose</h2>
+      <p>14 problems are planted in the raw tables, each with a count in the answer key. A model that ignores one gets a wrong total.</p>
+      <div class="tw"><table>
+        <tr><th>What is wrong in raw</th><th>What the model does</th></tr>
+        <tr><td>The same person twice, with different capitals or spaces in the email</td><td>One row per cleaned email. 25 extra rows removed</td></tr>
+        <tr><td>Test records, internal emails</td><td>Labelled, then left out of the people count. 48 rows</td></tr>
+        <tr><td>Ad platforms restate the last seven days on a later load</td><td>Only the latest load of each campaign-day is kept. $113,241 of double-counted Google spend removed</td></tr>
+        <tr><td>AI search leads filed as Direct or Referral</td><td>Channel is fixed from the link the visitor arrived on. 51 leads moved out of Direct</td></tr>
+        <tr><td>Opportunities with no lead</td><td>Kept and flagged, never dropped. 118 rows</td></tr>
+        <tr><td>Campaign days with zero spend</td><td>Every rate divides safely, so a zero gives a blank, not an error</td></tr>
+        <tr><td>Google reports 926 conversions, the CRM has 662 leads with a click ID</td><td>Shown side by side by month. 40 lost click IDs can be counted. The other 224 cannot be explained from these tables, and the page says so</td></tr>
+      </table></div>
+
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">An answer key written in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
+
+      <h2 id="proof">It was tested</h2>
+      <p><b>24 of 24 figures match.</b> Every person is counted once. Won revenue in the model equals won revenue in raw, $19,306,584. Spend equals raw after the restated days are removed. The weekly AI figures match for all 154 engine-weeks. The models, the checks and the four answers are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/warehouse/README.md">the repo</a>.</p>
+    </div>
+
+    <nav class="pager" aria-label="More builds">
+      <a class="prev" href="monitoring.html"><span>Before</span>Monitoring</a>
+    </nav>
+  </div></main>
+
+    <section class="contact slim" id="contact"><div class="wrap">
+      <h2>Say hello</h2>
+      <a class="mail" href="mailto:maxapickard@gmail.com">maxapickard@gmail.com</a>
+      <small><button type="button" class="copy" data-copy="maxapickard@gmail.com">Copy email</button> <span id="copied" aria-live="polite"></span></small>
+      <div class="foot"><a href="https://www.linkedin.com/in/maxwellapickard/">LinkedIn</a><span>Chicago</span></div>
+    </div></section>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="../assets/site-eeb2f1b658.js"></script>
+</body>
+</html>
