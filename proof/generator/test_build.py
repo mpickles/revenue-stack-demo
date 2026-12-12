@@ -1330,6 +1330,33 @@ class CommittedPages(unittest.TestCase):
             for src in re.findall(r'<source src="([^"]+)"', text):
                 self.assertTrue((build.PROOF / Path(path).parent / src).resolve().is_file(), f"{path} plays {src}")
 
+    def test_second_project_is_named_lead_pipeline(self):
+        # Owner's call, Dec 12: "Marketing operations system" read as the same thing as the operations platform,
+        # so the second project is "Lead pipeline" everywhere it is named.
+        for path, text in self.pages.items():
+            self.assertNotIn("arketing operations system", text, path)
+            self.assertNotIn("arketing ops system", text, path)
+        self.assertIn("Lead pipeline: every lead tracked, owned, nurtured and counted", self.pages["project.html"])
+        self.assertIn(">Lead pipeline</b>", self.pages["index.html"])
+
+    def test_every_nav_links_to_about(self):
+        # Owner's call, Dec 12: About is in the nav on every page, and it lands on the home page's About section.
+        self.assertIn('id="about"', self.pages["index.html"])
+        for path, text in self.pages.items():
+            if '<nav class="nav"' not in text:
+                continue
+            nav = text[text.index('<nav class="nav"'):]
+            nav = nav[:nav.index("</nav>")]
+            self.assertRegex(nav, r'<a href="(?:(?:\.\./)?index\.html)?#about">About</a>', path)
+
+    def test_ai_tools_card_shows_as_many_tools_as_it_counts(self):
+        # Owner's call, Dec 12: the card said 9 and showed six. The rows match the count.
+        page = self.pages["platform.html"]
+        rows = page[page.index('<dl class="krows">'):]
+        rows = rows[:rows.index("</dl>")]
+        self.assertEqual(rows.count("<dt>"), 9)
+        self.assertIn("<b>9</b><h3>AI tools</h3>", page)
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
