@@ -1386,7 +1386,7 @@ class CommittedPages(unittest.TestCase):
     def test_every_platform_part_page_reads_in_numbered_parts(self):
         # Owner's call, Dec 12 ("did you update all the subpages too"): every part page is grouped the way the
         # reports page is, result first where the page has one, and ends on what I learned.
-        want = {"platform-data-in.html": 4, "platform-clean.html": 2, "platform-web-app.html": 3, "platform-audit.html": 4,
+        want = {"platform-data-in.html": 4, "platform-clean.html": 4, "platform-web-app.html": 3, "platform-audit.html": 4,
                 "platform-spend.html": 3, "platform-search-terms.html": 4, "platform-reports.html": 5}
         for file, n in want.items():
             page = self.pages[file]
@@ -1398,6 +1398,31 @@ class CommittedPages(unittest.TestCase):
             self.assertLess(marks[-1], page.index("What I chose, and what I turned down</h2>"), file)
             if n > 2:
                 self.assertIn('<p class="part" id="part-1"><b>1</b>The result</p>', page, file)
+
+    def test_cleaning_page_shows_the_models_and_tests_not_a_toy(self):
+        # Owner's call, Dec 12 ("undersells, and the interactive is not great"): the page shows what changed, the
+        # five model groups with their counts, what the tests catch and how a change ships. The toy build is gone.
+        page = self.pages["platform-clean.html"]
+        self.assertNotIn("Try it: break a load", page)
+        self.assertNotIn('id="dag"', page)
+        groups = dict(re.findall(r'<li><b>(\w+)</b><span class="mb-n">(\d+)</span>', page))
+        self.assertEqual(groups, {"Staging": "78", "Marts": "72", "Audit": "73", "Watch": "9", "Ops": "4"})
+        self.assertEqual(sum(int(n) for n in groups.values()), 236)
+        order = ["What changed</h2>", "236 models, in five groups</h2>", "What the tests catch</h2>", "The morning build</h2>",
+                 "How a change ships</h2>", "A contract between the warehouse and the app</h2>", "What I chose, and what I turned down</h2>"]
+        at = [page.index(h) for h in order]
+        self.assertEqual(at, sorted(at))
+
+    def test_every_part_page_says_what_it_is_built_with(self):
+        # Owner's call, Dec 12: the tech stack is on every part page, under the title.
+        for file in ("platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
+                     "platform-search-terms.html", "platform-spend.html"):
+            page = self.pages[file]
+            self.assertEqual(page.count('<ul class="ktags stack" aria-label="Built with">'), 1, file)
+        app = self.pages["platform-web-app.html"]
+        runs = app[app.index("What it runs on</h2>"):app.index("How the database decides</h2>")]
+        for piece in ("Next.js on Cloud Run", "Google sign-in", "Postgres", "BigQuery and dbt", "Claude API"):
+            self.assertIn(piece, runs)
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
