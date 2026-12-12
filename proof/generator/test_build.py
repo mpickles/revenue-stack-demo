@@ -1067,8 +1067,13 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(patterns.count('<svg class="dia"'), 5)
         # Owner's call, Dec 12 ("do what actually exists"): the automations count is the five that run. Four of
         # the nine in the Dec 6 count are switched off, simulated or blocked on every run, so they are not counted.
-        tags = page[page.index('<ul class="ktags">'):]
-        self.assertEqual(tags[:tags.index("</ul>")].count("<li>"), 5)
+        # Later that day (owner: "no explanations?"): each automation is a row with a line on what it does.
+        tags = page[page.index("<h3>Automations</h3>"):]
+        tags = tags[tags.index('<dl class="krows">'):]
+        tags = tags[:tags.index("</dl>")]
+        self.assertEqual(tags.count("<dt>"), 5)
+        self.assertEqual(tags.count("<dd>"), 5)
+        self.assertNotIn('<ul class="ktags">', page)
         self.assertIn("run on five scheduled automations", self.pages["index.html"])
         for count, kind in (("3", "Agents"), ("9", "AI tools"), ("5", "Automations")):
             self.assertIn(f"<b>{count}</b><h3>{kind}</h3>", patterns)
