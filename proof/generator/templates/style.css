@@ -528,6 +528,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
   h2,h3{break-after:avoid}
   a{text-decoration:none;color:inherit}
   .pmenu{display:none!important}.has-pmenu body{padding-left:0!important}
+  .hsys-replay{display:none!important}
 }
 /* A part of the page switched off in builds.json stays off, whatever its own display rule says. */
 .hw[hidden],.sys[hidden],.parts-h[hidden]{display:none!important}
@@ -1306,4 +1307,29 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .part b{font-size:.8125rem;color:var(--accent-ink,var(--accent));transform:none}
 .part b::after{content:" /";color:var(--muted)}
 .part+.cs-block{margin-top:28px}
+/* Dec 12 (owner's call): the home page opens on a drawing of how every system I build works, not on one product. It
+   plays once: the data lands, a model drafts, code checks, a person approves, the work goes out. Without script or with
+   "reduce motion" it is simply drawn. */
+.hsys-card{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 22px 22px;box-shadow:var(--lift);position:relative}
+.hsys-card figcaption{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--muted);margin:0 0 16px}
+.hsys{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:var(--sans)}
+.hsys .dia-text{font-size:15px}
+.hsys .dia-sub,.hsys .dia-label{font-size:13.5px}
+.hsys .dia-dash{stroke-dasharray:4 3}
+.hsys .dia-line{stroke:var(--accent);stroke-width:1.4}
+.hsys .dia-head{fill:var(--accent)}
+.hsys [data-s]{transition:opacity var(--t-med) var(--ease)}
+.hsys.play [data-s]{opacity:.16}
+.hsys.play [data-s].on{opacity:1}
+.hsys.play g.now .dia-box{stroke:var(--accent)}
+.hsys .hsys-dot{fill:var(--accent)}
+.hsys-replay{position:absolute;right:16px;top:14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font-family:var(--mono);font-size:.75rem;padding:4px 10px;min-height:28px;cursor:pointer}
+.hsys-replay:hover{color:var(--ink);border-color:var(--muted)}
+.hsys-replay[hidden]{display:none}
+@media (min-width:1000px){.hsys{max-height:min(62svh,520px);width:auto;max-width:100%}}
+.hero-acts .see.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.hero-acts .see.alt:hover{border-color:var(--ink)}
+.hw-pic.shot-frame img{aspect-ratio:16/10;height:100%;object-fit:cover;object-position:top left}
+.hero.v2 .hero-acts{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 12px}
+.hero-acts .hero-links{flex-basis:100%;margin:4px 0 0}
 

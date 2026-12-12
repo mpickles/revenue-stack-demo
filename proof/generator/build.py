@@ -489,6 +489,11 @@ def with_preview(path, text, config):
                   "sameAs": ["https://www.linkedin.com/in/maxwellapickard/"],
                   "knowsAbout": ["Marketing operations", "GTM engineering", "AI workflows", "Conversion tracking", "Paid search", "BigQuery", "Salesforce", "HubSpot"]}
         tags += '\n  <script type="application/ld+json">' + json.dumps(person) + "</script>"
+    elif path != "404.html":  # every other page says what it is and who wrote it, in the same form
+        about = {"@context": "https://schema.org", "@type": "WebPage", "name": html.unescape(title), "description": line, "url": url,
+                 "author": {"@type": "Person", "name": "Max Pickard", "url": site + "/"},
+                 "isPartOf": {"@type": "WebSite", "name": "Max Pickard", "url": site + "/"}}
+        tags += '\n  <script type="application/ld+json">' + json.dumps(about) + "</script>"
     head, sep, rest = text.partition("</title>\n")
     assert sep, path
     return head + sep + tags + "\n" + rest
@@ -894,10 +899,43 @@ def out_of_date(pages):
     return problems
 
 
+AI_CRAWLERS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended")
+
+
+def site_files(pages):
+    """The three plain files at the root of the site: who may crawl it, the list of its pages, and a summary for a
+    language model. Made from the built pages, so they cannot fall out of step with them."""
+    site = load_config()["site"].rstrip("/")
+    listed = [p for p in pages if p != "404.html"]
+    order = lambda p: (0 if p == "index.html" else 1 if p.startswith("platform") else 2 if p == "project.html" or p.startswith(("builds/", "roadwren")) else 3 if p.startswith("case-") else 4, 0 if p in ("platform.html", "project.html") else 1, p)
+    listed.sort(key=order)
+    address = lambda p: site + "/" + ("" if p == "index.html" else p)
+    robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in AI_CRAWLERS) + f"Sitemap: {site}/sitemap.xml\n"
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{address(p)}</loc></url>\n" for p in listed) + "</urlset>\n"
+    def said(p):
+        text = pages[p]
+        title = html.unescape(re.search(r"<title>(.*?)</title>", text, re.S).group(1)).split(" | ")[0].strip()
+        line = html.unescape(re.search(r'<meta name="description" content="(.*?)">', text, re.S).group(1))
+        return f"- [{title}]({address(p)}): {line}\n"
+    groups = (("Operations platform", lambda p: p.startswith("platform")), ("Lead pipeline", lambda p: p == "project.html" or p.startswith(("builds/", "roadwren"))),
+              ("Client work", lambda p: p.startswith("case-")), ("About this site", lambda p: p == "colophon.html"))
+    home = html.unescape(re.search(r'<meta name="description" content="(.*?)">', pages["index.html"], re.S).group(1))
+    llms = f"# Max Pickard\n\n> {home}\n\nHome: {site}/\n"
+    for name, belongs in groups:
+        rows = [said(p) for p in listed if belongs(p)]
+        if rows:
+            llms += f"\n## {name}\n\n" + "".join(rows)
+    return {"robots.txt": robots, "sitemap.xml": sitemap, "llms.txt": llms}
+
+
 def main(argv):
     pages = build_pages()
     if "--check" in argv:
         problems = out_of_date(pages)
+        for path, text in site_files(pages).items():
+            file = PROOF / path
+            if not file.exists() or file.read_text(encoding="utf-8") != text:
+                problems.append(f"out of date: proof/{path}")
         for problem in problems:
             print(problem)
         if problems:
@@ -906,7 +944,7 @@ def main(argv):
         print(f"{len(pages)} pages are up to date")
         return 0
     assets = build_assets()
-    for path, text in {**pages, **assets}.items():
+    for path, text in {**pages, **assets, **site_files(pages)}.items():
         file = PROOF / path
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, encoding="utf-8", newline="\n")
