@@ -1,6 +1,6 @@
 <svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-by-hand-t takes-by-hand-d" xmlns="http://www.w3.org/2000/svg">
-<title id="takes-by-hand-t">One monthly report by hand, broken into four groups and eleven steps</title>
-<desc id="takes-by-hand-d">A monthly report by hand is eleven steps in four groups. Eight have one right answer. Three are judgment calls.</desc>
+<title id="takes-by-hand-t">One client report by hand, broken into four groups and eleven steps</title>
+<desc id="takes-by-hand-d">A client report by hand is eleven steps in four groups. This is how the quarterly review was built. Eight have one right answer. Three are judgment calls.</desc>
 <defs><marker id="takes-by-hand-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
 <path d="M391 68 V93 H94 V118" class="dia-line"/>
 <path d="M180 147 H206" class="dia-line" marker-end="url(#takes-by-hand-a)"/>
@@ -25,7 +25,7 @@
 <path d="M620 253 H632" class="dia-line"/>
 <path d="M620 301 H632" class="dia-line"/>
 <rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
-<text x="391" y="35" text-anchor="middle" class="dia-text">A monthly report, by hand</text>
+<text x="391" y="35" text-anchor="middle" class="dia-text">A client report, by hand</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Eleven steps in four groups</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
