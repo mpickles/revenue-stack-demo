@@ -1254,3 +1254,6 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .mbars .mb-t i{display:block;height:100%;min-width:6px;border-radius:5px;background:var(--accent)}
 .mbars p{grid-column:3;margin:0;color:var(--muted);font-size:.9375rem;line-height:1.45}
 @media (max-width:560px){.mbars li{grid-template-columns:5rem 2rem minmax(0,1fr)}.mbars p{grid-column:1/-1}}
+/* Dec 12: a drawn diagram in a writeup scrolls sideways inside its own box on a phone. */
+.dia-w{overflow-x:auto;margin-top:28px}
+.dia-w+.shows{margin-top:28px}

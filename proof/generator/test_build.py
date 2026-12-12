@@ -1386,7 +1386,7 @@ class CommittedPages(unittest.TestCase):
     def test_every_platform_part_page_reads_in_numbered_parts(self):
         # Owner's call, Dec 12 ("did you update all the subpages too"): every part page is grouped the way the
         # reports page is, result first where the page has one, and ends on what I learned.
-        want = {"platform-data-in.html": 4, "platform-clean.html": 4, "platform-web-app.html": 3, "platform-audit.html": 4,
+        want = {"platform-data-in.html": 4, "platform-clean.html": 5, "platform-web-app.html": 3, "platform-audit.html": 4,
                 "platform-spend.html": 3, "platform-search-terms.html": 4, "platform-reports.html": 5}
         for file, n in want.items():
             page = self.pages[file]
@@ -1408,8 +1408,14 @@ class CommittedPages(unittest.TestCase):
         groups = dict(re.findall(r'<li><b>(\w+)</b><span class="mb-n">(\d+)</span>', page))
         self.assertEqual(groups, {"Staging": "78", "Marts": "72", "Audit": "73", "Watch": "9", "Ops": "4"})
         self.assertEqual(sum(int(n) for n in groups.values()), 236)
-        order = ["What changed</h2>", "236 models, in five groups</h2>", "What the tests catch</h2>", "The morning build</h2>",
-                 "How a change ships</h2>", "A contract between the warehouse and the app</h2>", "What I chose, and what I turned down</h2>"]
+        # Later that day (owner: "who cares about the tests", the point is how it was built, the thinking, how it
+        # works and what the business gets): no table of test counts. The page leads with what the team gained,
+        # then where the tables are used, the design decisions, how it runs.
+        self.assertNotIn("What the tests catch", page)
+        self.assertIn("55% less", page)
+        self.assertEqual(round((30 - 13.5) / 30 * 100), 55)
+        order = ["What changed</h2>", "One set of tables, five uses</h2>", "Six design decisions</h2>", "236 models, in five groups</h2>",
+                 "The morning build</h2>", "How a change ships</h2>", "What I chose, and what I turned down</h2>"]
         at = [page.index(h) for h in order]
         self.assertEqual(at, sorted(at))
 
