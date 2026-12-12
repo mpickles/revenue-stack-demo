@@ -908,8 +908,13 @@ class CommittedPages(unittest.TestCase):
         style = self.pages["index.html"]
         self.assertIn(".status.is-live,.rows .status.is-live{color:var(--ok)}", style)
         self.assertIn(".status.is-active,.rows .status.is-active{color:var(--warn)}", style)
-        self.assertIn('<span class="status is-live">Live at work</span>', self.pages["index.html"])
-        self.assertIn('class="status is-live">Live at Upgrow', self.pages["platform.html"])
+        # Owner's call, Dec 12 ("for status we just say Live"): a live status is the one word. The client count moved
+        # to its own row beside it.
+        self.assertIn('<span class="status is-live">Live</span>', self.pages["index.html"])
+        for path, page in self.pages.items():
+            for said in re.findall(r'class="status is-live"[^>]*>([^<]*)<', page):
+                self.assertEqual(said.strip(), "Live", path)
+        self.assertIn("<dt>Runs for</dt><dd>Up to 15 clients at Upgrow</dd>", self.pages["platform.html"])
 
     def test_projects_is_the_one_dark_band_and_the_two_projects_alternate(self):
         home = self.pages["index.html"]
