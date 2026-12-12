@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-a91a7d27ad.css">
+  <link rel="stylesheet" href="../assets/site-229dd53d8d.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -58,11 +58,12 @@
       <div><dt>What I built</dt><dd>Four Salesforce Flows that set the stage, the campaign and the owner. Field maps keep the ad click on the deal.</dd></div>
       <div><dt>Result</dt><dd>Every demo request gets a stage, a campaign and an owner on arrival. The ad click stays on the deal, so won revenue can be credited to a campaign. Checked on 35 of 35 test leads, 3 of 3 converted deals and 5 of 5 dashboard reports.</dd></div>
     </dl>
-    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <nav class="toc" data-n="3" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li></ol></nav>
     <p class="part" id="part-1"><b>1</b>Overview</p>
     <div class="prose">
       <h2>What it is</h2>
       <p>This is the part of a CRM that decides what happens after someone asks for a demo. It decides who owns the lead and which campaign gets the credit. It also keeps the ad click attached until the lead becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
+      <p><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">The files and notes are in the repo.</a></p>
     </div>
     <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div></div></div>
     <section class="scene" aria-label="How the routing build works">
@@ -83,7 +84,7 @@
       </div>
     </section>
         <p class="part" id="part-2"><b>2</b>How I designed it</p>
-    <div class="prose">
+    <div class="prose wide">
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
       <div class="why" data-stagger><article><div class="c"><small>Because</small><b>The site is told whether the lead saved, and a repeat from the same person updates their lead</b></div><div class="d"><small>So</small><b data-ic="shield">The site creates the lead through the Salesforce API</b><p>Instead of: Salesforce’s built-in web form.</p></div></article><article><div class="c"><small>Because</small><b>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</b></div><div class="d"><small>So</small><b data-ic="target">Two Flows: one sets the stage before the save, one sets the owner after</b><p>Instead of: One Flow that does both.</p></div></article><article><div class="c"><small>Because</small><b>Moving a threshold is an edit to one record, not a change to the automation</b></div><div class="d"><small>So</small><b data-ic="flask">Fleet thresholds held in a lookup table</b><p>Instead of: Typing them into the Flow.</p></div></article></div>
 
@@ -164,11 +165,6 @@
       <a href="../img/roadwren/salesforce-routing-failed-lead.webp"><img src="../img/roadwren/salesforce-routing-failed-lead.webp" width="1568" height="660" loading="lazy" alt="The test lead Harden Test, owned by the Routing Failed queue, with its campaign history still showing one campaign."></a>
     </div>
     </details>
-        <p class="part" id="part-4"><b>4</b>The proof</p>
-    <div class="prose">
-      <h2 id="proof">It was tested</h2>
-      <p><b>35 of 35 test leads were routed correctly.</b> I wrote the right answer for each lead before I built anything, and a script compared Salesforce to it. Three leads went all the way to a deal with the ad click still attached. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the repo</a>.</p>
-    </div>
 
     <nav class="pager" aria-label="More builds">
       <a class="prev" href="tracked-site.html"><span>Before</span>Tracked site</a>

@@ -193,14 +193,9 @@ class CommittedPages(unittest.TestCase):
             written = (build.GENERATOR / "templates" / "builds" / item["page"]).read_text(encoding="utf-8")
             # Owner's call, Dec 12: no strip of big numbers on these pages either. A built part is known by its status.
             self.assertNotIn('class="tiles"', written, item["slug"])
+            # Owner's call, Dec 12: no proof section on a built part.
             if build.read_status((build.REPO_ROOT / item["readme"]).read_text(encoding="utf-8")) != "planned":
-                self.assertIn('<h2 id="proof">It was tested</h2>', page, item["slug"])
-                # Owner's call, Dec 4: the page says what was tested and stops. No "proves / does not prove", no "not tested" line.
-                for gone in ("What this proves", "What it does not", "Not tested"):
-                    self.assertNotIn(gone, page, item["slug"])
-            else:
-                self.assertIn('<h2 id="proof">How it will be tested</h2>', page, item["slug"])
-                self.assertNotIn("It was tested", page, item["slug"])
+                self.assertNotIn('id="proof"', page, item["slug"])
             status = build.read_status((build.REPO_ROOT / item["readme"]).read_text(encoding="utf-8"))
             if status == "planned":
                 self.assertNotIn('class="tiles"', written, f'{item["slug"]} is planned, so it has no results to count')
@@ -347,12 +342,15 @@ class CommittedPages(unittest.TestCase):
             self.assertTrue((build.GENERATOR / "templates" / "builds" / item["page"]).is_file(), item["slug"])
             self.assertNotIn("{{", page, "every slot in the page file is filled")
             body = page[page.index('class="eyebrow"'):page.index('class="pager"')]
-            order = ['class="eyebrow"', 'class="lede"', '<div class="prose">', "<h2>What it is</h2>", '<h2 id="proof">']
+            # Owner's call, Dec 12: no "it was tested" section. Of course it was tested. The summary says the result.
+            self.assertNotIn('id="proof"', page, item["slug"])
+            self.assertNotIn("It was tested", page, item["slug"])
+            order = ['class="eyebrow"', 'class="lede"', '<div class="prose">', "<h2>What it is</h2>", '<h2 id="why-it-is-built-this-way">']
             marks = [body.index(mark) for mark in order]
             self.assertEqual(marks, sorted(marks), item["slug"])
             prose = body[body.index('<div class="prose">'):]
             self.assertEqual(prose.index("<h2"), prose.index("<h2>What it is</h2>"), f'{item["slug"]}: What it is opens the story')
-            if "It was tested</h2>" in body:
+            if True:
                 self.assertIn("this way</h2>", body, f'{item["slug"]}: a built part says why it is built the way it is')
                 self.assertIn(html.escape(build.github_url(self.config["repo"], item["readme"])), page, "the full notes are one click away")
             self.assertNotIn("Part ", re.sub(r"<[^>]+>", " ", body), "no build-order letters on the page")
@@ -411,7 +409,8 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 4: the four planned parts are cut. Every part shown is live, in one section, in the order a lead moves.
         # Owner's call, Dec 7: most important first, on this page and the platform page alike. What was built and the
         # lead's path come first, then how it splits and why, and the made-up company it runs for comes last.
-        order = ["The five parts</h2>", "Follow one lead</h2>", "What runs itself, and what people keep</h2>", "Why it is built the way it is</h2>", "The company it runs for</h2>", '<nav class="pager"']
+        # Owner's call, Dec 12: the made-up company comes first, because it is the scenario the rest is read against.
+        order = ["The company it runs for</h2>", "The five parts</h2>", "Follow one lead</h2>", "What runs itself, and what people keep</h2>", "Why it is built the way it is</h2>", '<nav class="pager"']
         marks = [body.index(mark) for mark in order]
         self.assertEqual(marks, sorted(marks), "the same sections in the same order as the platform page")
         self.assertNotIn("The rest of the system", body)
@@ -443,8 +442,9 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 7: it is the last section now. What was built comes first.
         page = self.pages["project.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        self.assertLess(body.index("The five parts</h2>"), body.index("The company it runs for</h2>"))
-        block = body[body.index("The company it runs for</h2>"):body.index('<nav class="pager"')]
+        # Owner's call, Dec 12: it moves back to the top. It sets the scene for everything under it.
+        self.assertLess(body.index("The company it runs for</h2>"), body.index("The five parts</h2>"))
+        block = body[body.index("The company it runs for</h2>"):body.index("The five parts</h2>")]
         self.assertIn('href="https://roadwren-demo.vercel.app"', block)
         self.assertIn("made-up", block)
         for scheme in ("light", "dark"):
@@ -1480,22 +1480,22 @@ class CommittedPages(unittest.TestCase):
             page = self.pages[file]
             self.assertNotIn(' hidden', page[page.index('<p class="part" id="part-1">'):page.index('<p class="part" id="part-2">')], file)
 
-    def test_lead_pipeline_part_pages_read_in_four_numbered_parts(self):
-        # Owner's call, Dec 12: after the platform pages, the lead pipeline pages get the same shape. Four numbered
-        # parts that fold in the browser: overview, how I designed it, how it works, the proof.
+    def test_lead_pipeline_part_pages_read_in_three_numbered_parts(self):
+        # Owner's call, Dec 12: after the platform pages, the lead pipeline pages get the same shape. Three numbered
+        # parts that fold in the browser: overview, how I designed it, how it works. (A fourth, the proof, was cut.)
         for item in self.config["builds"]:
             page = self.pages[f'builds/{item["slug"]}.html']
-            marks = [page.index(f'<p class="part" id="part-{n}">') for n in range(1, 5)]
+            marks = [page.index(f'<p class="part" id="part-{n}">') for n in range(1, 4)]
             self.assertEqual(marks, sorted(marks), item["slug"])
-            self.assertEqual(page.count('<p class="part"'), 4, item["slug"])
+            self.assertEqual(page.count('<p class="part"'), 3, item["slug"])
             self.assertLess(marks[0], page.index("<h2>What it is</h2>"), item["slug"])
             self.assertLess(page.index("<h2>What it is</h2>"), page.index('id="split"'), item["slug"] + ": what it is comes before what runs itself")
             self.assertLess(marks[1], page.index('<h2 id="why-it-is-built-this-way">'), item["slug"])
             self.assertLess(page.index('<h2 id="why-it-is-built-this-way">'), marks[2], item["slug"] + ": the design comes before how it works")
             self.assertIn('<p class="part" id="part-3"><b>3</b>How it works</p>', page, item["slug"])
             self.assertEqual(page.count('<ul class="ktags stack" aria-label="Built with">'), 1, item["slug"])
-            self.assertLess(marks[3], page.index('<h2 id="proof">'), item["slug"])
-            self.assertIn('<nav class="toc" data-n="4"', page, item["slug"])
+            self.assertIn('<nav class="toc" data-n="3"', page, item["slug"])
+            self.assertIn('<div class="prose wide">', page, item["slug"] + ": the design cards use the full width")
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
