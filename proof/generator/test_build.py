@@ -1330,6 +1330,15 @@ class CommittedPages(unittest.TestCase):
             for src in re.findall(r'<source src="([^"]+)"', text):
                 self.assertTrue((build.PROOF / Path(path).parent / src).resolve().is_file(), f"{path} plays {src}")
 
+    def test_second_project_is_named_lead_pipeline(self):
+        # Owner's call, Dec 12: "Marketing operations system" read as the same thing as the operations platform,
+        # so the second project is "Lead pipeline" everywhere it is named.
+        for path, text in self.pages.items():
+            self.assertNotIn("arketing operations system", text, path)
+            self.assertNotIn("arketing ops system", text, path)
+        self.assertIn("Lead pipeline: every lead tracked, owned, nurtured and counted", self.pages["project.html"])
+        self.assertIn(">Lead pipeline</b>", self.pages["index.html"])
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
