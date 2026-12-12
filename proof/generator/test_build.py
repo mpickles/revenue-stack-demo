@@ -1016,7 +1016,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_a_claim_that_something_was_done_says_how_as_drawn_steps(self):
         for file, label in (
-            ("platform-data-in.html", "How I cut each one"),
+            ("platform-data-in.html", "How it stays that cheap"),
             ("platform-data-in.html", "How the capture works"),
             ("platform-web-app.html", "How the database decides"),
             ("platform-reports.html", "How one report gets made"),
@@ -1406,8 +1406,6 @@ class CommittedPages(unittest.TestCase):
         # works and what the business gets): no table of test counts. The page leads with what the team gained,
         # then where the tables are used, the design decisions, how it runs.
         self.assertNotIn("What the tests catch", page)
-        self.assertIn("55% less", page)
-        self.assertEqual(round((30 - 13.5) / 30 * 100), 55)
         order = ["What changed</h2>", "One set of tables, five uses</h2>", "Six design decisions</h2>", "236 models, in five groups</h2>",
                  "The morning build</h2>", "How a change ships</h2>", "What I chose, and what I turned down</h2>"]
         at = [page.index(h) for h in order]
@@ -1444,6 +1442,19 @@ class CommittedPages(unittest.TestCase):
             self.assertLess(page.index("What changed</h2>"), page.index('<p class="part" id="part-2">'), file)
             self.assertIn("<span>The decision</span><span>What it does for the team</span>", page, file)
             self.assertLess(page.index("design decisions</h2>"), page.index("What I chose, and what I turned down</h2>"), file)
+
+    def test_part_pages_do_not_compare_the_platform_with_its_own_earlier_versions(self):
+        # Owner's call, Dec 12: a reader has no reference for an earlier version, so "it reads less data than it
+        # used to" means nothing to them. Cost is stated as what it costs, next to what the usual route costs.
+        for file in ("platform-data-in.html", "platform-clean.html", "platform-web-app.html"):
+            page = self.pages[file]
+            head = page[:page.index("What I chose, and what I turned down</h2>")]
+            self.assertIsNone(re.search(r"\d+(?:\.\d+)? GB", head), file)
+            self.assertNotIn("% less", head, file)
+        data = self.pages["platform-data-in.html"]
+        self.assertIn("It runs for under $20 a month</h2>", data)
+        self.assertIn("Under $20 a month for everything.", data)
+        self.assertNotIn("My first version read", data)
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
