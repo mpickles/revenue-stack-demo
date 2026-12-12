@@ -1102,7 +1102,10 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(marks[3], reports.index("How one report gets made</h2>"))
         self.assertNotIn("What I carry into the next build", reports)
         self.assertIn('<nav class="toc" data-n="5"', reports)
-        self.assertNotIn('<nav class="toc"', page)
+        # Dec 7: the index in the middle of the page went. Owner's go, Dec 12: an index at the top of the content, for
+        # phones and narrower screens. A wide screen shows the side column and hides this one.
+        self.assertEqual(page.count('<nav class="toc"'), 1)
+        self.assertLess(page.index('<nav class="toc" data-n="8"'), page.index('<p class="part" id="part-1">'))
         self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
         self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="hub"'))
         self.assertLess(page.index('id="hub"'), page.index("Why it is built the way it is</h2>"))
@@ -1475,9 +1478,17 @@ class CommittedPages(unittest.TestCase):
         for gone in ("part-body", "part-t", "toc-all"):
             self.assertNotIn(gone, script, gone)
             self.assertNotIn(gone, css, gone)
-        self.assertIn(".pmenu,.pmenu-btn{display:none!important}.has-pmenu body{padding-left:0!important}", css, "not in print")
-        self.assertIn(".has-pmenu body{padding-left:264px}", css)
-        self.assertIn("overflow-y:auto", css[css.index("@media (min-width:1360px){\n  .pmenu-btn{display:none}"):])
+        self.assertIn(".pmenu{display:none!important}.has-pmenu body{padding-left:0!important}", css, "not in print")
+        # Later again (research on how the pattern is usually set up, owner's go): the column sits right beside the
+        # content, starts level with the first section, and shows only on a wide screen. There is no floating button.
+        # Below that width the index at the top of the page shows; on a wide screen it is hidden, so it is not said twice.
+        wide = css[css.index("@media (min-width:1360px){\n  :root{--pm:280px}"):]
+        self.assertIn(".has-pmenu body{padding-left:var(--pm)}", wide)
+        self.assertIn(".has-pmenu main .toc{display:none}", wide)
+        self.assertIn("left:max(0px,calc((100vw - var(--pm) - 78rem)/2))", wide)
+        self.assertIn("overflow-y:auto", wide)
+        self.assertIn("marks[0].getBoundingClientRect().top", script)
+        self.assertNotIn("pmenu-btn", script + css)
         for file in ("platform.html", "platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
                      "platform-search-terms.html", "platform-spend.html"):
             page = self.pages[file]
@@ -1536,7 +1547,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_platform_overview_reads_in_eight_numbered_parts(self):
         # Owner's call, Dec 12 ("yeah shorten it"): the platform overview reads in numbered parts like its sub-pages.
-        # The by-hand step list is cut here (the reports page has it). No page index in the page, as before.
+        # The by-hand step list is cut here (the reports page has it).
         # Later that day: the problem and the result are separate parts, the third problem card says how the first
         # job was picked (it was about the report deck, and this page is about the whole platform), the result names
         # the time and the one warehouse, the ownership line says it was built with Claude Code, and the three agents
