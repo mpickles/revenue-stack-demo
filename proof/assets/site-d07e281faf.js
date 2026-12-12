@@ -679,7 +679,7 @@
   once(nums, function (b) { b.classList.add("rolled"); });
 })();
 
-// Part pages: the numbered parts fold, so a long page reads as a short list first. Part 1 starts open. A part opens
+// Part pages: the numbered parts fold, so a long page is shorter. The deep-detail parts start folded. A part opens
 // from its own heading, from the page index, from a link to something inside it, or with "Open all". Without this
 // script every part is simply open.
 (function () {
@@ -720,7 +720,10 @@
     all.addEventListener("click", function () { var open = !parts.every(function (x) { return !x.body.hidden; }); parts.forEach(function (x) { set(x, open); }); settle(); });
     toc.appendChild(all);
   }
-  parts.forEach(function (x, i) { set(x, i === 0); });
+  // Only the deep detail starts folded: how it works, the version story and what I learned. The result, what was
+  // built and the design stay open.
+  var deep = /^\d*\s*(How it works|Version by version|What I learned)$/;
+  parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);

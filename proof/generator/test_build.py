@@ -1462,7 +1462,10 @@ class CommittedPages(unittest.TestCase):
         # nothing is lost without the script, in print, or to a reader that does not run it.
         script = (build.GENERATOR / "templates" / "script.js").read_text(encoding="utf-8")
         self.assertIn('document.querySelectorAll("main p.part")', script)
-        self.assertIn("parts.forEach(function (x, i) { set(x, i === 0); });", script)
+        # Later that day (owner: "too much is folded"): only the deep detail starts folded. The result, what was
+        # built and the design start open.
+        self.assertIn("var deep = /^\\d*\\s*(How it works|Version by version|What I learned)$/;", script)
+        self.assertIn("parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });", script)
         self.assertIn('all.className = "toc-all"', script)
         for file in ("platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
                      "platform-search-terms.html", "platform-spend.html"):
