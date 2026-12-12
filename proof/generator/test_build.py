@@ -888,6 +888,13 @@ class CommittedPages(unittest.TestCase):
         # by the script, so a reader who asked for less motion, or whose script did not load, gets the page at rest.
         for piece in ('$$("main h2")', "ScrollTrigger.batch(rows", 'xp.classList.add("xp-rail")', 'lean.classList.add("lean")'):
             self.assertIn(piece, script)
+        # A title is only split while it moves, then put back, so a resize can never leave one hidden (Dec 12 fix).
+        self.assertIn("onComplete: function () { sp.revert(); }", script)
+        self.assertNotIn("autoSplit", script)
+        # Every page closes exactly the boxes it opens. One stray closing tag on Dec 12 pushed half a page out of its column.
+        for path, page in self.pages.items():
+            body = re.sub(r"<script.*?</script>", "", page, flags=re.S)
+            self.assertEqual(len(re.findall(r"<div\b", body)), body.count("</div>"), path)
         self.assertNotIn('class="xp xp-rail"', home)
         self.assertNotIn("duration: 1", script[script.index("Motion pass, Dec 12"):script.index("A picture that loads late")])
         # The cards are grey only where there is a pointer to bring the colour, and never when motion is unwelcome.
@@ -1056,7 +1063,7 @@ class CommittedPages(unittest.TestCase):
         for count, kind in (("3", "Agents"), ("9", "AI tools"), ("9", "Automations")):
             self.assertIn(f"<b>{count}</b><h3>{kind}</h3>", patterns)
         self.assertNotIn('<div class="ba kinds">', page)
-        self.assertIn("<b>Not used: a model that plans its own steps.</b>", patterns)
+        self.assertNotIn("Not used: a model that plans its own steps", page)
         self.assertNotIn('id="walkthrough"', page)
         # Owner's call, Dec 12: the same on the part pages. No strip of highlight numbers on any of the seven, and no
         # empty video frame on the reports page. The walkthrough is recorded once, on demo data, with the handover videos.
