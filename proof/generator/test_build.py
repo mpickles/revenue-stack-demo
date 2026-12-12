@@ -1531,6 +1531,27 @@ class CommittedPages(unittest.TestCase):
         revver = self.pages["case-revver.html"]
         self.assertEqual(revver.count("“book a demo” to “try it”"), 1, "the ad rewrite is told once")
 
+    def test_platform_overview_reads_in_numbered_parts_that_fold(self):
+        # Owner's call, Dec 12 ("yeah shorten it"): the platform overview was the longest page on the site. It reads
+        # in seven numbered parts like its sub-pages, so the version story and what I learned start folded, and how it
+        # works folds on a phone. The by-hand step list is cut here (the reports page has it). No page index, as before.
+        page = self.pages["platform.html"]
+        names = ["The result", "Version by version", "What I built", "How it works", "How I designed it", "The screens", "What I learned"]
+        marks = [page.index(f'<p class="part" id="part-{n}"><b>{n}</b>{name}</p>') for n, name in enumerate(names, 1)]
+        self.assertEqual(marks, sorted(marks))
+        self.assertEqual(page.count('<p class="part"'), 7)
+        heads = ["The request, and the real problem</h2>", "By hand, and now</h2>", "From a spreadsheet to the platform</h2>", "The six parts</h2>",
+                 "Where a model makes the call</h2>", "How it is put together</h2>", "Why it is built the way it is</h2>", "What it looks like</h2>", "What I learned</h2>"]
+        at = [page.index(h) for h in heads]
+        self.assertEqual(at, sorted(at), "the sections keep their order")
+        self.assertLess(marks[3], at[4]); self.assertLess(at[5], marks[4])
+        self.assertNotIn("Pull three months from every ad platform and the CRM", page)
+        # Quarterly reviews lead the before and after table, as on the reports page.
+        table = page[page.index("By hand, and now</h2>"):page.index('<p class="part" id="part-2">')]
+        self.assertLess(table.index("Quarterly reviews</b>"), table.index("Monthly reports</b>"))
+        self.assertIn("The deck takes about 15 minutes.", table)
+        self.assertIn("The deck takes about 15 minutes.", self.pages["platform-reports.html"])
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
