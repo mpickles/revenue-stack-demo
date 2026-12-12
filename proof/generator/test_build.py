@@ -1071,11 +1071,15 @@ class CommittedPages(unittest.TestCase):
         tags = page[page.index("<h3>Automations</h3>"):]
         tags = tags[tags.index('<dl class="krows">'):]
         tags = tags[:tags.index("</dl>")]
-        self.assertEqual(tags.count("<dt>"), 5)
-        self.assertEqual(tags.count("<dd>"), 5)
+        # Later again (owner, reviewing the lines: remove the daily digest and the scheduled checks): three remain,
+        # alerts, the tracking audit and budget pacing.
+        self.assertEqual(tags.count("<dt>"), 3)
+        self.assertEqual(tags.count("<dd>"), 3)
+        for gone in ("Daily digest", "Scheduled checks"):
+            self.assertNotIn(gone, page)
         self.assertNotIn('<ul class="ktags">', page)
-        self.assertIn("run on five scheduled automations", self.pages["index.html"])
-        for count, kind in (("3", "Agents"), ("9", "AI tools"), ("5", "Automations")):
+        self.assertIn("run on three scheduled automations", self.pages["index.html"])
+        for count, kind in (("3", "Agents"), ("9", "AI tools"), ("3", "Automations")):
             self.assertIn(f"<b>{count}</b><h3>{kind}</h3>", patterns)
         self.assertNotIn('<div class="ba kinds">', page)
         self.assertNotIn("Not used: a model that plans its own steps", page)
