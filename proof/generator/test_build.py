@@ -121,8 +121,11 @@ class CommittedPages(unittest.TestCase):
         # is for and gives the one result that matters, the deck time.
         self.assertIn("7 minutes", card)
         self.assertNotIn("Up to 15", card)
-        for number in ("7 min", "15", "1 screen"):
-            self.assertIn(number, self.files["platform.html"])
+        # Owner's call, Dec 11, late: the strip of three numbers is gone from the platform page too. The one work
+        # number on the home page is still one the platform page states, in its by hand and now table.
+        self.assertIn("7 min", self.files["platform.html"])
+        self.assertNotIn('id="numbers"', self.files["platform.html"])
+        self.assertNotIn('class="nums-note"', self.files["platform.html"])
         css = next(body for name, body in self.assets.items() if name.startswith("assets/site-") and name.endswith(".css"))
         self.assertIn("@media (pointer:coarse)", css, "fingers get 44px targets")
         self.assertIn(".nav div a:first-of-type,.nav div a:last-of-type{display:inline}", css, "phones keep two nav links")
@@ -1087,7 +1090,9 @@ class CommittedPages(unittest.TestCase):
         page = self.pages["platform.html"]
         # Owner's call, Dec 7: most important first. The real screens come right after the numbers, before the story of the build.
         # Owner's call, Dec 7 (later): the three numbers are a strip under the summary, as on the part pages, then the seven tiles.
-        self.assertLess(page.index('<div class="nums" id="numbers"'), page.index('<div class="covers ptiles'))
+        # Owner's call, Dec 11, late: no number strip on this page. The seven tiles follow the summary directly.
+        self.assertNotIn('<div class="nums" id="numbers"', page)
+        self.assertLess(page.index('<dl class="tldr">'), page.index('<div class="covers ptiles'))
         self.assertLess(page.index('<div class="covers ptiles'), page.index('id="shots"'))
         # Dec 7, after reading how case studies get read: the hero screenshot shows the end result, so the gallery
         # follows the problem and the before and after, and comes before how it is put together.
