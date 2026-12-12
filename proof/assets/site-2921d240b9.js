@@ -682,59 +682,70 @@
   once(nums, function (b) { b.classList.add("rolled"); });
 })();
 
-// Part pages: the numbered parts fold, so a long page is shorter. The deep-detail parts start folded. A part opens
-// from its own heading, from the page index, from a link to something inside it, or with "Open all". Without this
-// script every part is simply open.
+// Dec 12 (owner's call: no folding; a side menu like a docs page, on every page). A page with three or more sections
+// gets a menu of them. Wide screen: a column down the left of the page, the sections and the headings inside each, the
+// one on screen marked with a dot on the line. The column scrolls by itself if the list is long. Narrower and phone: a
+// Sections button opens the same list. Without this script the page is simply the page.
 (function () {
-  var marks = Array.prototype.slice.call(document.querySelectorAll("main p.part"));
-  if (marks.length < 3) return;
-  var parts = marks.map(function (p, i) {
-    var body = document.createElement("div"); body.className = "part-body"; body.id = p.id + "-body";
-    var n = p.nextSibling;
-    while (n && !(n.nodeType === 1 && (n.matches("p.part") || n.matches(".pager")))) { var next = n.nextSibling; body.appendChild(n); n = next; }
-    p.parentNode.insertBefore(body, p.nextSibling);
-    var btn = document.createElement("button"); btn.type = "button"; btn.className = "part-t"; btn.setAttribute("aria-controls", body.id);
-    while (p.firstChild) btn.appendChild(p.firstChild);
-    p.appendChild(btn);
-    var inside = document.createElement("span"); inside.className = "part-in";
-    inside.textContent = Array.prototype.map.call(body.querySelectorAll("h2"), function (h) { return h.textContent.trim(); }).join("  /  ");
-    p.appendChild(inside);
-    var part = { p: p, body: body, btn: btn };
-    btn.addEventListener("click", function () { set(part, body.hidden); settle(); });
-    return part;
+  if (document.querySelector(".hero.v2")) return;
+  var main = document.querySelector("main"); if (!main) return;
+  var parts = Array.prototype.slice.call(main.querySelectorAll("p.part"));
+  var heads = Array.prototype.slice.call(main.querySelectorAll("h2")).filter(function (h) { return !h.closest(".contact, .pager, details"); });
+  var tops = parts.length >= 3 ? parts : heads;
+  if (tops.length < 3) return;
+  var nav = document.createElement("nav"); nav.className = "pmenu"; nav.setAttribute("aria-label", "Sections of this page");
+  var title = document.createElement("small"); title.textContent = "On this page"; nav.appendChild(title);
+  var ol = document.createElement("ol"); nav.appendChild(ol);
+  var marks = [], links = [];
+  function text(m) { var num = m.querySelector("b"), t = ""; Array.prototype.forEach.call(m.childNodes, function (n) { if (n !== num) t += n.textContent; }); return t.trim(); }
+  function add(list, m, sub) {
+    if (!m.id) m.id = "s-" + (marks.length + 1);
+    var li = document.createElement("li"), a = document.createElement("a"); a.href = "#" + m.id; a.textContent = text(m);
+    if (sub) a.className = "pm-sub";
+    li.appendChild(a); list.appendChild(li); marks.push(m); links.push(a);
+    return li;
+  }
+  tops.forEach(function (m, i) {
+    var li = add(ol, m, false);
+    if (tops !== parts) return;
+    var next = parts[i + 1];
+    var inside = heads.filter(function (h) { return (m.compareDocumentPosition(h) & 4) && (!next || (next.compareDocumentPosition(h) & 2)); });
+    if (inside.length < 2) return;   // one heading under a part says the same thing twice
+    var sub = document.createElement("ol"); li.appendChild(sub);
+    inside.forEach(function (h) { add(sub, h, true); });
   });
-  function set(part, open) {
-    part.body.hidden = !open; part.btn.setAttribute("aria-expanded", String(open)); part.p.classList.toggle("open", open);
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "pmenu-btn"; btn.textContent = "Sections";
+  btn.setAttribute("aria-expanded", "false");
+  function shut() { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function () { var open = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) shut(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target) && e.target !== btn) shut(); });
+  document.body.appendChild(nav); document.body.appendChild(btn);
+  document.documentElement.classList.add("has-pmenu");
+  var cur = -2;
+  function paint() {
+    var line = window.innerHeight * 0.35, now = -1;
+    marks.forEach(function (m, i) { if (m.getBoundingClientRect().top <= line) now = i; });
+    btn.classList.toggle("show", window.scrollY > 240);
+    if (window.scrollY <= 240) shut();
+    if (now === cur) return; cur = now;
+    links.forEach(function (a, i) {
+      a.classList.toggle("on", i === now);
+      if (i === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    links.forEach(function (a) { a.classList.remove("in"); });
+    if (now >= 0) {
+      var top = links[now].closest("ol ol"); if (top) top.parentNode.firstChild.classList.add("in");
+      // keep the marked link in view inside the column
+      var r = links[now].getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (r.top < n.top + 40 || r.bottom > n.bottom - 40) nav.scrollTop += r.top - n.top - n.height / 2;
+    }
   }
-  function settle() {
-    if (all) all.textContent = parts.every(function (x) { return !x.body.hidden; }) ? "Close all" : "Open all";
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-    window.dispatchEvent(new Event("resize"));
-  }
-  function reveal(id) {
-    var el = id && document.getElementById(id); if (!el) return;
-    parts.forEach(function (x) { if (x.p === el || x.body.contains(el)) set(x, true); });
-    settle();
-    el.scrollIntoView({ block: "start" });
-  }
-  var toc = document.querySelector("main .toc"), all = null;
-  if (toc) {
-    all = document.createElement("button"); all.type = "button"; all.className = "toc-all";
-    all.addEventListener("click", function () { var open = !parts.every(function (x) { return !x.body.hidden; }); parts.forEach(function (x) { set(x, open); }); settle(); });
-    toc.appendChild(all);
-  }
-  // Only the deep detail starts folded. On a wide screen that is the version story and what I learned: scrolling is
-  // cheap there, and how it works is part of the proof. On a phone, where a long page costs more, how it works folds too.
-  var small = window.matchMedia("(max-width: 899px)").matches;
-  var deep = small ? /^\d*\s*(How it works|Version by version|What I learned)$/ : /^\d*\s*(Version by version|What I learned)$/;
-  parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-    var id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
-    if (!el || !parts.some(function (x) { return x.p === el || x.body.contains(el); })) return;
-    e.preventDefault(); reveal(id); history.replaceState(null, "", "#" + id);
-  });
-  if (location.hash.length > 1) reveal(location.hash.slice(1)); else settle();
+  var ask = false;
+  window.addEventListener("scroll", function () { if (ask) return; ask = true; requestAnimationFrame(function () { ask = false; paint(); }); }, { passive: true });
+  window.addEventListener("resize", function () { cur = -2; paint(); });
+  paint();
 })();
 
 // Write-up pages (the platform, the GTM project and its parts, client work): a thin data line runs down the left
@@ -753,7 +764,7 @@
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticks = [], top0 = 0, h = 0, first = blocks[0];
   function measure() {
     var hr = host.getBoundingClientRect(), y = window.scrollY;
-    var seen = blocks.filter(function (b) { return b.offsetParent !== null; });  // a folded part's sections are skipped
+    var seen = blocks.filter(function (b) { return b.offsetParent !== null; });
     if (!seen.length) return;
     first = seen[0];
     top0 = first.getBoundingClientRect().top - hr.top;
