@@ -1279,3 +1279,5 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .prose.wide{max-width:none}
 .prose.wide>p,.prose.wide>h2,.prose.wide>ul,.prose.wide>ol,.prose.wide>.tw{max-width:44rem}
 .part .part-t{padding-right:4px}
+/* Dec 12: the company section opens the page now, so its screenshot is half the width, with the text beside it. */
+@media (min-width:960px){.company-shot{grid-column:1;grid-row:1;align-self:start}.company-copy{grid-column:2;grid-row:1;align-self:center}.company-rules{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
