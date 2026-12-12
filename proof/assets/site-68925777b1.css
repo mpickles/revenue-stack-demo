@@ -1283,3 +1283,6 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 @media (min-width:960px){.company-shot{grid-column:1;grid-row:1;align-self:start}.company-copy{grid-column:2;grid-row:1;align-self:center}.company-rules{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
 /* Dec 12: each lead pipeline tile names the skill it shows, above the part's name. */
 .cover-card .skill{display:block;font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:8px}
+/* Dec 12: the tags under a client page's title. */
+.writeup .wrap>.ktags.stack{margin-top:16px}
+.writeup .wrap>.ktags.stack li{color:var(--ink)}

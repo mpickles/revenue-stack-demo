@@ -673,7 +673,11 @@ class CommittedPages(unittest.TestCase):
     def test_the_5x_page_keeps_its_numbers_and_tells_the_three_part_story(self):
         page = self.pages["case-revver.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
+        # Owner's standing call (no strip of big numbers anywhere), applied to the client pages on Dec 12. The three
+        # figures stay on the page: 5x and 73% in the title and the result, about 4x where the test is described.
+        self.assertNotIn('<div class="nums"', body)
+        for figure in ("5x", "73%", "about 4x better"):
+            self.assertIn(figure, body, figure)
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
         self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine.", body)
@@ -1518,6 +1522,16 @@ class CommittedPages(unittest.TestCase):
             block = page[page.index("What I would do differently at a real company</h2>"):page.index('<p class="part" id="part-3">')]
             self.assertIn("<th>Here</th><th>At a real company</th><th>Why</th>", block, item["slug"])
             self.assertGreaterEqual(block.count("<tr><td>"), 2, item["slug"])
+
+    def test_client_pages_have_no_number_strip_and_say_what_the_work_used(self):
+        # The review of Dec 12: no strip of big numbers under the summary on a client page (the title and the
+        # result line already carry them), and a row of tags under the title, like the platform pages.
+        for case in self.config["cases"]:
+            page = self.pages[case["file"]]
+            self.assertNotIn('<div class="nums"', page, case["file"])
+            self.assertEqual(page.count('<ul class="ktags stack" aria-label="Tools and work">'), 1, case["file"])
+        revver = self.pages["case-revver.html"]
+        self.assertEqual(revver.count("“book a demo” to “try it”"), 1, "the ad rewrite is told once")
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
