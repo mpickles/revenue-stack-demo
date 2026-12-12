@@ -698,6 +698,7 @@ def build_pages():
             folder_url=github_url(repo, posixpath.dirname(build["readme"])),
             status_class=status_class,
             status_text=status_text,
+            stack='<ul class="ktags stack" aria-label="Built with">' + "".join(f"<li>{e(t.strip())}</li>" for t in build["tools"].split(",")) + "</ul>",
             banner=banner,
             sections="\n".join(s for s in sections if s),
             hairline=HL_MARK,

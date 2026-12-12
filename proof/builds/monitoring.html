@@ -48,7 +48,7 @@
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-monitoring" viewBox="0 0 400 250" role="img" aria-label="A steady line of checks; one drops, and a mark in colour appears above it" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="170" x2="360" y2="170"/><circle class="c-dot" cx="70" cy="170" r="7"/><circle class="c-dot" cx="114" cy="170" r="7"/><circle class="c-dot" cx="158" cy="170" r="7"/><circle class="c-dot" cx="202" cy="170" r="7"/><circle class="c-hollow m-pop" style="--i:4" cx="246" cy="170" r="7"/><circle class="c-dot" cx="290" cy="170" r="7"/><circle class="c-dot" cx="334" cy="170" r="7"/><path class="c-on-line m-draw" style="--i:7" pathLength="1" d="M246 152V96"/><rect class="c-on-box m-fill" style="--i:11" x="214" y="52" width="64" height="40" rx="6"/></svg></div>
     <header class="writeup-head">
       <h1 data-rise>Two monitors that catch a broken form before anyone notices</h1>
-      <p class="status is-live">Live</p>
+      <p class="status is-live">Live</p><ul class="ktags stack" aria-label="Built with"><li>GitHub Actions</li><li>Playwright</li><li>n8n</li></ul>
     </header>
     </div>
     <p class="eyebrow">Case study. Made-up company, real monitors, running now.</p>
@@ -58,12 +58,12 @@
       <div><dt>What I built</dt><dd>One monitor sends a test lead through the real form every hour. One checks the tracking every day. Both stay silent unless something is wrong.</dd></div>
       <div><dt>Result</dt><dd>A form that breaks is caught within the hour, and a lead that lost its tracking is flagged the same day. I broke it on purpose to check: 5 of 5 planted failures raised an alert, and a clean run raised none.</dd></div>
     </dl>
-    <dl class="tiles">
-      <div><dt>Every hour</dt><dd data-ic="clock">a test lead goes through the real form, the way a visitor would</dd></div>
-      <div><dt>5 of 5</dt><dd data-ic="bell">planted failures raised an alert</dd></div>
-      <div><dt>0</dt><dd data-ic="shield">alerts on a clean run</dd></div>
-    </dl>
-    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#it-checks-the-destination-not-the-page"><i>2</i>It checks the destination, not the page</a></li><li><a href="#why-it-is-built-this-way"><i>3</i>Why it is built this way</a></li><li><a href="#proof"><i>4</i>It was tested</a></li></ol></nav>
+    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <p class="part" id="part-1"><b>1</b>Overview</p>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day’s new leads and flags any that lost their tracking on the way in.</p>
+    </div>
     <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div></div></div>
     <div class="figure" data-steps="[[&quot;Hourly browser&quot;, &quot;Every hour a browser fills in the real demo form with a test lead, the way a visitor would.&quot;], [&quot;Lead read&quot;, &quot;A second check reads that lead in Salesforce. If it is missing or stale, that is an alert.&quot;], [&quot;Daily tracking&quot;, &quot;Once a day a watchdog reads the new form leads and flags any that lost a click ID or a consent time.&quot;], [&quot;Alert in Slack&quot;, &quot;Either check posts to Slack, and only when something is wrong. A clean run stays silent.&quot;]]">
       <svg class="dia" viewBox="0 0 756 462" role="img" aria-labelledby="monitoring-t monitoring-d" xmlns="http://www.w3.org/2000/svg">
@@ -87,10 +87,13 @@
       <text x="378" y="398" text-anchor="middle" class="dia-sub">Only when something is wrong</text>
       </svg>
     </div>
+        <p class="part" id="part-2"><b>2</b>How I designed it</p>
     <div class="prose">
-      <h2>What it is</h2>
-      <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day’s new leads and flags any that lost their tracking on the way in.</p>
-
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>A break in the page itself, like a button pushed out of view, is invisible to the server</b></div><div class="d"><small>So</small><b data-ic="shield">A browser that fills in the form</b><p>Instead of: Sending the lead straight to the server.</p></div></article><article><div class="c"><small>Because</small><b>No junk leads, no false alerts to sales, and reports can leave it out</b></div><div class="d"><small>So</small><b data-ic="target">One fixed test lead, sized to stay out of the sales queue</b><p>Instead of: A new test lead every hour.</p></div></article><article><div class="c"><small>Because</small><b>A bypass is a hole a bot could use</b></div><div class="d"><small>So</small><b data-ic="flask">Passing the bot checks honestly</b><p>Instead of: A bypass for the monitor.</p></div></article></div>
+    </div>
+    <p class="part" id="part-3"><b>3</b>How it works</p>
+    <div class="prose">
       <h2 id="it-checks-the-destination-not-the-page">It checks the destination, not the page</h2>
       <p>The site says thanks when at least one CRM took the lead. So a page can look fine and still lose leads. Each check reads where the lead should have ended up.</p>
       <div class="tw"><table>
@@ -100,10 +103,9 @@
         <tr><td>A paid lead arrives with consent and no click ID</td><td>The daily tracking check</td></tr>
         <tr><td>A lead arrives with consent and no consent time</td><td>The daily tracking check</td></tr>
       </table></div>
-
-      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>A break in the page itself, like a button pushed out of view, is invisible to the server</b></div><div class="d"><small>So</small><b data-ic="shield">A browser that fills in the form</b><p>Instead of: Sending the lead straight to the server.</p></div></article><article><div class="c"><small>Because</small><b>No junk leads, no false alerts to sales, and reports can leave it out</b></div><div class="d"><small>So</small><b data-ic="target">One fixed test lead, sized to stay out of the sales queue</b><p>Instead of: A new test lead every hour.</p></div></article><article><div class="c"><small>Because</small><b>A bypass is a hole a bot could use</b></div><div class="d"><small>So</small><b data-ic="flask">Passing the bot checks honestly</b><p>Instead of: A bypass for the monitor.</p></div></article></div>
-
+    </div>
+    <p class="part" id="part-4"><b>4</b>The proof</p>
+    <div class="prose">
       <h2 id="proof">It was tested</h2>
       <p><b>5 of 5 planted failures set off the right alert. A clean run set off none.</b> I broke the system on purpose each time. The five were a wrong page, a missing lead, a stale lead and two leads with lost tracking. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/automation/monitors/README.md">the repo</a>.</p>
     </div>
@@ -125,6 +127,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-  <script src="../assets/site-d07e281faf.js"></script>
+  <script src="../assets/site-3016e84117.js"></script>
 </body>
 </html>
