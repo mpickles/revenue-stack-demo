@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-d3a6cc1af7.css">
+  <link rel="stylesheet" href="../assets/site-fd1af3efd3.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -65,7 +65,6 @@
       <p>The part of the system that watches the rest. One monitor proves a lead can still get from the form to Salesforce. The other reads each day’s new leads and flags any that lost their tracking on the way in.</p>
       <p><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/automation/monitors/README.md">The files and notes are in the repo.</a></p>
     </div>
-    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="warn">Monitoring</b><p>Fills the real form every hour, checks the lead reached Salesforce, and checks each day&#8217;s leads for a lost click ID.</p><p>A person fixes what it flags. A clean run stays silent.</p></div></div></div>
     <div class="figure" data-steps="[[&quot;Hourly browser&quot;, &quot;Every hour a browser fills in the real demo form with a test lead, the way a visitor would.&quot;], [&quot;Lead read&quot;, &quot;A second check reads that lead in Salesforce. If it is missing or stale, that is an alert.&quot;], [&quot;Daily tracking&quot;, &quot;Once a day a watchdog reads the new form leads and flags any that lost a click ID or a consent time.&quot;], [&quot;Alert in Slack&quot;, &quot;Either check posts to Slack, and only when something is wrong. A clean run stays silent.&quot;]]">
       <svg class="dia" viewBox="0 0 756 462" role="img" aria-labelledby="monitoring-t monitoring-d" xmlns="http://www.w3.org/2000/svg">
       <title id="monitoring-t">How the two monitors watch the lead pipeline</title>

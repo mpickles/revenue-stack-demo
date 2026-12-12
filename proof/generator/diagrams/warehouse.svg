@@ -1,6 +1,6 @@
 <svg class="dia" viewBox="0 0 756 574" role="img" aria-labelledby="warehouse-t warehouse-d" xmlns="http://www.w3.org/2000/svg">
 <title id="warehouse-t">How the raw tables become checked answers</title>
-<desc id="warehouse-d">Thirteen raw tables with fourteen planted problems are cleaned into one row per lead. From that come one row per person, per opportunity and per campaign-day. Those feed a funnel by channel and AI search by engine and week. Twenty-four checks compare the figures with an answer key written in Python.</desc>
+<desc id="warehouse-d">Thirteen raw tables with fourteen planted problems are cleaned into one row per lead. From that come one row per person, per opportunity and per campaign-day. Those feed a funnel by channel and AI search by engine and week. Twenty-four checks compare the figures with a second calculation written in Python.</desc>
 <defs><marker id="warehouse-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
 <rect x="228" y="14" width="300" height="66" rx="8" class="dia-box "/>
 <text x="378" y="42" text-anchor="middle" class="dia-text">Raw tables</text>

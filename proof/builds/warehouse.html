@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-d3a6cc1af7.css">
+  <link rel="stylesheet" href="../assets/site-fd1af3efd3.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -56,21 +56,20 @@
     <dl class="tldr">
       <div><dt>Problem</dt><dd>A lead count says which channel is busy. It does not say which one pays.</dd></div>
       <div><dt>What I built</dt><dd>Seven SQL models that turn 13 raw tables into one row per person, per deal and per channel, and four business questions answered from them.</dd></div>
-      <div><dt>Result</dt><dd>The two channels with the most leads win the fewest deals. Tracking alone sees 52% of the leads that came from AI search, and the form answer finds the rest. All 24 figures match an answer key written a different way.</dd></div>
+      <div><dt>Result</dt><dd>The two channels with the most leads win the fewest deals. Tracking alone sees 52% of the leads that came from AI search, and the form answer finds the rest. All 24 figures match a second calculation written a different way.</dd></div>
     </dl>
     <nav class="toc" data-n="3" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li></ol></nav>
     <p class="part" id="part-1"><b>1</b>Overview</p>
     <div class="prose">
       <h2>What it is</h2>
       <p>The last part of the system. The other four get a lead from an ad click to an owner. This one counts what came of it: leads, deals, ad spend, site visits and a weekly check of what AI engines say about the company, for one year.</p>
-      <p>I set the question and the scope. Claude wrote the SQL to the spec, and every figure is checked against a key written a different way.</p>
+      <p>I set the question and the scope. Claude wrote the SQL to the spec, and every figure is checked against a second calculation written a different way.</p>
       <p><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/warehouse/README.md">The files and notes are in the repo.</a></p>
     </div>
-    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="bars">Warehouse</b><p>Removes duplicate people, test records and restated ad days, fixes the channel on AI search leads, and counts people, deals and revenue by channel.</p><p>A person decides what counts as a lead, reads the answer, and says what the data cannot show.</p></div></div></div>
     <div class="figure">
       <svg class="dia" viewBox="0 0 756 574" role="img" aria-labelledby="warehouse-t warehouse-d" xmlns="http://www.w3.org/2000/svg">
       <title id="warehouse-t">How the raw tables become checked answers</title>
-      <desc id="warehouse-d">Thirteen raw tables with fourteen planted problems are cleaned into one row per lead. From that come one row per person, per opportunity and per campaign-day. Those feed a funnel by channel and AI search by engine and week. Twenty-four checks compare the figures with an answer key written in Python.</desc>
+      <desc id="warehouse-d">Thirteen raw tables with fourteen planted problems are cleaned into one row per lead. From that come one row per person, per opportunity and per campaign-day. Those feed a funnel by channel and AI search by engine and week. Twenty-four checks compare the figures with a second calculation written in Python.</desc>
       <defs><marker id="warehouse-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
       <rect x="228" y="14" width="300" height="66" rx="8" class="dia-box "/>
       <text x="378" y="42" text-anchor="middle" class="dia-text">Raw tables</text>
@@ -96,7 +95,7 @@
         <p class="part" id="part-2"><b>2</b>How I designed it</p>
     <div class="prose wide">
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">An answer key written in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">A second calculation in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
     </div>
     <p class="part" id="part-3"><b>3</b>How it works</p>
     <div class="prose">
@@ -133,7 +132,7 @@
       <p><b>What this cannot tell you.</b> The question is optional. 1,818 of 8,906 leads answered it, and they are not a random sample. And 24 won deals from AI search is a small number.</p>
 
       <h2 id="the-data-is-wrong-on-purpose">The data is wrong on purpose</h2>
-      <p>14 problems are planted in the raw tables, each with a count in the answer key. A model that ignores one gets a wrong total.</p>
+      <p>14 problems are planted in the raw tables, each with a known count. A model that ignores one gets a wrong total.</p>
       <div class="tw"><table>
         <tr><th>What is wrong in raw</th><th>What the model does</th></tr>
         <tr><td>The same person twice, with different capitals or spaces in the email</td><td>One row per cleaned email. 25 extra rows removed</td></tr>
