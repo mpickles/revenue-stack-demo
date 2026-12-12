@@ -329,7 +329,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "A monthly report for every client, where there was none",
+        "line": "Quarterly client reviews, built by the platform. Monthly reports too.",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",
