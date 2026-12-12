@@ -684,8 +684,9 @@
 
 // Dec 12 (owner's call: no folding; a side menu like a docs page, on every page). A page with three or more sections
 // gets a menu of them. Wide screen: a column down the left of the page, the sections and the headings inside each, the
-// one on screen marked with a dot on the line. The column scrolls by itself if the list is long. Narrower and phone: a
-// Sections button opens the same list. Without this script the page is simply the page.
+// one on screen marked with a dot on the line. The column sits right beside the content, starts level with the first
+// section, and scrolls by itself if the list is long. Narrower and phone: no column; the index at the top of the page
+// does the job. Without this script the page is simply the page.
 (function () {
   if (document.querySelector(".hero.v2")) return;
   var main = document.querySelector("main"); if (!main) return;
@@ -714,21 +715,14 @@
     var sub = document.createElement("ol"); li.appendChild(sub);
     inside.forEach(function (h) { add(sub, h, true); });
   });
-  var btn = document.createElement("button"); btn.type = "button"; btn.className = "pmenu-btn"; btn.textContent = "Sections";
-  btn.setAttribute("aria-expanded", "false");
-  function shut() { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
-  btn.addEventListener("click", function () { var open = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); });
-  nav.addEventListener("click", function (e) { if (e.target.closest("a")) shut(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
-  document.addEventListener("click", function (e) { if (!nav.contains(e.target) && e.target !== btn) shut(); });
-  document.body.appendChild(nav); document.body.appendChild(btn);
+  document.body.appendChild(nav);
   document.documentElement.classList.add("has-pmenu");
   var cur = -2;
   function paint() {
     var line = window.innerHeight * 0.35, now = -1;
     marks.forEach(function (m, i) { if (m.getBoundingClientRect().top <= line) now = i; });
-    btn.classList.toggle("show", window.scrollY > 240);
-    if (window.scrollY <= 240) shut();
+    // The column starts level with the first section and then stays under the header.
+    nav.style.top = Math.max(104, Math.round(marks[0].getBoundingClientRect().top)) + "px";
     if (now === cur) return; cur = now;
     links.forEach(function (a, i) {
       a.classList.toggle("on", i === now);
