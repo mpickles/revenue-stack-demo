@@ -1187,5 +1187,14 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .hero-shot.lean .shot-frame{position:relative;display:block}
 .hero-shot.lean .shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/.10),transparent 65%);opacity:0;transition:opacity var(--t-med) var(--ease)}
 .hero-shot.lean:hover .shot-frame::after{opacity:1}
-/* Platform page, Dec 12: the patterns table sits under the kinds table in the same section. */
-.ba.patterns{margin-top:44px}
+/* Platform page, Dec 12: the pattern each workflow uses, drawn. Three cards under the kinds table. */
+.pats{display:grid;gap:20px;margin-top:44px}
+@media (min-width:1000px){.pats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pats article{border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;background:var(--panel)}
+.pats small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--accent-ink,var(--muted));letter-spacing:.02em}
+.pats h3{margin:8px 0 18px;font-weight:500;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+.pats svg.dia{display:block;width:100%;min-width:0;max-width:420px;height:auto;margin:0 0 18px}
+.pats p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.pats p.pat-why{margin-top:10px;color:var(--ink)}
+.pats-not{margin:24px 0 0;max-width:46rem;color:var(--muted)}
+.pats-not b{color:var(--ink);font-weight:500}

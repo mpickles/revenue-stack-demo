@@ -1045,8 +1045,12 @@ class CommittedPages(unittest.TestCase):
         # uses, and says plainly that no model plans its own steps.
         self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="patterns"'))
         self.assertLess(page.index('id="patterns"'), page.index("How it is put together</h2>"))
-        for pattern in ("Prompt chaining, with a gate", "Evaluator and optimizer", "Routing", "Not used: a model that plans its own steps"):
-            self.assertIn(f"<b>{pattern}</b>", page)
+        for pattern in ("Prompt chaining, with a gate", "Evaluator and optimizer", "Routing"):
+            self.assertIn(f"<h3>{pattern}</h3>", page)
+        # Each pattern is drawn, not only named.
+        patterns = page[page.index('id="patterns"'):page.index("How it is put together</h2>")]
+        self.assertEqual(patterns.count('<svg class="dia"'), 3)
+        self.assertIn("<b>Not used: a model that plans its own steps.</b>", patterns)
         self.assertNotIn('id="walkthrough"', page)
         # Owner's call, Dec 12: the same on the part pages. No strip of highlight numbers on any of the seven, and no
         # empty video frame on the reports page. The walkthrough is recorded once, on demo data, with the handover videos.
