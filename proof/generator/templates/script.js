@@ -298,10 +298,12 @@
     var fold = window.innerHeight;
     function below(el) { return el.getBoundingClientRect().top > fold * 0.92; }
 
-    // Section titles rise out of a mask, once, as they come up the screen.
+    // Section titles rise out of a mask, once, as they come up the screen. The title is only split while it
+    // moves and is put back as plain text after, so it is never left hidden and it wraps normally when the window changes.
     if (window.SplitText) $$("main h2").filter(function (h) { return below(h) && !h.closest("[hidden], details, dialog, .hub, svg"); }).forEach(function (h) {
-      SplitText.create(h, { type: "lines", mask: "lines", aria: "auto", autoSplit: true, onSplit: function (self) {
-        return gsap.from(self.lines, { yPercent: 105, duration: SLOW, ease: EASE, stagger: 0.06, scrollTrigger: { trigger: h, start: "top 90%", once: true } });
+      ScrollTrigger.create({ trigger: h, start: "top 92%", once: true, onEnter: function () {
+        var sp = SplitText.create(h, { type: "lines", mask: "lines", aria: "auto" });
+        gsap.from(sp.lines, { yPercent: 105, duration: SLOW, ease: EASE, stagger: 0.06, onComplete: function () { sp.revert(); } });
       } });
     });
 
