@@ -1436,6 +1436,10 @@ class CommittedPages(unittest.TestCase):
     def test_data_and_app_pages_lead_with_what_changed_and_the_design(self):
         # Owner's call, Dec 12 ("go"): the data and web app pages get the cleaning page's treatment. Each opens
         # on a before and now table, and names its design decisions with what each does for the team.
+        for file in ("platform-reports.html", "platform-search-terms.html", "platform-spend.html"):
+            page = self.pages[file]  # every part page opens on what changed
+            self.assertLess(page.index('<p class="part" id="part-1">'), page.index("What changed</h2>"), file)
+            self.assertLess(page.index("What changed</h2>"), page.index('<p class="part" id="part-2">'), file)
         for file in ("platform-data-in.html", "platform-web-app.html", "platform-clean.html"):
             page = self.pages[file]
             self.assertLess(page.index('<p class="part" id="part-1">'), page.index("What changed</h2>"), file)
