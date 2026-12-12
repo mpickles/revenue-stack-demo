@@ -1461,21 +1461,20 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("Under $20 a month for everything.", data)
         self.assertNotIn("My first version read", data)
 
-    def test_part_pages_fold_their_numbered_parts(self):
-        # Owner's call, Dec 12 (the part pages "are a bit long", shrink them without losing content): the numbered
-        # parts fold in the browser. Part 1 starts open. The page's own HTML still holds every part, open, so
-        # nothing is lost without the script, in print, or to a reader that does not run it.
+    def test_pages_have_a_side_menu_and_nothing_folds(self):
+        # Owner's call, Dec 12 (the part pages "are a bit long"): the numbered parts folded in the browser.
+        # Later that day (owner: "I just don't like the collapsible", a side menu with links to the sections, on
+        # all pages): nothing folds. The script builds a menu of the page's sections and marks the one on screen.
         script = (build.GENERATOR / "templates" / "script.js").read_text(encoding="utf-8")
+        css = (build.GENERATOR / "templates" / "style.css").read_text(encoding="utf-8")
+        self.assertIn('nav.className = "pmenu"', script)
         self.assertIn('document.querySelectorAll("main p.part")', script)
-        # Later that day (owner: "too much is folded"): only the deep detail starts folded. The result, what was
-        # built and the design start open.
-        # Later again (owner asked if folding how it works is best practice): on a wide screen only the version
-        # story and what I learned start folded. On a phone how it works folds too.
-        self.assertIn('var small = window.matchMedia("(max-width: 899px)").matches;', script)
-        self.assertIn("/^\\d*\\s*(Version by version|What I learned)$/;", script)
-        self.assertIn("parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });", script)
-        self.assertIn('all.className = "toc-all"', script)
-        for file in ("platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
+        self.assertIn('document.querySelectorAll("main h2")', script)
+        for gone in ("part-body", "part-t", "toc-all"):
+            self.assertNotIn(gone, script, gone)
+            self.assertNotIn(gone, css, gone)
+        self.assertIn(".pmenu,.pmenu-btn{display:none!important}", css, "not in print")
+        for file in ("platform.html", "platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
                      "platform-search-terms.html", "platform-spend.html"):
             page = self.pages[file]
             self.assertNotIn(' hidden', page[page.index('<p class="part" id="part-1">'):page.index('<p class="part" id="part-2">')], file)
@@ -1531,26 +1530,38 @@ class CommittedPages(unittest.TestCase):
         revver = self.pages["case-revver.html"]
         self.assertEqual(revver.count("“book a demo” to “try it”"), 1, "the ad rewrite is told once")
 
-    def test_platform_overview_reads_in_numbered_parts_that_fold(self):
-        # Owner's call, Dec 12 ("yeah shorten it"): the platform overview was the longest page on the site. It reads
-        # in seven numbered parts like its sub-pages, so the version story and what I learned start folded, and how it
-        # works folds on a phone. The by-hand step list is cut here (the reports page has it). No page index, as before.
+    def test_platform_overview_reads_in_eight_numbered_parts(self):
+        # Owner's call, Dec 12 ("yeah shorten it"): the platform overview reads in numbered parts like its sub-pages.
+        # The by-hand step list is cut here (the reports page has it). No page index in the page, as before.
+        # Later that day: the problem and the result are separate parts, the third problem card says how the first
+        # job was picked (it was about the report deck, and this page is about the whole platform), the result names
+        # the time and the one warehouse, the ownership line says it was built with Claude Code, and the three agents
+        # sit in a card like the AI tools and the automations.
         page = self.pages["platform.html"]
-        names = ["The result", "Version by version", "What I built", "How it works", "How I designed it", "The screens", "What I learned"]
+        names = ["The problem", "The result", "Version by version", "What I built", "How it works", "How I designed it", "The screens", "What I learned"]
         marks = [page.index(f'<p class="part" id="part-{n}"><b>{n}</b>{name}</p>') for n, name in enumerate(names, 1)]
         self.assertEqual(marks, sorted(marks))
-        self.assertEqual(page.count('<p class="part"'), 7)
+        self.assertEqual(page.count('<p class="part"'), 8)
         heads = ["The request, and the real problem</h2>", "By hand, and now</h2>", "From a spreadsheet to the platform</h2>", "The six parts</h2>",
                  "Where a model makes the call</h2>", "How it is put together</h2>", "Why it is built the way it is</h2>", "What it looks like</h2>", "What I learned</h2>"]
         at = [page.index(h) for h in heads]
         self.assertEqual(at, sorted(at), "the sections keep their order")
-        self.assertLess(marks[3], at[4]); self.assertLess(at[5], marks[4])
+        self.assertLess(at[0], marks[1]); self.assertLess(marks[1], at[1])
         self.assertNotIn("Pull three months from every ad platform and the CRM", page)
         # Quarterly reviews lead the before and after table, as on the reports page.
-        table = page[page.index("By hand, and now</h2>"):page.index('<p class="part" id="part-2">')]
+        table = page[page.index("By hand, and now</h2>"):page.index('<p class="part" id="part-3">')]
         self.assertLess(table.index("Quarterly reviews</b>"), table.index("Monthly reports</b>"))
         self.assertIn("The deck takes about 15 minutes.", table)
         self.assertIn("The deck takes about 15 minutes.", self.pages["platform-reports.html"])
+        problem = page[at[0]:marks[1]]
+        self.assertIn("Which job is worth building first?", problem)
+        self.assertNotIn("What does the finished client slide need?", page)
+        tldr = page[page.index('<dl class="tldr">'):page.index('<div class="own-row">')]
+        self.assertIn("about 13 hours a client each month", tldr)
+        self.assertIn("one warehouse", tldr)
+        self.assertIn("built it with Claude Code", page)
+        self.assertNotIn("every part of it myself", page)
+        self.assertIn('<div class="kg boxed" id="patterns">', page)
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():

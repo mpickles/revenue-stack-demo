@@ -6,28 +6,29 @@
       <p class="status is-live">Live at Upgrow, up to 15 clients. As of December 2026, and still growing</p>
     </header>
     </div>
-    <dl class="tldr"><div><dt>Problem</dt><dd>Every client meant the same manual work each month: spreadsheets, five apps, and decks built by hand. The CEO&#8217;s question: can we take on five to ten more clients without hiring?</dd></div><div><dt>What I built</dt><dd>A warehouse, a web app and a Claude connector. Six workflows run on it: monthly reports, quarterly reviews, search term reviews, meeting notes, budget pacing and a morning tracking audit. Alerts, a timeline per client and a portfolio view sit on top, and each lead sees only their own clients.</dd></div><div><dt>Result</dt><dd>The repeat work runs on a schedule, so people start at the part that needs judgment. Every number is checked the same way, every time. And two things nobody did before: every client&#8217;s tracking checked each morning, and one timeline per client. Nothing changes an ad account until a person approves it.</dd></div></dl>
-    <div class="own-row"><div><p class="own">I designed it and built <b>every part of it myself</b>: the warehouse, the web app, the workflows and the connections to Claude.</p>
-    <p class="own2">I wrote the specs, made every design decision and ran it in production, with Claude writing the code. I also build the Claude skills the team uses, and I run the training.</p></div>
+    <dl class="tldr"><div><dt>Problem</dt><dd>Every client meant the same manual work each month: spreadsheets, five apps, and decks built by hand. The CEO&#8217;s question: can we take on five to ten more clients without hiring?</dd></div><div><dt>What I built</dt><dd>A warehouse, a web app and a Claude connector. Six workflows run on it: monthly reports, quarterly reviews, search term reviews, meeting notes, budget pacing and a morning tracking audit. Alerts, a timeline per client and a portfolio view sit on top, and each lead sees only their own clients.</dd></div><div><dt>Result</dt><dd>The repeat jobs took the team about 13 hours a client each month by hand. They now start from a finished draft that a lead approves. All the data sits in one warehouse, so the team sees a whole account in one place and not in five apps. Two things nobody did before: every client&#8217;s tracking checked each morning, and one timeline per client. Nothing changes an ad account until a person approves it.</dd></div></dl>
+    <div class="own-row"><div><p class="own">I designed this and built it with Claude Code: the warehouse, the web app, the workflows and the connections to Claude.</p>
+    <p class="own2">I wrote the specs and made the design decisions. Claude wrote the code. I run it in production, build the Claude skills the team uses, and run the training.</p></div>
     <dl class="cs-strip">
       <div><dt>Built with</dt><dd>BigQuery, dbt, Postgres, Cloud Run, the Claude API</dd></div>
-      <div><dt>Team</dt><dd>One. Me</dd></div>
+      <div><dt>Team</dt><dd>Me, with Claude Code</dd></div>
       <div><dt>Running cost</dt><dd>Under $20 a month, plus model cost when a workflow runs</dd></div>
     </dl></div>
 
-    <p class="part" id="part-1"><b>1</b>The result</p>
+    <p class="part" id="part-1"><b>1</b>The problem</p>
     <div class="cs-block">
       <h2 class="cs-h" id="problem">The request, and the real problem</h2>
       <div class="why" data-stagger>
         <article><div class="c"><small>The request</small><b>Reports take too long.</b></div><div class="d"><small>The real problem</small><b data-ic="clock">Every new client meant more hours from the same people.</b><p>I asked the team how long each repeat job takes for one client. Their own estimates add up to about 13 hours a client, every month: search term reviews about 8, budget pacing about 3 and the monthly report about 2. Quarterly reviews and meeting prep come on top.</p></div></article>
         <article><div class="c"><small>The question behind it</small><b>Can we take on five to ten more clients without hiring?</b></div><div class="d"><small>So I designed for that</small><b data-ic="target">The repeat work runs on a schedule. People start at the part that needs judgment.</b><p>Pulling, cleaning and checking is the same every time, so it does not need a person.</p></div></article>
-        <article><div class="c"><small>Before any code</small><b>What does the finished client slide need?</b></div><div class="d"><small>So I worked backward</small><b data-ic="pen">From the slide, to the numbers, to the data that fills them.</b><p>I wrote the design and the system map first. Claude wrote code from that.</p></div></article>
+        <article><div class="c"><small>Before any code</small><b>Which job is worth building first?</b></div><div class="d"><small>So I ranked them</small><b data-ic="tasks">By how often the job comes up, how long it takes, and what a mistake costs.</b><p>Client reports came first: the biggest single job, and the one where a wrong number lands in front of the client. Then I wrote the design and the system map. Claude wrote code from that.</p></div></article>
       </div>
     </div>
 
+    <p class="part" id="part-2"><b>2</b>The result</p>
     <div class="cs-block">
       <h2 class="cs-h" id="before-after">By hand, and now</h2>
-      <p class="sub">I picked what to build by how often a job comes up, how long it takes and what it costs when it goes wrong. Client reports came first: the biggest single job, and the one where a wrong number lands in front of the client. By hand is the team&#8217;s own estimate. Now is from the platform&#8217;s run log.</p>
+      <p class="sub">By hand is the team&#8217;s own estimate. Now is from the platform&#8217;s run log.</p>
       <div class="ba hand">
         <div class="ba-h"><span>The job</span><span>By hand</span><span>Now</span></div>
         <div><b data-ic="deck">Quarterly reviews</b><p>About 8 hours of work for one client, spread over weeks.</p><p>Built from the warehouse. The deck takes about 15 minutes.</p></div>
@@ -38,13 +39,13 @@
       </div>
     </div>
 
-    <p class="part" id="part-2"><b>2</b>Version by version</p>
+    <p class="part" id="part-3"><b>3</b>Version by version</p>
     <div class="cs-block">
       <h2 class="cs-h" id="versions">From a spreadsheet to the platform</h2>
       <ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Jul</small><b>Sheet scripts</b><p>Ads pulled into one workbook per client. LinkedIn and the CRM were still pasted by hand.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Jul</small><b>A model in sheets</b><p>It hit the limits: 10 million cells, 6-minute scripts, no way to ask across up to 15 clients.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Aug</small><b>A warehouse</b><p>BigQuery and dbt. &#8220;No databases&#8221; was the rule, so I showed a working version at no cost.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Sept to Oct</small><b>A control sheet, then the app</b><p>Leads could not run anything themselves. Now they sign in and run it.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>Alerts, pacing and Claude</b><p>Alerts in three levels, one pacing number on every screen, and a Claude connector that drafts changes for a person to approve. Monthly reports now start from the lead&#8217;s story.</p></li></ol>
     </div>
 
-    <p class="part" id="part-3"><b>3</b>What I built</p>
+    <p class="part" id="part-4"><b>4</b>What I built</p>
     <div class="cs-block tight first-parts">
       <h2 class="cs-h" id="the-parts">The six parts</h2>
       <div class="covers ptiles" data-stagger>
@@ -52,11 +53,11 @@ $$TILES$$
       </div>
     </div>
 
-    <p class="part" id="part-4"><b>4</b>How it works</p>
+    <p class="part" id="part-5"><b>5</b>How it works</p>
     <div class="cs-block">
       <h2 class="cs-h" id="agents">Where a model makes the call</h2>
       <p class="sub">An agent here means all of this: it starts on a schedule or a click, it gathers its own data, a model makes a judgment and returns it in a fixed shape, code picks the next step from that answer, and it can decide to do nothing. Counted from the code on December 6, 2026.</p>
-      <div class="kg" id="patterns">
+      <div class="kg boxed" id="patterns">
         <div class="kg-h"><b>3</b><h3>Agents</h3><p>A model makes the judgment and code acts on its answer. Each one can stay quiet. Start with the <a href="platform-reports.html">report draft</a>: it is written up step by step.</p></div>
       <div class="pats">
         <article><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg><small>Prompt chaining</small><h3>Each step feeds the next, and a person approves in between</h3><svg class="dia" viewBox="0 0 340 120" role="img" aria-labelledby="pat1-t pat1-d" xmlns="http://www.w3.org/2000/svg"><title id="pat1-t">Prompt chaining with a gate</title><desc id="pat1-d">The model drafts, code checks, a person approves, then the deck builds.</desc><defs><marker id="pat1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
@@ -93,7 +94,7 @@ $$TILES$$
       </div>
     </div>
 
-    <p class="part" id="part-5"><b>5</b>How I designed it</p>
+    <p class="part" id="part-6"><b>6</b>How I designed it</p>
     <div class="cs-block">
       <h2 class="cs-h" id="why">Why it is built the way it is</h2>
       <div class="why" data-stagger>
@@ -103,7 +104,7 @@ $$TILES$$
       </div>
     </div>
 
-    <p class="part" id="part-6"><b>6</b>The screens</p>
+    <p class="part" id="part-7"><b>7</b>The screens</p>
     <div class="cs-block band bleed">
       <h2 class="cs-h" id="screens">What it looks like</h2>
       <div class="rshot" id="shots">
@@ -113,7 +114,7 @@ $$TILES$$
       </div>
     </div>
 
-    <p class="part" id="part-7"><b>7</b>What I learned</p>
-    <div class="cs-block"><h2 class="cs-h" id="learned">What I learned</h2><p class="sub">In July I had never shipped a production app. In October I ran the go-live. Three things I had to learn to get there.</p><div class="themes"><article><small>1</small><h3>Moving data cheaply</h3><p>Every query costs money, so the design has to read less.</p><ul><li>Rebuild only what changed. The whole platform runs for under $20 a month.</li><li>A quota refuses a query. An alert only tells you after.</li><li>Measure before cutting. My one guess missed.</li></ul></article><article><small>2</small><h3>Designing for the person using it</h3><p>I had to think like a product manager: what will they do, and what happens at the edges.</p><ul><li>119 pages became 46 after the first pilot on real data.</li><li>A form for rerun requests was too technical. It became one button with plain names.</li><li>I assumed sane inputs. A budget was saved at 403% of its parent. Now it cannot be.</li></ul></article><article><small>3</small><h3>Directing an AI, strictly</h3><p>Claude wrote the code. My job was the specs, the rules and the checks it could not skip.</p><ul><li>Plan first, then build. A test for every behaviour.</li><li>Hooks, reviewers and branch rules, each added after something went wrong.</li><li>Never guess at a cause. Read the logs first.</li></ul></article></div></div>
+    <p class="part" id="part-8"><b>8</b>What I learned</p>
+    <div class="cs-block"><h2 class="cs-h" id="learned">What I learned</h2><p class="sub">In July I had never shipped a production app. In October I ran the go-live. Three things I had to learn to get there.</p><div class="themes"><article><small>1</small><h3>Moving data cheaply</h3><p>Every query costs money, so the design has to read less.</p><ul><li>Rebuild only what changed. The whole platform runs for under $20 a month.</li><li>A quota refuses a query. An alert only tells you after.</li><li>Measure before cutting. My one guess missed.</li></ul></article><article><small>2</small><h3>Designing for the person using it</h3><p>I had to think like a product manager: what will they do, and what happens at the edges.</p><ul><li>After the first pilot on real data I cut more than half the pages. Nobody used them.</li><li>A form for rerun requests was too technical. It became one button with plain names.</li><li>I assumed sane inputs. A budget was saved at 403% of its parent. Now it cannot be.</li></ul></article><article><small>3</small><h3>Directing an AI, strictly</h3><p>Claude wrote the code. My job was the specs, the rules and the checks it could not skip.</p><ul><li>Plan first, then build. A test for every behaviour.</li><li>Hooks, reviewers and branch rules, each added after something went wrong.</li><li>Never guess at a cause. Read the logs first.</li></ul></article></div></div>
     <nav class="pager" aria-label="Where next"><a class="prev" href="index.html#work"><span>Back</span>All work</a><a class="all" href="case-conversion-stopped.html"><span>Client story</span>A conversion that stopped counting</a><a class="next" href="platform-data-in.html"><span>Start the six parts</span>1. Getting the data in</a></nav>
   </div></main>

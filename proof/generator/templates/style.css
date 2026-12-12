@@ -527,7 +527,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
   .cs-block,.tldr,.flow li,.chose>*,figure,img,svg{break-inside:avoid}
   h2,h3{break-after:avoid}
   a{text-decoration:none;color:inherit}
-  .part-body[hidden]{display:block!important}.part .part-in,.toc .toc-all,.part .part-t::after{display:none!important}
+  .pmenu,.pmenu-btn{display:none!important}
 }
 /* A part of the page switched off in builds.json stays off, whatever its own display rule says. */
 .hw[hidden],.sys[hidden],.parts-h[hidden]{display:none!important}
@@ -1261,24 +1261,9 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 /* Dec 12: a drawn diagram in a writeup scrolls sideways inside its own box on a phone. */
 .dia-w{overflow-x:auto;margin-top:28px}
 .dia-w+.shows{margin-top:28px}
-/* Dec 12: the numbered parts of a part page fold. The heading is the button. A folded part lists what is inside. */
-.part{flex-wrap:wrap}
-.part .part-t{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:16px;width:100%;cursor:pointer}
-.part .part-t::after{content:"";margin-left:auto;align-self:center;width:14px;height:14px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-4px) rotate(45deg);transition:transform .2s}
-.part.open .part-t::after{transform:translateY(3px) rotate(225deg)}
-.part .part-t:hover::after{border-color:var(--accent)}
-.part .part-t:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
-.part .part-in{flex-basis:100%;margin-top:12px;font-size:.9375rem;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--muted)}
-.part.open .part-in{display:none}
-.part:has(.part-t):not(.open){margin-top:40px}
-.part-body[hidden]{display:none}
-.toc .toc-all{margin-top:16px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 12px;min-height:36px;font-size:.875rem;color:var(--muted);cursor:pointer}
-.toc .toc-all:hover{color:var(--ink);background:var(--panel)}
-.part .part-t{min-height:44px}
 /* Dec 12: a story block whose cards use the full width. Its text keeps the reading width. */
 .prose.wide{max-width:none}
 .prose.wide>p,.prose.wide>h2,.prose.wide>ul,.prose.wide>ol,.prose.wide>.tw{max-width:44rem}
-.part .part-t{padding-right:4px}
 /* Dec 12: the company section opens the page now, so its screenshot is half the width, with the text beside it. */
 @media (min-width:960px){.company-shot{grid-column:1;grid-row:1;align-self:start}.company-copy{grid-column:2;grid-row:1;align-self:center}.company-rules{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
 /* Dec 12: each lead pipeline tile names the skill it shows, above the part's name. */
@@ -1286,3 +1271,41 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 /* Dec 12: the tags under a client page's title. */
 .writeup .wrap>.ktags.stack{margin-top:16px}
 .writeup .wrap>.ktags.stack li{color:var(--ink)}
+/* Dec 12: the three agents sit in one card, like the AI tools and the automations. */
+.kg.boxed{border:1px solid var(--line);border-radius:14px;padding:24px 22px;background:var(--panel)}
+.kg.boxed .pats article{background:var(--bg)}
+/* Dec 12: the side menu. Links to the sections of the page, with the one on screen marked. Nothing folds. */
+.pmenu,.pmenu-btn{position:fixed;z-index:25;opacity:0;visibility:hidden;transition:opacity var(--t-med) var(--ease),visibility var(--t-med)}
+.pmenu.show,.pmenu-btn.show{opacity:1;visibility:visible}
+.pmenu ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pmenu a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.8125rem;line-height:1.3}
+.pmenu a,.pmenu a:hover{background-image:none}
+.pmenu a i{font-style:normal;font-family:var(--mono);font-size:.75rem;text-align:center;font-variant-numeric:tabular-nums}
+.pmenu a:hover{color:var(--ink);background:var(--panel)}
+.pmenu a.on{color:var(--ink)}
+.pmenu a.on i{color:var(--accent-ink,var(--accent))}
+.pmenu a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pmenu-btn{right:16px;bottom:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:.875rem;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media (max-width:899px){
+  .pmenu{right:16px;bottom:72px;width:min(17rem,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .pmenu.show:not(.open){opacity:0;visibility:hidden}
+  .pmenu a{min-height:44px;align-items:center;font-size:.9375rem}
+}
+@media (min-width:900px){
+  .pmenu-btn{display:none}
+  .pmenu{right:8px;top:50%;transform:translateY(-50%);padding:6px;border:1px solid transparent;border-radius:14px}
+  .pmenu a{grid-template-columns:22px;padding:5px 4px}
+  .pmenu a span{display:none}
+  .pmenu a.on i{box-shadow:0 0 0 1px var(--accent);border-radius:6px}
+  .pmenu:hover,.pmenu:focus-within{background:var(--panel);border-color:var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .pmenu:hover a,.pmenu:focus-within a{grid-template-columns:22px minmax(0,13rem);padding:6px 10px 6px 4px}
+  .pmenu:hover a span,.pmenu:focus-within a span{display:block}
+}
+@media (min-width:1440px){
+  .pmenu{right:12px;width:140px;padding:4px}
+  .pmenu,.pmenu:hover,.pmenu:focus-within{background:none;border-color:transparent;box-shadow:none}
+  .pmenu a,.pmenu:hover a,.pmenu:focus-within a{grid-template-columns:18px minmax(0,1fr);gap:6px;padding:5px 6px}
+  .pmenu a span{display:block}
+  .pmenu a.on i{box-shadow:none}
+  .pmenu a.on{background:var(--panel)}
+}
