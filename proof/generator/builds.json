@@ -17,6 +17,7 @@
       {
         "slug": "tracked-site",
         "short": "Tracked site",
+        "skill": "Conversion tracking and consent",
         "name": "The visit is tracked, if the visitor agrees",
         "gets": "A visitor who clicked an ad",
         "hands_on": "The form fill, the click ID and consent",
@@ -25,6 +26,7 @@
       {
         "slug": "salesforce-routing",
         "short": "Lead routing",
+        "skill": "CRM routing and attribution",
         "name": "The lead gets an owner",
         "gets": "The form fill, with the click ID still attached",
         "hands_on": "A lead with a stage, a campaign and an owner",
@@ -33,6 +35,7 @@
       {
         "slug": "nurture-sync",
         "short": "Nurture and sync",
+        "skill": "Marketing automation",
         "name": "The lead that is not ready is kept warm",
         "gets": "A lead too small for a sales call",
         "hands_on": "Five emails over 90 days, stopped the day the lead qualifies",
@@ -41,6 +44,7 @@
       {
         "slug": "monitoring",
         "short": "Monitoring",
+        "skill": "Monitoring and alerts",
         "name": "The system checks itself",
         "gets": "Every lead, every hour",
         "hands_on": "An alert before anyone notices a gap",
@@ -49,6 +53,7 @@
       {
         "slug": "warehouse",
         "short": "Warehouse",
+        "skill": "Revenue reporting in SQL",
         "name": "The leads are counted, and the count is checked",
         "gets": "Every lead, deal, ad day and site visit",
         "hands_on": "Revenue by channel, with the leads tracking missed",
@@ -82,8 +87,8 @@
       ],
       [
         "A system can look right and still route wrong.",
-        "Every part is graded against an answer key.",
-        "The key is written before the test runs, and the answer columns never go into the import.",
+        "Every part is tested against results written down first.",
+        "The expected result for every test lead is written before the test runs.",
         "flask"
       ],
       [
@@ -96,7 +101,7 @@
     "tldr": [
       "Leads get lost between the tools. The form, the CRM and the email system rarely line up, and nobody notices when one of them breaks.",
       "One system that follows a lead from the ad click to an owner or a nurture. Monitors watch the whole path.",
-      "No one sorts leads by hand: each one gets an owner or a nurture on arrival. The ad click stays on the lead through to the deal, so won revenue can be credited to a campaign. A broken form is caught within the hour. The warehouse shows that tracking alone sees 52% of the leads that came from AI search. Every part was checked against an answer key."
+      "No one sorts leads by hand: each one gets an owner or a nurture on arrival. The ad click stays on the lead through to the deal, so won revenue can be credited to a campaign. A broken form is caught within the hour. The warehouse shows that tracking alone sees 52% of the leads that came from AI search."
     ],
     "featured": [
       "tracked-site",
@@ -180,7 +185,7 @@
         }
       ],
       "scene": "routing-scene.html",
-      "card_title": "Salesforce lead routing and attribution, tested against an answer key",
+      "card_title": "Salesforce lead routing that keeps the ad click on the deal",
       "tools": "Salesforce Flow, Python",
       "page": "salesforce-routing.html",
       "proof": "Every demo request gets a stage, a campaign and an owner. The ad click stays on the deal"

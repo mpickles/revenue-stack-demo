@@ -1489,13 +1489,25 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(marks, sorted(marks), item["slug"])
             self.assertEqual(page.count('<p class="part"'), 3, item["slug"])
             self.assertLess(marks[0], page.index("<h2>What it is</h2>"), item["slug"])
-            self.assertLess(page.index("<h2>What it is</h2>"), page.index('id="split"'), item["slug"] + ": what it is comes before what runs itself")
+            # The review of Dec 12: a one-row "what runs itself" table said nothing on a part page. The overview keeps the full one.
+            self.assertNotIn('id="split"', page, item["slug"])
+            self.assertNotIn("answer key", page, item["slug"] + ": nothing reads like graded coursework")
             self.assertLess(marks[1], page.index('<h2 id="why-it-is-built-this-way">'), item["slug"])
             self.assertLess(page.index('<h2 id="why-it-is-built-this-way">'), marks[2], item["slug"] + ": the design comes before how it works")
             self.assertIn('<p class="part" id="part-3"><b>3</b>How it works</p>', page, item["slug"])
             self.assertEqual(page.count('<ul class="ktags stack" aria-label="Built with">'), 1, item["slug"])
             self.assertIn('<nav class="toc" data-n="3"', page, item["slug"])
             self.assertIn('<div class="prose wide">', page, item["slug"] + ": the design cards use the full width")
+
+    def test_lead_pipeline_overview_names_the_skill_each_part_shows(self):
+        # The review of Dec 12, for a recruiter: each of the five tiles names the skill it shows, and the page
+        # does not talk about answer keys or grading.
+        page = self.pages["project.html"]
+        for skill in ("Conversion tracking and consent", "CRM routing and attribution", "Marketing automation", "Monitoring and alerts", "Revenue reporting in SQL"):
+            self.assertEqual(page.count(f'<span class="skill">{skill}</span>'), 1, skill)
+        self.assertNotIn("answer key", page)
+        self.assertNotIn("graded", page)
+        self.assertIn('id="split"', page, "the overview keeps the what runs itself table")
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():

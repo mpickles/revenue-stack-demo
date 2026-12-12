@@ -796,7 +796,7 @@ def build_pages():
         proof = by_slug[slug].get("proof") if big else None
         return (
             f'<a class="cover-card{" off" if status_of[slug] == "planned" else ""}" href="builds/{e(slug)}.html">{cover(slug)}'
-            f'<span class="body"><b><i>{n}</i>{e(step["short"])}</b><span class="line">{e(step["name"])}</span>'
+            f'<span class="body"><span class="skill">{e(step["skill"])}</span><b><i>{n}</i>{e(step["short"])}</b><span class="line">{e(step["name"])}</span>'
             + (f'<span class="proof-line">{e(proof)}</span>' if proof else "")
             + f'<span class="meta"><span class="status {STATUSES[status_of[slug]][1]}">{STATUSES[status_of[slug]][0]}</span><span>{e(by_slug[slug]["tools"])}</span></span></span></a>'
         )

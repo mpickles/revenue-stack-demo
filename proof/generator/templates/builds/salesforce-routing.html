@@ -12,7 +12,6 @@
       <p>This is the part of a CRM that decides what happens after someone asks for a demo. It decides who owns the lead and which campaign gets the credit. It also keeps the ad click attached until the lead becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
       <p><a href="{{readme_url}}">The files and notes are in the repo.</a></p>
     </div>
-    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div></div></div>
 {{scene}}
         <p class="part" id="part-2"><b>2</b>How I designed it</p>
     <div class="prose wide">
@@ -85,7 +84,7 @@
         <tr><td>Known, but not a customer and no open deal</td><td>Linked to the account, keeps its queue</td></tr>
         <tr><td>Not known</td><td>Keeps its queue</td></tr>
       </table></div>
-      <p>A lead a rep has already taken is never moved. 8 of 8 planted leads matched the answer key in a live test. The eight included capitals in the email, a free address and a subdomain.</p>
+      <p>A lead a rep has already taken is never moved. 8 of 8 test leads went where they should in a live test. The eight included capitals in the email, a free address and a subdomain.</p>
 
       <h2 id="when-routing-fails-someone-owns-it">When routing fails, someone owns it</h2>
       <p>If a Flow step fails, the lead is not lost and the error is not silent. The failure path writes an error record with the Flow, the step and the message. It gives the lead to a Routing Failed queue with a named owner, and emails that queue. Tested live by renaming a queue: the lead landed in Routing Failed, still credited to its campaign.</p>
