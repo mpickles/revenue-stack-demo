@@ -96,6 +96,12 @@
     <div class="prose wide">
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
       <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">A second calculation in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
+          <h2 id="what-i-would-do-differently-at-a-real-co">What I would do differently at a real company</h2>
+      <div class="tw"><table>
+        <tr><th>Here</th><th>At a real company</th><th>Why</th></tr>
+        <tr><td>Made-up data, loaded once</td><td>Nightly loads from the CRM and the ad platforms</td><td>A channel report is only as fresh as its last load</td></tr>
+        <tr><td>2,850 leads have no source</td><td>Fix the source at the form before trusting any channel share</td><td>Every share is understated until the gap closes</td></tr>
+      </table></div>
     </div>
     <p class="part" id="part-3"><b>3</b>How it works</p>
     <div class="prose">

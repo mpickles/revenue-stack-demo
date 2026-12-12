@@ -1509,6 +1509,16 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("graded", page)
         self.assertIn('id="split"', page, "the overview keeps the what runs itself table")
 
+    def test_every_lead_pipeline_part_says_what_changes_at_a_real_company(self):
+        # Owner's call, Dec 12: "if this was a real company, here is the different setup". Every part page has the
+        # table the routing page already had: here, at a real company, why.
+        for item in self.config["builds"]:
+            page = self.pages[f'builds/{item["slug"]}.html']
+            self.assertEqual(page.count("What I would do differently at a real company</h2>"), 1, item["slug"])
+            block = page[page.index("What I would do differently at a real company</h2>"):page.index('<p class="part" id="part-3">')]
+            self.assertIn("<th>Here</th><th>At a real company</th><th>Why</th>", block, item["slug"])
+            self.assertGreaterEqual(block.count("<tr><td>"), 2, item["slug"])
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
