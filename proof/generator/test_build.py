@@ -1030,6 +1030,12 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 7: the map and the seven tiles come first. Where a model makes the call and the reasons sit under the tiles.
         # then: the tiles are their own section near the top, and where a model makes the call comes before the map,
         # because the people this page is for grade that judgment hardest.
+        # Owner's call, Dec 11, late (the page felt cluttered): the page follows the story. The problem and the by hand
+        # and now table come before the seven tiles. The empty video frame and the index in the middle of the page are gone.
+        self.assertLess(page.index("The request, and the real problem</h2>"), page.index("By hand, and now</h2>"))
+        self.assertLess(page.index("By hand, and now</h2>"), page.index('<div class="covers ptiles'))
+        self.assertNotIn('id="walkthrough"', page)
+        self.assertNotIn('<nav class="toc"', page)
         self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
         self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="hub"'))
         self.assertLess(page.index('id="hub"'), page.index("Why it is built the way it is</h2>"))

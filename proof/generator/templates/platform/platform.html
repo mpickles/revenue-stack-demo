@@ -7,19 +7,6 @@
     </header>
     </div>
     <dl class="tldr"><div><dt>Problem</dt><dd>Every client meant the same manual work each month: spreadsheets, five apps, and decks built by hand. The CEO&#8217;s question: can we take on five to ten more clients without hiring?</dd></div><div><dt>What I built</dt><dd>A warehouse, a web app and a Claude connector. Six workflows run on it: monthly reports, quarterly reviews, search term reviews, meeting notes, budget pacing and a morning tracking audit. Alerts, a timeline per client and a portfolio view sit on top, and each lead sees only their own clients.</dd></div><div><dt>Result</dt><dd>The repeat work runs on a schedule, so people start at the part that needs judgment. Every number is checked the same way, every time. And two things nobody did before: every client&#8217;s tracking checked each morning, and one timeline per client. Nothing changes an ad account until a person approves it.</dd></div></dl>
-    <div class="cs-block tight first-parts">
-      <h2 class="cs-h" id="seven-parts">The seven parts</h2>
-      <div class="covers ptiles" data-stagger>
-$$TILES$$
-      </div>
-    <div class="cs-block tight walk" id="walkthrough">
-      <h2 class="cs-h">The walkthrough</h2>
-      <div class="walk-row">
-        <div class="walk-frame" role="img" aria-label="A video frame, empty for now. The walkthrough is not recorded yet."><span class="walk-play" aria-hidden="true"></span><span class="walk-soon">Coming soon</span></div>
-        <div class="walk-notes"><p>A screen recording of one workflow, start to finish. Not recorded yet.</p><ol><li>The problem, and why this one</li><li>What it sounded like, and what it takes</li><li>A live run</li><li>What broke, and what I changed</li></ol></div>
-      </div>
-    </div>
-    </div>
     <div class="own-row"><div><p class="own">I designed it and built <b>every part of it myself</b>: the warehouse, the web app, the workflows and the connections to Claude.</p>
     <p class="own2">I wrote the specs, made every design decision and ran it in production, with Claude writing the code. I also build the Claude skills the team uses, and I run the training.</p></div>
     <dl class="cs-strip">
@@ -27,7 +14,6 @@ $$TILES$$
       <div><dt>Team</dt><dd>One. Me</dd></div>
       <div><dt>Running cost</dt><dd>Under $20 a month, plus model cost when a workflow runs</dd></div>
     </dl></div>
-    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#before-after"><i>1</i>By hand, and now</a></li><li><a href="#agents"><i>2</i>Where a model decides</a></li><li><a href="#parts"><i>3</i>How it is put together</a></li><li><a href="#why"><i>4</i>Why it is built this way</a></li><li><a href="#screens"><i>5</i>The screens</a></li><li><a href="#learned"><i>6</i>What I learned</a></li></ol></nav>
 
     <div class="cs-block">
       <h2 class="cs-h" id="problem">The request, and the real problem</h2>
@@ -39,7 +25,6 @@ $$TILES$$
       <p class="sub">A quarterly review by hand, for one client. It ran over about a month, for up to 15 clients, every quarter.</p>
       <ol data-reveal class="wk many" style="--n:8"><li data-ic="search">Pull three months from every ad platform and the CRM</li><li data-ic="tasks">Clean it and combine it in Sheets</li><li data-ic="clock">Read back the change history, the tasks and the meeting notes</li><li data-ic="report">Build the pivot tables</li><li data-ic="people">The lead reviews it and asks questions</li><li data-ic="search">Go back for more: device, location, search terms, year on year</li><li data-ic="target">Match the client&#8217;s revenue to campaigns</li><li data-ic="layout">Rebuild the tables in Slides, and redo any sum done by hand</li></ol>
     </div>
-
 
     <div class="cs-block">
       <h2 class="cs-h" id="before-after">By hand, and now</h2>
@@ -54,6 +39,13 @@ $$TILES$$
       </div>
     </div>
 
+    <div class="cs-block tight first-parts">
+      <h2 class="cs-h" id="seven-parts">The seven parts</h2>
+      <div class="covers ptiles" data-stagger>
+$$TILES$$
+      </div>
+    </div>
+
     <div class="cs-block">
       <h2 class="cs-h" id="agents">Where a model makes the call</h2>
       <p class="sub">An agent here means all of this: it starts on a schedule or a click, it gathers its own data, a model makes a judgment and returns it in a fixed shape, code picks the next step from that answer, and it can decide to do nothing. Counted from the code on December 6, 2026.</p>
@@ -64,7 +56,6 @@ $$TILES$$
         <div><b>9 automations</b><p>Code only, on a schedule. No model.</p><p>Alerts, the tracking audit, budget pacing, the daily digest and the scheduled checks.</p></div>
       </div>
     </div>
-
 
     <div class="cs-block tight">
       <h2 class="cs-h" id="parts">How it is put together</h2>
