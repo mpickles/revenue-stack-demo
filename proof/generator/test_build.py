@@ -1357,6 +1357,24 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(rows.count("<dt>"), 9)
         self.assertIn("<b>9</b><h3>AI tools</h3>", page)
 
+    def test_search_terms_page_reads_in_four_parts(self):
+        # Owner's call, Dec 12: the search terms page gets the reports page's treatment, result first. Four parts,
+        # not five: there is no version story on this page until the owner gives its dates.
+        page = self.pages["platform-search-terms.html"]
+        marks = [page.index(f'<p class="part" id="part-{n}">') for n in range(1, 5)]
+        self.assertEqual(marks, sorted(marks))
+        self.assertEqual(page.count('<p class="part"'), 4)
+        order = ["What changed</h2>", "The eight steps in one search terms review</h2>", "What it may do, and what it may not</h2>",
+                 "How the review runs</h2>", "What the review is told</h2>", "What I chose, and what I turned down</h2>",
+                 "What went wrong, and what I do now</h2>"]
+        at = [page.index(h) for h in order]
+        self.assertEqual(at, sorted(at))
+        self.assertLess(marks[0], at[0]); self.assertLess(at[0], marks[1]); self.assertLess(marks[1], at[1])
+        self.assertLess(at[2], marks[2]); self.assertLess(marks[2], at[3]); self.assertLess(at[4], marks[3])
+        self.assertLess(marks[3], at[5])
+        self.assertIn("About 8 hours a client each month", page)
+        self.assertIn("8 hours a client each month", self.pages["platform.html"], "the hours are the platform page's own")
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
