@@ -19,16 +19,15 @@
 <div class="whub-arrow" aria-hidden="true"></div>
 <div><p class="whub-cap">What reads it</p><ul><li data-ic="app"><div><b>The web app</b><span>The whole account on one page per client</span></div></li><li data-ic="report"><div><b>Reports and alerts</b><span>Packets are drafted on run day. A deck builds when the lead approves it</span></div></li><li data-ic="chat"><div><b>The team’s Claude</b><span>Anyone can ask a question and get the client’s real numbers</span></div></li></ul></div>
 </div>
-<div class="themes"><article><small>Why</small><h3>One source of truth</h3><p>Every report, check and answer reads the same numbers. Before, each person downloaded their own.</p></article><article><small>Why</small><h3>Build once, use everywhere</h3><p>A new workflow starts from data that is already loaded. It does not start with another export.</p></article><article><small>Why</small><h3>It scales with the client list</h3><p>A new client is added to the loads. Nobody takes on another manual pull.</p></article></div>
+
 </div>
 <p class="part" id="part-2"><b>2</b>What I built</p>
-<div class="cs-block"><h2 class="cs-h" id="the-design">Five design decisions</h2>
+<div class="cs-block"><h2 class="cs-h" id="the-design">Four design decisions</h2>
 <div class="ba two">
 <div class="ba-h"><span>The decision</span><span>What it does for the team</span></div>
 <div><b data-ic="tag">Scripts inside the ad accounts</b><p>No always-on service to keep running, and no report waits on a live read from an ad platform.</p></div>
 <div><b data-ic="shield">Read only, everywhere</b><p>Nothing that loads data is able to change an ad account, so a load can never cost a client money.</p></div>
 <div><b data-ic="flask">Safe to run twice</b><p>A load that reruns replaces its own rows. It cannot double a number.</p></div>
-<div><b data-ic="bars">Hard caps on every query</b><p>A query that would read too much is refused, not billed. The bill cannot surprise anyone.</p></div>
 <div><b data-ic="eye">Freshness shown, not hidden</b><p>Each page says how current the data is, and a lead can pull fresh numbers when they need them.</p></div>
 </div></div>
 <div class="cs-block"><h2 class="cs-h" id="what-loads-today">What loads today</h2><p class="sub">Checked against the load logs on Dec 5, 2026.</p><dl class="shows"><div><dt>Google Ads</dt><dd>Live. The platform's own free transfer, plus a script that takes a daily snapshot of 17 accounts.</dd></div><div><dt>Microsoft Ads</dt><dd>Live. A script inside each of 2 accounts posts the numbers to a receiver.</dd></div><div><dt>Tasks and call summaries</dt><dd>Live. Loaded every night.</dd></div><div><dt>Tag containers</dt><dd>Live. 134 containers read in the nightly sweep.</dd></div><div><dt>CRM leads</dt><dd>Loaded from each client’s CRM export, plus a nightly HubSpot pull for switched clients.</dd></div></dl></div>
