@@ -15,6 +15,7 @@
       <div><dt>Running cost</dt><dd>Under $20 a month, plus model cost when a workflow runs</dd></div>
     </dl></div>
 
+    <p class="part" id="part-1"><b>1</b>The result</p>
     <div class="cs-block">
       <h2 class="cs-h" id="problem">The request, and the real problem</h2>
       <div class="why" data-stagger>
@@ -22,28 +23,28 @@
         <article><div class="c"><small>The question behind it</small><b>Can we take on five to ten more clients without hiring?</b></div><div class="d"><small>So I designed for that</small><b data-ic="target">The repeat work runs on a schedule. People start at the part that needs judgment.</b><p>Pulling, cleaning and checking is the same every time, so it does not need a person.</p></div></article>
         <article><div class="c"><small>Before any code</small><b>What does the finished client slide need?</b></div><div class="d"><small>So I worked backward</small><b data-ic="pen">From the slide, to the numbers, to the data that fills them.</b><p>I wrote the design and the system map first. Claude wrote code from that.</p></div></article>
       </div>
-      <p class="sub">A quarterly review by hand, for one client. It ran over about a month, for up to 15 clients, every quarter.</p>
-      <ol data-reveal class="wk many" style="--n:8"><li data-ic="search">Pull three months from every ad platform and the CRM</li><li data-ic="tasks">Clean it and combine it in Sheets</li><li data-ic="clock">Read back the change history, the tasks and the meeting notes</li><li data-ic="report">Build the pivot tables</li><li data-ic="people">The lead reviews it and asks questions</li><li data-ic="search">Go back for more: device, location, search terms, year on year</li><li data-ic="target">Match the client&#8217;s revenue to campaigns</li><li data-ic="layout">Rebuild the tables in Slides, and redo any sum done by hand</li></ol>
     </div>
 
     <div class="cs-block">
       <h2 class="cs-h" id="before-after">By hand, and now</h2>
-      <p class="sub">I picked what to build by how often a job comes up, how long it takes and what it costs when it goes wrong. Reports came first: every client, every month, and one wrong number costs trust. By hand is the team&#8217;s own estimate. Now is from the platform&#8217;s run log.</p>
+      <p class="sub">I picked what to build by how often a job comes up, how long it takes and what it costs when it goes wrong. Client reports came first: the biggest single job, and the one where a wrong number lands in front of the client. By hand is the team&#8217;s own estimate. Now is from the platform&#8217;s run log.</p>
       <div class="ba hand">
         <div class="ba-h"><span>The job</span><span>By hand</span><span>Now</span></div>
+        <div><b data-ic="deck">Quarterly reviews</b><p>About 8 hours of work for one client, spread over weeks.</p><p>Built from the warehouse. The deck takes about 15 minutes.</p></div>
         <div><b data-ic="report">Monthly reports</b><p>Not done. The team put each one at about 2 hours of pulling data, building the deck and checking it. Clients got a quarterly review.</p><p>Drafted on run day. After the lead approves, the deck builds in about 7 minutes. Several clients’ reports done in a day, each approved by the account lead.</p></div>
         <div><b data-ic="search">Search term reviews</b><p>About 8 hours a client each month, in a spreadsheet.</p><p>One scheduled run. Exclusions suggested for the lead to approve.</p></div>
         <div><b data-ic="bars">Budget pacing</b><p>About 3 hours a client each month, worked out platform by platform.</p><p>Month-end spend projected for every client, with a recommended daily budget.</p></div>
-        <div><b data-ic="deck">Quarterly review decks</b><p>Spread over weeks: pulling three months of data, cleaning it, building the deck.</p><p>Built from the warehouse. A lead-approved draft, like the monthly one, is next.</p></div>
         <div><b data-ic="eye">Seeing how an account is doing</b><p>Switching between Google Ads, Microsoft Ads, Google Analytics, Tag Manager and HubSpot, downloading and piecing it together.</p><p>One page per client with the whole account in one place.</p></div>
       </div>
     </div>
 
+    <p class="part" id="part-2"><b>2</b>Version by version</p>
     <div class="cs-block">
       <h2 class="cs-h" id="versions">From a spreadsheet to the platform</h2>
       <ol class="flow n5 dated"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="16" y="8" width="22" height="26" rx="3"/><rect class="i-b" x="10" y="14" width="22" height="26" rx="3"/><path class="i-k" d="M15 22h12"/><path class="i-l" d="M15 28h12M15 34h7"/></svg><small>Jul</small><b>Sheet scripts</b><p>Ads pulled into one workbook per client. LinkedIn and the CRM were still pasted by hand.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-k" d="M10 14l3 3 5-6"/><path class="i-l" d="M24 14h14M10 25l3 3 5-6M24 25h14M12 36h4M24 36h14"/></svg><small>Jul</small><b>A model in sheets</b><p>It hit the limits: 10 million cells, 6-minute scripts, no way to ask across up to 15 clients.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="i-b" x="13" y="22" width="22" height="16" rx="3"/><path class="i-l" d="M18 22v-5a6 6 0 0 1 12 0v5"/><circle class="i-on" cx="24" cy="30" r="2.5"/></svg><small>Aug</small><b>A warehouse</b><p>BigQuery and dbt. &#8220;No databases&#8221; was the rule, so I showed a working version at no cost.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-l" d="M10 12h8l8 12M10 36h8l8-12M10 24h16"/><path class="i-k" d="M26 24h12"/><circle class="i-on" cx="38" cy="24" r="3"/></svg><small>Sept to Oct</small><b>A control sheet, then the app</b><p>Leads could not run anything themselves. Now they sign in and run it.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="i-b" cx="24" cy="24" r="14"/><path class="i-k" d="M17 24l5 5 9-10"/></svg><small>Nov</small><b>Alerts, pacing and Claude</b><p>Alerts in three levels, one pacing number on every screen, and a Claude connector that drafts changes for a person to approve. Monthly reports now start from the lead&#8217;s story.</p></li></ol>
     </div>
 
+    <p class="part" id="part-3"><b>3</b>What I built</p>
     <div class="cs-block tight first-parts">
       <h2 class="cs-h" id="the-parts">The six parts</h2>
       <div class="covers ptiles" data-stagger>
@@ -51,6 +52,7 @@ $$TILES$$
       </div>
     </div>
 
+    <p class="part" id="part-4"><b>4</b>How it works</p>
     <div class="cs-block">
       <h2 class="cs-h" id="agents">Where a model makes the call</h2>
       <p class="sub">An agent here means all of this: it starts on a schedule or a click, it gathers its own data, a model makes a judgment and returns it in a fixed shape, code picks the next step from that answer, and it can decide to do nothing. Counted from the code on December 6, 2026.</p>
@@ -91,6 +93,7 @@ $$TILES$$
       </div>
     </div>
 
+    <p class="part" id="part-5"><b>5</b>How I designed it</p>
     <div class="cs-block">
       <h2 class="cs-h" id="why">Why it is built the way it is</h2>
       <div class="why" data-stagger>
@@ -100,6 +103,7 @@ $$TILES$$
       </div>
     </div>
 
+    <p class="part" id="part-6"><b>6</b>The screens</p>
     <div class="cs-block band bleed">
       <h2 class="cs-h" id="screens">What it looks like</h2>
       <div class="rshot" id="shots">
@@ -109,6 +113,7 @@ $$TILES$$
       </div>
     </div>
 
+    <p class="part" id="part-7"><b>7</b>What I learned</p>
     <div class="cs-block"><h2 class="cs-h" id="learned">What I learned</h2><p class="sub">In July I had never shipped a production app. In October I ran the go-live. Three things I had to learn to get there.</p><div class="themes"><article><small>1</small><h3>Moving data cheaply</h3><p>Every query costs money, so the design has to read less.</p><ul><li>Rebuild only what changed. The whole platform runs for under $20 a month.</li><li>A quota refuses a query. An alert only tells you after.</li><li>Measure before cutting. My one guess missed.</li></ul></article><article><small>2</small><h3>Designing for the person using it</h3><p>I had to think like a product manager: what will they do, and what happens at the edges.</p><ul><li>119 pages became 46 after the first pilot on real data.</li><li>A form for rerun requests was too technical. It became one button with plain names.</li><li>I assumed sane inputs. A budget was saved at 403% of its parent. Now it cannot be.</li></ul></article><article><small>3</small><h3>Directing an AI, strictly</h3><p>Claude wrote the code. My job was the specs, the rules and the checks it could not skip.</p><ul><li>Plan first, then build. A test for every behaviour.</li><li>Hooks, reviewers and branch rules, each added after something went wrong.</li><li>Never guess at a cause. Read the logs first.</li></ul></article></div></div>
     <nav class="pager" aria-label="Where next"><a class="prev" href="index.html#work"><span>Back</span>All work</a><a class="all" href="case-conversion-stopped.html"><span>Client story</span>A conversion that stopped counting</a><a class="next" href="platform-data-in.html"><span>Start the six parts</span>1. Getting the data in</a></nav>
   </div></main>
