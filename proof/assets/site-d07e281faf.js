@@ -679,6 +679,60 @@
   once(nums, function (b) { b.classList.add("rolled"); });
 })();
 
+// Part pages: the numbered parts fold, so a long page is shorter. The deep-detail parts start folded. A part opens
+// from its own heading, from the page index, from a link to something inside it, or with "Open all". Without this
+// script every part is simply open.
+(function () {
+  var marks = Array.prototype.slice.call(document.querySelectorAll("main p.part"));
+  if (marks.length < 3) return;
+  var parts = marks.map(function (p, i) {
+    var body = document.createElement("div"); body.className = "part-body"; body.id = p.id + "-body";
+    var n = p.nextSibling;
+    while (n && !(n.nodeType === 1 && (n.matches("p.part") || n.matches(".pager")))) { var next = n.nextSibling; body.appendChild(n); n = next; }
+    p.parentNode.insertBefore(body, p.nextSibling);
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "part-t"; btn.setAttribute("aria-controls", body.id);
+    while (p.firstChild) btn.appendChild(p.firstChild);
+    p.appendChild(btn);
+    var inside = document.createElement("span"); inside.className = "part-in";
+    inside.textContent = Array.prototype.map.call(body.querySelectorAll("h2"), function (h) { return h.textContent.trim(); }).join("  /  ");
+    p.appendChild(inside);
+    var part = { p: p, body: body, btn: btn };
+    btn.addEventListener("click", function () { set(part, body.hidden); settle(); });
+    return part;
+  });
+  function set(part, open) {
+    part.body.hidden = !open; part.btn.setAttribute("aria-expanded", String(open)); part.p.classList.toggle("open", open);
+  }
+  function settle() {
+    if (all) all.textContent = parts.every(function (x) { return !x.body.hidden; }) ? "Close all" : "Open all";
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    window.dispatchEvent(new Event("resize"));
+  }
+  function reveal(id) {
+    var el = id && document.getElementById(id); if (!el) return;
+    parts.forEach(function (x) { if (x.p === el || x.body.contains(el)) set(x, true); });
+    settle();
+    el.scrollIntoView({ block: "start" });
+  }
+  var toc = document.querySelector("main .toc"), all = null;
+  if (toc) {
+    all = document.createElement("button"); all.type = "button"; all.className = "toc-all";
+    all.addEventListener("click", function () { var open = !parts.every(function (x) { return !x.body.hidden; }); parts.forEach(function (x) { set(x, open); }); settle(); });
+    toc.appendChild(all);
+  }
+  // Only the deep detail starts folded: how it works, the version story and what I learned. The result, what was
+  // built and the design stay open.
+  var deep = /^\d*\s*(How it works|Version by version|What I learned)$/;
+  parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
+    if (!el || !parts.some(function (x) { return x.p === el || x.body.contains(el); })) return;
+    e.preventDefault(); reveal(id); history.replaceState(null, "", "#" + id);
+  });
+  if (location.hash.length > 1) reveal(location.hash.slice(1)); else settle();
+})();
+
 // Write-up pages (the platform, the GTM project and its parts, client work): a thin data line runs down the left
 // margin. A lime dot travels it as you scroll, and each section's tick turns lime once the dot has passed it: the page
 // reads like data moving through the stages. Not on the home page.
@@ -692,22 +746,25 @@
   var line = document.createElement("div"); line.className = "dline"; line.setAttribute("aria-hidden", "true");
   var dot = document.createElement("i"); dot.className = "dline-dot"; line.appendChild(dot);
   host.appendChild(line);
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticks = [], top0 = 0, h = 0;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticks = [], top0 = 0, h = 0, first = blocks[0];
   function measure() {
     var hr = host.getBoundingClientRect(), y = window.scrollY;
-    top0 = blocks[0].getBoundingClientRect().top - hr.top;
-    var last = blocks[blocks.length - 1];
-    h = last.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 24;
+    var seen = blocks.filter(function (b) { return b.offsetParent !== null; });  // a folded part's sections are skipped
+    if (!seen.length) return;
+    first = seen[0];
+    top0 = first.getBoundingClientRect().top - hr.top;
+    var last = seen[seen.length - 1];
+    h = last.getBoundingClientRect().top - first.getBoundingClientRect().top + 24;
     line.style.top = top0 + "px"; line.style.height = h + "px";
     ticks.forEach(function (t) { t.el.remove(); }); ticks = [];
-    blocks.forEach(function (b) {
-      var head = b.matches("h2") ? b : b.querySelector("h2") || b, off = head.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + 12;
+    seen.forEach(function (b) {
+      var head = b.matches("h2") ? b : b.querySelector("h2") || b, off = head.getBoundingClientRect().top - first.getBoundingClientRect().top + 12;
       var t = document.createElement("b"); t.style.top = off + "px"; line.appendChild(t); ticks.push({ el: t, y: off });
     });
     paint();
   }
   function paint() {
-    var start = blocks[0].getBoundingClientRect().top, at = still ? h : Math.max(0, Math.min(h, window.innerHeight * 0.45 - start));
+    var start = first.getBoundingClientRect().top, at = still ? h : Math.max(0, Math.min(h, window.innerHeight * 0.45 - start));
     dot.style.transform = "translateY(" + at.toFixed(1) + "px)";
     line.style.setProperty("--fill", at.toFixed(1) + "px");
     ticks.forEach(function (t) { t.el.classList.toggle("on", at >= t.y); });

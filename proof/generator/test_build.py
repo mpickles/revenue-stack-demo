@@ -1456,6 +1456,22 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("Under $20 a month for everything.", data)
         self.assertNotIn("My first version read", data)
 
+    def test_part_pages_fold_their_numbered_parts(self):
+        # Owner's call, Dec 12 (the part pages "are a bit long", shrink them without losing content): the numbered
+        # parts fold in the browser. Part 1 starts open. The page's own HTML still holds every part, open, so
+        # nothing is lost without the script, in print, or to a reader that does not run it.
+        script = (build.GENERATOR / "templates" / "script.js").read_text(encoding="utf-8")
+        self.assertIn('document.querySelectorAll("main p.part")', script)
+        # Later that day (owner: "too much is folded"): only the deep detail starts folded. The result, what was
+        # built and the design start open.
+        self.assertIn("var deep = /^\\d*\\s*(How it works|Version by version|What I learned)$/;", script)
+        self.assertIn("parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });", script)
+        self.assertIn('all.className = "toc-all"', script)
+        for file in ("platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
+                     "platform-search-terms.html", "platform-spend.html"):
+            page = self.pages[file]
+            self.assertNotIn(' hidden', page[page.index('<p class="part" id="part-1">'):page.index('<p class="part" id="part-2">')], file)
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
