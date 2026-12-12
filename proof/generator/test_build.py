@@ -1385,6 +1385,22 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("About 8 hours a client each month", page)
         self.assertIn("8 hours a client each month", self.pages["platform.html"], "the hours are the platform page's own")
 
+    def test_every_platform_part_page_reads_in_numbered_parts(self):
+        # Owner's call, Dec 12 ("did you update all the subpages too"): every part page is grouped the way the
+        # reports page is, result first where the page has one, and ends on what I learned.
+        want = {"platform-data-in.html": 4, "platform-clean.html": 2, "platform-web-app.html": 3, "platform-audit.html": 4,
+                "platform-spend.html": 3, "platform-search-terms.html": 4, "platform-reports.html": 5}
+        for file, n in want.items():
+            page = self.pages[file]
+            self.assertEqual(page.count('<p class="part"'), n, file)
+            marks = [page.index(f'<p class="part" id="part-{k}">') for k in range(1, n + 1)]
+            self.assertEqual(marks, sorted(marks), file)
+            self.assertIn(f'<nav class="toc" data-n="{n}"', page, file)
+            self.assertIn(f'<p class="part" id="part-{n}"><b>{n}</b>What I learned</p>', page, file)
+            self.assertLess(marks[-1], page.index("What I chose, and what I turned down</h2>"), file)
+            if n > 2:
+                self.assertIn('<p class="part" id="part-1"><b>1</b>The result</p>', page, file)
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
