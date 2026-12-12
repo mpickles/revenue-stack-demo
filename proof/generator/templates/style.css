@@ -1332,4 +1332,14 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .hw-pic.shot-frame img{aspect-ratio:16/10;height:100%;object-fit:cover;object-position:top left}
 .hero.v2 .hero-acts{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 12px}
 .hero-acts .hero-links{flex-basis:100%;margin:4px 0 0}
+/* Dec 12 (owner picked this from three options): the home headline is what I do, with my name on the small line above
+   it. One proof line under the buttons opens the platform. */
+.hero.v2 .hero-grid:has(.claim){display:block}
+.hero.v2 h1.name.claim{white-space:normal;text-wrap:balance;margin:0;font-weight:500;font-size:clamp(2.5rem,1.2rem + 3.4vw,4rem);letter-spacing:-.045em;line-height:1.02;max-width:14ch}
+.hero.v2 .hero-grid+.pitch2{margin-top:22px}
+.hero-proof{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-family:var(--mono);font-size:.8125rem;color:var(--muted);text-decoration:none;background-image:none;min-height:28px}
+.hero-proof b{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero-proof span{color:var(--ink);border-bottom:1px solid var(--line)}
+.hero-proof:hover span{border-color:var(--ink)}
 
+@media (max-width:999px){.hero-split>.hsys-card{margin-top:24px}}

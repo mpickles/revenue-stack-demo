@@ -597,17 +597,19 @@ class CommittedPages(unittest.TestCase):
     def test_the_first_screen_is_about_me_and_the_platform_numbers_sit_on_the_platform_card(self):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
-        self.assertIn('aria-label="Max Pickard"', hero[hero.index("<h1"):hero.index("</h1>")])
         # Owner's wording, Nov 27: his title, then what he builds in the words job posts use, then his three years.
-        # Owner's call, Dec 7: the first line names the work, marketing engineering, which is the word the people he wants
-        # to reach use for it. It is the field, not a job title he has held. His real title stays on the same screen.
-        self.assertIn('<p class="role-line">Marketing engineering<span>Chicago</span></p>', hero)
+        # Owner's call, Dec 7: the first line names the work, marketing engineering. It is the field, not a job title
+        # he has held. His real title stays on the same screen.
+        # Owner's call, Dec 12 (picked from three rendered options): the headline is what he does, and his name is the
+        # first words of the small line above it. One credentials line under it names his real title and employer and
+        # says the platform was built with Claude Code. One proof line under the buttons opens the platform.
+        self.assertIn('<p class="role-line">Max Pickard<span>Marketing engineering</span><span>Chicago</span></p>', hero)
+        self.assertIn('<h1 class="name claim" data-rise>I build the systems marketing teams run on<i aria-hidden="true">.</i></h1>', hero)
+        self.assertEqual(home.count("<h1"), 1)
         self.assertIn("<dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd>", hero)
         self.assertNotIn("Marketing Engineer at", home, "no job is given a title he did not hold")
-        self.assertIn('<p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>', hero)
-        # Owner's call, Dec 4: shorter, and the hero does not name the employer. The strip under it does.
-        self.assertIn('<p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>', hero)
-        self.assertLess(hero.index('<p class="pitch">'), hero.index('<p class="pitch2">'))
+        self.assertIn('<p class="pitch2">Marketing Operations Specialist at Upgrow. Three years in SEO, paid search and conversion tracking. I designed the operations platform my team works in and built it with Claude Code.</p>', hero)
+        self.assertIn('<a class="hero-proof" href="platform.html"><b></b><span>Live for up to 15 clients</span></a>', hero)
         self.assertIn('<meta name="description" content="Marketing engineering in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams. Marketing Operations Specialist at Upgrow.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
@@ -616,8 +618,9 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 4: the page says what I can do. The "Learning now" item is removed.
         self.assertNotIn("Learning now", home)
         self.assertNotIn('class="stats"', hero)
-        for number in ("15 clients", "several clients in a day"):
-            self.assertNotIn(number, hero, number)
+        # Dec 12: the one work number on the first screen is the proof line the owner picked, and it is said once.
+        self.assertEqual(hero.count("15 clients"), 1)
+        self.assertNotIn("several clients in a day", hero)
         card = home[home.index('<a class="proj-cover shot" href="platform.html"'):home.index('<a class="proj-cover" href="project.html"')]
         for number in ("15 clients", "several clients in a day"):
             self.assertEqual(card.count(number), 1, number)
