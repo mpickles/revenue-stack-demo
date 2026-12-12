@@ -1079,7 +1079,7 @@ class CommittedPages(unittest.TestCase):
             self.assertNotIn(gone, page)
         self.assertNotIn('<ul class="ktags">', page)
         self.assertIn("run on three scheduled automations", self.pages["index.html"])
-        for count, kind in (("3", "Agents"), ("9", "AI tools"), ("3", "Automations")):
+        for count, kind in (("3", "Agents"), ("8", "AI tools"), ("3", "Automations")):
             self.assertIn(f"<b>{count}</b><h3>{kind}</h3>", patterns)
         self.assertNotIn('<div class="ba kinds">', page)
         self.assertNotIn("Not used: a model that plans its own steps", page)
@@ -1364,8 +1364,11 @@ class CommittedPages(unittest.TestCase):
         page = self.pages["platform.html"]
         rows = page[page.index('<dl class="krows">'):]
         rows = rows[:rows.index("</dl>")]
-        self.assertEqual(rows.count("<dt>"), 9)
-        self.assertIn("<b>9</b><h3>AI tools</h3>", page)
+        # Later that day (owner, reviewing the lines: remove the morning brief): eight.
+        self.assertEqual(rows.count("<dt>"), 8)
+        self.assertIn("<b>8</b><h3>AI tools</h3>", page)
+        self.assertNotIn("Morning brief", page)
+        self.assertIn("Three agents and eight AI tools", self.pages["index.html"])
 
     def test_search_terms_page_reads_in_four_parts(self):
         # Owner's call, Dec 12: the search terms page gets the reports page's treatment, result first. Four parts,

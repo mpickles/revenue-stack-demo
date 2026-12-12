@@ -5,7 +5,7 @@ A working marketing and revenue stack for a made-up company, built to show how I
 Roadwren is a fictional fleet telematics company. Every person, customer and record in this repo is made up. The site, the tags, the CRM setup and the code are real and running.
 
 - Live demo site: https://roadwren-demo.vercel.app
-- My portfolio, with a write-up of each build: https://maxpickard-revenue-stack.vercel.app
+- My portfolio, with a write-up of each build: https://max-pickard-portfolio.vercel.app
 
 ## How the pieces connect
 
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Status
 
-Five parts, in the order a lead moves through them. All five are live. Each has a write-up on [my portfolio](https://maxpickard-revenue-stack.vercel.app).
+Five parts, in the order a lead moves through them. All five are live. Each has a write-up on [my portfolio](https://max-pickard-portfolio.vercel.app).
 
 | Part | Folders | Result |
 |---|---|---|
