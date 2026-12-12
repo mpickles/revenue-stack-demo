@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-a91a7d27ad.css">
+  <link rel="stylesheet" href="../assets/site-d3a6cc1af7.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -58,11 +58,12 @@
       <div><dt>What I built</dt><dd>A HubSpot nurture: five emails over 90 days, then one each quarter for a year. Salesforce tells it when a lead has qualified.</dd></div>
       <div><dt>Result</dt><dd>A lead that is not ready gets five emails over 90 days. The emails stop the day the lead qualifies, and every exit records why. Checked on 11 of 11 planted contacts in the last scripted run.</dd></div>
     </dl>
-    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <nav class="toc" data-n="3" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li></ol></nav>
     <p class="part" id="part-1"><b>1</b>Overview</p>
     <div class="prose">
       <h2>What it is</h2>
       <p>HubSpot and Salesforce kept in step, and a nurture that reads the result. Salesforce decides each lead’s stage. HubSpot sees that decision within minutes and acts on it. Neither system keeps its own copy of the rules.</p>
+      <p><a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-nurture.md">The files and notes are in the repo.</a></p>
     </div>
     <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="chat">Nurture and sync</b><p>Sends the nurture emails, scores each contact and keeps HubSpot and Salesforce in step.</p><p>A rep can disqualify a lead, and it leaves the nurture.</p></div></div></div>
     <div class="figure" data-steps="[[&quot;Form fill&quot;, &quot;The form writes a lead to Salesforce and a contact to HubSpot.&quot;], [&quot;Salesforce sets&quot;, &quot;Salesforce Flows set the stage from the fleet size.&quot;], [&quot;Nurture, for&quot;, &quot;A lead in Nurture, a fleet under 20, is the one the emails are for.&quot;], [&quot;Sync to HubSpot&quot;, &quot;The sync carries the stage to HubSpot within minutes. Salesforce wins on every field.&quot;], [&quot;Email 1&quot;, &quot;Five emails go out over 90 days.&quot;], [&quot;Still in Nurture&quot;, &quot;Before every email after the first, the stage is checked again. If the fleet grew, the stage changed or they unsubscribed, the contact leaves and the reason is recorded.&quot;]]">
@@ -92,7 +93,7 @@
       </svg>
     </div>
         <p class="part" id="part-2"><b>2</b>How I designed it</p>
-    <div class="prose">
+    <div class="prose wide">
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
       <div class="why n4" data-stagger><article><div class="c"><small>Because</small><b>Two copies of one rule drift apart</b></div><div class="d"><small>So</small><b data-ic="shield">Salesforce decides the stage and HubSpot reads it</b><p>Instead of: A fleet rule inside HubSpot too.</p></div></article><article><div class="c"><small>Because</small><b>Mail scanners follow links, so a click alone cannot qualify anyone</b></div><div class="d"><small>So</small><b data-ic="target">The day 90 answer ends in a form submit</b><p>Instead of: Changing the lead on a link click.</p></div></article><article><div class="c"><small>Because</small><b>The trigger never rechecks a date that does not change</b></div><div class="d"><small>So</small><b data-ic="flask">Re-entry through a segment</b><p>Instead of: A date filter in the trigger.</p></div></article><article><div class="c"><small>Because</small><b>All three live in one place. Checked by comparing exports: same trigger, same 32 steps in the same order</b></div><div class="d"><small>So</small><b data-ic="people">The hand-built workflow moved to HubSpot’s new builder</b><p>Instead of: Leaving one workflow in the old builder.</p></div></article></div>
     </div>
@@ -141,11 +142,6 @@
     </div>
     <div class="shots n1">
       <a href="../img/roadwren/nurture-scorecard.webp"><img src="../img/roadwren/nurture-scorecard.webp" width="1568" height="661" loading="lazy" alt="The Small fleet nurture scorecard dashboard: nurture outcomes by status, contacts enrolled, and small fleets that came back qualified."></a>
-    </div>
-        <p class="part" id="part-4"><b>4</b>The proof</p>
-    <div class="prose">
-      <h2 id="proof">It was tested</h2>
-      <p><b>11 of 11 test contacts entered and left the nurture as planned.</b> I wrote down what should happen to each contact first, and a script checked HubSpot against it. The script caught two bugs my hand check missed, and I fixed both. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/docs/hubspot-nurture.md">the notes</a>.</p>
     </div>
 
     <nav class="pager" aria-label="More builds">
