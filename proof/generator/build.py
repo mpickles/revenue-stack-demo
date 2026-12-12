@@ -524,7 +524,7 @@ def asset_tag(name):
 # One first screen for every case page: the headline on the left and the picture on the right, the way the
 # platform overview has it. The headline, the summary and the numbers then fit the first screen.
 ART_COVER = re.compile(r'(<div class="page-cover"><svg.*?</svg></div>)\s*(<header class="writeup-head">.*?</header>)', re.S)
-CLIENT_HEAD = re.compile(r'(<h1>.*?</h1>\s*<p class="status[^"]*">.*?</p>(?:\s*<p class="src-link">.*?</p>)?)\s*(<figure class="cs-hero".*?</figure>)', re.S)
+CLIENT_HEAD = re.compile(r'(<h1>.*?</h1>\s*<p class="status[^"]*">.*?</p>(?:\s*<ul class="ktags stack"[^>]*>.*?</ul>)?(?:\s*<p class="src-link">.*?</p>)?)\s*(<figure class="cs-hero".*?</figure>)', re.S)
 
 
 def first_screen(path, text):

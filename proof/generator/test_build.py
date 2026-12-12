@@ -1519,6 +1519,18 @@ class CommittedPages(unittest.TestCase):
             self.assertIn("<th>Here</th><th>At a real company</th><th>Why</th>", block, item["slug"])
             self.assertGreaterEqual(block.count("<tr><td>"), 2, item["slug"])
 
+    def test_client_pages_show_numbers_only_where_my_employer_has_a_case_study(self):
+        # Owner's call, Dec 12: the three client pages that rest on an Upgrow case study keep their strip of headline
+        # numbers ("we can post the numbers"). The two unnamed client pages have none. Every client page has a row
+        # of tags under its title.
+        for case in self.config["cases"]:
+            page = self.pages[case["file"]]
+            self.assertEqual(page.count('<ul class="ktags stack" aria-label="Tools and work">'), 1, case["file"])
+            named = case["file"] in ("case-revver.html", "case-eventmobi.html", "case-huddle.html")
+            self.assertEqual('<div class="nums">' in page, named, case["file"])
+        revver = self.pages["case-revver.html"]
+        self.assertEqual(revver.count("“book a demo” to “try it”"), 1, "the ad rewrite is told once")
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)
