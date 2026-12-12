@@ -1223,3 +1223,10 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .krows>div>.kic{grid-row:span 2;margin-top:2px}
 @media (min-width:1000px){.krows>div{grid-template-columns:36px minmax(0,1fr)}}
 .krows>div{align-content:start}
+/* Reports page, Dec 12: five parts. A numbered line opens each part, and the sections under it sit closer together. */
+.part{display:flex;align-items:baseline;gap:16px;margin:clamp(72px,9vw,120px) 0 0;padding-top:20px;border-top:2px solid var(--accent);font-weight:500;font-size:clamp(1.75rem,1.4rem + 1.6vw,2.5rem);letter-spacing:-.035em;line-height:1.05;scroll-margin-top:96px}
+.part b{font-family:var(--mono);font-weight:500;font-size:.875rem;letter-spacing:0;color:var(--muted);transform:translateY(-.5em)}
+.part+.cs-block{margin-top:36px}
+.notes-list.carry{margin-top:28px;border-top:1px solid var(--line)}
+.notes-list.carry span{color:var(--muted);max-width:34rem;font-size:1rem}
+@media (min-width:860px){.notes-list.carry li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 56px}}
