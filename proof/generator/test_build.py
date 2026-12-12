@@ -1035,6 +1035,12 @@ class CommittedPages(unittest.TestCase):
         self.assertLess(page.index("The request, and the real problem</h2>"), page.index("By hand, and now</h2>"))
         self.assertLess(page.index("By hand, and now</h2>"), page.index('<div class="covers ptiles'))
         self.assertNotIn('id="walkthrough"', page)
+        # Owner's call, Dec 12: the same on the part pages. No strip of highlight numbers on any of the seven, and no
+        # empty video frame on the reports page. The walkthrough is recorded once, on demo data, with the handover videos.
+        for part in self.config["platform"]["parts"]:
+            self.assertNotIn('<div class="nums"', self.pages[part["file"]], part["file"])
+        self.assertNotIn('id="walkthrough"', self.pages["platform-reports.html"])
+        self.assertNotIn("walk-frame", self.pages["platform-reports.html"])
         self.assertNotIn('<nav class="toc"', page)
         self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
         self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="hub"'))
