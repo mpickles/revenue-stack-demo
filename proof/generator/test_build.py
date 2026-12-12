@@ -1476,6 +1476,20 @@ class CommittedPages(unittest.TestCase):
             page = self.pages[file]
             self.assertNotIn(' hidden', page[page.index('<p class="part" id="part-1">'):page.index('<p class="part" id="part-2">')], file)
 
+    def test_lead_pipeline_part_pages_read_in_four_numbered_parts(self):
+        # Owner's call, Dec 12: after the platform pages, the lead pipeline pages get the same shape. Four numbered
+        # parts that fold in the browser: overview, what I built, how I designed it, the proof.
+        for item in self.config["builds"]:
+            page = self.pages[f'builds/{item["slug"]}.html']
+            marks = [page.index(f'<p class="part" id="part-{n}">') for n in range(1, 5)]
+            self.assertEqual(marks, sorted(marks), item["slug"])
+            self.assertEqual(page.count('<p class="part"'), 4, item["slug"])
+            self.assertLess(marks[0], page.index("<h2>What it is</h2>"), item["slug"])
+            self.assertLess(page.index("<h2>What it is</h2>"), page.index('id="split"'), item["slug"] + ": what it is comes before what runs itself")
+            self.assertLess(marks[2], page.index('<h2 id="why-it-is-built-this-way">'), item["slug"])
+            self.assertLess(marks[3], page.index('<h2 id="proof">'), item["slug"])
+            self.assertIn('<nav class="toc" data-n="4"', page, item["slug"])
+
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
             self.assertNotIn(chr(0x2014), text, path)

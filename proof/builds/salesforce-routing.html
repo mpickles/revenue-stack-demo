@@ -64,7 +64,12 @@
       <div><dt>11</dt><dd data-ic="flask">saved Flow tests that re-run after every change</dd></div>
       <div><dt>5 of 5</dt><dd data-ic="bars">dashboard reports match the raw data, cell by cell</dd></div>
     </dl>
-    <nav class="toc" data-n="10" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#one-question-decides-where-a-lead-goes"><i>2</i>One question routes it</a></li><li><a href="#inside-the-flow"><i>3</i>Inside the Flow</a></li><li><a href="#the-ad-click-survives-to-the-deal"><i>4</i>The click reaches the deal</a></li><li><a href="#a-dashboard-where-every-number-was-check"><i>5</i>A checked dashboard</a></li><li><a href="#a-lead-from-a-company-we-already-know-go"><i>6</i>Known companies</a></li><li><a href="#when-routing-fails-someone-owns-it"><i>7</i>When routing fails</a></li><li><a href="#why-it-is-built-this-way"><i>8</i>Why it is built this way</a></li><li><a href="#what-i-would-do-differently-at-a-real-co"><i>9</i>At a real company</a></li><li><a href="#proof"><i>10</i>It was tested</a></li></ol></nav>
+    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>What I built</a></li><li><a href="#part-3"><i>3</i>How I designed it</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <p class="part" id="part-1"><b>1</b>Overview</p>
+    <div class="prose">
+      <h2>What it is</h2>
+      <p>This is the part of a CRM that decides what happens after someone asks for a demo. It decides who owns the lead and which campaign gets the credit. It also keeps the ad click attached until the lead becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
+    </div>
     <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="people">Lead routing</b><p>Sets the segment, stage, queue and expected value from fleet size, and flags an MQL nobody took in time.</p><p>A rep takes the lead from the queue. A person decides each lead in the review queue.</p></div></div></div>
     <section class="scene" aria-label="How the routing build works">
       <div class="pin">
@@ -83,10 +88,8 @@
         <p class="says" aria-hidden="true"></p>
       </div>
     </section>
+        <p class="part" id="part-2"><b>2</b>What I built</p>
     <div class="prose">
-      <h2>What it is</h2>
-      <p>This is the part of a CRM that decides what happens after someone asks for a demo. It decides who owns the lead and which campaign gets the credit. It also keeps the ad click attached until the lead becomes a deal. Roadwren is a made-up fleet software company and its leads are invented. The Salesforce org and everything in it is real.</p>
-
       <h2 id="one-question-decides-where-a-lead-goes">One question decides where a lead goes</h2>
       <p>The form asks how many vehicles the company runs. Roadwren charges per vehicle. So that one answer sets the stage, the sales queue and the likely deal size.</p>
       <div class="tw"><table>
@@ -154,8 +157,8 @@
       <a href="../img/roadwren/salesforce-routing-failed-lead.webp"><img src="../img/roadwren/salesforce-routing-failed-lead.webp" width="1568" height="660" loading="lazy" alt="The test lead Harden Test, owned by the Routing Failed queue, with its campaign history still showing one campaign."></a>
     </div>
     </details>
+        <p class="part" id="part-3"><b>3</b>How I designed it</p>
     <div class="prose">
-
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
       <div class="why" data-stagger><article><div class="c"><small>Because</small><b>The site is told whether the lead saved, and a repeat from the same person updates their lead</b></div><div class="d"><small>So</small><b data-ic="shield">The site creates the lead through the Salesforce API</b><p>Instead of: Salesforce’s built-in web form.</p></div></article><article><div class="c"><small>Because</small><b>Salesforce runs its own owner assignment in between, and can overwrite an owner set too early</b></div><div class="d"><small>So</small><b data-ic="target">Two Flows: one sets the stage before the save, one sets the owner after</b><p>Instead of: One Flow that does both.</p></div></article><article><div class="c"><small>Because</small><b>Moving a threshold is an edit to one record, not a change to the automation</b></div><div class="d"><small>So</small><b data-ic="flask">Fleet thresholds held in a lookup table</b><p>Instead of: Typing them into the Flow.</p></div></article></div>
 
@@ -166,7 +169,9 @@
         <tr><td>One day to reply means 24 hours by the clock</td><td>Count business hours</td><td>A Friday evening lead should not be overdue on Saturday</td></tr>
         <tr><td>A lead keeps only its latest ad click</td><td>Keep the first touch and the latest touch apart</td><td>One shows what started the deal, the other what closed it</td></tr>
       </table></div>
-
+    </div>
+    <p class="part" id="part-4"><b>4</b>The proof</p>
+    <div class="prose">
       <h2 id="proof">It was tested</h2>
       <p><b>35 of 35 test leads were routed correctly.</b> I wrote the right answer for each lead before I built anything, and a script compared Salesforce to it. Three leads went all the way to a deal with the ad click still attached. The files are in <a href="https://github.com/mpickles/revenue-stack-demo/blob/main/crm/salesforce/README.md">the repo</a>.</p>
     </div>

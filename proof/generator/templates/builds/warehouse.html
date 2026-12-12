@@ -10,14 +10,17 @@
       <div><dt>52%</dt><dd data-ic="target">of the leads that came from AI search are tracked as AI search. The form answer finds the rest</dd></div>
       <div><dt>24 of 24</dt><dd data-ic="shield">figures match a key worked out in Python, never from SQL</dd></div>
     </dl>
-    <nav class="toc" data-n="6" aria-label="On this page"><small>On this page</small><ol><li><a href="#split"><i>1</i>What runs itself</a></li><li><a href="#which-channels-pay"><i>2</i>Which channels pay</a></li><li><a href="#what-tracking-misses"><i>3</i>What tracking misses</a></li><li><a href="#the-data-is-wrong-on-purpose"><i>4</i>The data is wrong on purpose</a></li><li><a href="#why-it-is-built-this-way"><i>5</i>Why it is built this way</a></li><li><a href="#proof"><i>6</i>It was tested</a></li></ol></nav>
-    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="bars">Warehouse</b><p>Removes duplicate people, test records and restated ad days, fixes the channel on AI search leads, and counts people, deals and revenue by channel.</p><p>A person decides what counts as a lead, reads the answer, and says what the data cannot show.</p></div></div></div>
-{{scene}}
+    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>What I built</a></li><li><a href="#part-3"><i>3</i>How I designed it</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <p class="part" id="part-1"><b>1</b>Overview</p>
     <div class="prose">
       <h2>What it is</h2>
       <p>The last part of the system. The other four get a lead from an ad click to an owner. This one counts what came of it: leads, deals, ad spend, site visits and a weekly check of what AI engines say about the company, for one year.</p>
       <p>I set the question and the scope. Claude wrote the SQL to the spec, and every figure is checked against a key written a different way.</p>
-
+    </div>
+    <div class="cs-block"><h2 class="cs-h" id="split">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The part</span><span>The system does</span><span>A person keeps</span></div><div><b data-ic="bars">Warehouse</b><p>Removes duplicate people, test records and restated ad days, fixes the channel on AI search leads, and counts people, deals and revenue by channel.</p><p>A person decides what counts as a lead, reads the answer, and says what the data cannot show.</p></div></div></div>
+{{scene}}
+        <p class="part" id="part-2"><b>2</b>What I built</p>
+    <div class="prose">
       <h2 id="which-channels-pay">Which channels pay</h2>
       <p>One row per channel. Read the people next to the revenue.</p>
       <div class="tw"><table>
@@ -62,10 +65,14 @@
         <tr><td>Campaign days with zero spend</td><td>Every rate divides safely, so a zero gives a blank, not an error</td></tr>
         <tr><td>Google reports 926 conversions, the CRM has 662 leads with a click ID</td><td>Shown side by side by month. 40 lost click IDs can be counted. The other 224 cannot be explained from these tables, and the page says so</td></tr>
       </table></div>
-
+    </div>
+    <p class="part" id="part-3"><b>3</b>How I designed it</p>
+    <div class="prose">
       <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
       <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">An answer key written in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
-
+    </div>
+    <p class="part" id="part-4"><b>4</b>The proof</p>
+    <div class="prose">
       <h2 id="proof">It was tested</h2>
       <p><b>24 of 24 figures match.</b> Every person is counted once. Won revenue in the model equals won revenue in raw, $19,306,584. Spend equals raw after the restated days are removed. The weekly AI figures match for all 154 engine-weeks. The models, the checks and the four answers are in <a href="{{readme_url}}">the repo</a>.</p>
     </div>
