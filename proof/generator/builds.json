@@ -290,10 +290,6 @@
         "title": "Reports and notes"
       },
       {
-        "file": "platform-audit.html",
-        "title": "Tracking audit"
-      },
-      {
         "file": "platform-search-terms.html",
         "title": "Search terms review"
       },
@@ -334,15 +330,6 @@
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",
         "screen_alt": "Report review, with one slide flagged before anyone approves"
-      },
-      {
-        "slug": "audit",
-        "name": "Tracking audit",
-        "line": "Tracking problems caught early",
-        "tools": "Tag Manager, BigQuery",
-        "file": "platform-audit.html",
-        "screen": "09-audit-is-it-working-menu",
-        "screen_alt": "The tracking audit for one made-up client"
       },
       {
         "slug": "search-terms",
