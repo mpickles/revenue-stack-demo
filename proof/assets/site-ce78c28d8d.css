@@ -1153,3 +1153,17 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
   .hero.v2 .hero-sys{order:3;margin-top:36px}
   .hero.v2 .spec{order:4}
 }
+
+
+/* Home hero, Dec 11: the real platform screen with its three numbers stands where the desk drawing was. */
+.hero-shot{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:var(--lift);transition:border-color var(--t-fast) var(--ease),transform var(--t-med) var(--ease)}
+.hero-shot:hover{color:inherit;border-color:var(--accent);transform:translateY(-3px)}
+.hero-shot .shot-frame{background:var(--panel);border-bottom:1px solid var(--line)}
+.hero-shot .shot-frame img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.hero-shot-c{display:block;padding:16px 18px 16px}
+.hero-shot-c b{display:block;font-weight:500;font-size:1.1875rem;letter-spacing:-.02em;color:var(--ink)}
+.hero-shot-why{display:block;margin-top:6px;color:var(--muted);font-size:1rem;line-height:1.45;max-width:36rem}
+.hero-shot-c small{display:block;margin-top:10px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+@media (min-width:1000px){.hero-work.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.hero-shot:hover{transform:none}}
+@media (max-width:999px){.hero-shot{margin-top:28px}}
