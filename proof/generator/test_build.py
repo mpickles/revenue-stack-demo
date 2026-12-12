@@ -1465,15 +1465,19 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 12 (the part pages "are a bit long"): the numbered parts folded in the browser.
         # Later that day (owner: "I just don't like the collapsible", a side menu with links to the sections, on
         # all pages): nothing folds. The script builds a menu of the page's sections and marks the one on screen.
+        # Later again (owner sent a docs page as the model): on a wide screen the menu is a column down the left of
+        # the page, with the headings inside each section, and it scrolls by itself.
         script = (build.GENERATOR / "templates" / "script.js").read_text(encoding="utf-8")
         css = (build.GENERATOR / "templates" / "style.css").read_text(encoding="utf-8")
         self.assertIn('nav.className = "pmenu"', script)
-        self.assertIn('document.querySelectorAll("main p.part")', script)
-        self.assertIn('document.querySelectorAll("main h2")', script)
+        self.assertIn('main.querySelectorAll("p.part")', script)
+        self.assertIn('main.querySelectorAll("h2")', script)
         for gone in ("part-body", "part-t", "toc-all"):
             self.assertNotIn(gone, script, gone)
             self.assertNotIn(gone, css, gone)
-        self.assertIn(".pmenu,.pmenu-btn{display:none!important}", css, "not in print")
+        self.assertIn(".pmenu,.pmenu-btn{display:none!important}.has-pmenu body{padding-left:0!important}", css, "not in print")
+        self.assertIn(".has-pmenu body{padding-left:264px}", css)
+        self.assertIn("overflow-y:auto", css[css.index("@media (min-width:1360px){\n  .pmenu-btn{display:none}"):])
         for file in ("platform.html", "platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
                      "platform-search-terms.html", "platform-spend.html"):
             page = self.pages[file]

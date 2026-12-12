@@ -527,7 +527,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
   .cs-block,.tldr,.flow li,.chose>*,figure,img,svg{break-inside:avoid}
   h2,h3{break-after:avoid}
   a{text-decoration:none;color:inherit}
-  .pmenu,.pmenu-btn{display:none!important}
+  .pmenu,.pmenu-btn{display:none!important}.has-pmenu body{padding-left:0!important}
 }
 /* A part of the page switched off in builds.json stays off, whatever its own display rule says. */
 .hw[hidden],.sys[hidden],.parts-h[hidden]{display:none!important}
@@ -1274,40 +1274,32 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 /* Dec 12: the three agents sit in one card, like the AI tools and the automations. */
 .kg.boxed{border:1px solid var(--line);border-radius:14px;padding:24px 22px;background:var(--panel)}
 .kg.boxed .pats article{background:var(--bg)}
-/* Dec 12: the side menu. Links to the sections of the page, with the one on screen marked. Nothing folds. */
-.pmenu,.pmenu-btn{position:fixed;z-index:25;opacity:0;visibility:hidden;transition:opacity var(--t-med) var(--ease),visibility var(--t-med)}
-.pmenu.show,.pmenu-btn.show{opacity:1;visibility:visible}
-.pmenu ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.pmenu a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.8125rem;line-height:1.3}
+/* Dec 12: the side menu (owner's call: like a docs page). Wide screen: a column down the left with the sections and the
+   headings inside them, mono, the one on screen marked with a dot on the line. It scrolls by itself. Narrower: a button. */
+.pmenu{position:fixed;z-index:15}
+.pmenu small{display:block;margin:0 0 14px 20px;font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pmenu ol,.pmenu ol ol{list-style:none;margin:0;padding:0}
+.pmenu li{margin:0;padding:0}
+.pmenu ol ol{padding-bottom:6px}
+.pmenu>ol{border-left:1px solid var(--line)}
 .pmenu a,.pmenu a:hover{background-image:none}
-.pmenu a i{font-style:normal;font-family:var(--mono);font-size:.75rem;text-align:center;font-variant-numeric:tabular-nums}
-.pmenu a:hover{color:var(--ink);background:var(--panel)}
-.pmenu a.on{color:var(--ink)}
-.pmenu a.on i{color:var(--accent-ink,var(--accent))}
-.pmenu a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.pmenu-btn{right:16px;bottom:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:.875rem;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-@media (max-width:899px){
-  .pmenu{right:16px;bottom:72px;width:min(17rem,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-  .pmenu.show:not(.open){opacity:0;visibility:hidden}
-  .pmenu a{min-height:44px;align-items:center;font-size:.9375rem}
+.pmenu a{position:relative;display:block;padding:9px 12px 9px 20px;text-decoration:none;font-family:var(--mono);font-size:.8125rem;line-height:1.45;color:var(--muted)}
+.pmenu a.pm-sub{padding-left:38px;padding-top:7px;padding-bottom:7px}
+.pmenu a:hover,.pmenu a.in{color:var(--ink)}
+.pmenu a.on{color:var(--accent-ink,var(--accent))}
+.pmenu a.on::before{content:"";position:absolute;left:-5px;top:calc(9px + .725em - 4.5px);width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.pmenu a.pm-sub.on::before{top:calc(7px + .725em - 4.5px)}
+.pmenu a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pmenu-btn{position:fixed;z-index:25;right:16px;bottom:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:.875rem;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity var(--t-med) var(--ease),visibility var(--t-med)}
+.pmenu-btn.show{opacity:1;visibility:visible}
+@media (max-width:1359px){
+  .pmenu{z-index:25;right:16px;bottom:72px;width:min(19rem,calc(100vw - 32px));max-height:65vh;overflow:auto;padding:16px 12px 12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 12px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity var(--t-med) var(--ease),visibility var(--t-med)}
+  .pmenu.open{opacity:1;visibility:visible}
+  .pmenu a{font-size:.875rem;padding-top:11px;padding-bottom:11px}
 }
-@media (min-width:900px){
+@media (min-width:1360px){
   .pmenu-btn{display:none}
-  .pmenu{left:8px;top:50%;transform:translateY(-50%);padding:6px;border:1px solid transparent;border-radius:14px}
-  .pmenu a{grid-template-columns:22px;padding:5px 4px}
-  .pmenu a span{display:none}
-  .pmenu a.on i{box-shadow:0 0 0 1px var(--accent);border-radius:6px}
-  .pmenu:hover,.pmenu:focus-within{background:var(--panel);border-color:var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-  .pmenu:hover a,.pmenu:focus-within a{grid-template-columns:22px minmax(0,13rem);padding:6px 10px 6px 4px}
-  .pmenu:hover a span,.pmenu:focus-within a span{display:block}
+  .has-pmenu body{padding-left:264px}
+  .pmenu{left:0;top:96px;bottom:0;width:264px;padding:8px 8px 40px 28px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .has-pmenu .dline{display:none}
 }
-@media (min-width:1440px){
-  .pmenu{left:12px;width:140px;padding:4px}
-  .pmenu,.pmenu:hover,.pmenu:focus-within{background:none;border-color:transparent;box-shadow:none}
-  .pmenu a,.pmenu:hover a,.pmenu:focus-within a{grid-template-columns:18px minmax(0,1fr);gap:6px;padding:5px 6px}
-  .pmenu a span{display:block}
-  .pmenu a.on i{box-shadow:none}
-  .pmenu a.on{background:var(--panel)}
-}
-/* The menu sits in the left margin (owner's call), so the thin data line that was there steps aside on a wide screen. */
-@media (min-width:900px){.has-pmenu .dline{display:none}}

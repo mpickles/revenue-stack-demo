@@ -682,26 +682,37 @@
   once(nums, function (b) { b.classList.add("rolled"); });
 })();
 
-// Dec 12 (owner's call: no folding, a side menu with links to the sections, on every page). A page with three or more
-// sections gets a small menu of them. Very wide screen: the names sit in the left margin. Narrower: the numbers sit at
-// the left edge and the names open when the pointer or the keyboard reaches them. Phone: a Sections button opens the
-// list. The section on screen is marked. Without this script the page is simply the page.
+// Dec 12 (owner's call: no folding; a side menu like a docs page, on every page). A page with three or more sections
+// gets a menu of them. Wide screen: a column down the left of the page, the sections and the headings inside each, the
+// one on screen marked with a dot on the line. The column scrolls by itself if the list is long. Narrower and phone: a
+// Sections button opens the same list. Without this script the page is simply the page.
 (function () {
   if (document.querySelector(".hero.v2")) return;
-  var marks = Array.prototype.slice.call(document.querySelectorAll("main p.part"));
-  if (marks.length < 3) marks = Array.prototype.slice.call(document.querySelectorAll("main h2")).filter(function (h) { return !h.closest(".contact, .pager, details"); });
-  if (marks.length < 3) return;
+  var main = document.querySelector("main"); if (!main) return;
+  var parts = Array.prototype.slice.call(main.querySelectorAll("p.part"));
+  var heads = Array.prototype.slice.call(main.querySelectorAll("h2")).filter(function (h) { return !h.closest(".contact, .pager, details"); });
+  var tops = parts.length >= 3 ? parts : heads;
+  if (tops.length < 3) return;
   var nav = document.createElement("nav"); nav.className = "pmenu"; nav.setAttribute("aria-label", "Sections of this page");
+  var title = document.createElement("small"); title.textContent = "On this page"; nav.appendChild(title);
   var ol = document.createElement("ol"); nav.appendChild(ol);
-  var links = marks.map(function (m, i) {
-    if (!m.id) m.id = "s-" + (i + 1);
-    var num = m.querySelector("b"), name = "";
-    Array.prototype.forEach.call(m.childNodes, function (n) { if (n !== num) name += n.textContent; });
-    var li = document.createElement("li"), a = document.createElement("a"); a.href = "#" + m.id;
-    var n = document.createElement("i"); n.textContent = num ? num.textContent : String(i + 1);
-    var t = document.createElement("span"); t.textContent = name.trim();
-    a.appendChild(n); a.appendChild(t); li.appendChild(a); ol.appendChild(li);
-    return a;
+  var marks = [], links = [];
+  function text(m) { var num = m.querySelector("b"), t = ""; Array.prototype.forEach.call(m.childNodes, function (n) { if (n !== num) t += n.textContent; }); return t.trim(); }
+  function add(list, m, sub) {
+    if (!m.id) m.id = "s-" + (marks.length + 1);
+    var li = document.createElement("li"), a = document.createElement("a"); a.href = "#" + m.id; a.textContent = text(m);
+    if (sub) a.className = "pm-sub";
+    li.appendChild(a); list.appendChild(li); marks.push(m); links.push(a);
+    return li;
+  }
+  tops.forEach(function (m, i) {
+    var li = add(ol, m, false);
+    if (tops !== parts) return;
+    var next = parts[i + 1];
+    var inside = heads.filter(function (h) { return (m.compareDocumentPosition(h) & 4) && (!next || (next.compareDocumentPosition(h) & 2)); });
+    if (inside.length < 2) return;   // one heading under a part says the same thing twice
+    var sub = document.createElement("ol"); li.appendChild(sub);
+    inside.forEach(function (h) { add(sub, h, true); });
   });
   var btn = document.createElement("button"); btn.type = "button"; btn.className = "pmenu-btn"; btn.textContent = "Sections";
   btn.setAttribute("aria-expanded", "false");
@@ -712,17 +723,28 @@
   document.addEventListener("click", function (e) { if (!nav.contains(e.target) && e.target !== btn) shut(); });
   document.body.appendChild(nav); document.body.appendChild(btn);
   document.documentElement.classList.add("has-pmenu");
+  var cur = -2;
   function paint() {
-    var line = window.innerHeight * 0.4, cur = -1;
-    marks.forEach(function (m, i) { if (m.getBoundingClientRect().top <= line) cur = i; });
-    links.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    var show = window.scrollY > 240;
-    nav.classList.toggle("show", show); btn.classList.toggle("show", show);
-    if (!show) shut();
+    var line = window.innerHeight * 0.35, now = -1;
+    marks.forEach(function (m, i) { if (m.getBoundingClientRect().top <= line) now = i; });
+    btn.classList.toggle("show", window.scrollY > 240);
+    if (window.scrollY <= 240) shut();
+    if (now === cur) return; cur = now;
+    links.forEach(function (a, i) {
+      a.classList.toggle("on", i === now);
+      if (i === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    links.forEach(function (a) { a.classList.remove("in"); });
+    if (now >= 0) {
+      var top = links[now].closest("ol ol"); if (top) top.parentNode.firstChild.classList.add("in");
+      // keep the marked link in view inside the column
+      var r = links[now].getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (r.top < n.top + 40 || r.bottom > n.bottom - 40) nav.scrollTop += r.top - n.top - n.height / 2;
+    }
   }
   var ask = false;
   window.addEventListener("scroll", function () { if (ask) return; ask = true; requestAnimationFrame(function () { ask = false; paint(); }); }, { passive: true });
-  window.addEventListener("resize", paint);
+  window.addEventListener("resize", function () { cur = -2; paint(); });
   paint();
 })();
 
