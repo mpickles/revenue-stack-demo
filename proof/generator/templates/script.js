@@ -253,7 +253,12 @@
         }, null, 0.4 * k);
         intro.call(function () { gsap.set(stop, { opacity: 1 }); }, null, 0.4 * k + 1.2);  // whatever happens, the dot ends up visible
       }
-      intro.from(".role-line, .hero.v2 .pitch, .hero-acts", { opacity: 0, y: 12, duration: MED * k, stagger: 0.05, ease: EASE, clearProps: "opacity,transform" }, 0.2 * k);
+      intro.from(".role-line, .hero.v2 .pitch, .hero.v2 .pitch2, .hero-acts", { opacity: 0, y: 12, duration: MED * k, stagger: 0.05, ease: EASE, clearProps: "opacity,transform" }, 0.2 * k);
+      // The real screen comes up with the text, a touch larger than it ends, and settles.
+      if (document.querySelector(".hero-shot")) {
+        intro.from(".hero-shot", { opacity: 0, y: 28, duration: SLOW * k, ease: EASE, clearProps: "opacity,transform" }, 0.12 * k);
+        intro.from(".hero-shot .shot-frame img", { scale: 1.06, duration: SLOW * k, ease: EASE, transformOrigin: "50% 0%", clearProps: "transform" }, 0.12 * k);
+      }
       intro.from(".hero-work > *", { opacity: 0, y: 24, duration: MED * k, stagger: 0.07, ease: EASE, clearProps: "opacity,transform" }, 0.3 * k);
     }
 
@@ -289,6 +294,49 @@
       window.addEventListener("pointerdown", function () { gsap.to(dot, { scale: 0.7, duration: 0.12 }); });
       window.addEventListener("pointerup", function (e) { gsap.to(dot, { scale: e.target.closest && e.target.closest("a, button") ? 3.4 : 1, duration: 0.25 }); });
     }
+    // Motion pass, Dec 12. Below the first screen the page arrives as it is read, in the same curve and speeds.
+    var fold = window.innerHeight;
+    function below(el) { return el.getBoundingClientRect().top > fold * 0.92; }
+
+    // Section titles rise out of a mask, once, as they come up the screen.
+    if (window.SplitText) $$("main h2").filter(function (h) { return below(h) && !h.closest("[hidden], details, dialog, .hub, svg"); }).forEach(function (h) {
+      SplitText.create(h, { type: "lines", mask: "lines", aria: "auto", autoSplit: true, onSplit: function (self) {
+        return gsap.from(self.lines, { yPercent: 105, duration: SLOW, ease: EASE, stagger: 0.06, scrollTrigger: { trigger: h, start: "top 90%", once: true } });
+      } });
+    });
+
+    // Rows and cards come up one after another. Anything already on screen is left alone.
+    var rows = $$("#now .notes-list > li, .xp > li, .skills > div, .case-cards > *, #about .about > div > p, .covers > a, .why > article").filter(below);
+    if (rows.length) {
+      gsap.set(rows, { opacity: 0, y: 20 });
+      ScrollTrigger.batch(rows, { start: "top 92%", once: true, onEnter: function (els) {
+        gsap.to(els, { opacity: 1, y: 0, duration: SLOW, ease: EASE, stagger: 0.07, overwrite: true, clearProps: "opacity,transform" });
+      } });
+    }
+
+    // Experience: a line runs down beside the roles as the page is read, and each role's mark lights when the line reaches it.
+    var xp = document.querySelector("ol.xp");
+    if (xp && window.matchMedia("(min-width: 860px)").matches) {
+      xp.classList.add("xp-rail");
+      var fill = document.createElement("i"); fill.className = "xp-fill"; fill.setAttribute("aria-hidden", "true"); xp.appendChild(fill);
+      gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: xp, start: "top 72%", end: "bottom 72%", scrub: true } });
+      $$("ol.xp > li").forEach(function (li) { ScrollTrigger.create({ trigger: li, start: "top 72%", onEnter: function () { li.classList.add("on"); }, onLeaveBack: function () { li.classList.remove("on"); } }); });
+    }
+
+    // The screen on the first page leans a few degrees toward the pointer, and a soft light follows it.
+    var lean = document.querySelector(".hero-shot");
+    if (lean && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      lean.classList.add("lean");
+      gsap.set(lean, { transformPerspective: 1100 });
+      var leanX = gsap.quickTo(lean, "rotationX", { duration: SLOW, ease: "power3" }), leanY = gsap.quickTo(lean, "rotationY", { duration: SLOW, ease: "power3" });
+      lean.addEventListener("pointermove", function (e) {
+        var r = lean.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        leanY((px - 0.5) * 5); leanX((0.5 - py) * 4);
+        lean.style.setProperty("--mx", (px * 100).toFixed(1) + "%"); lean.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+      lean.addEventListener("pointerleave", function () { leanX(0); leanY(0); });
+    }
+
     // A picture that loads late can move everything under it. Measure again when one does.
     var again = null;
     $$("img[loading=lazy]").forEach(function (img) {

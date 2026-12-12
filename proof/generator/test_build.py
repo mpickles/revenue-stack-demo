@@ -883,6 +883,13 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("--t-fast:.2s;--t-med:.35s;--t-slow:.5s", home)
         for word in ("preloader", "loader", "splash"):
             self.assertNotIn(f'class="{word}', home)
+        # Owner's call, Dec 12: more motion, in the same curve and speeds. Titles rise, rows and cards arrive in turn,
+        # a line runs down the roles, and the first screen's screenshot leans to the pointer. All of it is switched on
+        # by the script, so a reader who asked for less motion, or whose script did not load, gets the page at rest.
+        for piece in ('$$("main h2")', "ScrollTrigger.batch(rows", 'xp.classList.add("xp-rail")', 'lean.classList.add("lean")'):
+            self.assertIn(piece, script)
+        self.assertNotIn('class="xp xp-rail"', home)
+        self.assertNotIn("duration: 1", script[script.index("Motion pass, Dec 12"):script.index("A picture that loads late")])
         # The cards are grey only where there is a pointer to bring the colour, and never when motion is unwelcome.
         self.assertIn("@media (hover:hover) and (pointer:fine){", home)
         self.assertIn(".hw:hover .hw-pic > *,.hw:focus-visible .hw-pic > *{filter:none;opacity:1}", home)

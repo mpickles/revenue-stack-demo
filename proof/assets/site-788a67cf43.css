@@ -1173,3 +1173,17 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 @media (min-width:860px){#now .notes-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 56px}}
 /* Home, Dec 11: About. The big line runs the full width and the text sits under it in two even columns, so nothing is left empty under the line. */
 @media (min-width:900px){.about.two{grid-template-columns:minmax(0,1fr);gap:44px}.about.two>div:last-child{columns:2;column-gap:72px}.about.two>div:last-child p{break-inside:avoid}}
+/* Motion pass, Dec 12. Only switched on by the script, and never when the reader asked for less motion. */
+.xp.xp-rail{position:relative}
+.xp.xp-rail::before,.xp.xp-rail .xp-fill{content:"";position:absolute;left:calc(12rem + 36px);top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
+.xp.xp-rail .xp-fill{background:var(--accent);transform-origin:50% 0;width:2px;margin-left:-.5px}
+.xp.xp-rail>li{position:relative}
+.xp.xp-rail>li::before{content:"";position:absolute;left:calc(12rem + 36px - 4px);top:46px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--muted);transition:background var(--t-med) var(--ease),border-color var(--t-med) var(--ease),transform var(--t-med) var(--ease);z-index:1}
+.xp.xp-rail>li.on::before{background:var(--accent);border-color:var(--accent);transform:scale(1.15)}
+.xp.xp-rail>li .when{transition:color var(--t-med) var(--ease)}
+.xp.xp-rail>li.on .when{color:var(--ink)}
+.hero-shot.lean{transition:border-color var(--t-fast) var(--ease);will-change:transform}
+.hero-shot.lean:hover{transform:none}
+.hero-shot.lean .shot-frame{position:relative;display:block}
+.hero-shot.lean .shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/.10),transparent 65%);opacity:0;transition:opacity var(--t-med) var(--ease)}
+.hero-shot.lean:hover .shot-frame::after{opacity:1}
