@@ -306,7 +306,7 @@
     });
 
     // Rows and cards come up one after another. Anything already on screen is left alone.
-    var rows = $$("#now .notes-list > li, .xp > li, .skills > div, .case-cards > *, #about .about > div > p, .covers > a, .why > article").filter(below);
+    var rows = $$("#now .notes-list > li, .xp > li, .skills > div, .case-cards > *, #about .about > div > p, .covers > a, .why > article, .pats > article, .kg.pair > article").filter(below);
     if (rows.length) {
       gsap.set(rows, { opacity: 0, y: 20 });
       ScrollTrigger.batch(rows, { start: "top 92%", once: true, onEnter: function (els) {
