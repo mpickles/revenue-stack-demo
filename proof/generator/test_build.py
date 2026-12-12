@@ -999,8 +999,8 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 12: the version story moved up the page, to just before the seven parts.
         self.assertNotIn('<ol class="flow n5 dated">', block)
         self.assertLess(page.index("By hand, and now</h2>"), page.index("From a spreadsheet to the platform</h2>"))
-        self.assertLess(page.index("From a spreadsheet to the platform</h2>"), page.index("The seven parts</h2>"))
-        story = page[page.index("From a spreadsheet to the platform</h2>"):page.index("The seven parts</h2>")]
+        self.assertLess(page.index("From a spreadsheet to the platform</h2>"), page.index("The six parts</h2>"))
+        story = page[page.index("From a spreadsheet to the platform</h2>"):page.index("The six parts</h2>")]
         steps = story[story.index('<ol class="flow n5 dated">'):story.index("</ol>")]
         self.assertEqual(steps.count("<li>"), 5)
         self.assertEqual(steps.count("<svg "), 5)
@@ -1020,7 +1020,6 @@ class CommittedPages(unittest.TestCase):
             ("platform-data-in.html", "How the capture works"),
             ("platform-web-app.html", "How the database decides"),
             ("platform-reports.html", "How one report gets made"),
-            ("platform-audit.html", "How a sweep runs"),
             ("platform-spend.html", "How pacing decides"),
             ("platform-search-terms.html", "How the review runs"),
         ):
@@ -1211,7 +1210,7 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f'<img src="{shot}-dark.webp" class="d"', page)
             self.assertTrue((build.PROOF / f"{shot}-dark.webp").is_file(), shot)
         self.assertIn("made-up", page[page.index('id="shots"'):page.index("What I learned</h2>")])
-        for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html", "platform-audit.html"):
+        for file in ("platform-spend.html", "platform-web-app.html", "platform-reports.html"):
             self.assertIn('class="rshot-frame"', self.pages[file], file)
 
     def test_the_platform_shows_the_team_screens_in_the_one_gallery(self):
@@ -1276,11 +1275,6 @@ class CommittedPages(unittest.TestCase):
         door = app[app.index("comes in by the same door</h2>"):app.index("It also tracks its own use</h2>")]
         self.assertIn("<dt>59 tools</dt><dd>37 read, 21 write and 1 starts a run.</dd>", door)
         self.assertEqual(37 + 21 + 1, 59)
-        audit = self.pages["platform-audit.html"]
-        alerts = audit[audit.index("Alerts, every morning</h2>"):audit.index("What I chose, and what I turned down</h2>")]
-        self.assertIn("Eighteen rules", alerts)
-        counts = [int(n) for n in re.findall(r"<dt>(?:Critical|Warning|Trend), (\d+) rules</dt>", alerts)]
-        self.assertEqual(sum(counts), 18)
         # Owner's call, Dec 12 ("why not just show the extra choice?"): no choice is folded away on a part page.
         for file in ("platform-clean.html", "platform-web-app.html", "platform-spend.html", "platform-search-terms.html", "platform-data-in.html", "platform-reports.html"):
             self.assertNotIn('class="more-rows"', self.pages[file], file)
@@ -1386,7 +1380,7 @@ class CommittedPages(unittest.TestCase):
     def test_every_platform_part_page_reads_in_numbered_parts(self):
         # Owner's call, Dec 12 ("did you update all the subpages too"): every part page is grouped the way the
         # reports page is, result first where the page has one, and ends on what I learned.
-        want = {"platform-data-in.html": 4, "platform-clean.html": 4, "platform-web-app.html": 3, "platform-audit.html": 4,
+        want = {"platform-data-in.html": 4, "platform-clean.html": 4, "platform-web-app.html": 3,
                 "platform-spend.html": 3, "platform-search-terms.html": 4, "platform-reports.html": 5}
         for file, n in want.items():
             page = self.pages[file]
@@ -1423,6 +1417,17 @@ class CommittedPages(unittest.TestCase):
         runs = app[app.index("What it runs on</h2>"):app.index("How the database decides</h2>")]
         for piece in ("Next.js on Cloud Run", "Google sign-in", "Postgres", "BigQuery and dbt", "Claude API"):
             self.assertIn(piece, runs)
+
+    def test_the_tracking_audit_has_no_page_of_its_own(self):
+        # Owner's call, Dec 12: the tracking audit is weak as a page, so for now it is named on the platform page
+        # (the automations card) and has no page. The platform has six parts, numbered 1 to 6 on the map.
+        self.assertNotIn("platform-audit.html", self.pages)
+        for path, text in self.pages.items():
+            self.assertNotIn("platform-audit.html", text, path)
+        page = self.pages["platform.html"]
+        self.assertIn("<dt>Tracking audit</dt>", page)
+        self.assertEqual(re.findall(r'<a class="rg" href="[^"]+" aria-label="(\d)\.', page), ["1", "2", "3", "4", "5", "6"])
+        self.assertNotIn("seven parts", page)
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
