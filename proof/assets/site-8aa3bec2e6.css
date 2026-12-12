@@ -1283,6 +1283,8 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
   .has-pmenu body{padding-left:var(--pm)}
   .has-pmenu main .toc{display:none}
   .has-pmenu .dline{display:none}
+  /* The footer band runs the full width of the window and covers the menu column as it scrolls in. Its words stay in the content column. */
+  .has-pmenu .contact{position:relative;z-index:16;margin-left:calc(-1 * var(--pm));padding-left:var(--pm)}
   .pmenu{display:block;position:fixed;z-index:15;left:max(0px,calc((100vw - var(--pm) - 78rem)/2));top:104px;bottom:0;width:var(--pm);padding:4px 16px 48px 40px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .pmenu small{display:block;margin:0 0 18px 24px;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .pmenu ol,.pmenu ol ol{list-style:none;margin:0;padding:0}
