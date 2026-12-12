@@ -1171,3 +1171,5 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 #now .notes-list{margin-top:36px}
 #now .notes-list span{color:var(--muted);max-width:34rem;font-size:1rem}
 @media (min-width:860px){#now .notes-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 56px}}
+/* Home, Dec 11: About. The big line runs the full width and the text sits under it in two even columns, so nothing is left empty under the line. */
+@media (min-width:900px){.about.two{grid-template-columns:minmax(0,1fr);gap:44px}.about.two>div:last-child{columns:2;column-gap:72px}.about.two>div:last-child p{break-inside:avoid}}
