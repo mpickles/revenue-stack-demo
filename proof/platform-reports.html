@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-0fbd8c0b48.css">
-  <link rel="stylesheet" href="assets/platform-04ae754b58.css">
+  <link rel="stylesheet" href="assets/site-788a67cf43.css">
+  <link rel="stylesheet" href="assets/platform-2586ea18eb.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -53,14 +53,7 @@
     </header>
     </div>
     <dl class="tldr"><div><dt>Problem</dt><dd>The team wanted a monthly report for every client. By hand each one would take about 2 hours of pulling the data, building the deck and checking it, so they were not done. Clients got a quarterly review.</dd></div><div><dt>What I built</dt><dd>Two agents. One drafts each client&#8217;s report, and one builds the deck. Code works out and checks every number. The account lead edits and approves the story before anything builds.</dd></div><div><dt>Result</dt><dd>On run day the platform drafts each report: numbers from the warehouse, words from Claude. The lead edits and approves the story, then the deck builds. The lead edits a draft instead of assembling one. The team gets through several clients’ reports in a day.</dd></div></dl>
-    <div class="nums"><div><b><i>2 hrs →</i>7 min</b><span>to build a monthly deck once the lead approves the story. The 2 hours is the team&#8217;s estimate for one by hand</span></div><div><b><i>8 hrs →</i>15 min</b><span>to build a quarterly review deck. By hand it was a full day of work for one client</span></div><div><b>20 of 21</b><span>monthly decks passed the number check on the first try</span></div></div>
-    <div class="cs-block tight walk" id="walkthrough">
-      <h2 class="cs-h">The walkthrough</h2>
-      <div class="walk-row">
-        <div class="walk-frame" role="img" aria-label="A video frame, empty for now. The walkthrough is not recorded yet."><span class="walk-play" aria-hidden="true"></span><span class="walk-soon">Coming soon</span></div>
-        <div class="walk-notes"><p>One report, start to finish, on a made-up client. Not recorded yet.</p><ol><li>Why this job came first</li><li>The report by hand</li><li>A live run, from the draft to the deck</li><li>What broke, and what I changed</li></ol></div>
-      </div>
-    </div>
+    
     <nav class="toc" data-n="10" aria-label="On this page"><small>On this page</small><ol><li><a href="#the-real-screen"><i>1</i>The real screen</a></li><li><a href="#why-this-job"><i>2</i>Why this job</a></li><li><a href="#by-hand"><i>3</i>The report by hand</a></li><li><a href="#what-runs-itself"><i>4</i>What runs itself</a></li><li><a href="#how-one-report-gets-made"><i>5</i>One report, step by step</a></li><li><a href="#the-editor-redesigned"><i>6</i>The editor, redesigned</a></li><li><a href="#what-it-may-do"><i>7</i>What it may do</a></li><li><a href="#meeting-notes-by-the-same-rule"><i>8</i>Meeting notes</a></li><li><a href="#what-i-chose"><i>9</i>What I chose</a></li><li><a href="#what-went-wrong"><i>10</i>What went wrong</a></li></ol></nav>    <div class="cs-block"><h2 class="cs-h" id="the-real-screen">The real screen</h2><div class="rshot"><figure class="rshot-frame"><div class="rshot-pane" data-pane="3"><img src="img/platform/07-report-review-numbers-look-off-light.webp" class="l" alt="The report review screen. A slide-by-slide outline, with one slide flagged because its numbers look off." width="1440" height="900" loading="lazy"><img src="img/platform/07-report-review-numbers-look-off-dark.webp" class="d" alt="The report review screen. A slide-by-slide outline, with one slide flagged because its numbers look off. Dark mode." width="1440" height="900" loading="lazy"><figcaption>Report review, an earlier version. The lead now approves the story, and code checks every number when the deck builds.</figcaption></div></figure><p class="ops-note">A real screenshot of the app, running on made-up clients, people and numbers.</p></div></div><div class="cs-block"><h2 class="cs-h" id="why-this-job">Why this job came first</h2>
       <div class="ba">
         <div class="ba-h"><span>The job</span><span>How often, how long by hand</span><span>What a mistake costs</span></div>
@@ -70,10 +63,10 @@
       </div>
       <p class="sub" style="margin-top:20px">The report is the smallest of the three by hours. It came first because every client gets one every month, and it is the one job where a mistake lands in front of the client. The hours are the team&#8217;s own estimates, from a survey in October 2026.</p>
     </div>
-<div class="cs-block"><h2 class="cs-h" id="by-hand">The report by hand: eleven steps, three of them judgment</h2><div class="figure" data-steps="[[&quot;A monthly report&quot;, &quot;One client&#x27;s report as it was done by hand. Eleven steps in four groups.&quot;], [&quot;Pull&quot;, &quot;Three exports: the campaign report from Google Ads, the same from Microsoft Ads, and the leads from HubSpot.&quot;], [&quot;Combine&quot;, &quot;Everything goes into one sheet by month. Then each period is compared: month over month, quarter over quarter, year over year.&quot;], [&quot;Look back&quot;, &quot;The task log and past meeting notes say what the team did and when. Then the numbers before and after each change are compared by eye.&quot;], [&quot;The deck&quot;, &quot;The numbers go into slides. Then the story is written, and the deck goes through rounds of edits until it is right.&quot;]]">
+<div class="cs-block"><h2 class="cs-h" id="by-hand">A report by hand: eleven steps, three of them judgment</h2><div class="figure" data-steps="[[&quot;A client report&quot;, &quot;One client&#x27;s report by hand, the way the quarterly review was built. Eleven steps in four groups.&quot;], [&quot;Pull&quot;, &quot;Three exports: the campaign report from Google Ads, the same from Microsoft Ads, and the leads from HubSpot.&quot;], [&quot;Combine&quot;, &quot;Everything goes into one sheet by month. Then each period is compared: month over month, quarter over quarter, year over year.&quot;], [&quot;Look back&quot;, &quot;The task log and past meeting notes say what the team did and when. Then the numbers before and after each change are compared by eye.&quot;], [&quot;The deck&quot;, &quot;The numbers go into slides. Then the story is written, and the deck goes through rounds of edits until it is right.&quot;]]">
 <svg class="dia" viewBox="0 0 782 361" role="img" aria-labelledby="takes-by-hand-t takes-by-hand-d" xmlns="http://www.w3.org/2000/svg">
-<title id="takes-by-hand-t">One monthly report by hand, broken into four groups and eleven steps</title>
-<desc id="takes-by-hand-d">A monthly report by hand is eleven steps in four groups. Eight have one right answer. Three are judgment calls.</desc>
+<title id="takes-by-hand-t">One client report by hand, broken into four groups and eleven steps</title>
+<desc id="takes-by-hand-d">A client report by hand is eleven steps in four groups. This is how the quarterly review was built. Eight have one right answer. Three are judgment calls.</desc>
 <defs><marker id="takes-by-hand-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dia-head"/></marker></defs>
 <path d="M391 68 V93 H94 V118" class="dia-line"/>
 <path d="M180 147 H206" class="dia-line" marker-end="url(#takes-by-hand-a)"/>
@@ -98,7 +91,7 @@
 <path d="M620 253 H632" class="dia-line"/>
 <path d="M620 301 H632" class="dia-line"/>
 <rect x="241" y="10" width="300" height="58" rx="8" class="dia-box m"/>
-<text x="391" y="35" text-anchor="middle" class="dia-text">A monthly report, by hand</text>
+<text x="391" y="35" text-anchor="middle" class="dia-text">A client report, by hand</text>
 <text x="391" y="53" text-anchor="middle" class="dia-sub">Eleven steps in four groups</text>
 <rect x="8" y="118" width="172" height="58" rx="8" class="dia-box "/>
 <g class="dia-ic" transform="translate(22 135)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
@@ -156,7 +149,7 @@
 <text x="26" y="349" class="dia-label">A judgment call. Every other step has one right answer.</text>
 </svg>
 </div>
-      <p class="sub" style="margin-top:20px">Eight of the eleven steps have one right answer, so code does them now. The three judgment steps are where a model drafts and a person decides.</p>
+      <p class="sub" style="margin-top:20px">This is how the quarterly review was built by hand. A monthly report would have taken the same eleven steps for every client, which is why there was none. Eight of the steps have one right answer, so code does them now. The three judgment steps are where a model drafts and a person decides.</p>
     </div>
 <div class="cs-block"><h2 class="cs-h" id="what-runs-itself">What runs itself, and what people keep</h2><div class="ba split"><div class="ba-h"><span>The job</span><span>The platform does</span><span>A person keeps</span></div><div><b data-ic="report">Monthly reports</b><p>Pulls the numbers, works out every figure, drafts the copy, builds the deck and checks every number on every slide.</p><p>Writes and approves the story. Edits the deck and sends it.</p></div><div><b data-ic="clock">Meeting notes</b><p>Gathers the numbers since the last call, the tasks, the account changes and the last call&#8217;s summary, drafts the entry and checks every number.</p><p>Reviews the entry before the call.</p></div></div><p class="how-l" style="margin-top:40px">What the report draft is told</p><dl class="brief"><div><dt>Its one job</dt><dd>Draft one client&#8217;s report for one period.</dd></div><div><dt>What changes each run</dt><dd>The client, the report kind and the period. Each has a default.</dd></div><div><dt>What it hands back</dt><dd>A packet: the slide list, the numbers behind each slide and the words on it.</dd></div><div><dt>What it must never do</dt><dd>Work out a number itself, build a deck before a lead approves, or send anything to a client.</dd></div><div><dt>When there is nothing to report</dt><dd>A period on hold, or a report switched off, gets no packet and no email.</dd></div></dl></div>
 <div class="cs-block">

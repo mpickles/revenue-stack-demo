@@ -120,12 +120,12 @@ details.whole dd b{font-size:.9375rem}
 .why article{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
 .why .c{padding:18px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
 .why .d{padding:18px 20px 22px}
-.why small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:6px}
+.why small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:6px}
 .why .c b{font-weight:500;line-height:1.35;display:block}
 .why .d b{font-weight:500;font-size:1.125rem;letter-spacing:-.02em;line-height:1.3;display:block}
 .why .d p{margin:10px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
 
-.tool{font-family:var(--mono);font-size:.6875rem;font-style:normal;font-weight:400;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted);white-space:nowrap}
+.tool{font-family:var(--mono);font-size:.75rem;font-style:normal;font-weight:400;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted);white-space:nowrap}
 .tool.hot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
 /* The platform as a hub map. */
@@ -170,7 +170,7 @@ details.whole dd b{font-size:.9375rem}
 @media (min-width:900px){#p-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #p-list li{counter-increment:s;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:14px 16px 16px;opacity:1;color:var(--ink)}
 #p-list li::before{content:none}
-#p-list li b{display:block;font-family:var(--mono);font-size:.6875rem;font-weight:400;color:var(--muted);margin:0 0 8px}
+#p-list li b{display:block;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--muted);margin:0 0 8px}
 #p-list li b::before{content:counter(s) ". "}
 #p-list li span{display:block;font-size:.9375rem;line-height:1.45;color:var(--ink)}
 #p-list li:nth-child(3){border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
@@ -187,7 +187,7 @@ details.whole dd b{font-size:.9375rem}
 .amap-w{overflow-x:auto}
 .amap{display:block;width:100%;min-width:900px;height:auto;overflow:visible;font-family:inherit}
 .amap text{fill:var(--ink);font-size:13.5px}
-.amap .cap{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.amap .cap{font-family:var(--mono);font-size:.75rem;fill:var(--muted)}
 .amap .nd rect{fill:var(--bg);stroke:var(--line);stroke-width:1;transition:fill .3s,stroke .3s}
 .amap .nd.ink rect{fill:var(--ink);stroke:var(--ink)}.amap .nd.ink text{fill:var(--bg)}
 .amap .nd text{transition:fill .3s}
@@ -197,9 +197,9 @@ details.whole dd b{font-size:.9375rem}
 .amap .ah{fill:none;stroke:var(--muted);stroke-width:1.5}
 .amap .rg{cursor:pointer;text-decoration:none}
 .amap .rg-b{fill:var(--panel);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5;transition:fill .3s,stroke .3s}
-.amap .rg-k{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.amap .rg-k{font-family:var(--mono);font-size:.75rem;fill:var(--accent)}
 .amap .rg-n{font-size:15px;font-weight:500}
-.amap .rg-go{font-family:var(--mono);font-size:11px;fill:var(--accent);opacity:0;transition:opacity .3s}
+.amap .rg-go{font-family:var(--mono);font-size:.75rem;fill:var(--accent);opacity:0;transition:opacity .3s}
 .amap .rg:hover .rg-b,.amap .rg:focus-visible .rg-b{fill:color-mix(in srgb,var(--accent) 9%,var(--bg));stroke:var(--accent);stroke-dasharray:none}
 .amap .rg:hover .rg-go,.amap .rg:focus-visible .rg-go{opacity:1}
 .amap .rg:focus-visible{outline:none}
@@ -257,7 +257,7 @@ details.whole dd b{font-size:.9375rem}
 .more p{margin:8px 0 0;font-size:.9375rem;line-height:1.45}
 .more p.d{color:var(--muted)}
 .more small{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
-.more small i{font-style:normal;color:var(--accent);font-family:var(--mono);font-size:.6875rem;margin-right:6px}
+.more small i{font-style:normal;color:var(--accent);font-family:var(--mono);font-size:.75rem;margin-right:6px}
 .more a{font-size:.875rem}
 @media (max-width:560px){.more article{grid-template-columns:1fr}.more .art{aspect-ratio:16/8;border-right:0;border-bottom:1px solid var(--line)}}
 .amap .rg-go{opacity:.55}
@@ -295,7 +295,7 @@ details.whole dd b{font-size:.9375rem}
 .why article{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
 .why .c{padding:18px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
 .why .d{padding:18px 20px 22px}
-.why small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:6px}
+.why small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:6px}
 .why .c b{font-weight:500;line-height:1.35;display:block}
 .why .d b{font-weight:500;font-size:1.125rem;letter-spacing:-.02em;line-height:1.3;display:block}
 .why .d p{margin:10px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
@@ -366,9 +366,9 @@ details.whole dd b{font-size:.9375rem}
 .ops-top{height:48px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--o-line);background:var(--o-surf);font-size:12px;color:var(--o-mu)}
 .ops-top i{flex:1}
 .ops-switch,.ops-search{border:1px solid var(--o-line);border-radius:8px;padding:5px 10px}
-.ops-search kbd{font:inherit;font-size:11px;border:1px solid var(--o-line);border-radius:4px;padding:0 4px;margin-left:6px}
+.ops-search kbd{font:inherit;font-size:.75rem;border:1px solid var(--o-line);border-radius:4px;padding:0 4px;margin-left:6px}
 .ops-dot{width:8px;height:8px;border-radius:50%;background:var(--o-acc)}
-.ops-av{width:28px;height:28px;border-radius:50%;background:var(--o-side);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--o-text)}
+.ops-av{width:28px;height:28px;border-radius:50%;background:var(--o-side);display:grid;place-items:center;font-size:.75rem;font-weight:600;color:var(--o-text)}
 .ops-body{padding:20px 24px 28px;min-height:30rem}
 .ops h4{margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
 .ops h5{margin:0;font-size:18px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -407,7 +407,7 @@ details.whole dd b{font-size:.9375rem}
 .ops-t td.ed{background:var(--o-ed)}
 .ops-t input{width:7rem;height:30px;text-align:right;font:inherit;color:inherit;background:var(--o-surf);border:1px solid var(--o-line);border-radius:6px;padding:0 8px}
 .ops-t tr.cut td{opacity:.45;text-decoration:line-through}.ops-t tr.cut td:last-child{opacity:1;text-decoration:none}
-.ops-t small.why{display:block;white-space:normal;font-size:11px;line-height:1.3;color:var(--o-warn);margin:-2px 0 6px}
+.ops-t small.why{display:block;white-space:normal;font-size:.75rem;line-height:1.3;color:var(--o-warn);margin:-2px 0 6px}
 .ops-t td.mn{position:relative;width:1%}
 .ops .pop{position:absolute;right:10px;top:34px;z-index:2;display:grid;min-width:14rem;background:var(--o-surf);border:1px solid var(--o-line);border-radius:10px;box-shadow:0 8px 24px rgb(15 27 61/.16);padding:4px}
 .ops .pop button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;color:var(--o-text)}
@@ -463,13 +463,13 @@ details.whole dd b{font-size:.9375rem}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 @media (min-width:900px){.how{grid-template-columns:repeat(4,minmax(0,1fr))}.how.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .how li{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:16px 16px 18px}
-.how small{font-family:var(--mono);font-size:.6875rem;color:var(--muted)}
+.how small{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
 .how p{margin:8px 0 0;font-size:.9375rem;line-height:1.45}
 /* What I learned: what happened on the left, what I would do next time on the right. */
 @media (min-width:860px){.shows.learn div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .shows.learn dt{font-size:1rem;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
 .shows.learn dd{color:var(--ink);line-height:1.4;text-wrap:pretty}
-.shows.learn dd i{display:block;font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:4px}
+.shows.learn dd i{display:block;font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:4px}
 
 /* What I chose, and what I turned down: one row per decision, three cells. */
 .chose{margin-top:32px;border-top:2px solid var(--accent)}
@@ -477,7 +477,7 @@ details.whole dd b{font-size:.9375rem}
 @media (min-width:860px){.chose div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .chose p{margin:0;font-size:.9375rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
 .chose p:first-child{color:var(--ink);font-weight:500;font-size:1rem;letter-spacing:-.01em}
-.chose small{display:block;font-family:var(--mono);font-size:.6875rem;font-weight:400;color:var(--muted);margin-bottom:5px;letter-spacing:0}
+.chose small{display:block;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--muted);margin-bottom:5px;letter-spacing:0}
 .chose p:first-child small{color:var(--accent)}
 /* The three things I learned, side by side. */
 .themes{display:grid;gap:16px;margin-top:32px}
@@ -523,7 +523,7 @@ details.whole dd b{font-size:.9375rem}
 .chose div p:nth-child(3){font-size:.875rem}
 .chose div p:nth-child(3) small{display:inline;margin:0 8px 0 0}
 @media (min-width:860px){.flow.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.flow.par li::after,.flow.par li::before{display:none}}
-.flow.dated small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:4px}
+.flow.dated small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:4px}
 @media (max-width:859px){.flow.dated li{grid-template-rows:auto auto auto}.flow.dated svg{grid-row:1 / span 3}.flow.dated small,.flow.dated b,.flow.dated p{grid-column:2}}
 /* The screenshots sit in the same dark band as the home page's projects. The shadow paints it edge to edge without widening the page. */
 .cs-block.bleed{padding:clamp(56px,7vw,96px) 0;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
@@ -675,7 +675,7 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 /* An agent, step by step. A row of six steps with who does each one, and under it a panel for the step in front:
    what it passes on and why it is built that way. */
 @media (min-width:860px){.flow.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.flow.n6 li{padding-right:14px}}
-.flow.who small{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-bottom:4px}
+.flow.who small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:4px}
 .flow.who small.m{color:var(--accent)}
 @media (max-width:859px){.flow.who li{grid-template-rows:auto auto auto}.flow.who svg{grid-row:1 / span 3}.flow.who small,.flow.who b,.flow.who p{grid-column:2}}
 .agx{display:flex;flex-direction:column}
@@ -687,7 +687,7 @@ dialog.zoom .zoom-bar button:hover{border-color:#ECEDEE}
 .agx:has(li:nth-child(1).now) .agd>div:nth-child(1),.agx:has(li:nth-child(2).now) .agd>div:nth-child(2),.agx:has(li:nth-child(3).now) .agd>div:nth-child(3),.agx:has(li:nth-child(4).now) .agd>div:nth-child(4),.agx:has(li:nth-child(5).now) .agd>div:nth-child(5),.agx:has(li:nth-child(6).now) .agd>div:nth-child(6){display:grid}
 @media (min-width:860px){.agd>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:4.6rem}}
 .agd p{margin:0;font-size:.9375rem;line-height:1.5}
-.agd p i{display:block;font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--accent);margin-bottom:2px}
+.agd p i{display:block;font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:2px}
 /* A still and its short recording sit side by side on a wide screen, so the pair fits one screen. */
 @media (min-width:980px){
   .rshot:has(.rshot-frame.second){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
