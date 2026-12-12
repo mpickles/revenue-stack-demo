@@ -1281,12 +1281,10 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("Eighteen rules", alerts)
         counts = [int(n) for n in re.findall(r"<dt>(?:Critical|Warning|Trend), (\d+) rules</dt>", alerts)]
         self.assertEqual(sum(counts), 18)
-        for file in ("platform-clean.html", "platform-web-app.html", "platform-audit.html", "platform-spend.html", "platform-search-terms.html", "platform-data-in.html", "platform-reports.html"):
-            page = self.pages[file]
-            said = int(re.search(r"<summary>(\d+) more choices?</summary>", page).group(1))
-            hidden = page[page.index('<details class="more-rows">'):]  # the choices fold, not an earlier fold on the page
-            hidden = hidden[:hidden.index("</details>")]
-            self.assertEqual(hidden.count("<small>Chose</small>"), said, file)
+        # Owner's call, Dec 12 ("why not just show the extra choice?"): no choice is folded away on a part page.
+        for file in ("platform-clean.html", "platform-web-app.html", "platform-spend.html", "platform-search-terms.html", "platform-data-in.html", "platform-reports.html"):
+            self.assertNotIn('class="more-rows"', self.pages[file], file)
+            self.assertNotIn("more choice", self.pages[file], file)
 
     def test_the_home_page_has_no_scroll_through_tour_of_the_six_parts(self):
         home = self.pages["index.html"]
