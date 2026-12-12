@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://unpkg.com">
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}}]},"eagerness":"moderate"}]}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site-788a67cf43.css">
+  <link rel="stylesheet" href="assets/site-da4153a6be.css">
   <link rel="stylesheet" href="assets/platform-2586ea18eb.css">
 </head>
 <body>
@@ -105,6 +105,13 @@
         <div><b>3 agents</b><p>A model makes the judgment and code acts on its answer. Each one can stay quiet.</p><p>The <a href="platform-reports.html">monthly and quarterly report draft</a>, the <a href="platform-reports.html#the-deck-agent">deck build</a>, and the <a href="platform-search-terms.html">search terms review</a>. Start with the <a href="platform-reports.html">report draft</a>: it is written up step by step.</p></div>
         <div><b>9 AI tools</b><p>A model does one job inside a workflow or a chat. Code or a person decides what happens next.</p><p>Meeting notes, the CRM export reader, the task matcher, plain-English alert rules, the Claude connector and its draft tools, the landing page builder.</p></div>
         <div><b>9 automations</b><p>Code only, on a schedule. No model.</p><p>Alerts, the tracking audit, budget pacing, the daily digest and the scheduled checks.</p></div>
+      </div>
+      <div class="ba kinds patterns" id="patterns">
+        <div class="ba-h"><span>Pattern</span><span>Where it runs</span><span>Why it is built this way</span></div>
+        <div><b>Prompt chaining, with a gate</b><p>The <a href="platform-reports.html">report draft</a>, then the account lead&#8217;s approval, then the <a href="platform-reports.html#the-deck-agent">deck build</a>. Each step works on the output of the one before.</p><p>The steps are the same every month, so code fixes their order. A check sits between the steps, and the deck step cannot start until a person approves the story.</p></div>
+        <div><b>Evaluator and optimizer</b><p>Inside the <a href="platform-reports.html#the-deck-agent">deck build</a>. The model writes the script that builds the deck. Code renders every slide, checks every number and sends the problems back, for up to 6 rounds.</p><p>Whether a number is in the approved figures is a fact, so code is the judge and not a second model. A deck that never passes is never filed.</p></div>
+        <div><b>Routing</b><p>The <a href="platform-search-terms.html">search terms review</a>. Each term is marked exclude, add or watch.</p><p>Anything that would break a rule, such as excluding a term that converted, is marked &#8220;Your call&#8221; and left for the lead.</p></div>
+        <div><b>Not used: a model that plans its own steps</b><p>Nowhere on the platform.</p><p>Every job here has known steps. A fixed path costs less, gives the same result twice and can be checked step by step.</p></div>
       </div>
     </div>
 

@@ -1187,3 +1187,5 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .hero-shot.lean .shot-frame{position:relative;display:block}
 .hero-shot.lean .shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/.10),transparent 65%);opacity:0;transition:opacity var(--t-med) var(--ease)}
 .hero-shot.lean:hover .shot-frame::after{opacity:1}
+/* Platform page, Dec 12: the patterns table sits under the kinds table in the same section. */
+.ba.patterns{margin-top:44px}
