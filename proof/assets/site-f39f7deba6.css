@@ -1230,3 +1230,11 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .notes-list.carry{margin-top:28px;border-top:1px solid var(--line)}
 .notes-list.carry span{color:var(--muted);max-width:34rem;font-size:1rem}
 @media (min-width:860px){.notes-list.carry li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 56px}}
+/* Dec 12: a section heading may run to one line before it wraps. At 22 characters most were breaking in two with room to spare. */
+.cs-h{max-width:40ch}
+/* Dec 12: each choice row carries a mark. A tick for what was chosen, a cross for what was turned down. */
+.chose p:first-child,.chose p:nth-child(2){position:relative;padding-left:34px}
+.chose p:first-child::before,.chose p:nth-child(2)::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.chose p:first-child{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.7 2.7L16 9.5'/%3E%3C/svg%3E")}
+.chose p:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3C/svg%3E")}
+.chose p:nth-child(2)::before{background:var(--muted)}

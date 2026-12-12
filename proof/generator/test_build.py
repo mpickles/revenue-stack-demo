@@ -996,7 +996,12 @@ class CommittedPages(unittest.TestCase):
         block = page[page.index("What I learned</h2>"):page.index("</main>")]
         for theme in ("Moving data cheaply", "Designing for the person using it", "Directing an AI, strictly"):
             self.assertEqual(block.count(f"<h3>{theme}</h3>"), 1, theme)
-        steps = block[block.index('<ol class="flow n5 dated">'):block.index("</ol>")]
+        # Owner's call, Dec 12: the version story moved up the page, to just before the seven parts.
+        self.assertNotIn('<ol class="flow n5 dated">', block)
+        self.assertLess(page.index("By hand, and now</h2>"), page.index("From a spreadsheet to the platform</h2>"))
+        self.assertLess(page.index("From a spreadsheet to the platform</h2>"), page.index("The seven parts</h2>"))
+        story = page[page.index("From a spreadsheet to the platform</h2>"):page.index("The seven parts</h2>")]
+        steps = story[story.index('<ol class="flow n5 dated">'):story.index("</ol>")]
         self.assertEqual(steps.count("<li>"), 5)
         self.assertEqual(steps.count("<svg "), 5)
 
@@ -1079,8 +1084,13 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(reports.count('<p class="part"'), 5)
         self.assertLess(marks[0], reports.index("What changed</h2>"))
         self.assertLess(reports.index("What changed</h2>"), reports.index("The real screen</h2>"))
-        self.assertLess(marks[2], reports.index("How one report gets made</h2>"))
-        self.assertLess(marks[4], reports.index("What I carry into the next build</h2>"))
+        # Later on Dec 12 (owner: why a next build part, and the redesign belongs higher): part 3 is the version
+        # story, from a script on a sheet to the app, with the editor redesign under it. There is no next build part.
+        self.assertLess(marks[2], reports.index("From a script on a sheet to the app</h2>"))
+        self.assertLess(reports.index("From a script on a sheet to the app</h2>"), reports.index("The editor, redesigned</h2>"))
+        self.assertLess(reports.index("The editor, redesigned</h2>"), marks[3])
+        self.assertLess(marks[3], reports.index("How one report gets made</h2>"))
+        self.assertNotIn("What I carry into the next build", reports)
         self.assertIn('<nav class="toc" data-n="5"', reports)
         self.assertNotIn('<nav class="toc"', page)
         self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
