@@ -1050,7 +1050,12 @@ class CommittedPages(unittest.TestCase):
             self.assertIn(f"<small>{pattern}</small><h3>", page)
         # Each pattern is drawn, not only named.
         patterns = page[page.index('id="patterns"'):page.index("How it is put together</h2>")]
-        self.assertEqual(patterns.count('<svg class="dia"'), 3)
+        # Owner's call, Dec 12: the whole section is one piece. Each kind has its count and its own drawing:
+        # three pattern cards under Agents, then one card each for the AI tools and the automations.
+        self.assertEqual(patterns.count('<svg class="dia"'), 5)
+        for count, kind in (("3", "Agents"), ("9", "AI tools"), ("9", "Automations")):
+            self.assertIn(f"<b>{count}</b><h3>{kind}</h3>", patterns)
+        self.assertNotIn('<div class="ba kinds">', page)
         self.assertIn("<b>Not used: a model that plans its own steps.</b>", patterns)
         self.assertNotIn('id="walkthrough"', page)
         # Owner's call, Dec 12: the same on the part pages. No strip of highlight numbers on any of the seven, and no

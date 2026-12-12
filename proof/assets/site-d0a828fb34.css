@@ -1198,3 +1198,28 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 .pats p.pat-why{margin-top:10px;color:var(--ink)}
 .pats-not{margin:24px 0 0;max-width:46rem;color:var(--muted)}
 .pats-not b{color:var(--ink);font-weight:500}
+/* Platform page, Dec 12: the whole section on where a model makes the call is one piece. Each kind has a count, a name and a line, then its cards. */
+.kg{margin-top:36px;padding-top:28px;border-top:2px solid var(--accent)}
+.kg-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline}
+.kg-h b{grid-row:span 2;font-family:var(--mono);font-weight:500;font-size:clamp(2.5rem,2rem + 2vw,3.5rem);line-height:.9;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kg-h h3{margin:0;font-weight:500;font-size:1.5rem;letter-spacing:-.03em;line-height:1.1}
+.kg-h p{margin:0;color:var(--muted);max-width:44rem}
+.kg .pats{margin-top:28px}
+.kg.pair{display:grid;gap:20px;border-top:0;padding-top:0;margin-top:20px}
+.kg.pair article{border:1px solid var(--line);border-radius:14px;padding:24px 22px;background:var(--panel)}
+.kg.pair svg.dia{display:block;width:100%;min-width:0;max-width:340px;height:auto;margin:22px 0 18px}
+.ktags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ktags li{font-family:var(--mono);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.krows{margin:0;display:grid;gap:0}
+.krows>div{display:grid;gap:2px 20px;padding:12px 0;border-top:1px solid var(--line)}
+@media (min-width:560px){.krows>div{grid-template-columns:11rem minmax(0,1fr)}}
+.krows dt{color:var(--ink);font-weight:500;font-size:.9375rem;line-height:1.4}
+.krows dd{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+@media (min-width:1000px){.kg.pair article{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:8px 56px;align-items:start}.kg.pair .kc-l svg.dia{margin-bottom:0}.krows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.krows>div{grid-template-columns:minmax(0,1fr)}.kc-r .ktags{padding-top:6px}}
+/* Icons on the pattern cards and the tool rows, in the same tile as the icons in the Experience list. */
+.kic{width:36px;height:36px;padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--bg);fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pats article>.kic{display:block;margin:0 0 16px}
+.krows>div{grid-template-columns:36px minmax(0,1fr);gap:2px 14px;align-items:start}
+.krows>div>.kic{grid-row:span 2;margin-top:2px}
+@media (min-width:1000px){.krows>div{grid-template-columns:36px minmax(0,1fr)}}
+.krows>div{align-content:start}
