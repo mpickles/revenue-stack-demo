@@ -1064,6 +1064,17 @@ class CommittedPages(unittest.TestCase):
             self.assertNotIn('<div class="nums"', self.pages[part["file"]], part["file"])
         self.assertNotIn('id="walkthrough"', self.pages["platform-reports.html"])
         self.assertNotIn('<div class="walk-frame"', self.pages["platform-reports.html"])
+        # Owner's call, Dec 12: the reports page reads in five parts, result first: the result, what I built, how
+        # it works, what I learned, the next build. One numbered line opens each part.
+        reports = self.pages["platform-reports.html"]
+        marks = [reports.index(f'<p class="part" id="part-{n}">') for n in range(1, 6)]
+        self.assertEqual(marks, sorted(marks))
+        self.assertEqual(reports.count('<p class="part"'), 5)
+        self.assertLess(marks[0], reports.index("What changed</h2>"))
+        self.assertLess(reports.index("What changed</h2>"), reports.index("The real screen</h2>"))
+        self.assertLess(marks[2], reports.index("How one report gets made</h2>"))
+        self.assertLess(marks[4], reports.index("What I carry into the next build</h2>"))
+        self.assertIn('<nav class="toc" data-n="5"', reports)
         self.assertNotIn('<nav class="toc"', page)
         self.assertLess(page.index('<div class="covers ptiles'), page.index("Where a model makes the call</h2>"), "the agent counts sit under the tiles")
         self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="hub"'))
