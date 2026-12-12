@@ -924,10 +924,11 @@ class CommittedPages(unittest.TestCase):
         self.assertNotIn("Learning: ", skills)
         about = home[home.index('id="about"'):]
         about = about[: about.index("</section>")]
-        # Owner's call, Dec 11: work only in About. The line people remember is that he can build and lead.
-        self.assertIn('<p class="big">I can build, and I can lead.</p>', about)
+        # Owner's call, Dec 11: work only in About, and no slogan. The large line is his degree and its focus.
+        self.assertIn('<p class="big">Applied mathematics at UC San Diego: data science, optimization and machine learning.</p>', about)
+        self.assertNotIn("I can build, and I can lead", about)
         self.assertNotIn("alpaca", about)
-        self.assertIn("applied mathematics", about)
+        self.assertIn("Applied mathematics", about)
 
     def test_the_home_page_leads_with_the_live_platform(self):
         home = self.pages["index.html"]
