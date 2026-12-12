@@ -683,8 +683,8 @@
 })();
 
 // Dec 12 (owner's call: no folding, a side menu with links to the sections, on every page). A page with three or more
-// sections gets a small menu of them. Very wide screen: the names sit in the right margin. Narrower: the numbers sit at
-// the right edge and the names open when the pointer or the keyboard reaches them. Phone: a Sections button opens the
+// sections gets a small menu of them. Very wide screen: the names sit in the left margin. Narrower: the numbers sit at
+// the left edge and the names open when the pointer or the keyboard reaches them. Phone: a Sections button opens the
 // list. The section on screen is marked. Without this script the page is simply the page.
 (function () {
   if (document.querySelector(".hero.v2")) return;
@@ -711,6 +711,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
   document.addEventListener("click", function (e) { if (!nav.contains(e.target) && e.target !== btn) shut(); });
   document.body.appendChild(nav); document.body.appendChild(btn);
+  document.documentElement.classList.add("has-pmenu");
   function paint() {
     var line = window.innerHeight * 0.4, cur = -1;
     marks.forEach(function (m, i) { if (m.getBoundingClientRect().top <= line) cur = i; });

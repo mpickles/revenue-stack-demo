@@ -1293,7 +1293,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 }
 @media (min-width:900px){
   .pmenu-btn{display:none}
-  .pmenu{right:8px;top:50%;transform:translateY(-50%);padding:6px;border:1px solid transparent;border-radius:14px}
+  .pmenu{left:8px;top:50%;transform:translateY(-50%);padding:6px;border:1px solid transparent;border-radius:14px}
   .pmenu a{grid-template-columns:22px;padding:5px 4px}
   .pmenu a span{display:none}
   .pmenu a.on i{box-shadow:0 0 0 1px var(--accent);border-radius:6px}
@@ -1302,10 +1302,12 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
   .pmenu:hover a span,.pmenu:focus-within a span{display:block}
 }
 @media (min-width:1440px){
-  .pmenu{right:12px;width:140px;padding:4px}
+  .pmenu{left:12px;width:140px;padding:4px}
   .pmenu,.pmenu:hover,.pmenu:focus-within{background:none;border-color:transparent;box-shadow:none}
   .pmenu a,.pmenu:hover a,.pmenu:focus-within a{grid-template-columns:18px minmax(0,1fr);gap:6px;padding:5px 6px}
   .pmenu a span{display:block}
   .pmenu a.on i{box-shadow:none}
   .pmenu a.on{background:var(--panel)}
 }
+/* The menu sits in the left margin (owner's call), so the thin data line that was there steps aside on a wide screen. */
+@media (min-width:900px){.has-pmenu .dline{display:none}}
