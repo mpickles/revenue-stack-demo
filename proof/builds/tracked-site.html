@@ -56,7 +56,7 @@
     <dl class="tldr">
       <div><dt>Problem</dt><dd>Ad platforms need the click ID to credit a lead. The site must not store it before the visitor agrees.</dd></div>
       <div><dt>What I built</dt><dd>A consent banner, Tag Manager and GA4 on a real site. The form carries the click ID and the UTM values into the CRM.</dd></div>
-      <div><dt>Result</dt><dd>2 of 2 live runs landed as designed. A reject stored 0 cookies and 0 click IDs. An accept sent 1 conversion event to GA4.</dd></div>
+      <div><dt>Result</dt><dd>A visitor who rejects tracking gets no cookies and no stored click ID, and still becomes a lead. A visitor who accepts is counted once in GA4, with the ad click attached. Checked in 2 of 2 live runs.</dd></div>
     </dl>
     <dl class="tiles">
       <div><dt>0</dt><dd data-ic="shield">cookies set and click IDs stored when a visitor rejects</dd></div>
