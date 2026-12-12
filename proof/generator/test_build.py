@@ -1041,6 +1041,17 @@ class CommittedPages(unittest.TestCase):
         # and now table come before the seven tiles. The empty video frame and the index in the middle of the page are gone.
         self.assertLess(page.index("The request, and the real problem</h2>"), page.index("By hand, and now</h2>"))
         self.assertLess(page.index("By hand, and now</h2>"), page.index('<div class="covers ptiles'))
+        # Owner's call, Dec 12: the section on where a model makes the call also names the pattern each workflow
+        # uses, and says plainly that no model plans its own steps.
+        self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="patterns"'))
+        self.assertLess(page.index('id="patterns"'), page.index("How it is put together</h2>"))
+        # The card says what happens in plain words. The pattern's usual name is the small label above it.
+        for pattern in ("Prompt chaining", "Evaluator and optimizer loop", "Routing"):
+            self.assertIn(f"<small>{pattern}</small><h3>", page)
+        # Each pattern is drawn, not only named.
+        patterns = page[page.index('id="patterns"'):page.index("How it is put together</h2>")]
+        self.assertEqual(patterns.count('<svg class="dia"'), 3)
+        self.assertIn("<b>Not used: a model that plans its own steps.</b>", patterns)
         self.assertNotIn('id="walkthrough"', page)
         # Owner's call, Dec 12: the same on the part pages. No strip of highlight numbers on any of the seven, and no
         # empty video frame on the reports page. The walkthrough is recorded once, on demo data, with the handover videos.
