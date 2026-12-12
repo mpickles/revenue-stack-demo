@@ -1153,3 +1153,9 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
   .hero.v2 .hero-sys{order:3;margin-top:36px}
   .hero.v2 .spec{order:4}
 }
+
+
+/* Home, Dec 11: the Now list. The item on the left, where it stands on the right. */
+#now .notes-list{margin-top:36px}
+#now .notes-list span{color:var(--muted);max-width:34rem;font-size:1rem}
+@media (min-width:860px){#now .notes-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 56px}}
