@@ -673,11 +673,7 @@ class CommittedPages(unittest.TestCase):
     def test_the_5x_page_keeps_its_numbers_and_tells_the_three_part_story(self):
         page = self.pages["case-revver.html"]
         body = page[page.index("<main"):page.index("</main>")]
-        # Owner's standing call (no strip of big numbers anywhere), applied to the client pages on Dec 12. The three
-        # figures stay on the page: 5x and 73% in the title and the result, about 4x where the test is described.
-        self.assertNotIn('<div class="nums"', body)
-        for figure in ("5x", "73%", "about 4x better"):
-            self.assertIn(figure, body, figure)
+        self.assertIn('<div class="nums"><div><b>5x</b><span data-ic="trend">more marketing qualified leads</span></div><div><b>73%</b><span data-ic="bars">lower cost per qualified lead</span></div><div><b>4x</b><span data-ic="layout">higher conversion rate from dedicated landing pages, about</span></div></div>', body, "numbers exactly as before")
         for part in ("<b>Make it measurable</b>", "<b>The January wall</b>", "<b>Rebuild and test</b>"):
             self.assertEqual(body.count(part), 1, part)
         self.assertIn("My part: the analysis, the diagnosis, the ad copy, the landing pages and the tests were mine.", body)
@@ -1523,13 +1519,15 @@ class CommittedPages(unittest.TestCase):
             self.assertIn("<th>Here</th><th>At a real company</th><th>Why</th>", block, item["slug"])
             self.assertGreaterEqual(block.count("<tr><td>"), 2, item["slug"])
 
-    def test_client_pages_have_no_number_strip_and_say_what_the_work_used(self):
-        # The review of Dec 12: no strip of big numbers under the summary on a client page (the title and the
-        # result line already carry them), and a row of tags under the title, like the platform pages.
+    def test_client_pages_show_numbers_only_where_my_employer_has_a_case_study(self):
+        # Owner's call, Dec 12: the three client pages that rest on an Upgrow case study keep their strip of headline
+        # numbers ("we can post the numbers"). The two unnamed client pages have none. Every client page has a row
+        # of tags under its title.
         for case in self.config["cases"]:
             page = self.pages[case["file"]]
-            self.assertNotIn('<div class="nums"', page, case["file"])
             self.assertEqual(page.count('<ul class="ktags stack" aria-label="Tools and work">'), 1, case["file"])
+            named = case["file"] in ("case-revver.html", "case-eventmobi.html", "case-huddle.html")
+            self.assertEqual('<div class="nums">' in page, named, case["file"])
         revver = self.pages["case-revver.html"]
         self.assertEqual(revver.count("“book a demo” to “try it”"), 1, "the ad rewrite is told once")
 
