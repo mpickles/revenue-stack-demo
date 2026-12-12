@@ -720,9 +720,10 @@
     all.addEventListener("click", function () { var open = !parts.every(function (x) { return !x.body.hidden; }); parts.forEach(function (x) { set(x, open); }); settle(); });
     toc.appendChild(all);
   }
-  // Only the deep detail starts folded: how it works, the version story and what I learned. The result, what was
-  // built and the design stay open.
-  var deep = /^\d*\s*(How it works|Version by version|What I learned)$/;
+  // Only the deep detail starts folded. On a wide screen that is the version story and what I learned: scrolling is
+  // cheap there, and how it works is part of the proof. On a phone, where a long page costs more, how it works folds too.
+  var small = window.matchMedia("(max-width: 899px)").matches;
+  var deep = small ? /^\d*\s*(How it works|Version by version|What I learned)$/ : /^\d*\s*(Version by version|What I learned)$/;
   parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;

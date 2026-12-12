@@ -48,7 +48,7 @@
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-warehouse" viewBox="0 0 400 250" role="img" aria-label="Three grey tables feed one row of bars; the tallest bar is in colour" xmlns="http://www.w3.org/2000/svg"><rect class="c-box" x="40" y="44" width="84" height="40" rx="6"/><rect class="c-box" x="40" y="104" width="84" height="40" rx="6"/><rect class="c-box" x="40" y="164" width="84" height="40" rx="6"/><path class="c-line" d="M124 64H170V124H200M124 124H200M124 184H170V124"/><line class="c-line" x1="214" y1="204" x2="366" y2="204"/><rect class="c-bar" x="222" y="150" width="22" height="54" rx="3"/><rect class="c-bar" x="254" y="122" width="22" height="82" rx="3"/><rect class="c-on-box m-fill" style="--i:6" x="286" y="64" width="22" height="140" rx="3"/><rect class="c-bar" x="318" y="134" width="22" height="70" rx="3"/></svg></div>
     <header class="writeup-head">
       <h1 data-rise>A warehouse that says which channels produce revenue, not just leads</h1>
-      <p class="status is-live">Live</p>
+      <p class="status is-live">Live</p><ul class="ktags stack" aria-label="Built with"><li>BigQuery SQL</li><li>Python</li></ul>
     </header>
     </div>
     <p class="eyebrow">Case study. Made-up company, made-up data, real SQL.</p>
@@ -58,12 +58,7 @@
       <div><dt>What I built</dt><dd>Seven SQL models that turn 13 raw tables into one row per person, per deal and per channel, and four business questions answered from them.</dd></div>
       <div><dt>Result</dt><dd>The two channels with the most leads win the fewest deals. Tracking alone sees 52% of the leads that came from AI search, and the form answer finds the rest. All 24 figures match an answer key written a different way.</dd></div>
     </dl>
-    <dl class="tiles">
-      <div><dt>3%</dt><dd data-ic="warn">of Referral leads become a won deal. Paid Search, Organic Search, Direct and AI Search win 9% to 10%</dd></div>
-      <div><dt>52%</dt><dd data-ic="target">of the leads that came from AI search are tracked as AI search. The form answer finds the rest</dd></div>
-      <div><dt>24 of 24</dt><dd data-ic="shield">figures match a key worked out in Python, never from SQL</dd></div>
-    </dl>
-    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>What I built</a></li><li><a href="#part-3"><i>3</i>How I designed it</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
     <p class="part" id="part-1"><b>1</b>Overview</p>
     <div class="prose">
       <h2>What it is</h2>
@@ -97,7 +92,12 @@
       <text x="378" y="510" text-anchor="middle" class="dia-sub">Against a key written in Python</text>
       </svg>
     </div>
-        <p class="part" id="part-2"><b>2</b>What I built</p>
+        <p class="part" id="part-2"><b>2</b>How I designed it</p>
+    <div class="prose">
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">An answer key written in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
+    </div>
+    <p class="part" id="part-3"><b>3</b>How it works</p>
     <div class="prose">
       <h2 id="which-channels-pay">Which channels pay</h2>
       <p>One row per channel. Read the people next to the revenue.</p>
@@ -144,11 +144,6 @@
         <tr><td>Google reports 926 conversions, the CRM has 662 leads with a click ID</td><td>Shown side by side by month. 40 lost click IDs can be counted. The other 224 cannot be explained from these tables, and the page says so</td></tr>
       </table></div>
     </div>
-    <p class="part" id="part-3"><b>3</b>How I designed it</p>
-    <div class="prose">
-      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>SQL checked by more SQL repeats the same mistake twice</b></div><div class="d"><small>So</small><b data-ic="shield">An answer key written in Python, straight from the generator</b><p>Instead of: Tests written in the same SQL.</p></div></article><article><div class="c"><small>Because</small><b>Seven models and one script are easier to read than a framework</b></div><div class="d"><small>So</small><b data-ic="target">Plain views, one SELECT per file</b><p>Instead of: dbt, which the first plan had.</p></div></article><article><div class="c"><small>Because</small><b>An answer nobody asked for is not worth a table</b></div><div class="d"><small>So</small><b data-ic="flask">Four questions answered, each with its limit</b><p>Instead of: The fifteen tables and twelve questions in the first plan.</p></div></article></div>
-    </div>
     <p class="part" id="part-4"><b>4</b>The proof</p>
     <div class="prose">
       <h2 id="proof">It was tested</h2>
@@ -171,6 +166,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-  <script src="../assets/site-d07e281faf.js"></script>
+  <script src="../assets/site-3016e84117.js"></script>
 </body>
 </html>

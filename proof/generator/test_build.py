@@ -191,7 +191,9 @@ class CommittedPages(unittest.TestCase):
         for item in self.config["builds"]:
             page = self.pages[f'builds/{item["slug"]}.html']
             written = (build.GENERATOR / "templates" / "builds" / item["page"]).read_text(encoding="utf-8")
-            if 'class="tiles"' in written:
+            # Owner's call, Dec 12: no strip of big numbers on these pages either. A built part is known by its status.
+            self.assertNotIn('class="tiles"', written, item["slug"])
+            if build.read_status((build.REPO_ROOT / item["readme"]).read_text(encoding="utf-8")) != "planned":
                 self.assertIn('<h2 id="proof">It was tested</h2>', page, item["slug"])
                 # Owner's call, Dec 4: the page says what was tested and stops. No "proves / does not prove", no "not tested" line.
                 for gone in ("What this proves", "What it does not", "Not tested"):
@@ -350,8 +352,7 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(marks, sorted(marks), item["slug"])
             prose = body[body.index('<div class="prose">'):]
             self.assertEqual(prose.index("<h2"), prose.index("<h2>What it is</h2>"), f'{item["slug"]}: What it is opens the story')
-            if 'class="tiles"' in body:
-                self.assertLess(body.index('class="tiles"'), body.index('<div class="prose">'), "the counted results come before the story")
+            if "It was tested</h2>" in body:
                 self.assertIn("this way</h2>", body, f'{item["slug"]}: a built part says why it is built the way it is')
                 self.assertIn(html.escape(build.github_url(self.config["repo"], item["readme"])), page, "the full notes are one click away")
             self.assertNotIn("Part ", re.sub(r"<[^>]+>", " ", body), "no build-order letters on the page")
@@ -1468,7 +1469,10 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('document.querySelectorAll("main p.part")', script)
         # Later that day (owner: "too much is folded"): only the deep detail starts folded. The result, what was
         # built and the design start open.
-        self.assertIn("var deep = /^\\d*\\s*(How it works|Version by version|What I learned)$/;", script)
+        # Later again (owner asked if folding how it works is best practice): on a wide screen only the version
+        # story and what I learned start folded. On a phone how it works folds too.
+        self.assertIn('var small = window.matchMedia("(max-width: 899px)").matches;', script)
+        self.assertIn("/^\\d*\\s*(Version by version|What I learned)$/;", script)
         self.assertIn("parts.forEach(function (x) { set(x, !deep.test(x.btn.textContent.trim())); });", script)
         self.assertIn('all.className = "toc-all"', script)
         for file in ("platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
@@ -1478,7 +1482,7 @@ class CommittedPages(unittest.TestCase):
 
     def test_lead_pipeline_part_pages_read_in_four_numbered_parts(self):
         # Owner's call, Dec 12: after the platform pages, the lead pipeline pages get the same shape. Four numbered
-        # parts that fold in the browser: overview, what I built, how I designed it, the proof.
+        # parts that fold in the browser: overview, how I designed it, how it works, the proof.
         for item in self.config["builds"]:
             page = self.pages[f'builds/{item["slug"]}.html']
             marks = [page.index(f'<p class="part" id="part-{n}">') for n in range(1, 5)]
@@ -1486,7 +1490,10 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(page.count('<p class="part"'), 4, item["slug"])
             self.assertLess(marks[0], page.index("<h2>What it is</h2>"), item["slug"])
             self.assertLess(page.index("<h2>What it is</h2>"), page.index('id="split"'), item["slug"] + ": what it is comes before what runs itself")
-            self.assertLess(marks[2], page.index('<h2 id="why-it-is-built-this-way">'), item["slug"])
+            self.assertLess(marks[1], page.index('<h2 id="why-it-is-built-this-way">'), item["slug"])
+            self.assertLess(page.index('<h2 id="why-it-is-built-this-way">'), marks[2], item["slug"] + ": the design comes before how it works")
+            self.assertIn('<p class="part" id="part-3"><b>3</b>How it works</p>', page, item["slug"])
+            self.assertEqual(page.count('<ul class="ktags stack" aria-label="Built with">'), 1, item["slug"])
             self.assertLess(marks[3], page.index('<h2 id="proof">'), item["slug"])
             self.assertIn('<nav class="toc" data-n="4"', page, item["slug"])
 

@@ -48,7 +48,7 @@
     <div class="page-cover"><svg class="art" style="view-transition-name:cover-tracked-site" viewBox="0 0 400 250" role="img" aria-label="Dots pass a gate; only some continue, in colour" xmlns="http://www.w3.org/2000/svg"><line class="c-line" x1="40" y1="125" x2="360" y2="125"/><rect class="c-gate" x="194" y="56" width="12" height="138" rx="3"/><circle class="c-dot" cx="62" cy="125" r="7"/><circle class="c-dot" cx="92" cy="125" r="7"/><circle class="c-dot" cx="122" cy="125" r="7"/><circle class="c-dot" cx="152" cy="125" r="7"/><circle class="c-hollow m-pop" style="--i:5" cx="176" cy="96" r="7"/><circle class="c-hollow m-pop" style="--i:9" cx="170" cy="158" r="7"/><circle class="c-on m-pass" style="--i:6;--d:164" cx="316" cy="125" r="7"/><circle class="c-on m-pass" style="--i:3;--d:124" cx="276" cy="125" r="7"/><circle class="c-on m-pass" style="--i:0;--d:84" cx="236" cy="125" r="7"/><path class="c-on-line m-draw" style="--i:14" pathLength="1" d="M330 125h26m-8-7 8 7-8 7"/></svg></div>
     <header class="writeup-head">
       <h1 data-rise>A site that only tracks what the visitor agreed to</h1>
-      <p class="status is-live">Live</p>
+      <p class="status is-live">Live</p><ul class="ktags stack" aria-label="Built with"><li>Next.js</li><li>Tag Manager</li><li>GA4</li><li>HubSpot</li></ul>
     </header>
     </div>
     <p class="eyebrow">Case study. Made-up company, real site, real Tag Manager and GA4.</p>
@@ -58,13 +58,7 @@
       <div><dt>What I built</dt><dd>A consent banner, Tag Manager and GA4 on a real site. The form carries the click ID and the UTM values into the CRM.</dd></div>
       <div><dt>Result</dt><dd>A visitor who rejects tracking gets no cookies and no stored click ID, and still becomes a lead. A visitor who accepts is counted once in GA4, with the ad click attached. Checked in 2 of 2 live runs.</dd></div>
     </dl>
-    <dl class="tiles">
-      <div><dt>0</dt><dd data-ic="shield">cookies set and click IDs stored when a visitor rejects</dd></div>
-      <div><dt>1</dt><dd data-ic="target">conversion event per form fill, counted once in GA4</dd></div>
-      <div><dt>2 of 2</dt><dd data-ic="flask">live runs landed as designed: accept and reject</dd></div>
-      <div><dt>150+</dt><dd data-ic="tasks">automated tests run on every change, the reject path included</dd></div>
-    </dl>
-    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>What I built</a></li><li><a href="#part-3"><i>3</i>How I designed it</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
+    <nav class="toc" data-n="4" aria-label="On this page"><small>On this page</small><ol><li><a href="#part-1"><i>1</i>Overview</a></li><li><a href="#part-2"><i>2</i>How I designed it</a></li><li><a href="#part-3"><i>3</i>How it works</a></li><li><a href="#part-4"><i>4</i>The proof</a></li></ol></nav>
     <p class="part" id="part-1"><b>1</b>Overview</p>
     <div class="prose">
       <h2>What it is</h2>
@@ -108,7 +102,12 @@
       <text x="642.0" y="509" class="dia-sub" text-anchor="middle">click ID on the contact</text>
       </svg>
     </div>
-        <p class="part" id="part-2"><b>2</b>What I built</p>
+        <p class="part" id="part-2"><b>2</b>How I designed it</p>
+    <div class="prose">
+      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
+      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</b></div><div class="d"><small>So</small><b data-ic="shield">Google’s tags load with everything denied and send requests with no cookies</b><p>Instead of: Loading no tag at all until Accept.</p></div></article><article><div class="c"><small>Because</small><b>It is the one an ad platform can match</b></div><div class="d"><small>So</small><b data-ic="target">The latest ad click</b><p>Instead of: The first one.</p></div></article><article><div class="c"><small>Because</small><b>Browser storage is storage too, and needs the same consent</b></div><div class="d"><small>So</small><b data-ic="flask">Memory before consent</b><p>Instead of: Browser storage.</p></div></article></div>
+    </div>
+    <p class="part" id="part-3"><b>3</b>How it works</p>
     <div class="prose">
       <h2 id="nothing-is-stored-until-the-visitor-says">Nothing is stored until the visitor says yes</h2>
       <p>Every consent signal starts as denied, before any tag loads. The click ID from the ad waits in memory. It is written to a cookie only after Accept, and removed if the visitor changes their mind.</p>
@@ -125,11 +124,6 @@
 
       <h2 id="one-event-counted-once">One event, counted once</h2>
       <p>A form fill sends one lead event to GA4. GA4 also tries to count form activity on its own. That would have doubled the number, so that setting is off. The event carries no made-up dollar value. A real value comes from the CRM later.</p>
-    </div>
-    <p class="part" id="part-3"><b>3</b>How I designed it</p>
-    <div class="prose">
-      <h2 id="why-it-is-built-this-way">Why it is built this way</h2>
-      <div class="why" data-stagger><article><div class="c"><small>Because</small><b>Google can still estimate conversions from visitors who reject. A stricter legal team would pick the other one</b></div><div class="d"><small>So</small><b data-ic="shield">Google’s tags load with everything denied and send requests with no cookies</b><p>Instead of: Loading no tag at all until Accept.</p></div></article><article><div class="c"><small>Because</small><b>It is the one an ad platform can match</b></div><div class="d"><small>So</small><b data-ic="target">The latest ad click</b><p>Instead of: The first one.</p></div></article><article><div class="c"><small>Because</small><b>Browser storage is storage too, and needs the same consent</b></div><div class="d"><small>So</small><b data-ic="flask">Memory before consent</b><p>Instead of: Browser storage.</p></div></article></div>
     </div>
     <p class="part" id="part-4"><b>4</b>The proof</p>
     <div class="prose">
@@ -153,6 +147,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-  <script src="../assets/site-d07e281faf.js"></script>
+  <script src="../assets/site-3016e84117.js"></script>
 </body>
 </html>
