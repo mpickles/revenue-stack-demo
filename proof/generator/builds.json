@@ -7,8 +7,8 @@
   },
   "project": {
     "hidden": false,
-    "title": "GTM system: from an ad click to an owned, nurtured lead",
-    "sentence": "One inbound go-to-market system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, monitors watch the whole path, and a warehouse counts what came of it. Five parts, all live, on a made-up company, Roadwren.",
+    "title": "Marketing operations system: every lead tracked, owned, nurtured and counted",
+    "sentence": "One marketing operations system: the visit is tracked with consent, the lead is routed to an owner, the lead that is not ready is nurtured, monitors watch the whole path, and a warehouse counts what came of it. Five parts, all live, on a made-up company, Roadwren.",
     "built_with": "Next.js, Tag Manager, GA4, HubSpot, Salesforce Flow, n8n, Playwright, BigQuery SQL, Python",
     "headline": null,
     "recording": null,

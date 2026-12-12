@@ -373,7 +373,7 @@ def crumb_html(home, parent_href, parent, here, total):
 def sits_html(project, slug):
     """The breadcrumb on a part's write-up: the project it belongs to and which part it is."""
     order = [step["slug"] for step in project["journey"]]
-    return "    " + crumb_html("../index.html#work", "../project.html", "Revenue stack", order.index(slug) + 1, len(order))
+    return "    " + crumb_html("../index.html#work", "../project.html", "Marketing ops system", order.index(slug) + 1, len(order))
 
 
 def platform_tiles_html(platform):
@@ -456,11 +456,11 @@ def with_preview(path, text, config):
     elif path == "project.html":
         line = " ".join(config["project"]["tldr"][1].split(". ")[:2]).rstrip(".") + "."  # what was built, short enough for a search result
     elif path in builds:
-        line = (builds[path].get("card_title") or builds[path]["tile"]).rstrip(".") + ". Part of a GTM system I built end to end, from ad click to nurtured lead."
+        line = (builds[path].get("card_title") or builds[path]["tile"]).rstrip(".") + ". Part of a marketing operations system I built end to end, from ad click to nurtured lead."
     elif path == "roadwren-brief.html":
-        line = "Roadwren, the made-up fleet software company my GTM system runs for: who it sells to and how a lead is judged."
+        line = "Roadwren, the made-up fleet software company my marketing operations system runs for: who it sells to and how a lead is judged."
     elif path == "roadwren-rules.html":
-        line = "The detailed rules every part of my GTM system follows for Roadwren, a made-up company: odd cases, channels, consent and who may write what."
+        line = "The detailed rules every part of my marketing operations system follows for Roadwren, a made-up company: odd cases, channels, consent and who may write what."
     elif path == "colophon.html":
         line = "How this site was made: the type, the colour, the drawings and the build."
     elif path in {c["file"]: c for c in config.get("cases", [])}:
@@ -757,17 +757,17 @@ def build_pages():
     brief_intro, brief_sections = brief_parts[0], brief_parts[1:]
     doc_link = f'<a class="see" href="{e(github_url(repo, "docs/roadwren-brief.md"))}">See it in the repo</a>'
     crumb_start = ('<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span>'
-                   '<a href="project.html">GTM system</a><span aria-hidden="true">/</span>')
+                   '<a href="project.html">Marketing ops system</a><span aria-hidden="true">/</span>')
     rule_names = ", ".join(re.sub(r"^\d+\. ", "", h).lower() for h in re.findall(r"<h2>(.*?)</h2>", "".join(brief_sections[BRIEF_SPLIT:])))
     brief = (
         '<main class="writeup"><div class="wrap">\n'
         + crumb_start + '<span aria-current="page">Company brief</span></nav>\n'
         f'    <h1>{e(brief_title)}</h1>\n'
-        '    <p class="status">The made-up company the GTM system runs for: who it is, who it sells to and how a lead is judged.</p>\n'
+        '    <p class="status">The made-up company the marketing operations system runs for: who it is, who it sells to and how a lead is judged.</p>\n'
         '    <p class="acts" style="margin-top:24px"><a class="see" href="https://roadwren-demo.vercel.app">Open the Roadwren site</a> '
         f'{doc_link}</p>\n'
         '    <div class="prose brief">\n' + indent((brief_intro + "".join(brief_sections[:BRIEF_SPLIT])).strip(), 6) + '\n    </div>\n'
-        '    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>GTM system</a>'
+        '    <nav class="pager" aria-label="Where next"><a class="prev" href="project.html"><span>Back</span>Marketing ops system</a>'
         f'<a class="next" href="roadwren-rules.html"><span>The detailed rules</span>Roadwren rulebook</a></nav>\n'
         '  </div></main>'
     )
