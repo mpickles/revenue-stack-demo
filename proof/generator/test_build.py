@@ -116,9 +116,11 @@ class CommittedPages(unittest.TestCase):
         home = self.files["index.html"]
         self.assertIn("<title>Max Pickard | Marketing engineering, Chicago</title>", home)
         # The platform's own headline numbers sit on its card on the first screen. No other work numbers there.
-        card = home[home.index('<a class="hw big"'):home.index("</a>", home.index('<a class="hw big"'))]
-        for number in ("7 min", "15 client accounts", "1 screen"):
-            self.assertIn(number, card)
+        card = home[home.index('<a class="hero-shot"'):home.index("</a>", home.index('<a class="hero-shot"'))]
+        # Owner's call, Dec 11: no strip of three numbers on the first screen. One sentence says what the platform
+        # is for and gives the one result that matters, the deck time.
+        self.assertIn("7 minutes", card)
+        self.assertNotIn("Up to 15", card)
         for number in ("7 min", "15", "1 screen"):
             self.assertIn(number, self.files["platform.html"])
         css = next(body for name, body in self.assets.items() if name.startswith("assets/site-") and name.endswith(".css"))
@@ -782,50 +784,39 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("@media (min-width:1100px){.case-cards{grid-template-columns:repeat(3,minmax(0,1fr))", home, "three across on a wide screen: six cards make two full rows")
         self.assertIn('card.addEventListener("pointerenter"', home, "the picture plays again on hover")
 
-    def test_the_first_screen_is_the_name_the_pitch_and_the_desk(self):
-        # Owner's call, Dec 5 (replaces Nov 27): the first screen shows his desk, drawn in Hairline lines,
-        # and his sketch of himself moves to About.
+    def test_the_first_screen_is_the_name_the_pitch_and_the_real_platform_screen(self):
+        # Owner's call, Dec 11 (replaces Dec 5): the desk drawing is gone from the first screen. In its place is the
+        # real platform screen with the platform's three headline numbers, as one link to the platform page.
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
-        split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work"')]
-        self.assertEqual(split.count('<figure class="hero-sys"><div data-hl-stage="desk" tabindex="0"></div><figcaption class="hero-read hl-read" aria-live="polite">Point at something on my desk</figcaption></figure>'), 1)
-        # Drawn by the Hairline kernel, vendored unchanged and pinned, then the host, then the figure.
+        split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work')]
+        self.assertEqual(split.count('<a class="hero-shot" href="platform.html">'), 1)
+        shot = split[split.index('<a class="hero-shot"'):split.index("</a>", split.index('<a class="hero-shot"'))]
+        self.assertIn('src="img/platform/04-client-overview-light.webp"', shot)
+        self.assertIn('src="img/platform/04-client-overview-dark.webp"', shot)
+        self.assertNotIn('loading="lazy"', shot, "the first screen's picture is not lazy")
+        self.assertIn("made-up clients", shot, "a real screen, and it says the clients are made up")
+        self.assertIn("take on more clients without hiring", shot, "it says what the platform is for")
+        self.assertNotIn("hero-shot-n", home, "no strip of three numbers under the picture")
+        self.assertNotIn("<div data-hl-stage", home, "no drawing on the home page")
+        self.assertNotIn("Point at something on my desk", home)
+        self.assertFalse((build.GENERATOR / "templates" / "figures" / "desk.js").exists())
+        # The Hairline kernel stays vendored, unchanged and pinned, for the one figure left (the 404 page).
         kernel = (build.GENERATOR / "vendor" / "hairline" / "kernel.js").read_text(encoding="utf-8")
         self.assertEqual(hashlib.sha256(kernel.encode("utf-8")).hexdigest(), "47ebec7647174e04e4f59c0305277c2a1dab83a763676946b17fa1694e7952fe", "the kernel is never edited")
         self.assertTrue((build.GENERATOR / "vendor" / "hairline" / "LICENSE").is_file())
-        self.assertLess(home.index("var HL = (() =>"), home.index("window.hairline = function (figure)"))
-        self.assertLess(home.index("window.hairline = function (figure)"), home.index('name: "desk"'))
-        # Each other figure sits on its own page, with the kernel and host in front of it.
-        # Owner's call, Dec 5: the keys and the box of folders are gone; a record card stands beside those lists.
         for page, name in (("404.html", "empty"),):
             other = self.pages[page]
             self.assertEqual(other.count(f'<div data-hl-stage="{name}" tabindex="0"></div>'), 1, page)
             self.assertLess(other.index("var HL = (() =>"), other.index(f'name: "{name}"'), page)
-        for page in ("case-revver.html", "colophon.html"):
+        for page in ("index.html", "case-revver.html", "colophon.html"):
             self.assertNotIn("var HL = (() =>", self.pages[page], "pages with no figure carry no kernel")
-        # Owner's call, Dec 5: the hero is his desk. Each object opens its part of the page.
-        # Later the same day: back to the first layout with a clamp lamp; headphones on the lamp are things
-        # he is into (a monitor, keyboard, controller and football were tried and cut the same day), so they explain themselves and go nowhere.
-        for name in ("projects", "notebook", "phone", "alpaca", "camera", "window", "lamp", "headphones"):
-            self.assertIn(f'name: "{name}"', home, name)
-        self.assertIn('var GO = { projects: "#work", notebook: "#experience", phone: "#contact", alpaca: "#about" };', home)
-        for name in ("camera", "headphones", "window"):
-            self.assertRegex(home, name + r': "[A-Z][a-z]+: I', "the things that go nowhere say what they are about")
-        # In dark mode the city's windows light up; in light mode they are not drawn.
-        self.assertIn('o.city = mk("path", { class: "city" }, o.g)', home)
-        self.assertIn('[data-hairline] .city,[data-hairline] .glow{display:none}', home)
-        self.assertIn(':root[data-theme="dark"] [data-hairline] .glow{display:inline', home, "the lamp is on in dark mode")
-        self.assertIn(':root[data-theme="dark"] [data-hairline] .city{display:inline', home)
         for target in ("work", "experience", "contact", "about"):
             self.assertIn(f'id="{target}"', home, target)
-        # One lap of the tour, then it stops: nothing on the site loops.
-        self.assertIn("if (figure.tour[i] === null) lap.stop();", home)
         self.assertNotIn('class="hw', split, "the work cards are under the first screen, not in it")
         # Owner's call, Dec 5: the sketch of his face is gone from the site.
         self.assertNotIn('class="hero-me"', home)
         self.assertNotIn("self-portrait", home)
-        # The tour only plays for someone who has not asked for less motion.
-        self.assertIn("if (HL.reducedMotion() || !figure.tour || stage.hasAttribute(\"data-hl-still\") || !(\"IntersectionObserver\" in window)) return;", home)
 
     def test_the_site_is_dark_first_with_one_lime_accent(self):
         # Owner's call, Dec 5 (last word that day, after a few hours of light first): dark unless the visitor picks light.
@@ -855,17 +846,17 @@ class CommittedPages(unittest.TestCase):
     def test_the_hero_shows_the_work_as_links(self):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
-        work = hero[hero.index('<div class="hero-work"'):]
-        self.assertEqual(work.count('<a class="hw big" href="platform.html"'), 1)
+        work = hero[hero.index('<div class="hero-work'):]
+        self.assertEqual(hero.count('<a class="hero-shot" href="platform.html"'), 1)
         self.assertEqual(work.count('<a class="hw" href="project.html"'), 1)
-        self.assertLess(work.index('href="platform.html"'), work.index('href="project.html"'), "the live platform is the large card")
+        self.assertLess(hero.index('<a class="hero-shot" href="platform.html"'), hero.index('<a class="hw" href="project.html"'), "the live platform comes first and is the large picture")
         for case in self.config["cases"]:
             self.assertIn(f'href="{case["file"]}"', work)
         # A card on the first screen and the card in Projects open the same page. Only one may carry the
         # shared name in the HTML; the script hands it to whichever is clicked.
         self.assertEqual(home.count("view-transition-name:cover-platform"), 1)
         self.assertEqual(home.count("view-transition-name:cover-project"), 1)
-        self.assertEqual(work.count('data-vt-name="cover-platform"'), 1)
+        self.assertEqual(hero.count('data-vt-name="cover-platform"'), 1)
         self.assertEqual(work.count('data-vt-name="cover-project"'), 1)
         self.assertIn("data-vt-name", home[home.index("<script"):])
 
