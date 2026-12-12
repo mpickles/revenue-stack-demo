@@ -117,8 +117,10 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("<title>Max Pickard | Marketing engineering, Chicago</title>", home)
         # The platform's own headline numbers sit on its card on the first screen. No other work numbers there.
         card = home[home.index('<a class="hero-shot"'):home.index("</a>", home.index('<a class="hero-shot"'))]
-        for number in ("7 min", "Up to 15", "1 screen"):
-            self.assertIn(number, card)
+        # Owner's call, Dec 11: no strip of three numbers on the first screen. One sentence says what the platform
+        # is for and gives the one result that matters, the deck time.
+        self.assertIn("7 minutes", card)
+        self.assertNotIn("Up to 15", card)
         for number in ("7 min", "15", "1 screen"):
             self.assertIn(number, self.files["platform.html"])
         css = next(body for name, body in self.assets.items() if name.startswith("assets/site-") and name.endswith(".css"))
@@ -794,7 +796,8 @@ class CommittedPages(unittest.TestCase):
         self.assertIn('src="img/platform/04-client-overview-dark.webp"', shot)
         self.assertNotIn('loading="lazy"', shot, "the first screen's picture is not lazy")
         self.assertIn("made-up clients", shot, "a real screen, and it says the clients are made up")
-        self.assertEqual(shot.count("<b>"), 3, "three numbers, the same three the platform page states")
+        self.assertIn("take on more clients without hiring", shot, "it says what the platform is for")
+        self.assertNotIn("hero-shot-n", home, "no strip of three numbers under the picture")
         self.assertNotIn("<div data-hl-stage", home, "no drawing on the home page")
         self.assertNotIn("Point at something on my desk", home)
         self.assertFalse((build.GENERATOR / "templates" / "figures" / "desk.js").exists())
