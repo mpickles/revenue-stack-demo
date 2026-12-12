@@ -424,6 +424,7 @@
     function draw() {
       // The drawing is a Hairline figure: light this step's parts and wires in it.
       if (hl) { hl.dispatchEvent(new CustomEvent("hl-set", { detail: { on: STEPS[cur].on, flow: STEPS[cur].flow } })); return; }
+      if (!box.clientWidth) return;  // inside a folded part: drawn when the part opens
       var W = box.clientWidth, v = W < 560, H = v ? Math.max(360, Math.min(640, window.innerHeight - 400)) : Math.max(280, Math.min(420, window.innerHeight - 200)); box.style.height = H + "px";
       var st = STEPS[cur], on = st.on, fl = st.flow, lanes = [], nodes = [], m = 14;
       var cls = function (k) { return on.indexOf(k) >= 0 ? "on" : "off"; };
@@ -512,6 +513,7 @@
         Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.r === pick)); });
         return;
       }
+      if (!box.clientWidth) return;  // inside a folded part: drawn when the part opens
       var W = box.clientWidth, H = Math.max(250, Math.min(W < 560 ? 300 : 330, window.innerHeight - 220)), m = 14; box.style.height = H + "px";
       var colW = (W - 2 * m) / 3, bw = Math.min(200, colW - 30), short = bw < 132;
       var cx = function (i) { return m + colW * (i + 0.5); }, L = function (i) { return cx(i) - bw / 2; }, R = function (i) { return cx(i) + bw / 2; };
@@ -546,6 +548,7 @@
   function chain(fig) {
     var svg = fig.querySelector("svg"), box = fig.querySelector(".flow-stage"), state = { live: [], tok: null }, steps = fig.dataset.steps.split("|"), loop = fig.dataset.loop;
     function draw() {
+      if (!box.clientWidth) return;  // inside a folded part: drawn when the part opens
       var W = box.clientWidth, n = steps.length, m = 14, lanes = [], nodes = [], i, H;
       if (W >= 720) {
         H = loop ? 190 : 116; var gap = 22, bw = (W - 2 * m - (n - 1) * gap) / n, hn = 56, y = loop ? 34 : (H - hn) / 2;
