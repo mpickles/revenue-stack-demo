@@ -96,7 +96,7 @@
     "tldr": [
       "Leads get lost between the tools. The form, the CRM and the email system rarely line up, and nobody notices when one of them breaks.",
       "One system that follows a lead from the ad click to an owner or a nurture. Monitors watch the whole path.",
-      "No one sorts leads by hand: each one gets an owner or a nurture on arrival. Every part is graded against an answer key: 35 of 35 test leads routed right, 11 of 11 nurture contacts matched, 5 of 5 planted failures raised an alert."
+      "No one sorts leads by hand: each one gets an owner or a nurture on arrival. The ad click stays on the lead through to the deal, so won revenue can be credited to a campaign. A broken form is caught within the hour. The warehouse shows that tracking alone sees 52% of the leads that came from AI search. Every part was checked against an answer key."
     ],
     "featured": [
       "tracked-site",
@@ -151,7 +151,7 @@
       "card_title": "A site that only tracks what the visitor agreed to",
       "tools": "Next.js, Tag Manager, GA4, HubSpot",
       "page": "tracked-site.html",
-      "proof": "2 of 2 live runs landed as designed: accept and reject"
+      "proof": "A visitor who says no is not tracked. One who says yes keeps their ad click"
     },
     {
       "slug": "salesforce-routing",
@@ -183,7 +183,7 @@
       "card_title": "Salesforce lead routing and attribution, tested against an answer key",
       "tools": "Salesforce Flow, Python",
       "page": "salesforce-routing.html",
-      "proof": "35 of 35 test leads landed in the right stage, campaign and queue"
+      "proof": "Every demo request gets a stage, a campaign and an owner. The ad click stays on the deal"
     },
     {
       "slug": "nurture-sync",
@@ -205,7 +205,7 @@
       ],
       "card_title": "A nurture that stops the day the lead qualifies",
       "tools": "HubSpot, Salesforce",
-      "proof": "11 of 11 planted contacts matched the answer key",
+      "proof": "Five emails over 90 days that stop the day the lead qualifies",
       "page": "nurture-sync.html"
     },
     {
@@ -228,7 +228,7 @@
       ],
       "card_title": "Two monitors that catch a broken form before anyone notices",
       "tools": "GitHub Actions, Playwright, n8n",
-      "proof": "5 planted failures, 5 alerts. A clean run stays silent",
+      "proof": "A broken form is caught within the hour. A clean run stays silent",
       "page": "monitoring.html"
     },
     {
@@ -263,7 +263,7 @@
       ],
       "card_title": "A warehouse that says which channels produce revenue, not just leads",
       "tools": "BigQuery SQL, Python",
-      "proof": "24 of 24 figures match an answer key written a different way",
+      "proof": "Channels ranked by won deals. Tracking alone sees 52% of AI search leads",
       "page": "warehouse.html"
     }
   ],
