@@ -1380,7 +1380,7 @@ class CommittedPages(unittest.TestCase):
     def test_every_platform_part_page_reads_in_numbered_parts(self):
         # Owner's call, Dec 12 ("did you update all the subpages too"): every part page is grouped the way the
         # reports page is, result first where the page has one, and ends on what I learned.
-        want = {"platform-data-in.html": 4, "platform-clean.html": 5, "platform-web-app.html": 3,
+        want = {"platform-data-in.html": 4, "platform-clean.html": 5, "platform-web-app.html": 4,
                 "platform-spend.html": 3, "platform-search-terms.html": 4, "platform-reports.html": 5}
         for file, n in want.items():
             page = self.pages[file]
@@ -1434,6 +1434,16 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("<dt>Tracking audit</dt>", page)
         self.assertEqual(re.findall(r'<a class="rg" href="[^"]+" aria-label="(\d)\.', page), ["1", "2", "3", "4", "5", "6"])
         self.assertNotIn("seven parts", page)
+
+    def test_data_and_app_pages_lead_with_what_changed_and_the_design(self):
+        # Owner's call, Dec 12 ("go"): the data and web app pages get the cleaning page's treatment. Each opens
+        # on a before and now table, and names its design decisions with what each does for the team.
+        for file in ("platform-data-in.html", "platform-web-app.html", "platform-clean.html"):
+            page = self.pages[file]
+            self.assertLess(page.index('<p class="part" id="part-1">'), page.index("What changed</h2>"), file)
+            self.assertLess(page.index("What changed</h2>"), page.index('<p class="part" id="part-2">'), file)
+            self.assertIn("<span>The decision</span><span>What it does for the team</span>", page, file)
+            self.assertLess(page.index("design decisions</h2>"), page.index("What I chose, and what I turned down</h2>"), file)
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
