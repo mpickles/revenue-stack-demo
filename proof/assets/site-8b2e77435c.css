@@ -1298,3 +1298,9 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
   .pmenu a.pm-sub.on::before{top:calc(9px + .725em - 4.5px)}
   .pmenu a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 }
+/* Dec 12 (owner: the part heading and the heading under it look weird stacked). The part mark is a small label on the
+   lime rule, and the heading under it is the one big heading. Two big headings in a row said the same thing twice. */
+.part{align-items:center;gap:10px;padding-top:14px;font-family:var(--mono);font-weight:500;font-size:.8125rem;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;color:var(--muted)}
+.part b{font-size:.8125rem;color:var(--accent-ink,var(--accent));transform:none}
+.part b::after{content:" /";color:var(--muted)}
+.part+.cs-block{margin-top:28px}
