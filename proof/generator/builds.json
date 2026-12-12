@@ -329,7 +329,7 @@
       {
         "slug": "reports",
         "name": "Reports and notes",
-        "line": "Reports that took hours, now several clients a day",
+        "line": "A monthly report for every client, where there was none",
         "tools": "Claude API",
         "file": "platform-reports.html",
         "screen": "07-report-review-numbers-look-off",
