@@ -527,6 +527,7 @@ img.portrait{aspect-ratio:4/5;width:100%;max-width:19rem;height:auto;object-fit:
   .cs-block,.tldr,.flow li,.chose>*,figure,img,svg{break-inside:avoid}
   h2,h3{break-after:avoid}
   a{text-decoration:none;color:inherit}
+  .part-body[hidden]{display:block!important}.part .part-in,.toc .toc-all,.part .part-t::after{display:none!important}
 }
 /* A part of the page switched off in builds.json stays off, whatever its own display rule says. */
 .hw[hidden],.sys[hidden],.parts-h[hidden]{display:none!important}
@@ -1260,3 +1261,16 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:76px;z-index:19;p
 /* Dec 12: a drawn diagram in a writeup scrolls sideways inside its own box on a phone. */
 .dia-w{overflow-x:auto;margin-top:28px}
 .dia-w+.shows{margin-top:28px}
+/* Dec 12: the numbered parts of a part page fold. The heading is the button. A folded part lists what is inside. */
+.part{flex-wrap:wrap}
+.part .part-t{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:16px;width:100%;cursor:pointer}
+.part .part-t::after{content:"";margin-left:auto;align-self:center;width:14px;height:14px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-4px) rotate(45deg);transition:transform .2s}
+.part.open .part-t::after{transform:translateY(3px) rotate(225deg)}
+.part .part-t:hover::after{border-color:var(--accent)}
+.part .part-t:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+.part .part-in{flex-basis:100%;margin-top:12px;font-size:.9375rem;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--muted)}
+.part.open .part-in{display:none}
+.part:has(.part-t):not(.open){margin-top:40px}
+.part-body[hidden]{display:none}
+.toc .toc-all{margin-top:16px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 12px;min-height:36px;font-size:.875rem;color:var(--muted);cursor:pointer}
+.toc .toc-all:hover{color:var(--ink);background:var(--panel)}
