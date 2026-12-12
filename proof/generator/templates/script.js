@@ -717,6 +717,21 @@
   });
   document.body.appendChild(nav);
   document.documentElement.classList.add("has-pmenu");
+  // A page that has no index of its own gets one at the top of its content, for phones and narrower screens.
+  if (!main.querySelector(".toc")) {
+    var toc = document.createElement("nav"); toc.className = "toc"; toc.setAttribute("data-n", String(tops.length)); toc.setAttribute("aria-label", "On this page");
+    var lab = document.createElement("small"); lab.textContent = "On this page"; toc.appendChild(lab);
+    var list = document.createElement("ol"); toc.appendChild(list);
+    tops.forEach(function (m, i) {
+      var li = document.createElement("li"), a = document.createElement("a"), n = document.createElement("i");
+      var own = /^(\d+)\.\s+(.*)$/.exec(text(m));   // a heading that already carries its number keeps it
+      a.href = "#" + m.id; n.textContent = own ? own[1] : String(i + 1); a.appendChild(n); a.appendChild(document.createTextNode(own ? own[2] : text(m)));
+      li.appendChild(a); list.appendChild(li);
+    });
+    var at = tops[0].closest(".cs-block, section") || tops[0];
+    if (!main.contains(at) || at === main) at = tops[0];
+    at.parentNode.insertBefore(toc, at);
+  }
   var cur = -2;
   function paint() {
     var line = window.innerHeight * 0.35, now = -1;

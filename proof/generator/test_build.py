@@ -1489,6 +1489,9 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("overflow-y:auto", wide)
         self.assertIn("marks[0].getBoundingClientRect().top", script)
         self.assertNotIn("pmenu-btn", script + css)
+        # Owner's go, Dec 12: a page with no index of its own (the Roadwren brief and rules, the colophon) gets one at
+        # the top of its content from the same script, so phones have it on every long page.
+        self.assertIn('if (!main.querySelector(".toc")) {', script)
         for file in ("platform.html", "platform-data-in.html", "platform-clean.html", "platform-web-app.html", "platform-reports.html",
                      "platform-search-terms.html", "platform-spend.html"):
             page = self.pages[file]
