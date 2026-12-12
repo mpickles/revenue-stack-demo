@@ -1045,8 +1045,9 @@ class CommittedPages(unittest.TestCase):
         # uses, and says plainly that no model plans its own steps.
         self.assertLess(page.index("Where a model makes the call</h2>"), page.index('id="patterns"'))
         self.assertLess(page.index('id="patterns"'), page.index("How it is put together</h2>"))
-        for pattern in ("Prompt chaining, with a gate", "Evaluator and optimizer", "Routing"):
-            self.assertIn(f"<h3>{pattern}</h3>", page)
+        # The card says what happens in plain words. The pattern's usual name is the small label above it.
+        for pattern in ("Prompt chaining", "Evaluator and optimizer loop", "Routing"):
+            self.assertIn(f"<small>{pattern}</small><h3>", page)
         # Each pattern is drawn, not only named.
         patterns = page[page.index('id="patterns"'):page.index("How it is put together</h2>")]
         self.assertEqual(patterns.count('<svg class="dia"'), 3)
