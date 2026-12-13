@@ -738,6 +738,9 @@
     marks.forEach(function (m, i) { if (m.getBoundingClientRect().top <= line) now = i; });
     // The column starts level with the first section and then stays under the header.
     nav.style.top = Math.max(104, Math.round(marks[0].getBoundingClientRect().top)) + "px";
+    // The column ends where the footer band begins, so the band never covers the list. The list scrolls inside it.
+    var foot = document.querySelector(".contact"), cut = foot ? window.innerHeight - foot.getBoundingClientRect().top : 0;
+    nav.style.bottom = Math.max(0, Math.round(cut)) + "px";
     if (now === cur) return; cur = now;
     links.forEach(function (a, i) {
       a.classList.toggle("on", i === now);
@@ -1006,39 +1009,59 @@
   blocks.forEach((b) => io.observe(b));
 })();
 
-// The home page drawing. It plays once when the page opens: each stage comes forward in order and a lime dot runs the
-// line into it. Then it rests fully drawn, and Replay runs it again. Nothing loops. With "reduce motion" it is simply there.
+// The home page drawing. It plays once when the page opens: each dot of raw data leaves the pile, runs through the three
+// steps and lands in its place. It turns lime once code has checked it. One dot fails the check, goes back to the draft
+// step and comes through again. Then the drawing rests, finished, and Replay runs it again. Nothing loops. With "reduce
+// motion" it is simply there.
 (function () {
-  var svg = document.querySelector("svg.hsys"); if (!svg) return;
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, NS = "http://www.w3.org/2000/svg";
-  var btn = document.querySelector(".hsys-replay"), parts = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), timer = null, last = 6;
-  if (still) return;
-  function dot(path) {
-    var d = document.createElementNS(NS, "circle"), L = path.getTotalLength(), t0 = null, ms = Math.max(380, Math.min(900, L * 4));
-    d.setAttribute("r", 4); d.setAttribute("class", "hsys-dot"); svg.appendChild(d);
-    (function frame(now) {
-      if (t0 === null) t0 = now;
-      var f = Math.min(1, (now - t0) / ms), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, pt = path.getPointAtLength(L * e);
-      d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y);
-      if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { d.remove(); }, 160);
-    })(performance.now());
-  }
-  function step(i) {
-    parts.forEach(function (p) {
-      var s = +p.getAttribute("data-s");
-      p.classList.toggle("on", s <= i); p.classList.toggle("now", s === i);
-      if (s === i && p.tagName.toLowerCase() === "path") dot(p);
-    });
-    if (i < last) timer = setTimeout(function () { step(i + 1); }, i === 0 ? 700 : 850);
-    else timer = setTimeout(function () { svg.classList.remove("play"); parts.forEach(function (p) { p.classList.remove("on", "now"); }); if (btn) btn.hidden = false; }, 1100);
-  }
+  var svg = document.querySelector("svg.hflow"); if (!svg) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var NS = "http://www.w3.org/2000/svg", btn = document.querySelector(".hflow-replay");
+  var raws = Array.prototype.slice.call(svg.querySelectorAll(".hf-raw")), dones = Array.prototype.slice.call(svg.querySelectorAll(".hf-done"));
+  var boxes = Array.prototype.slice.call(svg.querySelectorAll(".hf-box")), spans = [[96, 160], [166, 230], [236, 300]];
+  var IN = 520, RUN = 1150, OUT = 460, GAP = 105, BACK = 6, frame = null;
+  function ease(f) { return f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; }
   function play() {
-    clearTimeout(timer); if (btn) btn.hidden = true;
-    Array.prototype.forEach.call(svg.querySelectorAll(".hsys-dot"), function (d) { d.remove(); });
-    parts.forEach(function (p) { p.classList.remove("on", "now"); });
-    svg.classList.add("play"); step(0);
+    cancelAnimationFrame(frame); if (btn) btn.hidden = true;
+    Array.prototype.forEach.call(svg.querySelectorAll(".hf-go"), function (d) { d.remove(); });
+    svg.classList.add("play"); dones.forEach(function (d) { d.style.opacity = ""; }); raws.forEach(function (r) { r.style.opacity = ""; });
+    var movers = raws.map(function (r, i) {
+      var d = document.createElementNS(NS, "circle"); d.setAttribute("r", 4.5); d.setAttribute("class", "hf-go"); d.style.display = "none";
+      if (i === BACK) svg.appendChild(d); else svg.insertBefore(d, boxes[0]);   // dots pass behind the steps; the one sent back stays in view
+      return { el: d, raw: r, done: dones[i], x0: +r.getAttribute("cx"), y0: +r.getAttribute("cy"), x1: +dones[i].getAttribute("cx"), y1: +dones[i].getAttribute("cy"),
+               start: i * GAP + (i > BACK ? 700 : 0), extra: i === BACK ? 900 : 0, landed: false };
+    });
+    var t0 = performance.now();
+    (function tick(now) {
+      var t = now - t0, lit = [false, false, false], left = 0;
+      movers.forEach(function (m) {
+        if (m.landed) return; left++;
+        var u = t - m.start; if (u < 0) return;
+        m.raw.style.opacity = "0"; m.el.style.display = "";
+        var x, y, state = "";
+        if (u < IN) { var f = ease(u / IN); x = m.x0 + (90 - m.x0) * f; y = m.y0 + (150 - m.y0) * f; }
+        else if (u < IN + RUN + m.extra) {
+          var v = u - IN; y = 150;
+          if (!m.extra) x = 90 + 220 * (v / RUN);
+          else {
+            // to the check step, back to the draft step, then all the way through
+            var a = RUN * 0.5, b = a + 450, c = b + 450;
+            if (v < a) x = 90 + 108 * (v / a);
+            else if (v < b) { x = 198 - 70 * ease((v - a) / 450); state = "bad"; }
+            else if (v < c) { x = 128 + 70 * ease((v - b) / 450); state = "bad"; }
+            else x = 198 + 112 * ((v - c) / (RUN + m.extra - c));
+          }
+          if (!state && x > 198) state = "ok";
+        } else if (u < IN + RUN + m.extra + OUT) { var g = ease((u - IN - RUN - m.extra) / OUT); x = 310 + (m.x1 - 310) * g; y = 150 + (m.y1 - 150) * g; state = "ok"; }
+        else { m.landed = true; m.el.remove(); m.done.style.opacity = "1"; return; }
+        m.el.setAttribute("cx", x.toFixed(1)); m.el.setAttribute("cy", y.toFixed(1)); m.el.setAttribute("class", "hf-go" + (state ? " " + state : ""));
+        spans.forEach(function (s, k) { if (y === 150 && x >= s[0] && x <= s[1]) lit[k] = true; });
+      });
+      boxes.forEach(function (b, k) { b.classList.toggle("lit", lit[k]); });
+      if (left) frame = requestAnimationFrame(tick);
+      else { svg.classList.remove("play"); dones.forEach(function (d) { d.style.opacity = ""; }); raws.forEach(function (r) { r.style.opacity = ""; }); if (btn) btn.hidden = false; }
+    })(t0);
   }
   if (btn) btn.addEventListener("click", play);
   setTimeout(play, 500);
 })();
-

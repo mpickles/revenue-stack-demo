@@ -119,7 +119,7 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 11: no strip of three numbers on the first screen.
         # Owner's call, Dec 12: the first screen is a drawing of how every build works, not the platform's card, so it
         # carries no work numbers at all.
-        card = home[home.index('<figure class="hsys-card">'):home.index("</figure>")]
+        card = home[home.index('<figure class="hflow-card">'):home.index("</figure>")]
         self.assertNotRegex(card, r">[^<]*\d[^<]*<")
         # Owner's call, Dec 11, late: the strip of three numbers is gone from the platform page too. The one work
         # number on the home page is still one the platform page states, in its by hand and now table.
@@ -604,12 +604,18 @@ class CommittedPages(unittest.TestCase):
         # first words of the small line above it. One credentials line under it names his real title and employer and
         # says the platform was built with Claude Code. One proof line under the buttons opens the platform.
         self.assertIn('<p class="role-line">Max Pickard<span>Marketing engineering</span><span>Chicago</span></p>', hero)
-        self.assertIn('<h1 class="name claim" data-rise>I build the systems marketing teams run on<i aria-hidden="true">.</i></h1>', hero)
+        self.assertIn('<h1 class="name claim" data-rise>I build the systems marketing teams run on<span class="hd-dot" aria-hidden="true">.</span></h1>', hero)
         self.assertEqual(home.count("<h1"), 1)
-        self.assertIn("<dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd>", hero)
+        # Owner's call, Dec 12: the strip says his current role with the employer's full name and a link, what his
+        # background is in (not his degree), and the stack he works in.
+        self.assertIn('<dt>Current role</dt><dd>Marketing Operations Specialist at <a href="https://www.upgrow.io/">Upgrow Digital Marketing</a></dd>', hero)
+        self.assertIn("<dt>Background</dt><dd>SEO, paid search and paid social, conversion tracking, data analysis and visualization</dd>", hero)
+        self.assertNotIn("<dt>Trained in</dt>", hero)
+        self.assertNotIn("<dt>Day job</dt>", hero)
         self.assertNotIn("Marketing Engineer at", home, "no job is given a title he did not hold")
         self.assertIn('<p class="pitch2">Marketing Operations Specialist at Upgrow. Three years in SEO, paid search, paid social and conversion tracking. I designed the operations platform my team works in and built it with Claude Code.</p>', hero)
-        self.assertIn('<a class="hero-proof" href="platform.html"><b></b><span>Live for up to 15 clients</span></a>', hero)
+        # Owner's call, Dec 12, later: no client count on the first screen.
+        self.assertNotIn("hero-proof", home)
         self.assertIn('<meta name="description" content="Marketing engineering in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams. Marketing Operations Specialist at Upgrow.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
@@ -618,8 +624,7 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 4: the page says what I can do. The "Learning now" item is removed.
         self.assertNotIn("Learning now", home)
         self.assertNotIn('class="stats"', hero)
-        # Dec 12: the one work number on the first screen is the proof line the owner picked, and it is said once.
-        self.assertEqual(hero.count("15 clients"), 1)
+        self.assertNotIn("15 clients", hero)
         self.assertNotIn("several clients in a day", hero)
         card = home[home.index('<a class="proj-cover shot" href="platform.html"'):home.index('<a class="proj-cover" href="project.html"')]
         for number in ("15 clients", "several clients in a day"):
@@ -804,13 +809,18 @@ class CommittedPages(unittest.TestCase):
         # the hero"): the first screen's picture is a drawing of how every build works. It is in the page's own HTML,
         # fully drawn, so it reads without the script; the script plays it once. The real platform screen is the first
         # tile of the work strip under it.
+        # Later that day (owner: the drawing "is representative of my platform", make it "more general and fun"): it
+        # is a general picture of how he works. Dots of raw data run through three steps and stack up as finished work.
         self.assertNotIn('class="hero-shot"', home)
-        self.assertEqual(split.count('<figure class="hsys-card">'), 1)
-        drawing = split[split.index('<svg class="hsys"'):split.index("</svg>")]
-        for said in ("One warehouse", "Model drafts", "Code checks", "Person approves", "Quarterly reviews", "Budget pacing"):
+        self.assertNotIn("hsys", home)
+        self.assertEqual(split.count('<figure class="hflow-card">'), 1)
+        drawing = split[split.index('<svg class="hflow"'):split.index("</svg>")]
+        for said in ("Draft", "Check", "Approve"):
             self.assertIn(f">{said}</text>", drawing)
-        self.assertEqual(len(set(re.findall(r'data-s="(\d)"', drawing))), 7, "seven stages, in order")
-        self.assertIn('document.querySelector("svg.hsys")', home[home.index("<script"):])
+        for gone in ("warehouse", "Quarterly", "Budget pacing", "Tag manager"):
+            self.assertNotIn(gone, drawing, "nothing that names the platform")
+        self.assertEqual(drawing.count('class="hf-raw"'), drawing.count('class="hf-done"'), "every dot that comes in comes out")
+        self.assertIn('document.querySelector("svg.hflow")', home[home.index("<script"):])
         strip = hero[hero.index('<div class="hero-work'):]
         self.assertIn('src="img/platform/04-client-overview-light.webp"', strip)
         self.assertIn('src="img/platform/04-client-overview-dark.webp"', strip)
@@ -1303,7 +1313,7 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 4: the page lists what loads and stops there. It does not list what is switched off.
         self.assertNotIn("paused", loads.lower())
         app = self.pages["platform-web-app.html"]
-        door = app[app.index("comes in by the same door</h2>"):app.index("It also tracks its own use</h2>")]
+        door = app[app.index("A custom MCP server for the team"):app.index("It also tracks its own use</h2>")]
         self.assertIn("<dt>59 tools</dt><dd>37 read, 21 write and 1 starts a run.</dd>", door)
         self.assertEqual(37 + 21 + 1, 59)
         # Owner's call, Dec 12 ("why not just show the extra choice?"): no choice is folded away on a part page.
@@ -1440,7 +1450,7 @@ class CommittedPages(unittest.TestCase):
         # works and what the business gets): no table of test counts. The page leads with what the team gained,
         # then where the tables are used, the design decisions, how it runs.
         self.assertNotIn("What the tests catch", page)
-        order = ["What changed</h2>", "One set of tables, five uses</h2>", "Six design decisions</h2>", "236 models, in five groups</h2>",
+        order = ["What changed</h2>", "One set of tables, five uses</h2>", "Six design decisions</h2>", "The models, in five groups</h2>",
                  "The morning build</h2>", "How a change ships</h2>", "What I chose, and what I turned down</h2>"]
         at = [page.index(h) for h in order]
         self.assertEqual(at, sorted(at))
