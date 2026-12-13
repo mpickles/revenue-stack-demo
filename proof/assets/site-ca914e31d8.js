@@ -1005,3 +1005,39 @@
   }, { threshold: 0.3 });
   blocks.forEach((b) => io.observe(b));
 })();
+
+// The home page drawing. It plays once when the page opens: each stage comes forward in order and a lime dot runs the
+// line into it. Then it rests fully drawn, and Replay runs it again. Nothing loops. With "reduce motion" it is simply there.
+(function () {
+  var svg = document.querySelector("svg.hsys"); if (!svg) return;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, NS = "http://www.w3.org/2000/svg";
+  var btn = document.querySelector(".hsys-replay"), parts = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), timer = null, last = 6;
+  if (still) return;
+  function dot(path) {
+    var d = document.createElementNS(NS, "circle"), L = path.getTotalLength(), t0 = null, ms = Math.max(380, Math.min(900, L * 4));
+    d.setAttribute("r", 4); d.setAttribute("class", "hsys-dot"); svg.appendChild(d);
+    (function frame(now) {
+      if (t0 === null) t0 = now;
+      var f = Math.min(1, (now - t0) / ms), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, pt = path.getPointAtLength(L * e);
+      d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y);
+      if (f < 1) requestAnimationFrame(frame); else setTimeout(function () { d.remove(); }, 160);
+    })(performance.now());
+  }
+  function step(i) {
+    parts.forEach(function (p) {
+      var s = +p.getAttribute("data-s");
+      p.classList.toggle("on", s <= i); p.classList.toggle("now", s === i);
+      if (s === i && p.tagName.toLowerCase() === "path") dot(p);
+    });
+    if (i < last) timer = setTimeout(function () { step(i + 1); }, i === 0 ? 700 : 850);
+    else timer = setTimeout(function () { svg.classList.remove("play"); parts.forEach(function (p) { p.classList.remove("on", "now"); }); if (btn) btn.hidden = false; }, 1100);
+  }
+  function play() {
+    clearTimeout(timer); if (btn) btn.hidden = true;
+    Array.prototype.forEach.call(svg.querySelectorAll(".hsys-dot"), function (d) { d.remove(); });
+    parts.forEach(function (p) { p.classList.remove("on", "now"); });
+    svg.classList.add("play"); step(0);
+  }
+  if (btn) btn.addEventListener("click", play);
+  setTimeout(play, 500);
+})();

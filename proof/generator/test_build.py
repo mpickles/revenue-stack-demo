@@ -116,11 +116,11 @@ class CommittedPages(unittest.TestCase):
         home = self.files["index.html"]
         self.assertIn("<title>Max Pickard | Marketing engineering, Chicago</title>", home)
         # The platform's own headline numbers sit on its card on the first screen. No other work numbers there.
-        card = home[home.index('<a class="hero-shot"'):home.index("</a>", home.index('<a class="hero-shot"'))]
-        # Owner's call, Dec 11: no strip of three numbers on the first screen. One sentence says what the platform
-        # is for and gives the one result that matters, the deck time.
-        self.assertIn("7 minutes", card)
-        self.assertNotIn("Up to 15", card)
+        # Owner's call, Dec 11: no strip of three numbers on the first screen.
+        # Owner's call, Dec 12: the first screen is a drawing of how every build works, not the platform's card, so it
+        # carries no work numbers at all.
+        card = home[home.index('<figure class="hsys-card">'):home.index("</figure>")]
+        self.assertNotRegex(card, r">[^<]*\d[^<]*<")
         # Owner's call, Dec 11, late: the strip of three numbers is gone from the platform page too. The one work
         # number on the home page is still one the platform page states, in its by hand and now table.
         self.assertIn("7 min", self.files["platform.html"])
@@ -550,7 +550,10 @@ class CommittedPages(unittest.TestCase):
     def test_the_first_screen_has_one_button_into_the_platform(self):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
-        self.assertEqual(hero.count('<a class="see" href="platform.html">See the platform</a>'), 1)
+        # Owner's call, Dec 12: the two buttons under the pitch go to Projects and to About, on this page.
+        self.assertEqual(hero.count('<a class="see" href="#work">See my projects</a>'), 1)
+        self.assertEqual(hero.count('<a class="see alt" href="#about">About me</a>'), 1)
+        self.assertNotIn('<a class="see" href="platform.html">', hero)
 
     def test_every_page_has_the_search_basics(self):
         """One title, one description that fits a search result, one h1, and one canonical address."""
@@ -594,17 +597,19 @@ class CommittedPages(unittest.TestCase):
     def test_the_first_screen_is_about_me_and_the_platform_numbers_sit_on_the_platform_card(self):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
-        self.assertIn('aria-label="Max Pickard"', hero[hero.index("<h1"):hero.index("</h1>")])
         # Owner's wording, Nov 27: his title, then what he builds in the words job posts use, then his three years.
-        # Owner's call, Dec 7: the first line names the work, marketing engineering, which is the word the people he wants
-        # to reach use for it. It is the field, not a job title he has held. His real title stays on the same screen.
-        self.assertIn('<p class="role-line">Marketing engineering<span>Chicago</span></p>', hero)
+        # Owner's call, Dec 7: the first line names the work, marketing engineering. It is the field, not a job title
+        # he has held. His real title stays on the same screen.
+        # Owner's call, Dec 12 (picked from three rendered options): the headline is what he does, and his name is the
+        # first words of the small line above it. One credentials line under it names his real title and employer and
+        # says the platform was built with Claude Code. One proof line under the buttons opens the platform.
+        self.assertIn('<p class="role-line">Max Pickard<span>Marketing engineering</span><span>Chicago</span></p>', hero)
+        self.assertIn('<h1 class="name claim" data-rise>I build the systems marketing teams run on<i aria-hidden="true">.</i></h1>', hero)
+        self.assertEqual(home.count("<h1"), 1)
         self.assertIn("<dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd>", hero)
         self.assertNotIn("Marketing Engineer at", home, "no job is given a title he did not hold")
-        self.assertIn('<p class="pitch">I build AI workflows, automations and internal tools for marketing and GTM teams.</p>', hero)
-        # Owner's call, Dec 4: shorter, and the hero does not name the employer. The strip under it does.
-        self.assertIn('<p class="pitch2">Three years in SEO, paid search and conversion tracking. I designed and built the operations platform my team runs on.</p>', hero)
-        self.assertLess(hero.index('<p class="pitch">'), hero.index('<p class="pitch2">'))
+        self.assertIn('<p class="pitch2">Marketing Operations Specialist at Upgrow. Three years in SEO, paid search, paid social and conversion tracking. I designed the operations platform my team works in and built it with Claude Code.</p>', hero)
+        self.assertIn('<a class="hero-proof" href="platform.html"><b></b><span>Live for up to 15 clients</span></a>', hero)
         self.assertIn('<meta name="description" content="Marketing engineering in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams. Marketing Operations Specialist at Upgrow.">', home)
         self.assertNotIn("Analytics developer", home)
         self.assertNotIn("in public", home[: home.index("</head>")])
@@ -613,8 +618,9 @@ class CommittedPages(unittest.TestCase):
         # Owner's call, Dec 4: the page says what I can do. The "Learning now" item is removed.
         self.assertNotIn("Learning now", home)
         self.assertNotIn('class="stats"', hero)
-        for number in ("15 clients", "several clients in a day"):
-            self.assertNotIn(number, hero, number)
+        # Dec 12: the one work number on the first screen is the proof line the owner picked, and it is said once.
+        self.assertEqual(hero.count("15 clients"), 1)
+        self.assertNotIn("several clients in a day", hero)
         card = home[home.index('<a class="proj-cover shot" href="platform.html"'):home.index('<a class="proj-cover" href="project.html"')]
         for number in ("15 clients", "several clients in a day"):
             self.assertEqual(card.count(number), 1, number)
@@ -794,13 +800,20 @@ class CommittedPages(unittest.TestCase):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         split = hero[hero.index('<div class="hero-split">'):hero.index('<div class="hero-work')]
-        self.assertEqual(split.count('<a class="hero-shot" href="platform.html">'), 1)
-        shot = split[split.index('<a class="hero-shot"'):split.index("</a>", split.index('<a class="hero-shot"'))]
-        self.assertIn('src="img/platform/04-client-overview-light.webp"', shot)
-        self.assertIn('src="img/platform/04-client-overview-dark.webp"', shot)
-        self.assertNotIn('loading="lazy"', shot, "the first screen's picture is not lazy")
-        self.assertIn("made-up clients", shot, "a real screen, and it says the clients are made up")
-        self.assertIn("take on more clients without hiring", shot, "it says what the platform is for")
+        # Owner's call, Dec 12 ("not sure I like the hero being the operations platform", then "an animated system for
+        # the hero"): the first screen's picture is a drawing of how every build works. It is in the page's own HTML,
+        # fully drawn, so it reads without the script; the script plays it once. The real platform screen is the first
+        # tile of the work strip under it.
+        self.assertNotIn('class="hero-shot"', home)
+        self.assertEqual(split.count('<figure class="hsys-card">'), 1)
+        drawing = split[split.index('<svg class="hsys"'):split.index("</svg>")]
+        for said in ("One warehouse", "Model drafts", "Code checks", "Person approves", "Quarterly reviews", "Budget pacing"):
+            self.assertIn(f">{said}</text>", drawing)
+        self.assertEqual(len(set(re.findall(r'data-s="(\d)"', drawing))), 7, "seven stages, in order")
+        self.assertIn('document.querySelector("svg.hsys")', home[home.index("<script"):])
+        strip = hero[hero.index('<div class="hero-work'):]
+        self.assertIn('src="img/platform/04-client-overview-light.webp"', strip)
+        self.assertIn('src="img/platform/04-client-overview-dark.webp"', strip)
         self.assertNotIn("hero-shot-n", home, "no strip of three numbers under the picture")
         self.assertNotIn("<div data-hl-stage", home, "no drawing on the home page")
         self.assertNotIn("Point at something on my desk", home)
@@ -851,9 +864,10 @@ class CommittedPages(unittest.TestCase):
         home = self.pages["index.html"]
         hero = home[home.index('<header class="hero'):home.index("</header>")]
         work = hero[hero.index('<div class="hero-work'):]
-        self.assertEqual(hero.count('<a class="hero-shot" href="platform.html"'), 1)
+        # Owner's call, Dec 12: the platform is the first tile of the strip, not the large picture.
+        self.assertEqual(work.count('<a class="hw" href="platform.html"'), 1)
         self.assertEqual(work.count('<a class="hw" href="project.html"'), 1)
-        self.assertLess(hero.index('<a class="hero-shot" href="platform.html"'), hero.index('<a class="hw" href="project.html"'), "the live platform comes first and is the large picture")
+        self.assertLess(work.index('<a class="hw" href="platform.html"'), work.index('<a class="hw" href="project.html"'), "the live platform comes first")
         for case in self.config["cases"]:
             self.assertIn(f'href="{case["file"]}"', work)
         # A card on the first screen and the card in Projects open the same page. Only one may carry the
@@ -908,8 +922,13 @@ class CommittedPages(unittest.TestCase):
         style = self.pages["index.html"]
         self.assertIn(".status.is-live,.rows .status.is-live{color:var(--ok)}", style)
         self.assertIn(".status.is-active,.rows .status.is-active{color:var(--warn)}", style)
-        self.assertIn('<span class="status is-live">Live at work</span>', self.pages["index.html"])
-        self.assertIn('class="status is-live">Live at Upgrow', self.pages["platform.html"])
+        # Owner's call, Dec 12 ("for status we just say Live"): a live status is the one word. The client count moved
+        # to its own row beside it.
+        self.assertIn('<span class="status is-live">Live</span>', self.pages["index.html"])
+        for path, page in self.pages.items():
+            for said in re.findall(r'class="status is-live"[^>]*>([^<]*)<', page):
+                self.assertEqual(said.strip(), "Live", path)
+        self.assertIn("<dt>Runs for</dt><dd>Up to 15 clients at Upgrow</dd>", self.pages["platform.html"])
 
     def test_projects_is_the_one_dark_band_and_the_two_projects_alternate(self):
         home = self.pages["index.html"]
@@ -924,14 +943,18 @@ class CommittedPages(unittest.TestCase):
 
     def test_skills_are_plain_lines_and_about_leads_with_the_line_people_remember(self):
         home = self.pages["index.html"]
-        skills = home[home.index('id="skills"'):home.index('id="about"')]
+        # Owner's call, Dec 12 ("why About at the bottom?"): About sits right under the work. Then experience,
+        # education, skills, and what I am doing now.
+        order = re.findall(r'<section class="sec[^"]*" id="([a-z-]+)"', home)
+        self.assertEqual(order, ["work", "client-work", "about", "experience", "education", "skills", "now"])
+        skills = home[home.index('<section class="sec" id="skills"'):home.index('<section class="sec" id="now"')]
         self.assertNotIn("<table", skills)
         self.assertEqual(skills.count("<dt>"), 6)
         self.assertEqual(skills.count('<dt><svg viewBox="0 0 24 24" aria-hidden="true">'), 6, "an icon on each")
         self.assertEqual(skills.count('<ul class="tags">'), 6)
         # Owner's call, Dec 4: the "Learning:" lines under the skills are removed.
         self.assertNotIn("Learning: ", skills)
-        about = home[home.index('id="about"'):]
+        about = home[home.index('<section class="sec" id="about"'):]
         about = about[: about.index("</section>")]
         # Owner's call, Dec 11: work only in About, and no slogan. The large line is his degree and its focus.
         self.assertIn('<p class="big">Applied mathematics at UC San Diego: data science, optimization and machine learning.</p>', about)
@@ -1496,6 +1519,8 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("overflow-y:auto", wide)
         self.assertIn("marks[0].getBoundingClientRect().top", script)
         self.assertNotIn("pmenu-btn", script + css)
+        # Owner, Dec 12: the footer band was pushed right by the column. It runs the full width again.
+        self.assertIn(".has-pmenu .contact{position:relative;z-index:16;margin-left:calc(-1 * var(--pm));padding-left:var(--pm)}", wide)
         # Owner's go, Dec 12: a page with no index of its own (the Roadwren brief and rules, the colophon) gets one at
         # the top of its content from the same script, so phones have it on every long page.
         self.assertIn('if (!main.querySelector(".toc")) {', script)
@@ -1587,6 +1612,30 @@ class CommittedPages(unittest.TestCase):
         self.assertIn("built it with Claude Code", page)
         self.assertNotIn("every part of it myself", page)
         self.assertIn('<div class="kg boxed" id="patterns">', page)
+
+    def test_the_site_has_the_three_files_ai_search_and_crawlers_read(self):
+        # Owner's go, Dec 12 ("just add everything now"): a robots file that lets the AI crawlers in and names the
+        # sitemap, a sitemap of every page, a short summary file for a language model, and structured data on every
+        # page. The pages still say noindex until the owner lifts it; that is one line and his call.
+        files = build.site_files(self.pages)
+        site = self.config["site"].rstrip("/")
+        for name, text in files.items():
+            self.assertEqual((build.PROOF / name).read_text(encoding="utf-8"), text, name)
+        self.assertIn("User-agent: *\nAllow: /", files["robots.txt"])
+        for bot in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"):
+            self.assertIn(f"User-agent: {bot}\nAllow: /", files["robots.txt"])
+        self.assertIn(f"Sitemap: {site}/sitemap.xml", files["robots.txt"])
+        listed = re.findall(r"<loc>(.*?)</loc>", files["sitemap.xml"])
+        self.assertEqual(len(listed), len(self.pages) - 1, "every page but the 404")
+        self.assertEqual(listed[0], site + "/")
+        self.assertTrue(files["llms.txt"].startswith("# Max Pickard\n\n> "))
+        for path in self.pages:
+            if path not in ("404.html", "index.html"):
+                self.assertIn(f"]({site}/{path}): ", files["llms.txt"], path)
+        self.assertLess(files["llms.txt"].index("/platform.html)"), files["llms.txt"].index("/platform-clean.html)"))
+        for path, page in self.pages.items():
+            self.assertEqual(page.count('<script type="application/ld+json">'), 0 if path == "404.html" else 1, path)
+            self.assertIn("noindex", page, path)
 
     def test_no_em_dashes(self):
         for path, text in self.pages.items():
