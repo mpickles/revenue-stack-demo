@@ -4,6 +4,16 @@
 
 Home: https://max-pickard-portfolio.vercel.app/
 
+## Who I am
+
+- Role: Marketing Operations Specialist at Upgrow, a marketing agency for B2B software companies. I started there in 2024 as an SEO intern and became a specialist the same year.
+- Based in Chicago.
+- Education: B.S. in Applied Mathematics, UC San Diego (data science, optimization, machine learning).
+- What I do: marketing engineering and marketing operations. AI workflows and agents, SEO and AEO (AI search), paid search and paid social, conversion tracking, and the data behind them.
+- What I built: the operations platform my team works in. One warehouse, a web app, and agents, AI tools and scheduled automations on top. It runs up to 15 clients. I designed it and built it with Claude Code.
+- How I work: a model makes the judgment, code checks every number, and a person approves every change.
+- Contact: maxapickard@gmail.com
+
 ## Operations platform
 
 - [I built the operations platform a paid media team works in](https://max-pickard-portfolio.vercel.app/platform.html): The operations platform I built for a paid media team: a tested warehouse, a web app and the workflows on top.

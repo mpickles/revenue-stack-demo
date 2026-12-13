@@ -487,7 +487,11 @@ def with_preview(path, text, config):
         person = {"@context": "https://schema.org", "@type": "Person", "name": "Max Pickard", "jobTitle": "Marketing Operations Specialist",
                   "url": site + "/", "address": {"@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL"},
                   "sameAs": ["https://www.linkedin.com/in/maxwellapickard/"],
-                  "knowsAbout": ["Marketing operations", "GTM engineering", "AI workflows", "Conversion tracking", "Paid search", "BigQuery", "Salesforce", "HubSpot"]}
+                  "description": line, "email": "mailto:" + config["contact"]["email"],
+                  "worksFor": {"@type": "Organization", "name": "Upgrow"},
+                  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of California San Diego"},
+                  "knowsAbout": ["Marketing engineering", "Marketing operations", "AI workflows and agents", "Answer engine optimization (AEO)", "SEO", "Paid search", "Paid social",
+                                 "Conversion tracking", "BigQuery", "HubSpot", "Salesforce", "Claude Code"]}
         tags += '\n  <script type="application/ld+json">' + json.dumps(person) + "</script>"
     elif path != "404.html":  # every other page says what it is and who wrote it, in the same form
         about = {"@context": "https://schema.org", "@type": "WebPage", "name": html.unescape(title), "description": line, "url": url,
@@ -920,7 +924,15 @@ def site_files(pages):
     groups = (("Operations platform", lambda p: p.startswith("platform")), ("Lead pipeline", lambda p: p == "project.html" or p.startswith(("builds/", "roadwren"))),
               ("Client work", lambda p: p.startswith("case-")), ("About this site", lambda p: p == "colophon.html"))
     home = html.unescape(re.search(r'<meta name="description" content="(.*?)">', pages["index.html"], re.S).group(1))
-    llms = f"# Max Pickard\n\n> {home}\n\nHome: {site}/\n"
+    contact = load_config()["contact"]
+    llms = (f"# Max Pickard\n\n> {home}\n\nHome: {site}/\n\n## Who I am\n\n"
+            "- Role: Marketing Operations Specialist at Upgrow, a marketing agency for B2B software companies. I started there in 2024 as an SEO intern and became a specialist the same year.\n"
+            "- Based in Chicago.\n"
+            "- Education: B.S. in Applied Mathematics, UC San Diego (data science, optimization, machine learning).\n"
+            "- What I do: marketing engineering and marketing operations. AI workflows and agents, SEO and AEO (AI search), paid search and paid social, conversion tracking, and the data behind them.\n"
+            "- What I built: the operations platform my team works in. One warehouse, a web app, and agents, AI tools and scheduled automations on top. It runs up to 15 clients. I designed it and built it with Claude Code.\n"
+            "- How I work: a model makes the judgment, code checks every number, and a person approves every change.\n"
+            f"- Contact: {contact['email']}\n")
     for name, belongs in groups:
         rows = [said(p) for p in listed if belongs(p)]
         if rows:
