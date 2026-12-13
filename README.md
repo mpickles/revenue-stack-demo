@@ -62,15 +62,9 @@ npm run test:e2e
 
 ## The portfolio site
 
-My portfolio is plain HTML in `proof/`. A short Python script builds it: the home page from `proof/generator/templates/home.html` and `proof/generator/builds.json`, and one write-up page per build from that build's README. After changing a README, run it and commit the pages.
+The write-up of each build is on my portfolio: https://max-pickard-portfolio.vercel.app
 
-```
-pip install -r proof/generator/requirements.txt
-python proof/generator/build.py
-python -m unittest discover -s proof/generator -p "test_*.py"
-```
-
-GitHub runs the same tests on every pull request, and they fail if a page is out of date with its README.
+The portfolio has its own repo. It lived in this one, in `proof/`, until December 12, 2026.
 
 ## Decisions and limits
 
