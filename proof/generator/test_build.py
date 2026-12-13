@@ -608,7 +608,7 @@ class CommittedPages(unittest.TestCase):
         self.assertEqual(home.count("<h1"), 1)
         self.assertIn("<dt>Day job</dt><dd>Marketing Operations Specialist at Upgrow</dd>", hero)
         self.assertNotIn("Marketing Engineer at", home, "no job is given a title he did not hold")
-        self.assertIn('<p class="pitch2">Marketing Operations Specialist at Upgrow. Three years in SEO, AEO, paid search, paid social and conversion tracking. I designed the operations platform my team works in and built it with Claude Code.</p>', hero)
+        self.assertIn('<p class="pitch2">Marketing Operations Specialist at Upgrow. Three years in SEO, paid search, paid social and conversion tracking. I designed the operations platform my team works in and built it with Claude Code.</p>', hero)
         self.assertIn('<a class="hero-proof" href="platform.html"><b></b><span>Live for up to 15 clients</span></a>', hero)
         self.assertIn('<meta name="description" content="Marketing engineering in Chicago. I build AI workflows, automations and internal tools for marketing and GTM teams. Marketing Operations Specialist at Upgrow.">', home)
         self.assertNotIn("Analytics developer", home)
