@@ -19,7 +19,7 @@ flowchart LR
   SF --> F[Flows: stage, campaign, owner]
   F -->|stage changes| H
   H --> N[Nurture: five emails,<br/>stopped when the lead qualifies]
-  M[Monitors: a test lead every hour,<br/>a tracking check every day] -.checks.-> S
+  M[Monitors: a test lead on a schedule,<br/>a tracking check every day] -.checks.-> S
   M -.checks.-> SF
   SF --> W[Warehouse: revenue by channel in SQL]
   T --> W
@@ -29,13 +29,15 @@ flowchart LR
 
 Five parts, in the order a lead moves through them. All five are live. Each has a write-up on [my portfolio](https://max-pickard-portfolio.vercel.app).
 
-| Part | Folders | Result |
+| Part | Folders | What it does for the business |
 |---|---|---|
-| Tracked site: consent, click IDs, hidden fields, lead API, Tag Manager and GA4 | `site/`, [`tagging/`](tagging) | 2 of 2 live runs landed as designed: accept and reject |
-| Lead routing: Salesforce Flows for stage, campaign and owner, queues, duplicate rules | [`crm/salesforce/`](crm/salesforce) | 35 of 35 test leads landed in the right stage, campaign and queue |
-| Nurture and sync: five HubSpot emails over 90 days, stopped the day the lead qualifies | [`crm/hubspot/`](crm/hubspot), [`docs/hubspot-nurture.md`](docs/hubspot-nurture.md) | 11 of 11 planted contacts matched the answer key |
-| Monitoring: a test lead through the real form every hour, a tracking check every day | [`automation/monitors/`](automation/monitors), `automation/n8n/` | 5 planted failures, 5 alerts. A clean run stays silent |
-| Warehouse: leads, deals, ad spend and site visits modelled in SQL, to say which channels produce revenue | [`warehouse/`](warehouse) | 24 of 24 figures match an answer key written a different way |
+| Tracked site: consent, click IDs, hidden fields, lead API, Tag Manager and GA4 | `site/`, [`tagging/`](tagging) | Only what the visitor agreed to is tracked, and the ad click survives into the CRM |
+| Lead routing: Salesforce Flows for stage, campaign and owner, queues, duplicate rules | [`crm/salesforce/`](crm/salesforce) | Every lead gets a stage, a campaign and an owner. A repeat fill updates the same lead |
+| Nurture and sync: five HubSpot emails over 90 days, stopped the day the lead qualifies | [`crm/hubspot/`](crm/hubspot), [`docs/hubspot-nurture.md`](docs/hubspot-nurture.md) | A lead that is not ready hears from the company for 90 days, and the emails stop the day it qualifies |
+| Monitoring: a test lead through the real form on a schedule, a tracking check every day | [`automation/monitors/`](automation/monitors), `automation/n8n/` | A broken form or a lead that lost its tracking is caught the same day. A clean run stays silent |
+| Warehouse: leads, deals, ad spend and site visits modelled in SQL, to say which channels produce revenue | [`warehouse/`](warehouse) | Shows which channels produce revenue, not just leads |
+
+Each part was checked against an answer key written before the build. The checks and their results are in each part's folder.
 
 Also in the repo: an AI crawler log for the site ([`pipelines/ai_crawl/`](pipelines/ai_crawl)), built and tested, not collecting yet.
 
@@ -90,4 +92,4 @@ I design and run this. Claude Code writes most of the code from my specs. The te
 
 ## Not in this repo
 
-Client names, client data and anything from my employer. The one exception is the portfolio home page, which names where I work. Secrets live in environment variables and a pre-commit hook blocks commits that contain one.
+Client names, client data and anything from my employer. Secrets live in environment variables and a pre-commit hook blocks commits that contain one.
