@@ -2,6 +2,8 @@
 
 Status: live. Both monitors are running and each alert was tested on Nov 29, 2026.
 
+The browser check is set to hourly. In its first two weeks GitHub's free scheduler ran it about twice a day (25 scheduled runs, Nov 30 to Dec 13, 2026). See the limits below.
+
 Two monitors that check whether the lead pipeline still works, without waiting
 for someone to notice that leads stopped.
 
@@ -101,6 +103,7 @@ has the status.
 - **HubSpot.** The form also updates one HubSpot contact every hour. The
   HubSpot nurture build must leave out company "Roadwren Monitor" in its
   enrollment rules, or that contact gets the emails.
+- **Skipped runs, found Dec 13, 2026.** The schedule asks for every hour at :05. The run history shows 25 scheduled runs in 13 days, with gaps of 6 to 24 hours, and nothing said so. A broken form is caught the same day, not within the hour. At a real company: a scheduler that keeps its hour, and an alert when a run is missed.
 - **75-minute window.** GitHub cron often starts late. A run that starts at :20
   still leaves the :15 check looking at the run before (about 70 minutes).
 - **Repeat alerts.** While something is broken, n8n posts every hour. That is
