@@ -24,8 +24,7 @@ not just leads?
 ## Stack
 - BigQuery, free sandbox, datasets in the US region.
 - dbt Core with the BigQuery adapter. New dependency, so it needs an OK
- first: it is the stack the owner has to explain in interviews. The version
- is pinned when it is added.
+ first. The version is pinned when it is added.
 - The generator is plain Python, standard library only, fixed seed.
 
 ## The data (all made up, fixed seed, Dec 1 2025 to Nov 30 2026)
@@ -124,14 +123,14 @@ Time bars, blank editor, no AI: dedupe in 10 minutes, first-touch
 attribution in 15, cohort funnel conversion in 20.
 
 Unseen tables: 20 DataLemur problems, 15 minutes each, blank editor, no
-AI, on tables never seen before. Interviews hand over a new schema; the
+AI, on tables never seen before. Real work hands over a new schema; the
 Roadwren drills alone do not train that.
 
 Redo from blank: each Stage 1 and Stage 2 query is written again from a
 blank editor a week after it first passed. Spaced recall is what makes it
 stick under pressure.
 
-Python, two drills, the two tasks GTM coding rounds give most often:
+Python, two drills:
 - Enrichment script: read a CSV of leads, call an enrichment API for each,
   write the results to a new CSV. The API sometimes fails or times out.
 - JSON parsing: pull the needed fields out of a nested API response where
@@ -139,10 +138,6 @@ Python, two drills, the two tasks GTM coding rounds give most often:
 Claude writes the fake API and the grader; Max writes the script. Plain
 Python, standard library only. Bar: it runs and the output is right, on
 the messy cases too. Saved in warehouse/drills/python/.
-
-Mock rounds: Claude plays the interviewer on a new schema, 30 minutes, out
-loud, with a gap left in the prompt on purpose. Scored on the four steps
-above, not just the answer. One after Stage 2, one before applying.
 
 ## Stage 3: dbt
 Courses first: dbt Fundamentals, then dbt's "How we structure our dbt
@@ -215,7 +210,6 @@ is made up.
 | Unseen tables | 20 DataLemur problems solved inside 15 minutes each, no AI |
 | Redo from blank | Every Stage 1 and 2 query passes again a week later, from a blank editor |
 | Python drills | Both scripts pass the grader, including the failed calls and missing fields |
-| Mock rounds | Two done; the second scores clarify, grain and check on every question |
 | dbt build | Every model builds and every test passes |
 | Hand-written tests | All five pass, and each fails when its bug is put back |
 | Funnel | Lead, opportunity and won counts by channel match the answer key |
