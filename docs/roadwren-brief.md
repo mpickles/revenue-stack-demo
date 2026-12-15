@@ -1,6 +1,6 @@
 # Roadwren company brief
 
-Version 4, November 25, 2026. Roadwren is made up. This page is the one place that says who it sells to and how a lead is judged. Every build in this repo reads its rules from here. If a rule changes, it changes here first, then in the build.
+Version 5, December 14, 2026. Roadwren is made up. This page is the one place that says who it sells to and how a lead is judged. Every build in this repo reads its rules from here. If a rule changes, it changes here first, then in the build.
 
 Review it whenever a threshold, a stage or a channel name changes, and bump the version.
 
@@ -23,7 +23,7 @@ Review it whenever a threshold, a stage or a channel name changes, and bump the 
 
 | Who | Why | What happens |
 |---|---|---|
-| Fleets under 20 vehicles | Too small for a sales conversation at these prices | Saved, never blocked. Stage Nurture, reason "Below fleet threshold" |
+| Fleets under 20 vehicles | Too small for a sales conversation at these prices | Saved, never blocked. Stage Nurture, reason "Below fleet threshold". HubSpot then sends the small fleet nurture, five emails over 90 days (docs/hubspot-nurture.md) |
 | Long-haul trucking that mainly needs hours-of-service compliance | Roadwren has no such product | Disqualified, reason "Other" |
 | Students, personal use, competitors, spam | No deal possible | Disqualified with the matching reason |
 
@@ -83,7 +83,7 @@ A lead is converted to an opportunity only from SQL. A rule refuses the conversi
 | Free email address (gmail, yahoo, hotmail, outlook) with 20 or more vehicles | Saved. Stage New, reason "Free email needs review", Needs Review Queue. A person who decides the lead is real sets the stage to MQL by hand. The Flow then clears the reason and sends the lead to its segment's queue | Small fleet owners often use personal email. Blocking would lose real buyers, and a blocked web lead is never created at all |
 | The visitor rejected cookies | Saved and judged like any other lead. Click IDs and UTM values are blank. Never sent to an ad platform | Cookie consent is permission to track and to share data for ads. It is not permission to be a lead |
 | The same person sends the form again | One lead. The repeat is logged, not saved as a second lead. Before it creates a lead, the site looks for one with the same email that is not converted. If it finds one it updates that lead with the latest values, adds 1 to Form Fill Count and stamps Latest Form Fill Date. A click ID or UTM value is only replaced when the new form fill carries one | Two records for one person split their history |
-| Someone at a company that is already a customer | Saved and judged like any other lead. The person who spots it sets the stage to New with the reason "Existing customer". The Flow then moves it to the Needs Review Queue | Their account owner should answer, not a new-business rep. In New it is not counted against the response target. Nothing detects this automatically yet |
+| Someone at a company that is already a customer, or in an open deal | Saved and judged like any other lead. A Flow then matches the lead's email domain to the website domain on an account. When that account is a customer or has an open deal, and a queue still owns the lead, the account owner becomes the lead's owner. Any other matched account is linked on the lead, which keeps its queue. The stage never changes, and the Account Match field says why the owner did. When the match misses (a free email address, a subdomain, a second domain), the person who spots it sets the stage to New with the reason "Existing customer", and the Flow moves the lead to the Needs Review Queue | Their account owner should answer, not a new-business rep. A matched MQL keeps its stage, so the response target still runs, now for the account owner. A lead set to New by hand is not counted against it |
 | UTM medium that matches no channel | Channel "Other" | A typo should be visible, not hidden inside a real channel |
 | Free email address with under 20 vehicles | The fleet size rule wins. Stage Nurture, reason "Below fleet threshold", Nurture Queue | The lead is too small whatever its email address, so nobody needs to review it |
 | Free email address with no fleet size | Stage New, Needs Review Queue, no reason | The free email rule needs 20 or more vehicles, and a blank is not 20 or more. The lead is already waiting for a person |
@@ -157,21 +157,23 @@ The click is dated from the lead's Created Date. When a lead has sent the form m
 | Writer | May write | Never writes |
 |---|---|---|
 | The site form, through the Salesforce API as the integration user | Name, email, company, fleet size, Referring Domain, Landing Page, UTM values, click IDs, the three consent fields, Form Fill Count, Latest Form Fill Date | Stage, segment, owner |
-| The Salesforce Flow | Lifecycle Stage, Stage Reason, Segment, Expected Annual Value, Lead Source, the stage dates, Response Overdue, Lead Email Copy, Owner (a queue) | The AI score fields |
+| The Salesforce Flow | Lifecycle Stage, Stage Reason, Segment, Expected Annual Value, Lead Source, the stage dates, Response Overdue, Lead Email Copy, Matched Account, Account Match, Owner (a queue, or the account owner when the account match finds a customer or an open deal) | The AI score fields |
 | A rep | Stage (Working, SQL, Nurture, Disqualified, MQL only to release a lead held in New, and New only to hand an existing customer to review), Stage Reason, Owner (a person), Lead Status | The click ID, UTM and consent fields |
-| The AI lead qualifier | Its own four score fields. It may move the owner off a queue | Lifecycle Stage. A field a person edited |
+| HubSpot's Salesforce integration | A blank fleet size, click ID, UTM value, Landing Page, Referring Domain, name or company, filled from HubSpot's copy. Email and the email opt-out, in both directions. Every field is listed in docs/system-of-record.md | Stage, Stage Reason, segment, expected annual value, the stage dates, Response Overdue, Form Fill Count and its date, the consent fields, owner |
+| The AI lead qualifier (planned, not built) | Its own four score fields. It may move the owner off a queue | Lifecycle Stage. A field a person edited |
 
 ## 10. Known limits
 
 - One set of UTM and click ID fields per lead: the latest values. A larger setup keeps first touch and latest touch apart.
-- MQL is a rule, not a score. There is no behavior scoring because the only thing a visitor can do is ask for a demo.
-- No lookup of whether a lead's company is already an account. The "Existing customer" reason is set by a person.
+- MQL is a rule, not a score. HubSpot holds two scores, Roadwren fit and Roadwren engagement (clicks in nurture emails). They inform and never qualify, because the demo form is still the only way to ask for sales.
+- A lead is matched to an account on the exact email domain only. A subdomain, a second domain or a free email address does not match, and the "Existing customer" reason is then set by a person. When several accounts share a domain, the most recently changed one wins.
+- A small fleet at a company with an open deal goes to the account owner and keeps the stage Nurture, so the nurture emails still go out. The fix, one more line in HubSpot's "Do not nurture" segment, is not built.
 - Expected annual value uses the bottom of the band and the cheapest plan.
 - A repeat is matched on the exact email. The same person using a second address becomes a second lead, and only the duplicate report catches it.
 - A lead joins a campaign once, when it is created. After a repeat form fill from a different ad, UTM Campaign shows the new campaign and Campaign History still shows the first.
 - A visitor who rejects cookies sends no UTM values and no referring domain, so the lead's channel is Direct even when it came from an ad.
 - Form Fill Count is raised by the site only. A repeat that arrives through an import does not raise it.
-- The site writes each lead to HubSpot and to Salesforce separately. A larger setup would sync the two.
-- Every user can see and edit every lead until lead sharing is set to Private, which is done last, with made-up users to test it.
+- The site writes each form fill to HubSpot and to Salesforce separately, so HubSpot holds two copies of the form fields: its own and the one synced from Salesforce. The nurture and the scores read the synced copy, and docs/system-of-record.md says which system wins, field by field.
+- Lead sharing is Private, tested with one made-up rep in one queue. The other queues have only the admin.
 - The response alert counts one day as 24 hours by the clock, weekends included. The target itself is one business day.
 - The 20-vehicle floor and the 500-vehicle Enterprise line are choices. Real vendors draw both lines in different places.
