@@ -1,0 +1,54 @@
+# Runs the Salesforce, HubSpot and monitor tests that need no account. They read
+# the setup files in this repo (Flows, queues, permission sets, HubSpot workflow
+# exports, the n8n import files), so a change that breaks a rule fails here before
+# anything is deployed. The live tests against the Salesforce and HubSpot accounts
+# are run by hand: see crm/salesforce/README.md and docs/hubspot-nurture.md.
+name: crm and monitors
+
+on:
+  pull_request:
+    paths:
+      - "crm/**"
+      - "automation/**"
+      # Two HubSpot tests read this doc.
+      - "docs/hubspot-properties.md"
+      - ".github/workflows/crm.yml"
+  push:
+    branches: [main]
+    paths:
+      - "crm/**"
+      - "automation/**"
+      # Two HubSpot tests read this doc.
+      - "docs/hubspot-properties.md"
+      - ".github/workflows/crm.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  salesforce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s crm/salesforce -p "test_*.py"
+
+  hubspot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s crm/hubspot -p "test_*.py"
+
+  monitors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test automation/monitors/test_monitors.mjs
