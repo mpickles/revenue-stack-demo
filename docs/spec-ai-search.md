@@ -77,7 +77,7 @@ The warehouse joins the weekly visibility metrics to AI search sessions, leads, 
 
 On made-up data, step 4 needs the generator to know about the change: a new warehouse table, `content_changes` (prompt, group, date, approved), and a planted lift in the test group only. That is a later generator change, made before Stage 3 so no answer moves mid-stage.
 
-## Terms (the field's words, used in the write-up and the interview)
+## Terms (the field's words, used in the write-up)
 AEO / GEO, answer engine, prompt, topic and tag (groups of prompts), visibility score, share of voice, citation share, sentiment, accuracy (no made-up facts), non-determinism (the same prompt gives different answers), zero-click, training / search / user-action crawler, crawl-to-refer ratio, crawlability, server-side tracking, AI referral traffic, dark AI traffic (AI visits that land in Direct), extractability (easy for AI to find, read and attribute), trust block, split test, control group.
 
 ## Considered and turned down
