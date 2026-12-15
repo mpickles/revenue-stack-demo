@@ -10,7 +10,7 @@ A B2B demo site that only stores a click ID after the visitor accepts, and carri
 2. On landing, the site reads gclid, gbraid, wbraid, fbclid, li_fat_id, msclkid and the five UTM values. Before consent they are held in memory only. After Accept they are stored in a first-party cookie.
 3. Every form carries hidden fields for the click IDs, the UTM values and the GA client ID. They are filled at submit time and stay empty unless consent was given.
 4. A successful submit pushes one `generate_lead` event.
-5. The lead API checks the input and creates or updates a HubSpot contact. It never logs an email address.
+5. The lead API checks the input, then creates or updates a Salesforce lead and a HubSpot contact. It never logs an email address.
 
 The site code is in [`site/`](../site). The spec it was built from is [`docs/spec-site.md`](../docs/spec-site.md).
 
@@ -53,8 +53,7 @@ Test: one visit to `/?utm_source=chatgpt.com` with consent accepted, sent Dec 6.
 
 ## What is left
 
-- HubSpot: a free developer test account, the contact properties in [`docs/hubspot-properties.md`](../docs/hubspot-properties.md) and a service key.
-- The other test runs in the table below (withdraw, returning visitor, iPhone click, repeat submit).
+- Three of the six test runs in the table below: withdraw, returning visitor and iPhone click. Reject and Accept passed on Nov 29, 2026. Repeat submit passed on the Salesforce side on Nov 28 (Part G, test 3, in [`crm/salesforce/README.md`](../crm/salesforce/README.md)). The HubSpot contact was not checked in that run.
 
 ## How it will be graded
 
@@ -77,7 +76,7 @@ The full list, one line each, is in [`docs/decisions.md`](../docs/decisions.md).
 
 ## Tests
 
-Nine unit test files and three browser tests are in [`site/tests/`](../site/tests). GitHub runs the type check and the unit tests on every pull request that touches the site.
+The unit tests and three browser tests are in [`site/tests/`](../site/tests). GitHub runs the type check and the unit tests on every pull request that touches the site.
 
 ## Limits
 
