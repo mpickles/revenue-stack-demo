@@ -47,13 +47,15 @@ Also in the repo: an AI crawler log for the site ([`pipelines/ai_crawl/`](pipeli
 - **Click IDs and UTMs.** On landing it reads gclid, gbraid, wbraid, fbclid, li_fat_id, msclkid and the five UTM values. They are stored only after ad storage is granted. Before consent they are held in memory only.
 - **Hidden fields.** Every form submit carries the click IDs, UTMs and the GA client ID, filled at submit time. They stay empty unless consent is granted.
 - **One conversion event.** A successful submit pushes `generate_lead` with the form ID, form type and plan. The email is included for enhanced conversions and is the only personal data the data layer ever holds.
-- **Lead API.** `/api/lead` validates the input and upserts a HubSpot contact. It never logs an email address. Empty fields are left out so a repeat lead cannot wipe a stored click ID.
+- **Lead API.** `/api/lead` validates the input, drops bot submits, and sends the lead to Salesforce and to HubSpot one at a time, so a failure in one never costs the other. It never logs an email address. Empty fields are left out so a repeat lead cannot wipe a stored click ID.
 
 Pages: home, pricing, demo form, thanks, privacy.
 
 ## Tests
 
-Six unit test files cover the click ID parser, attribution storage, the consent gate on hidden fields, the GA client ID reader, the contact helper and the lead API. One browser test opens `/demo?gclid=TEST123`, accepts consent, submits, and checks the `generate_lead` push and the API payload.
+Unit tests in `site/tests/unit/` cover the tracking code (click ID parser, attribution storage, consent, hidden fields, the GA client ID reader, the referring domain), the demo form, the lead API and its Salesforce client, the bot checks, and what crawlers read (robots.txt, the sitemap, structured data, the AI crawl log).
+
+Three browser tests run the demo form. One opens `/demo?gclid=TEST123`, accepts consent, submits, and checks the `generate_lead` push and the API payload. One rejects consent and checks the lead is still sent, with no click ID. One tries to submit with no fleet size.
 
 ```
 cd site
@@ -61,6 +63,8 @@ npm install
 npm test
 npm run test:e2e
 ```
+
+The unit tests run in GitHub Actions on every pull request that touches `site/`. The Salesforce, HubSpot, monitor and warehouse tests live in their own folders and run the same way. The browser tests and the live tests against the CRM accounts are run by hand.
 
 ## The portfolio site
 
