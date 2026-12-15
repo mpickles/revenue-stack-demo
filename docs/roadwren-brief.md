@@ -23,7 +23,7 @@ Review it whenever a threshold, a stage or a channel name changes, and bump the 
 
 | Who | Why | What happens |
 |---|---|---|
-| Fleets under 20 vehicles | Too small for a sales conversation at these prices | Saved, never blocked. Stage Nurture, reason "Below fleet threshold". HubSpot then sends the small fleet nurture, five emails over 90 days (docs/hubspot-nurture.md) |
+| Fleets under 20 vehicles | Too small for a sales conversation at these prices | Saved, never blocked. Stage Nurture, reason "Below fleet threshold". HubSpot then sends the small fleet nurture, five emails over 90 days ([docs/hubspot-nurture.md](hubspot-nurture.md)) |
 | Long-haul trucking that mainly needs hours-of-service compliance | Roadwren has no such product | Disqualified, reason "Other" |
 | Students, personal use, competitors, spam | No deal possible | Disqualified with the matching reason |
 
@@ -159,7 +159,7 @@ The click is dated from the lead's Created Date. When a lead has sent the form m
 | The site form, through the Salesforce API as the integration user | Name, email, company, fleet size, Referring Domain, Landing Page, UTM values, click IDs, the three consent fields, Form Fill Count, Latest Form Fill Date | Stage, segment, owner |
 | The Salesforce Flow | Lifecycle Stage, Stage Reason, Segment, Expected Annual Value, Lead Source, the stage dates, Response Overdue, Lead Email Copy, Matched Account, Account Match, Owner (a queue, or the account owner when the account match finds a customer or an open deal) | The AI score fields |
 | A rep | Stage (Working, SQL, Nurture, Disqualified, MQL only to release a lead held in New, and New only to hand an existing customer to review), Stage Reason, Owner (a person), Lead Status | The click ID, UTM and consent fields |
-| HubSpot's Salesforce integration | A blank fleet size, click ID, UTM value, Landing Page, Referring Domain, name or company, filled from HubSpot's copy. Email and the email opt-out, in both directions. Every field is listed in docs/system-of-record.md | Stage, Stage Reason, segment, expected annual value, the stage dates, Response Overdue, Form Fill Count and its date, the consent fields, owner |
+| HubSpot's Salesforce integration | A blank fleet size, click ID, UTM value, Landing Page, Referring Domain, name or company, filled from HubSpot's copy. Email and the email opt-out, in both directions. Every field is listed in [docs/system-of-record.md](system-of-record.md) | Stage, Stage Reason, segment, expected annual value, the stage dates, Response Overdue, Form Fill Count and its date, the consent fields, owner |
 | The AI lead qualifier (planned, not built) | Its own four score fields. It may move the owner off a queue | Lifecycle Stage. A field a person edited |
 
 ## 10. Known limits
@@ -173,7 +173,7 @@ The click is dated from the lead's Created Date. When a lead has sent the form m
 - A lead joins a campaign once, when it is created. After a repeat form fill from a different ad, UTM Campaign shows the new campaign and Campaign History still shows the first.
 - A visitor who rejects cookies sends no UTM values and no referring domain, so the lead's channel is Direct even when it came from an ad.
 - Form Fill Count is raised by the site only. A repeat that arrives through an import does not raise it.
-- The site writes each form fill to HubSpot and to Salesforce separately, so HubSpot holds two copies of the form fields: its own and the one synced from Salesforce. The nurture and the scores read the synced copy, and docs/system-of-record.md says which system wins, field by field.
+- The site writes each form fill to HubSpot and to Salesforce separately, so HubSpot holds two copies of the form fields: its own and the one synced from Salesforce. The nurture and the scores read the synced copy, and [docs/system-of-record.md](system-of-record.md) says which system wins, field by field.
 - Lead sharing is Private, tested with one made-up rep in one queue. The other queues have only the admin.
 - The response alert counts one day as 24 hours by the clock, weekends included. The target itself is one business day.
 - The 20-vehicle floor and the 500-vehicle Enterprise line are choices. Real vendors draw both lines in different places.
