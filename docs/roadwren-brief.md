@@ -1,6 +1,6 @@
 # Roadwren company brief
 
-Version 5, December 14, 2026. Roadwren is made up. This page is the one place that says who it sells to and how a lead is judged. Every build in this repo reads its rules from here. If a rule changes, it changes here first, then in the build.
+Version 6, December 17, 2026. Roadwren is made up. This page is the one place that says who it sells to and how a lead is judged. Every build in this repo reads its rules from here. If a rule changes, it changes here first, then in the build.
 
 Review it whenever a threshold, a stage or a channel name changes, and bump the version.
 
@@ -164,7 +164,7 @@ The click is dated from the lead's Created Date. When a lead has sent the form m
 
 ## 10. Known limits
 
-- One set of UTM and click ID fields per lead: the latest values. A larger setup keeps first touch and latest touch apart.
+- One set of UTM and click ID fields per lead: the latest values. A larger setup keeps first touch and latest touch apart (section 11 plans it).
 - MQL is a rule, not a score. HubSpot holds two scores, Roadwren fit and Roadwren engagement (clicks in nurture emails). They inform and never qualify, because the demo form is still the only way to ask for sales.
 - A lead is matched to an account on the exact email domain only. A subdomain, a second domain or a free email address does not match, and the "Existing customer" reason is then set by a person. When several accounts share a domain, the most recently changed one wins.
 - A small fleet at a company with an open deal goes to the account owner and keeps the stage Nurture, so the nurture emails still go out. The fix, one more line in HubSpot's "Do not nurture" segment, is not built.
@@ -177,3 +177,36 @@ The click is dated from the lead's Created Date. When a lead has sent the form m
 - Lead sharing is Private, tested with one made-up rep in one queue. The other queues have only the admin.
 - The response alert counts one day as 24 hours by the clock, weekends included. The target itself is one business day.
 - The 20-vehicle floor and the 500-vehicle Enterprise line are choices. Real vendors draw both lines in different places.
+
+## 11. Goals
+
+What marketing works toward this year, and what every report compares against. All numbers are made up and every rate is an assumption: published benchmarks and sales' estimates, labeled, and replaced with Roadwren's own rates after the first quarter. The working is on the Plan part of the portfolio project.
+
+**The anchor.** The company goal is $1.2M in bookings. Marketing's share is 60%, so marketing's goal is **$720K of bookings**. Marketing's target is the pipeline that produces it, not the company goal.
+
+| Segment | Bookings | Deal size | Win rate | Deals | Pipeline | Opportunities | MQLs | Leads, about | Leads due by | Budget |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Small Business | $180K | $6K | 30% | 30 | $600K | 100 | 611 | 1,810 | Nov 25 | $168K |
+| Mid-Market | $360K | $24K | 25% | 15 | $1.44M | 60 | 366 | 1,090 | Sep 16 | $168K |
+| Enterprise | $180K | $120K | 15% | 1.5 | $1.20M | 10 | 61 | 180 | Mar 2 | $42K |
+| **Total** | **$720K** | | | **47** | **$3.24M** | **170** | **1,038** | **3,080** | | **$378K** |
+
+- **Rates between steps** (all segments): SQL to opportunity 42%, MQL to SQL 39% (published 2025 benchmarks for B2B software). Lead to MQL blends to about 34% across channels. Leads per segment are MQLs divided by that blend, rounded.
+- **Leads due by** is the last date a new lead can still close this year: year end minus lead to opportunity time and the sales cycle. Enterprise's nine-month cycle means its leads are due in the first two months.
+- **Monthly targets:** each segment's leads spread evenly over the months before its due date.
+- **Budget** is leads times cost per lead. Cost per lead is a placeholder until a test month per channel sets it.
+
+**Speed to lead.** A rep replies to an MQL within one business day (section 4). The miss goes to a second person. Salesforce alone assigns owners; HubSpot reads the owner and never writes it.
+
+**Attribution.** Every lead keeps a first touch (stamped once, never overwritten) and a latest touch (updated on every form fill), both copied onto the opportunity when it is created. Pipeline is reported by first touch and by latest touch side by side, never blended, next to a self-reported "How did you hear about us?" answer.
+
+**AI search and the industry pages.** Goals at two levels. Revenue is never a goal for a single piece of work.
+
+| Level | Goal |
+|---|---|
+| Channel | Visibility rank on the tracked prompts, leads in the AI Search channel, and the share of leads who say they heard about Roadwren from an AI assistant. Each target is set after a 7-day baseline and the normal daily movement are known |
+| One piece of work | Visibility for the one attribute it targets, citations of the pages it published, or a shift on the one objection it answers |
+| The industry pages | Every page passes the checker: facts match their sources, similarity to sibling pages under the set limits, answer first. The pages are noindex, so they carry no traffic or citation goal |
+
+**Plan against actual.** Once a month, each step's real count and real rate sit next to the plan, by segment, with leads followed forward by the month they arrived. The step that is furthest off names the owner. After one quarter, real rates replace the assumptions and this section is updated.
+
