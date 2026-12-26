@@ -41,3 +41,6 @@ Thumbs.db
 
 # warehouse data: made by warehouse/generator/make_data.py, never committed
 warehouse/data/
+
+# lead agent runs: drafts, traces and the outcome log
+evals/lead-agent/out/
